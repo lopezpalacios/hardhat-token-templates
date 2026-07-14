@@ -1,9 +1,0 @@
-{
-  "TokenThomas0903Module": {
-    "name": "Thomas Capped Token",
-    "symbol": "TCT",
-    "initialSupply": "1000000000000000000000000",
-    "cap": "10000000000000000000000000",
-    "owner": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36"
-  }
-}

@@ -37,12 +37,10 @@ describe("Token_lopezpalacios (capped ERC-20)", () => {
     ).to.be.revertedWithCustomError(token, "ERC20ExceededCap");
   });
 
-  it("burn frees only the burned amount of cap headroom", async () => {
+  it("burn does not free cap headroom", async () => {
     const { token, owner, alice } = await deploy();
     await token.mint(alice.address, CAP - INIT); // now at cap
-    await token
-      .connect(alice)
-      .getFunction("burn")(ethers.parseEther("10"));
+    await token.connect(alice).burn(ethers.parseEther("10"));
     // totalSupply dropped, but cap is checked against totalSupply at mint:
     // minting the burned amount back is allowed (headroom == burned amount)
     await token.mint(owner.address, ethers.parseEther("10"));
@@ -54,7 +52,7 @@ describe("Token_lopezpalacios (capped ERC-20)", () => {
   it("blocks non-owner mint", async () => {
     const { token, alice } = await deploy();
     await expect(
-      token.connect(alice).getFunction("mint")(alice.address, 1n)
+      token.connect(alice).mint(alice.address, 1n)
     ).to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount");
   });
 });

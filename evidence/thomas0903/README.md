@@ -1,5 +1,3 @@
 # Evidence — @thomas0903
 
-- [2026-07-14 progress and Sepolia evidence](2026-07-14-sepolia-workflow.md)
-- [Security audit](../../docs/audit-thomas0903.md)
-- [Remix IDE vs. Hardhat comparison](../../docs/remix-vs-hardhat.md)
+Drop your demo-workflow proof here (see your issue): mint tx hashes, verify-script output, deployment address, audit doc link.

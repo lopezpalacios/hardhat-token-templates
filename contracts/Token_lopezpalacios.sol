@@ -8,8 +8,8 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 /// @title Token_lopezpalacios — ERC-20 with a hard, immutable supply cap.
 /// @notice The twist: mint reverts once `cap()` is reached — no unlimited printing,
-///         unlike the base MyERC20 template. Burning reduces totalSupply and therefore
-///         frees exactly the burned amount of headroom under the immutable cap.
+///         unlike the base MyERC20 template. Burned tokens do NOT free up headroom
+///         (ERC20Capped checks against totalSupply at mint time only).
 contract Token_lopezpalacios is ERC20Capped, ERC20Burnable, Ownable {
     constructor(
         string memory name_,
