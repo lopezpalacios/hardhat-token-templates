@@ -18,6 +18,8 @@ the repository.
 - `npx hardhat test`: 9 passing.
 - `npx tsc --noEmit`: passed.
 - `npm run slither`: 0 high, 0 medium, 1 accepted informational finding.
+- Draft PR [#9](https://github.com/lopezpalacios/hardhat-token-templates/pull/9):
+  GitHub test and Slither checks both passed.
 - Audit: [`docs/audit-thomas0903.md`](../../docs/audit-thomas0903.md).
 
 ## Shared Sepolia contracts
