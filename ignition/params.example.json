@@ -9,6 +9,12 @@
     "symbol": "MNFT",
     "baseURI": "ipfs://YOUR_CID/"
   },
+  "TokenLopezpalaciosModule": {
+    "name": "Capped Token",
+    "symbol": "CAPT",
+    "cap": "1000000000000000000000000",
+    "initialSupply": "100000000000000000000000"
+  },
   "CMTATStandaloneModule": {
     "name": "CMTA Token",
     "symbol": "CMTAT",

@@ -7,6 +7,7 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
+| [`Token_lopezpalacios`](contracts/Token_lopezpalacios.sol) | ERC-20 capped | Fixed-max-supply token (contributor demo) | OpenZeppelin v5 |
 
 ## Quickstart
 
