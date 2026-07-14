@@ -90,6 +90,12 @@ constructor(string name_, string symbol_, uint256 initialSupply, uint256 cap_, a
 When to pick it: issuance must remain flexible while token holders need an
 on-chain guarantee that supply can never exceed a declared ceiling.
 
+Live Sepolia cap dashboard:
+
+```bash
+npx ts-node scripts/cap-meter-thomas0903.ts
+```
+
 ### 3. MyNFT — NFT collection
 
 ERC-721 with `ERC721Enumerable` (on-chain iteration: `totalSupply()`, `tokenByIndex()`, `tokenOfOwnerByIndex()`).

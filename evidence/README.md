@@ -17,6 +17,6 @@ Minimum per contributor:
 | Contributor | Issue | Status |
 |---|---|---|
 | [lopezpalacios](lopezpalacios/) | [#5](https://github.com/lopezpalacios/hardhat-token-templates/issues/5) | mints done ✓ |
-| [thomas0903](thomas0903/) | [#6](https://github.com/lopezpalacios/hardhat-token-templates/issues/6) | [draft PR #9](https://github.com/lopezpalacios/hardhat-token-templates/pull/9); shared mints pending |
+| [thomas0903](thomas0903/) | [#6](https://github.com/lopezpalacios/hardhat-token-templates/issues/6) | [PR #9](https://github.com/lopezpalacios/hardhat-token-templates/pull/9); workflow complete ✓ |
 | [sejmasijaric](sejmasijaric/) | [#7](https://github.com/lopezpalacios/hardhat-token-templates/issues/7) | — |
 | [marmayer](marmayer/) | [#8](https://github.com/lopezpalacios/hardhat-token-templates/issues/8) | — |
