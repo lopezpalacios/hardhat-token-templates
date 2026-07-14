@@ -20,6 +20,12 @@
     "symbol": "CASINO",
     "initialSupply": "1000000000000000000000000"
   },
+  "TokenNutemmaxModule": {
+    "name": "Nutemmax Fee Token",
+    "symbol": "NMAX",
+    "initialSupply": "100000000000000000000000",
+    "feeBps": 100
+  },
   "CMTATStandaloneModule": {
     "name": "CMTA Token",
     "symbol": "CMTAT",

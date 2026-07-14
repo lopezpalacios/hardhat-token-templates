@@ -10,6 +10,7 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 | [`Token_marmayer`](contracts/Token_marmayer.sol) | ERC-20 | Casino token with on-chain dice game (fair odds) | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
 | [`Token_lopezpalacios`](contracts/Token_lopezpalacios.sol) | ERC-20 capped | Fixed-max-supply token (contributor demo) | OpenZeppelin v5 |
+| [`Token_nutemmax`](contracts/Token_nutemmax.sol) | ERC-20 fee | Treasury-fee token (contributor demo) | OpenZeppelin v5 |
 
 ## Quickstart
 
@@ -189,6 +190,35 @@ Variants in the same package (not wired here): `CMTATUpgradeable` / `CMTATUpgrad
 
 > Note: `contracts/CMTATImports.sol` exists only to force Hardhat to compile the CMTAT artifacts from `node_modules` — it contains no logic.
 
+### 4. Token_nutemmax — treasury-fee ERC-20
+
+ERC-20 with burn support, owner minting, and a capped transfer fee routed to a treasury.
+
+- **Fee on transfers** — ordinary wallet-to-wallet transfers send `feeBps` to `treasury`.
+- **Capped fee control** — owner can tune the fee, but never above `MAX_FEE_BPS` (5%).
+- **Treasury control** — owner can rotate treasury, but never to the zero address.
+
+```
+constructor(
+    string name_,
+    string symbol_,
+    uint256 initialSupply,
+    address owner_,
+    address treasury_,
+    uint16 feeBps_
+)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `mint(to, amount)` | owner only | create new tokens |
+| `setFeeBps(feeBps)` | owner only | update transfer fee, max 500 bps |
+| `setTreasury(treasury)` | owner only | update fee recipient |
+| `burn(amount)` | any holder | destroy own tokens |
+| `transfer` / `transferFrom` | standard | transfer net amount and route fee to treasury |
+
+When to pick it: you need a demo token with protocol revenue or operations funding. For production, use a multisig owner and be explicit with users that fees can change.
+
 ---
 
 ## Deploy (Hardhat Ignition)
@@ -273,5 +303,6 @@ Template code MIT. CMTAT is MPL-2.0, OpenZeppelin MIT.
 | MyERC20 | [`0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58`](https://sepolia.etherscan.io/address/0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58) |
 | MyNFT | [`0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E`](https://sepolia.etherscan.io/address/0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E) |
 | CMTATStandalone | [`0xb7B7ACFEb7c485143AC289315C8c7D441AF97201`](https://sepolia.etherscan.io/address/0xb7B7ACFEb7c485143AC289315C8c7D441AF97201) |
+| Token_nutemmax | [`0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632`](https://sepolia.etherscan.io/address/0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632) |
 
-Deployer/admin: `0x664644392ecd16D81c8af69D548c7870D4436930`. Ignition journal committed under `ignition/deployments/chain-11155111/`.
+Shared deployer/admin: `0x664644392ecd16D81c8af69D548c7870D4436930`. `Token_nutemmax` was deployed by `0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094` with Ignition deployment id `nutemmax-sepolia`.
