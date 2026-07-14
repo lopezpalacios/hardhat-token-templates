@@ -1,0 +1,20 @@
+{
+  "MyERC20Module": {
+    "name": "My Token",
+    "symbol": "MTK",
+    "initialSupply": "1000000000000000000000000"
+  },
+  "MyNFTModule": {
+    "name": "My NFT",
+    "symbol": "MNFT",
+    "baseURI": "ipfs://YOUR_CID/"
+  },
+  "CMTATStandaloneModule": {
+    "name": "CMTA Token",
+    "symbol": "CMTAT",
+    "tokenId": "ISIN0000000000",
+    "termsName": "Terms",
+    "termsURI": "https://example.com/terms.pdf",
+    "information": "Security token issued under CMTAT v3"
+  }
+}

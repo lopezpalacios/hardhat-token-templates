@@ -1,0 +1,26 @@
+{
+  "name": "hardhat-token-templates",
+  "version": "1.0.0",
+  "description": "Hardhat template: ERC-20, ERC-721 NFT, and CMTAT security token — Ignition deploys, tests, Slither CI",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "slither": "slither ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "cmtat": "github:CMTA/CMTAT#v3.0.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition-ethers": "^0.15.17",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^17.4.2",
+    "hardhat": "^2.28.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  }
+}
