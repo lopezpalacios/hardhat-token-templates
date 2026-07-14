@@ -4,6 +4,12 @@
     "symbol": "MTK",
     "initialSupply": "1000000000000000000000000"
   },
+  "TokenThomas0903Module": {
+    "name": "Thomas Capped Token",
+    "symbol": "TCT",
+    "initialSupply": "1000000000000000000000000",
+    "cap": "10000000000000000000000000"
+  },
   "MyNFTModule": {
     "name": "My NFT",
     "symbol": "MNFT",
