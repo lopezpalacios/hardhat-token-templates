@@ -20,3 +20,4 @@ Minimum per contributor:
 | [thomas0903](thomas0903/) | [#6](https://github.com/lopezpalacios/hardhat-token-templates/issues/6) | [PR #9](https://github.com/lopezpalacios/hardhat-token-templates/pull/9); workflow complete ✓ |
 | [sejmasijaric](sejmasijaric/) | [#7](https://github.com/lopezpalacios/hardhat-token-templates/issues/7) | — |
 | [marmayer](marmayer/) | [#8](https://github.com/lopezpalacios/hardhat-token-templates/issues/8) | — |
+| [nutemmax](nutemmax/) | [#10](https://github.com/lopezpalacios/hardhat-token-templates/issues/10) | — |
