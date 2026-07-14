@@ -19,6 +19,29 @@ npx hardhat test
 
 Requires **Node 22 LTS** (Hardhat 2 does not support Node 23+).
 
+## Deployer key & test ETH
+
+Use a **dedicated deployer key** — never your personal MetaMask key (it can't be read programmatically anyway, by design). Recommended storage is the macOS Keychain so the key never sits in a plaintext file:
+
+```bash
+# one-time: generate a fresh deployer straight into the Keychain (prints only the address)
+node -e "const w=require('ethers').Wallet.createRandom();require('child_process').execSync('security add-generic-password -U -s eth-deployer -a deployer -w '+w.privateKey);console.log(w.address)"
+
+# deploy: inject the key at run time instead of putting it in .env
+PRIVATE_KEY=$(security find-generic-password -s eth-deployer -w) \
+  npx hardhat ignition deploy ignition/modules/MyERC20.ts --network sepolia --verify
+```
+
+`.env` `PRIVATE_KEY` still works and is fine for throwaway testnet keys, but the Keychain pattern is the default here. On Linux, `pass` or `secret-tool` are the equivalents.
+
+**Fund the deployer with Sepolia ETH** (free, needed for gas):
+
+- [Google Cloud Web3 faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) — no login wall, 0.05 ETH/day
+- [Alchemy Sepolia faucet](https://www.alchemy.com/faucets/ethereum-sepolia) — requires free Alchemy account
+- [Chainlink faucet](https://faucets.chain.link/sepolia) — GitHub login
+
+Rules: mainnet keys never live on disk in plaintext — use a hardware wallet (`@nomicfoundation/hardhat-ledger`) or deploy from a key that transfers ownership/admin to a Safe multisig immediately after.
+
 ---
 
 ## The contracts
