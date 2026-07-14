@@ -211,3 +211,13 @@ npm run slither    # slither . (needs local install)
 ## License
 
 Template code MIT. CMTAT is MPL-2.0, OpenZeppelin MIT.
+
+## Live deployments (Sepolia)
+
+| Contract | Address |
+|---|---|
+| MyERC20 | [`0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58`](https://sepolia.etherscan.io/address/0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58) |
+| MyNFT | [`0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E`](https://sepolia.etherscan.io/address/0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E) |
+| CMTATStandalone | [`0xb7B7ACFEb7c485143AC289315C8c7D441AF97201`](https://sepolia.etherscan.io/address/0xb7B7ACFEb7c485143AC289315C8c7D441AF97201) |
+
+Deployer/admin: `0x664644392ecd16D81c8af69D548c7870D4436930`. Ignition journal committed under `ignition/deployments/chain-11155111/`.

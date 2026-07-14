@@ -5,5 +5,5 @@ artifacts/
 coverage/
 coverage.json
 typechain-types/
-ignition/deployments/
+ignition/deployments/*/build-info/
 slither-report.json
