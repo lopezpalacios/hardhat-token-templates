@@ -6,6 +6,7 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 |---|---|---|---|
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
+| [`Token_marmayer`](contracts/Token_marmayer.sol) | ERC-20 | Casino token with on-chain dice game (fair odds) | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
 | [`Token_lopezpalacios`](contracts/Token_lopezpalacios.sol) | ERC-20 capped | Fixed-max-supply token (contributor demo) | OpenZeppelin v5 |
 
@@ -90,7 +91,34 @@ constructor(string name_, string symbol_, string baseTokenURI_, address owner_)
 
 Note: `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
 
-### 3. CMTATStandalone — regulated security token
+### 3. Token_marmayer — casino token
+
+ERC-20 with a built-in fair dice game. Players bet tokens on a two-dice roll; winnings are paid from a house pool held by the contract. Zero house edge (EV = 1x per token bet).
+
+```
+constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
+```
+
+**Dice payouts:**
+
+| Roll | Condition | Probability | Payout |
+|---|---|---|---|
+| Snake eyes | Both dice = 1 | 1/36 (2.8%) | 9x |
+| Other doubles | (2,2)…(6,6) | 5/36 (13.9%) | 3x |
+| Sum of 7 | (1,6), (2,5)… | 6/36 (16.7%) | 2x |
+| Loss | Everything else | 24/36 (66.7%) | 0x |
+
+| Function | Access | Effect |
+|---|---|---|
+| `mint(to, amount)` | owner only | create new tokens |
+| `fundHouse(amount)` | any holder | transfer tokens to house pool |
+| `houseBalance()` | view | tokens available for payouts |
+| `rollDice(betAmount)` | any holder | bet tokens on a dice roll |
+| `burn(amount)` | any holder | destroy own tokens |
+
+Randomness uses `block.prevrandao` — suitable for testnet demos only. Production would require Chainlink VRF.
+
+### 4. CMTATStandalone — regulated security token
 
 [CMTAT](https://github.com/CMTA/CMTAT) (Capital Markets and Technology Association Token) is the reference open-source standard for tokenized securities under Swiss law (DLT Act). It is an ERC-20 wrapped in compliance machinery. This template deploys **v3.0.0 standalone** (immutable, no proxy).
 
