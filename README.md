@@ -149,10 +149,27 @@ npm run slither
 
 Config in `slither.config.json` (dependencies and tests excluded).
 
+## Agentic skills (LLM support)
+
+The repo ships context files that let coding agents (Claude Code, Cursor, Copilot, …) understand and operate it without re-deriving conventions:
+
+- **[`CLAUDE.md`](CLAUDE.md)** — repo map for agents: commands, hard constraints (Node 22, CMTAT from GitHub not npm, decimals=0, the `CMTATImports.sol` compile-shim trick), and the rule that every contract ships with module + tests + docs. Claude Code loads it automatically; other tools can be pointed at it (or symlink `AGENTS.md`).
+- **[`.claude/skills/`](.claude/skills/)** — task-level playbooks, auto-discovered by Claude Code:
+
+| Skill | What it does |
+|---|---|
+| [`deploy-token`](.claude/skills/deploy-token/SKILL.md) | Guided Ignition deployment: pick contract + network, build a parameters file, deploy, verify. Includes CMTAT mainnet guardrails (multisig admin, ISIN/terms confirmation, role-splitting reminder) and known failure modes. |
+| [`add-token-contract`](.claude/skills/add-token-contract/SKILL.md) | Extend the template correctly: new contract = Solidity (or `CMTATImports.sol` entry for CMTAT variants) + Ignition module + tests + README section, then compile/test gate. |
+| [`audit-contracts`](.claude/skills/audit-contracts/SKILL.md) | Security pass: Slither run + manual checklist for token-specific risks (uncapped mint, metadata rug, CMTAT role hygiene, RuleEngine wiring, terms-hash integrity) → go/no-go report. |
+
+With Claude Code, natural prompts route to them: *"deploy the CMTAT to sepolia"*, *"add an ERC-1155 to this template"*, *"is this safe to ship?"*.
+
 ## Project layout
 
 ```
 contracts/            MyERC20.sol, MyNFT.sol, CMTATImports.sol
+.claude/skills/       agent skills (deploy-token, add-token-contract, audit-contracts)
+CLAUDE.md             agent context: commands, constraints, conventions
 ignition/modules/     one Ignition deploy module per contract
 ignition/params.example.json
 test/tokens.test.ts   unit tests for all three contracts
