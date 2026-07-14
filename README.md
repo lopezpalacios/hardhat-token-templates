@@ -2,11 +2,11 @@
 
 Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy three token types:
 
-| Contract | Standard | Source |
-|---|---|---|
-| `MyERC20` | ERC-20 (mintable, burnable) | OpenZeppelin v5 |
-| `MyNFT` | ERC-721 (enumerable, base URI, owner mint) | OpenZeppelin v5 |
-| `CMTATStandalone` | CMTAT v3.0.0 — Swiss-compliant security token | [CMTA/CMTAT](https://github.com/CMTA/CMTAT) |
+| Contract | Standard | Use case | Source |
+|---|---|---|---|
+| [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
+| [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
+| [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
 
 ## Quickstart
 
@@ -17,7 +17,102 @@ npx hardhat compile
 npx hardhat test
 ```
 
-Requires Node 22 LTS (Hardhat 2 does not support Node 23+).
+Requires **Node 22 LTS** (Hardhat 2 does not support Node 23+).
+
+---
+
+## The contracts
+
+### 1. MyERC20 — fungible token
+
+Plain ERC-20 with two extensions:
+
+- **Mintable** — `mint(to, amount)`, restricted to the contract `owner` (OpenZeppelin `Ownable`).
+- **Burnable** — any holder can destroy their own tokens via `burn(amount)` or `burnFrom(account, amount)` (with allowance).
+
+The full `initialSupply` is minted to `owner_` at deployment. 18 decimals (ERC-20 default).
+
+```
+constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `mint(to, amount)` | owner only | create new tokens |
+| `burn(amount)` | any holder | destroy own tokens |
+| `burnFrom(from, amount)` | needs allowance | destroy someone else's tokens |
+| `transfer` / `approve` / `transferFrom` | standard | ERC-20 |
+
+When to pick it: you need a straightforward fungible token and a single admin key is acceptable. For multi-role admin, swap `Ownable` for `AccessControl`.
+
+### 2. MyNFT — NFT collection
+
+ERC-721 with `ERC721Enumerable` (on-chain iteration: `totalSupply()`, `tokenByIndex()`, `tokenOfOwnerByIndex()`).
+
+- **Sequential IDs** — first mint is token `0`, then `1`, `2`, …
+- **Owner-only mint** — `safeMint(to)` returns the new token ID.
+- **Configurable metadata** — `tokenURI(id)` = `baseURI + id`. Owner can repoint `setBaseURI()` (e.g. reveal flow: placeholder URI → final IPFS CID).
+
+```
+constructor(string name_, string symbol_, string baseTokenURI_, address owner_)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `safeMint(to)` | owner only | mint next sequential ID |
+| `setBaseURI(uri)` | owner only | repoint metadata |
+| `tokenURI(id)` | view | `baseURI + id` |
+| `totalSupply()` etc. | view | enumeration |
+
+Note: `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
+
+### 3. CMTATStandalone — regulated security token
+
+[CMTAT](https://github.com/CMTA/CMTAT) (Capital Markets and Technology Association Token) is the reference open-source standard for tokenized securities under Swiss law (DLT Act). It is an ERC-20 wrapped in compliance machinery. This template deploys **v3.0.0 standalone** (immutable, no proxy).
+
+**What it adds over a plain ERC-20:**
+
+- **Pause & deactivate** — `PAUSER_ROLE` can halt all transfers (e.g. corporate action, incident).
+- **Enforcement (freeze/seize)** — `ENFORCER_ROLE` can freeze individual addresses and force-transfer or force-burn balances (court order, lost-key recovery). This is what makes it a *security* token — the issuer keeps legal control.
+- **Transfer validation** — optional external **RuleEngine** contract vets every transfer (whitelists/KYC, sanctions, lock-ups). Zero address = no restrictions.
+- **Snapshots** — optional **SnapshotEngine** records balances at points in time (dividends, voting).
+- **Documents (ERC-1643)** — optional **DocumentEngine** plus on-chain `Terms` reference (name, URI, document hash) linking the token to its legal prospectus.
+- **Token metadata** — `tokenId` (e.g. ISIN), free-text `information`.
+- **Gasless support** — ERC-2771 meta-transactions via an immutable trusted forwarder (zero address = disabled).
+- **0 decimals** — CMTAT spec requires 0 decimals for Swiss-law share compliance (1 token = 1 share, no fractions).
+
+**Constructor** (all wired in [`ignition/modules/CMTATStandalone.ts`](ignition/modules/CMTATStandalone.ts)):
+
+```solidity
+constructor(
+    address forwarderIrrevocable,                    // ERC-2771 forwarder, 0x0 = disabled
+    address admin,                                   // gets DEFAULT_ADMIN_ROLE
+    ICMTATConstructor.ERC20Attributes,               // { name, symbol, decimalsIrrevocable }
+    ICMTATConstructor.ExtraInformationAttributes,    // { tokenId, terms{name,uri,documentHash}, information }
+    ICMTATConstructor.Engine                         // { ruleEngine, snapshotEngine, documentEngine } — 0x0 = disabled
+)
+```
+
+**Roles** (OpenZeppelin `AccessControl`; `admin` can grant/revoke all):
+
+| Role | Power |
+|---|---|
+| `DEFAULT_ADMIN_ROLE` | manage roles, set engines, deactivate contract |
+| `MINTER_ROLE` | `mint(to, value)`, batch mint |
+| `BURNER_ROLE` / `BURNER_FROM_ROLE` | forced burn / burn with allowance |
+| `PAUSER_ROLE` | pause / unpause all transfers |
+| `ENFORCER_ROLE` | freeze addresses, forced transfer |
+| `SNAPSHOOTER_ROLE` | schedule balance snapshots (needs SnapshotEngine) |
+| `DOCUMENT_ROLE` | manage ERC-1643 documents |
+| `EXTRA_INFORMATION_ROLE` | update terms / tokenId / information |
+
+Template defaults: all engines disabled, no forwarder, deployer = admin. Production checklist: deploy a RuleEngine (CMTA publishes [RuleEngine](https://github.com/CMTA/RuleEngine)) for KYC/whitelist, split roles across keys (ideally multisigs), set real `tokenId` (ISIN) and terms document hash.
+
+Variants in the same package (not wired here): `CMTATUpgradeable` / `CMTATUpgradeableUUPS` (proxy deployments), plus specialized flavors under `deployment/` (allowlist, debt, ERC-1363, ERC-7551, light).
+
+> Note: `contracts/CMTATImports.sol` exists only to force Hardhat to compile the CMTAT artifacts from `node_modules` — it contains no logic.
+
+---
 
 ## Deploy (Hardhat Ignition)
 
@@ -30,29 +125,22 @@ npx hardhat ignition deploy ignition/modules/MyNFT.ts --network localhost
 npx hardhat ignition deploy ignition/modules/CMTATStandalone.ts --network localhost
 ```
 
-Sepolia (with verification):
+Sepolia (with Etherscan verification):
 
 ```bash
 npx hardhat ignition deploy ignition/modules/MyERC20.ts --network sepolia --verify
 ```
 
-Override default constructor args with an Ignition parameters file:
+Override default constructor args with a parameters file (see [`ignition/params.example.json`](ignition/params.example.json)):
 
 ```bash
 npx hardhat ignition deploy ignition/modules/CMTATStandalone.ts \
   --network sepolia --parameters ignition/params.example.json
 ```
 
-## CMTAT notes
-
-- Deployed **standalone** (no proxy). For upgradeable deployments use `CMTATUpgradeable` / `CMTATUpgradeableUUPS` from the same package.
-- `decimals` is fixed at `0` per CMTAT spec (Swiss-law compliance).
-- Engines (`ruleEngine`, `snapshotEngine`, `documentEngine`) default to `address(0)` = disabled; wire them post-deploy or via parameters.
-- Admin gets `DEFAULT_ADMIN_ROLE` and all module roles (minter, burner, pauser, enforcer…).
-
 ## Static analysis (Slither)
 
-CI runs [Slither](https://github.com/crytic/slither) on every push/PR (`.github/workflows/ci.yml`, fails on high-severity findings). Locally:
+CI runs [Slither](https://github.com/crytic/slither) on every push/PR ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), fails on high-severity findings). Locally:
 
 ```bash
 pipx install slither-analyzer   # or: pip3 install slither-analyzer
@@ -60,6 +148,17 @@ npm run slither
 ```
 
 Config in `slither.config.json` (dependencies and tests excluded).
+
+## Project layout
+
+```
+contracts/            MyERC20.sol, MyNFT.sol, CMTATImports.sol
+ignition/modules/     one Ignition deploy module per contract
+ignition/params.example.json
+test/tokens.test.ts   unit tests for all three contracts
+slither.config.json   Slither settings
+.github/workflows/    CI: compile + test + slither
+```
 
 ## Scripts
 
@@ -71,4 +170,4 @@ npm run slither    # slither . (needs local install)
 
 ## License
 
-MIT (template code). CMTAT itself is MPL-2.0, OpenZeppelin MIT.
+Template code MIT. CMTAT is MPL-2.0, OpenZeppelin MIT.
