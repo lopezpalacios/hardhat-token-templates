@@ -5,6 +5,7 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 | Contract | Standard | Use case | Source |
 |---|---|---|---|
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
+| [`TokenThomas0903`](contracts/Token_thomas0903.sol) | ERC-20 capped | Thomas's capped contributor token | OpenZeppelin v5 |
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
 | [`Token_marmayer`](contracts/Token_marmayer.sol) | ERC-20 | Casino token with on-chain dice game (fair odds) | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
@@ -69,6 +70,30 @@ constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
 | `transfer` / `approve` / `transferFrom` | standard | ERC-20 |
 
 When to pick it: you need a straightforward fungible token and a single admin key is acceptable. For multi-role admin, swap `Ownable` for `AccessControl`.
+
+### TokenThomas0903 — Thomas's capped contributor token
+
+An ERC-20 variant with a permanent maximum supply. The owner can mint only
+within the immutable `cap()`, while holders can burn their own tokens.
+
+```
+constructor(string name_, string symbol_, uint256 initialSupply, uint256 cap_, address owner_)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `mint(to, amount)` | owner only | mint without exceeding the permanent cap |
+| `burn(amount)` | any holder | destroy the holder's own tokens |
+| `cap()` | view | return the immutable maximum total supply |
+| `transfer` / `approve` / `transferFrom` | standard | ERC-20 operations |
+
+Sepolia deployment: [`TokenThomas0903`](https://sepolia.etherscan.io/address/0x07c818767E30ECCe747b8ab3fFD066Fbfc418D6E#code).
+
+To view the live supply/cap dashboard without signing or spending gas:
+
+```bash
+npx ts-node scripts/cap-meter-thomas0903.ts
+```
 
 ### 2. MyNFT — NFT collection
 
