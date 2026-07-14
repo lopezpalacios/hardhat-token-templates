@@ -1,11 +1,10 @@
 # hardhat-token-templates
 
-Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy four token types:
+Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy three token types:
 
 | Contract | Standard | Use case | Source |
 |---|---|---|---|
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
-| [`TokenThomas0903`](contracts/Token_thomas0903.sol) | ERC-20 Capped | Fungible token with a permanent supply ceiling | OpenZeppelin v5 |
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
 | [`Token_lopezpalacios`](contracts/Token_lopezpalacios.sol) | ERC-20 capped | Fixed-max-supply token (contributor demo) | OpenZeppelin v5 |
@@ -70,40 +69,12 @@ constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
 
 When to pick it: you need a straightforward fungible token and a single admin key is acceptable. For multi-role admin, swap `Ownable` for `AccessControl`.
 
-### 2. TokenThomas0903 — capped fungible token
-
-ERC-20 variant with a permanent maximum supply. The owner can mint, but
-`ERC20Capped` rejects any mint that would make `totalSupply()` exceed `cap()`.
-Holders can burn their own tokens; burning creates room under the cap but never
-changes the cap itself.
-
-```
-constructor(string name_, string symbol_, uint256 initialSupply, uint256 cap_, address owner_)
-```
-
-| Function | Access | Effect |
-|---|---|---|
-| `mint(to, amount)` | owner only | mint without exceeding the permanent cap |
-| `burn(amount)` | any holder | destroy the holder's own tokens |
-| `cap()` | view | return the immutable maximum total supply |
-| `transfer` / `approve` / `transferFrom` | standard | ERC-20 operations |
-
-When to pick it: issuance must remain flexible while token holders need an
-on-chain guarantee that supply can never exceed a declared ceiling.
-
-Live Sepolia cap dashboard:
-
-```bash
-npx ts-node scripts/cap-meter-thomas0903.ts
-```
-
-### 3. MyNFT — NFT collection
+### 2. MyNFT — NFT collection
 
 ERC-721 with `ERC721Enumerable` (on-chain iteration: `totalSupply()`, `tokenByIndex()`, `tokenOfOwnerByIndex()`).
 
 - **Sequential IDs** — first mint is token `0`, then `1`, `2`, …
 - **Owner-only mint** — `safeMint(to)` returns the new token ID.
-- **Burnable** — a token holder or approved operator can permanently destroy a token.
 - **Configurable metadata** — `tokenURI(id)` = `baseURI + id`. Owner can repoint `setBaseURI()` (e.g. reveal flow: placeholder URI → final IPFS CID).
 
 ```
@@ -113,14 +84,13 @@ constructor(string name_, string symbol_, string baseTokenURI_, address owner_)
 | Function | Access | Effect |
 |---|---|---|
 | `safeMint(to)` | owner only | mint next sequential ID |
-| `burn(tokenId)` | token owner or approved operator | permanently destroy a token |
 | `setBaseURI(uri)` | owner only | repoint metadata |
 | `tokenURI(id)` | view | `baseURI + id` |
 | `totalSupply()` etc. | view | enumeration |
 
-Burned token IDs are not reused; minting continues with the next sequential ID. `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
+Note: `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
 
-### 4. CMTATStandalone — regulated security token
+### 3. CMTATStandalone — regulated security token
 
 [CMTAT](https://github.com/CMTA/CMTAT) (Capital Markets and Technology Association Token) is the reference open-source standard for tokenized securities under Swiss law (DLT Act). It is an ERC-20 wrapped in compliance machinery. This template deploys **v3.0.0 standalone** (immutable, no proxy).
 
@@ -221,7 +191,7 @@ With Claude Code, natural prompts route to them: *"deploy the CMTAT to sepolia"*
 ## Project layout
 
 ```
-contracts/            MyERC20.sol, Token_thomas0903.sol, MyNFT.sol, CMTATImports.sol
+contracts/            MyERC20.sol, MyNFT.sol, CMTATImports.sol
 .claude/skills/       agent skills (deploy-token, add-token-contract, audit-contracts)
 CLAUDE.md             agent context: commands, constraints, conventions
 ignition/modules/     one Ignition deploy module per contract
@@ -248,7 +218,6 @@ Template code MIT. CMTAT is MPL-2.0, OpenZeppelin MIT.
 | Contract | Address |
 |---|---|
 | MyERC20 | [`0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58`](https://sepolia.etherscan.io/address/0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58) |
-| TokenThomas0903 | [`0x07c818767E30ECCe747b8ab3fFD066Fbfc418D6E`](https://sepolia.etherscan.io/address/0x07c818767E30ECCe747b8ab3fFD066Fbfc418D6E) |
 | MyNFT | [`0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E`](https://sepolia.etherscan.io/address/0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E) |
 | CMTATStandalone | [`0xb7B7ACFEb7c485143AC289315C8c7D441AF97201`](https://sepolia.etherscan.io/address/0xb7B7ACFEb7c485143AC289315C8c7D441AF97201) |
 

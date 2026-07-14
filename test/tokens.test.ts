@@ -52,33 +52,6 @@ describe("MyNFT", () => {
       nft.connect(alice).safeMint(alice.address)
     ).to.be.revertedWithCustomError(nft, "OwnableUnauthorizedAccount");
   });
-
-  it("lets holders and approved operators burn tokens", async () => {
-    const [owner, alice, bob] = await ethers.getSigners();
-    const nft = await ethers.deployContract("MyNFT", [
-      "My NFT",
-      "MNFT",
-      "ipfs://base/",
-      owner.address,
-    ]);
-
-    await nft.safeMint(alice.address);
-    await nft.safeMint(alice.address);
-
-    await expect(
-      nft.connect(bob).burn(0)
-    ).to.be.revertedWithCustomError(nft, "ERC721InsufficientApproval");
-
-    await nft.connect(alice).burn(0);
-    await nft.connect(alice).approve(bob.address, 1);
-    await nft.connect(bob).burn(1);
-
-    expect(await nft.totalSupply()).to.equal(0);
-    await expect(nft.ownerOf(0)).to.be.revertedWithCustomError(
-      nft,
-      "ERC721NonexistentToken"
-    );
-  });
 });
 
 describe("CMTATStandalone", () => {
