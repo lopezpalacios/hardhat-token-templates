@@ -74,6 +74,7 @@ ERC-721 with `ERC721Enumerable` (on-chain iteration: `totalSupply()`, `tokenByIn
 
 - **Sequential IDs** — first mint is token `0`, then `1`, `2`, …
 - **Owner-only mint** — `safeMint(to)` returns the new token ID.
+- **Burnable** — a token holder or approved operator can permanently destroy a token.
 - **Configurable metadata** — `tokenURI(id)` = `baseURI + id`. Owner can repoint `setBaseURI()` (e.g. reveal flow: placeholder URI → final IPFS CID).
 
 ```
@@ -83,11 +84,12 @@ constructor(string name_, string symbol_, string baseTokenURI_, address owner_)
 | Function | Access | Effect |
 |---|---|---|
 | `safeMint(to)` | owner only | mint next sequential ID |
+| `burn(tokenId)` | token owner or approved operator | permanently destroy a token |
 | `setBaseURI(uri)` | owner only | repoint metadata |
 | `tokenURI(id)` | view | `baseURI + id` |
 | `totalSupply()` etc. | view | enumeration |
 
-Note: `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
+Burned token IDs are not reused; minting continues with the next sequential ID. `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
 
 ### 3. CMTATStandalone — regulated security token
 
