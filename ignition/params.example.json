@@ -9,7 +9,7 @@
     "symbol": "MNFT",
     "baseURI": "ipfs://YOUR_CID/"
   },
-  "TokenLopezpalaciosModule": {
+   "TokenLopezpalaciosModule": {
     "name": "Capped Token",
     "symbol": "CAPT",
     "cap": "1000000000000000000000000",
@@ -18,6 +18,17 @@
   "Token_marmayerModule": {
     "name": "Casino Token",
     "symbol": "CASINO",
+    "initialSupply": "1000000000000000000000000"
+  },
+  "TokenNutemmaxModule": {
+    "name": "Nutemmax Fee Token",
+    "symbol": "NMAX",
+    "initialSupply": "100000000000000000000000",
+    "feeBps": 100
+  },
+    "Token_sejmasijaricModule": {
+    "name": "Loyalty Token",
+    "symbol": "LOY",
     "initialSupply": "1000000000000000000000000"
   },
   "CMTATStandaloneModule": {

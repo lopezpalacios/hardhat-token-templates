@@ -7,10 +7,12 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
 | [`TokenThomas0903`](contracts/Token_thomas0903.sol) | ERC-20 capped | Thomas's capped contributor token | OpenZeppelin v5 |
 | [`UsdcMerkleAirdrop`](contracts/UsdcMerkleAirdrop_thomas0903.sol) | Merkle distributor | Fixed USDC claims with compact bitmap tracking | OpenZeppelin v5 |
+| [`Token_sejmasijaric`](contracts/Token_sejmasijaric.sol) | ERC-20 | Loyalty token that rewards large transfers with 1 reward token | OpenZeppelin v5 |
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
 | [`Token_marmayer`](contracts/Token_marmayer.sol) | ERC-20 | Casino token with on-chain dice game (fair odds) | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
 | [`Token_lopezpalacios`](contracts/Token_lopezpalacios.sol) | ERC-20 capped | Fixed-max-supply token (contributor demo) | OpenZeppelin v5 |
+| [`Token_nutemmax`](contracts/Token_nutemmax.sol) | ERC-20 fee | Treasury-fee token (contributor demo) | OpenZeppelin v5 |
 
 ## Quickstart
 
@@ -128,6 +130,23 @@ units (`1 USDC = 1_000_000`).
 
 Sepolia demo deployment: [`0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE`](https://sepolia.etherscan.io/address/0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE). Full deployment and claim evidence is in [`docs/usdc-merkle-airdrop-thomas0903.md`](docs/usdc-merkle-airdrop-thomas0903.md).
 
+### Token_sejmasijaric — loyalty ERC-20
+
+A mintable, burnable ERC-20 that gives the sender a 1-token reward whenever a transfer exceeds 100 tokens. The reward is minted on transfer and is intended to encourage repeat usage while keeping the contract simple.
+
+```
+constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `mint(to, amount)` | owner only | create new tokens |
+| `transfer` / `transferFrom` | any holder | standard ERC-20 transfer; if value > 100 tokens, the sender receives 1 reward token |
+| `burn(amount)` | any holder | destroy own tokens |
+| `burnFrom(from, amount)` | needs allowance | destroy someone else's tokens |
+
+When to pick it: you want a lightweight fungible token with a loyalty mechanic for large transfers, without introducing a separate reward pool or staking contract.
+
 ### 2. MyNFT — NFT collection
 
 ERC-721 with `ERC721Enumerable` (on-chain iteration: `totalSupply()`, `tokenByIndex()`, `tokenOfOwnerByIndex()`).
@@ -149,7 +168,7 @@ constructor(string name_, string symbol_, string baseTokenURI_, address owner_)
 
 Note: `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
 
-### 3. Token_marmayer — casino token
+### Token_marmayer — casino token
 
 ERC-20 with a built-in fair dice game. Players bet tokens on a two-dice roll; winnings are paid from a house pool held by the contract. Zero house edge (EV = 1x per token bet).
 
@@ -176,7 +195,7 @@ constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
 
 Randomness uses `block.prevrandao` — suitable for testnet demos only. Production would require Chainlink VRF.
 
-### 4. CMTATStandalone — regulated security token
+### CMTATStandalone — regulated security token
 
 [CMTAT](https://github.com/CMTA/CMTAT) (Capital Markets and Technology Association Token) is the reference open-source standard for tokenized securities under Swiss law (DLT Act). It is an ERC-20 wrapped in compliance machinery. This template deploys **v3.0.0 standalone** (immutable, no proxy).
 
@@ -221,6 +240,66 @@ Template defaults: all engines disabled, no forwarder, deployer = admin. Product
 Variants in the same package (not wired here): `CMTATUpgradeable` / `CMTATUpgradeableUUPS` (proxy deployments), plus specialized flavors under `deployment/` (allowlist, debt, ERC-1363, ERC-7551, light).
 
 > Note: `contracts/CMTATImports.sol` exists only to force Hardhat to compile the CMTAT artifacts from `node_modules` — it contains no logic.
+
+### 4. Token_nutemmax — treasury-fee ERC-20
+
+ERC-20 with burn support, owner minting, and a capped transfer fee routed to a treasury.
+
+- **Fee on transfers** — ordinary wallet-to-wallet transfers send `feeBps` to `treasury`.
+- **Capped fee control** — owner can tune the fee, but never above `MAX_FEE_BPS` (5%).
+- **Treasury control** — owner can rotate treasury, but never to the zero address.
+
+```
+constructor(
+    string name_,
+    string symbol_,
+    uint256 initialSupply,
+    address owner_,
+    address treasury_,
+    uint16 feeBps_
+)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `mint(to, amount)` | owner only | create new tokens |
+| `setFeeBps(feeBps)` | owner only | update transfer fee, max 500 bps |
+| `setTreasury(treasury)` | owner only | update fee recipient |
+| `burn(amount)` | any holder | destroy own tokens |
+| `transfer` / `transferFrom` | standard | transfer net amount and route fee to treasury |
+
+When to pick it: you need a demo token with protocol revenue or operations funding. For production, use a multisig owner and be explicit with users that fees can change.
+
+---
+
+## Contributors & wallets
+
+Each contributor operates from their own **dedicated Sepolia deployer wallet** (Keychain-backed, not their personal MetaMask). Verified on-chain as active EOAs. Use only your own wallet for your issues.
+
+| Contributor | Deployer wallet | Explorer |
+|---|---|---|
+| @lopezpalacios | `0x664644392ecd16D81c8af69D548c7870D4436930` | [↗](https://sepolia.etherscan.io/address/0x664644392ecd16D81c8af69D548c7870D4436930) |
+| @thomas0903 | `0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36` | [↗](https://sepolia.etherscan.io/address/0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36) |
+| @sejmasijaric | `0x092E95E1c987fF29129Aa2De9AC086447147Ecd3` | [↗](https://sepolia.etherscan.io/address/0x092E95E1c987fF29129Aa2De9AC086447147Ecd3) |
+| @marmayer | `0xcBED6E8a9971baF761992cCC25f664875C1Ead52` | [↗](https://sepolia.etherscan.io/address/0xcBED6E8a9971baF761992cCC25f664875C1Ead52) |
+| @nutemmax | `0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094` | [↗](https://sepolia.etherscan.io/address/0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094) |
+
+### Sepolia protocol & token addresses (verified on-chain)
+
+| What | Address | Notes |
+|---|---|---|
+| Circle USDC | `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238` | 6 decimals; faucet at [faucet.circle.com](https://faucet.circle.com) |
+| Aave v3 Pool | `0x6Ae43d3271ff6888e7Fc43Fd7321a503ff738951` | — |
+| **Aave USDC** | `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8` | Aave lists its *own* USDC, **not** Circle's; mint via Aave faucet `0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D` |
+| aEthUSDC | `0x16dA4541aD1807f4443d92D26044C1147406EB80` | receipt token for supplied USDC |
+| variableDebtUSDC | `0x36B5dE936eF1710E1d22EabE5231b28581a92ECc` | — |
+| Uniswap v3 SwapRouter02 | `0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E` | WETH9 `0xfFf9…6B14`, factory `0x0227…aC1c` |
+
+### USDC use cases (issues #18–#22)
+
+Each contributor builds a DeFi use case on test USDC. Landed so far:
+
+- **@lopezpalacios — Aave v3 lending** (#21): `AaveVault_lopezpalacios` borrows USDC against LINK collateral (Aave's Sepolia USDC reserve is supply-cap-blocked). Live run + findings in [`docs/aave-lending-lopezpalacios.md`](docs/aave-lending-lopezpalacios.md).
 
 ---
 
@@ -306,5 +385,6 @@ Template code MIT. CMTAT is MPL-2.0, OpenZeppelin MIT.
 | MyERC20 | [`0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58`](https://sepolia.etherscan.io/address/0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58) |
 | MyNFT | [`0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E`](https://sepolia.etherscan.io/address/0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E) |
 | CMTATStandalone | [`0xb7B7ACFEb7c485143AC289315C8c7D441AF97201`](https://sepolia.etherscan.io/address/0xb7B7ACFEb7c485143AC289315C8c7D441AF97201) |
+| Token_nutemmax | [`0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632`](https://sepolia.etherscan.io/address/0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632) |
 
-Deployer/admin: `0x664644392ecd16D81c8af69D548c7870D4436930`. Ignition journal committed under `ignition/deployments/chain-11155111/`.
+Shared deployer/admin: `0x664644392ecd16D81c8af69D548c7870D4436930`. `Token_nutemmax` was deployed by `0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094` with Ignition deployment id `nutemmax-sepolia`.

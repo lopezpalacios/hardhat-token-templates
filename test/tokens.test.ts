@@ -143,6 +143,31 @@ describe("MyNFT", () => {
   });
 });
 
+describe("Token_sejmasijaric", () => {
+  it("rewards the sender for large transfers and keeps mint restricted", async () => {
+    const [owner, alice] = await ethers.getSigners();
+    const token = await ethers.deployContract("Token_sejmasijaric", [
+      "Loyalty Token",
+      "LOY",
+      ethers.parseEther("1000"),
+      owner.address,
+    ]);
+
+    await token.transfer(alice.address, ethers.parseEther("101"));
+
+    expect(await token.balanceOf(alice.address)).to.equal(
+      ethers.parseEther("101")
+    );
+    expect(await token.balanceOf(owner.address)).to.equal(
+      ethers.parseEther("900")
+    );
+
+    await expect(
+      token.connect(alice).mint(alice.address, 1n)
+    ).to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount");
+  });
+});
+
 describe("CMTATStandalone", () => {
   const ZERO = ethers.ZeroAddress;
   const ZERO_HASH = ethers.ZeroHash;
