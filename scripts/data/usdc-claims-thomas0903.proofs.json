@@ -1,0 +1,26 @@
+{
+  "token": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+  "decimals": 6,
+  "root": "0x51c2cc12e77a397f6091eae3f69f9ed5c5831959a0504cc2299fdae1ed138568",
+  "totalAllocation": "2000000",
+  "claims": [
+    {
+      "index": 0,
+      "account": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "amount": "1000000",
+      "amountUsdc": "1.0",
+      "proof": [
+        "0x0d1855056a127f60c2ae49755f4e974362b3df733b59d30a686f3d16b2188614"
+      ]
+    },
+    {
+      "index": 1,
+      "account": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "amount": "1000000",
+      "amountUsdc": "1.0",
+      "proof": [
+        "0xbe646453bb77f3a6a50616702247ba1a43fca8ca2c8b10ffb005bed8aa49c148"
+      ]
+    }
+  ]
+}
