@@ -2,5 +2,6 @@
   "MyERC20Module#MyERC20": "0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58",
   "MyNFTModule#MyNFT": "0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E",
   "CMTATStandaloneModule#CMTATStandalone": "0xb7B7ACFEb7c485143AC289315C8c7D441AF97201",
-  "TokenLopezpalaciosModule#Token_lopezpalacios": "0x729C7F7205281666af557162F77Ca5E03d3c1469"
+  "TokenLopezpalaciosModule#Token_lopezpalacios": "0x729C7F7205281666af557162F77Ca5E03d3c1469",
+  "Token_sejmasijaricModule#Token_sejmasijaric": "0x8EC4F68Da971b1B1787810ab62773C27741F9E57"
 }
