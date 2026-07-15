@@ -262,6 +262,12 @@ Each contributor operates from their own **dedicated Sepolia deployer wallet** (
 | variableDebtUSDC | `0x36B5dE936eF1710E1d22EabE5231b28581a92ECc` | — |
 | Uniswap v3 SwapRouter02 | `0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E` | WETH9 `0xfFf9…6B14`, factory `0x0227…aC1c` |
 
+### USDC use cases (issues #18–#22)
+
+Each contributor builds a DeFi use case on test USDC. Landed so far:
+
+- **@lopezpalacios — Aave v3 lending** (#21): `AaveVault_lopezpalacios` borrows USDC against LINK collateral (Aave's Sepolia USDC reserve is supply-cap-blocked). Live run + findings in [`docs/aave-lending-lopezpalacios.md`](docs/aave-lending-lopezpalacios.md).
+
 ---
 
 ## Deploy (Hardhat Ignition)
