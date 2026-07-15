@@ -6,6 +6,7 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 |---|---|---|---|
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
 | [`TokenThomas0903`](contracts/Token_thomas0903.sol) | ERC-20 capped | Thomas's capped contributor token | OpenZeppelin v5 |
+| [`UsdcMerkleAirdrop`](contracts/UsdcMerkleAirdrop_thomas0903.sol) | Merkle distributor | Fixed USDC claims with compact bitmap tracking | OpenZeppelin v5 |
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
 | [`Token_marmayer`](contracts/Token_marmayer.sol) | ERC-20 | Casino token with on-chain dice game (fair odds) | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
@@ -94,6 +95,38 @@ To view the live supply/cap dashboard without signing or spending gas:
 ```bash
 npx ts-node scripts/cap-meter-thomas0903.ts
 ```
+
+### UsdcMerkleAirdrop — Merkle USDC distribution
+
+An immutable-root distributor for Circle's official Sepolia USDC. The claim
+list stays off-chain: the contract stores the Merkle root, fixed total
+allocation, cumulative claimed amount, and a bitmap of claimed indices. Any
+relayer may submit a valid proof, but USDC is always sent to the leaf's
+recipient. The demo uses 6-decimal USDC amounts and allocates 1 USDC to each
+of two existing contributor addresses.
+
+```
+constructor(IERC20 token_, bytes32 merkleRoot_, uint256 totalAllocation_)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `claim(index, account, amount, proof)` | anyone with a valid proof | mark the index and transfer USDC to `account` |
+| `isClaimed(index)` | view | check the bitmap for an index |
+| `merkleRoot()` / `totalAllocation()` | view | inspect the immutable distribution bounds |
+| `claimedAmount()` | view | return the cumulative claimed amount |
+
+Build the generic sorted-pair tree and proof artifact with:
+
+```bash
+npx ts-node scripts/build-usdc-merkle-thomas0903.ts
+```
+
+The current artifact uses Circle's official Sepolia USDC at
+`0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`; amounts are encoded in base
+units (`1 USDC = 1_000_000`).
+
+Sepolia demo deployment: [`0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE`](https://sepolia.etherscan.io/address/0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE). Full deployment and claim evidence is in [`docs/usdc-merkle-airdrop-thomas0903.md`](docs/usdc-merkle-airdrop-thomas0903.md).
 
 ### 2. MyNFT — NFT collection
 
