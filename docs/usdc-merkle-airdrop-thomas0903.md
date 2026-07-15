@@ -49,6 +49,43 @@ Final read-only verification: `claimedAmount = 2_000_000`, both bitmap bits
 are set, distributor balance is `0.0` USDC, Thomas has `19.0` USDC remaining,
 and Marius received `1.0` USDC.
 
+## Five-recipient follow-up experiment
+
+The generic builder was exercised again with five documented Sepolia wallets,
+allocating `0.01 USDC` to each (`50_000` base units total). This uses a new
+root and a separate distributor because roots and allocation bounds are
+immutable.
+
+Artifact: [`scripts/data/usdc-claims-thomas0903-multi.proofs.json`](../scripts/data/usdc-claims-thomas0903-multi.proofs.json)
+
+| Index | Recipient | Allocation |
+|---:|---|---:|
+| 0 | `0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36` (Thomas deployer) | 0.01 USDC |
+| 1 | `0xcBED6E8a9971baF761992cCC25f664875C1Ead52` (Marius) | 0.01 USDC |
+| 2 | `0x8c7640fc5AdfFd57D4d24523A3566914444Af473` (Thomas MetaMask) | 0.01 USDC |
+| 3 | `0x092E95E1c987fF29129Aa2De9AC086447147Ecd3` (Sejma) | 0.01 USDC |
+| 4 | `0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094` (Nutemmax) | 0.01 USDC |
+
+Merkle root:
+
+```text
+0x66c1c54169fca246a74cae1259ad833dd6189f5f73ddcca76c8550f928b1ead3
+```
+
+Live distributor: [`0x57ed466a6e778e878628FcA525B0fC26F70820bb`](https://sepolia.etherscan.io/address/0x57ed466a6e778e878628FcA525B0fC26F70820bb)
+
+- Deployment transaction: [`0x201ba4ff3205275ec78a5846f521294c9dacdbe899ee25cc982133ba8a531cda`](https://sepolia.etherscan.io/tx/0x201ba4ff3205275ec78a5846f521294c9dacdbe899ee25cc982133ba8a531cda)
+- Funding transaction (0.05 USDC): [`0xbc0328ad43b5199b63e1ce3def87c2f0347659a2c506488acb9532d9aca30450`](https://sepolia.etherscan.io/tx/0xbc0328ad43b5199b63e1ce3def87c2f0347659a2c506488acb9532d9aca30450)
+- Claim index 0: [`0x6fa41c4e57195777d5734832d2fe2bc5fab8248737c605f9dbd524415a270c7c`](https://sepolia.etherscan.io/tx/0x6fa41c4e57195777d5734832d2fe2bc5fab8248737c605f9dbd524415a270c7c)
+- Claim index 1: [`0x0d4c79393ec7382faa3b3668a3b00c7a9b72140f5e19378c0e27a393c8a48bb8`](https://sepolia.etherscan.io/tx/0x0d4c79393ec7382faa3b3668a3b00c7a9b72140f5e19378c0e27a393c8a48bb8)
+- Claim index 2: [`0x04981d8fbac9f0a5acc337b0e4a7d14032adbae3fee5c47bd2555d39f644618d`](https://sepolia.etherscan.io/tx/0x04981d8fbac9f0a5acc337b0e4a7d14032adbae3fee5c47bd2555d39f644618d)
+- Claim index 3: [`0x75d3130b5f62faf44ffbf541d35fcfbe04e68317fd9c98c69a6ebade281a330b`](https://sepolia.etherscan.io/tx/0x75d3130b5f62faf44ffbf541d35fcfbe04e68317fd9c98c69a6ebade281a330b)
+- Claim index 4: [`0x2d048b95ac37efd6c77533a5a35c2a97b831fd8700f0f89ed62f7bb1d274b98f`](https://sepolia.etherscan.io/tx/0x2d048b95ac37efd6c77533a5a35c2a97b831fd8700f0f89ed62f7bb1d274b98f)
+
+Final state: all five bitmap bits set, `claimedAmount = 50_000`, and the
+distributor balance is `0` USDC. The deployer acted as the relayer for all
+claims; recipients did not need Sepolia ETH.
+
 ## Build and verify locally
 
 ```bash

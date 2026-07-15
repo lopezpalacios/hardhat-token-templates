@@ -106,15 +106,18 @@ describe("UsdcMerkleAirdrop (Thomas)", () => {
   });
 
   it("builds proofs for an odd-sized future recipient list", async () => {
-    const [relayer, first, second, third] = await ethers.getSigners();
+    const [relayer, first, second, third, fourth, fifth] =
+      await ethers.getSigners();
     const entries = [
-      { account: first.address, amount: "0.25" },
-      { account: second.address, amount: "0.50" },
-      { account: third.address, amount: "0.25" },
+      { account: first.address, amount: "0.10" },
+      { account: second.address, amount: "0.20" },
+      { account: third.address, amount: "0.30" },
+      { account: fourth.address, amount: "0.15" },
+      { account: fifth.address, amount: "0.25" },
     ];
     const { airdrop, artifact, usdc } = await deploy(entries);
 
-    expect(artifact.claims).to.have.length(3);
+    expect(artifact.claims).to.have.length(5);
     expect(artifact.totalAllocation).to.equal(ONE_USDC.toString());
     expect(artifact.claims.every((claim) => claim.proof.length > 0)).to.equal(
       true
@@ -125,14 +128,16 @@ describe("UsdcMerkleAirdrop (Thomas)", () => {
         .connect(relayer)
         .claim(claim.index, claim.account, claim.amount, claim.proof);
     }
-    expect(await usdc.balanceOf(first.address)).to.equal(
-      ethers.parseUnits("0.25", 6)
-    );
-    expect(await usdc.balanceOf(second.address)).to.equal(
-      ethers.parseUnits("0.50", 6)
-    );
-    expect(await usdc.balanceOf(third.address)).to.equal(
-      ethers.parseUnits("0.25", 6)
-    );
+    for (const [recipient, amount] of [
+      [first, "0.10"],
+      [second, "0.20"],
+      [third, "0.30"],
+      [fourth, "0.15"],
+      [fifth, "0.25"],
+    ] as const) {
+      expect(await usdc.balanceOf(recipient.address)).to.equal(
+        ethers.parseUnits(amount, 6)
+      );
+    }
   });
 });

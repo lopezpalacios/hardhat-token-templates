@@ -1,0 +1,61 @@
+{
+  "token": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+  "decimals": 6,
+  "root": "0x66c1c54169fca246a74cae1259ad833dd6189f5f73ddcca76c8550f928b1ead3",
+  "totalAllocation": "50000",
+  "claims": [
+    {
+      "index": 0,
+      "account": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "amount": "10000",
+      "amountUsdc": "0.01",
+      "proof": [
+        "0x9cd186e201306890634b344de6a0f44a408b2ab17a3a72ff0a605c111dcbb918",
+        "0xdd706e1a9ba47cf78eb42a3eaca9824a7541ff3c7bc8506c307ae191926af911",
+        "0x9a2fd2177ebfeef7bba87af28ebd22064ffc40cc2d9831b1ab792d44fed1220c"
+      ]
+    },
+    {
+      "index": 1,
+      "account": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "amount": "10000",
+      "amountUsdc": "0.01",
+      "proof": [
+        "0x12ded1c7e04eb8ed96be0a390effb60cf76ed520b78b1561e2120be2ce6d3389",
+        "0xdd706e1a9ba47cf78eb42a3eaca9824a7541ff3c7bc8506c307ae191926af911",
+        "0x9a2fd2177ebfeef7bba87af28ebd22064ffc40cc2d9831b1ab792d44fed1220c"
+      ]
+    },
+    {
+      "index": 2,
+      "account": "0x8c7640fc5AdfFd57D4d24523A3566914444Af473",
+      "amount": "10000",
+      "amountUsdc": "0.01",
+      "proof": [
+        "0xf9601dc30939f2b1319c294ba7df397018a1e727b73c26f67bf5f515db8b5e3f",
+        "0x3a39b0f655c4dbc51fa05dec7684601ef5aae5739b1442505a57d25ad3dbcb9d",
+        "0x9a2fd2177ebfeef7bba87af28ebd22064ffc40cc2d9831b1ab792d44fed1220c"
+      ]
+    },
+    {
+      "index": 3,
+      "account": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "amount": "10000",
+      "amountUsdc": "0.01",
+      "proof": [
+        "0x1332ade4eea707c4b2af9fa14ac37e6f6f3f7b7efa150455ffbf13c4d6a576b4",
+        "0x3a39b0f655c4dbc51fa05dec7684601ef5aae5739b1442505a57d25ad3dbcb9d",
+        "0x9a2fd2177ebfeef7bba87af28ebd22064ffc40cc2d9831b1ab792d44fed1220c"
+      ]
+    },
+    {
+      "index": 4,
+      "account": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "amount": "10000",
+      "amountUsdc": "0.01",
+      "proof": [
+        "0xc5fe042ee4536a05a7e85fbb95a70b432ce63b10dd0360cd4477bfcbc0adfd25"
+      ]
+    }
+  ]
+}

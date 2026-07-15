@@ -26,7 +26,8 @@ async function main(): Promise<void> {
   );
   const artifact = JSON.parse(
     readFileSync(
-      "scripts/data/usdc-claims-thomas0903.proofs.json",
+      process.env.USDC_CLAIMS_ARTIFACT ??
+        "scripts/data/usdc-claims-thomas0903.proofs.json",
       "utf8"
     )
   ) as MerkleArtifact;
