@@ -5,11 +5,8 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 | Contract | Standard | Use case | Source |
 |---|---|---|---|
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
-<<<<<<< HEAD
 | [`TokenThomas0903`](contracts/Token_thomas0903.sol) | ERC-20 capped | Thomas's capped contributor token | OpenZeppelin v5 |
-=======
 | [`Token_sejmasijaric`](contracts/Token_sejmasijaric.sol) | ERC-20 | Loyalty token that rewards large transfers with 1 reward token | OpenZeppelin v5 |
->>>>>>> 48d425f (added new token, test, params and updated readme)
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
 | [`Token_marmayer`](contracts/Token_marmayer.sol) | ERC-20 | Casino token with on-chain dice game (fair odds) | OpenZeppelin v5 |
 | [`CMTATStandalone`](https://github.com/CMTA/CMTAT) | CMTAT v3.0.0 | Regulated security token (equity, debt, tokenized shares) under Swiss law | [CMTA](https://cmta.ch) |
@@ -76,7 +73,6 @@ constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
 
 When to pick it: you need a straightforward fungible token and a single admin key is acceptable. For multi-role admin, swap `Ownable` for `AccessControl`.
 
-<<<<<<< HEAD
 ### TokenThomas0903 — Thomas's capped contributor token
 
 An ERC-20 variant with a permanent maximum supply. The owner can mint only
@@ -84,19 +80,10 @@ within the immutable `cap()`, while holders can burn their own tokens.
 
 ```
 constructor(string name_, string symbol_, uint256 initialSupply, uint256 cap_, address owner_)
-=======
-### 2. Token_sejmasijaric — loyalty ERC-20
-
-A mintable, burnable ERC-20 that gives the sender a 1-token reward whenever a transfer exceeds 100 tokens. The reward is minted on transfer and is intended to encourage repeat usage while keeping the contract simple.
-
-```
-constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
->>>>>>> 48d425f (added new token, test, params and updated readme)
 ```
 
 | Function | Access | Effect |
 |---|---|---|
-<<<<<<< HEAD
 | `mint(to, amount)` | owner only | mint without exceeding the permanent cap |
 | `burn(amount)` | any holder | destroy the holder's own tokens |
 | `cap()` | view | return the immutable maximum total supply |
@@ -110,8 +97,16 @@ To view the live supply/cap dashboard without signing or spending gas:
 npx ts-node scripts/cap-meter-thomas0903.ts
 ```
 
-### 2. MyNFT — NFT collection
-=======
+### Token_sejmasijaric — loyalty ERC-20
+
+A mintable, burnable ERC-20 that gives the sender a 1-token reward whenever a transfer exceeds 100 tokens. The reward is minted on transfer and is intended to encourage repeat usage while keeping the contract simple.
+
+```
+constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
+```
+
+| Function | Access | Effect |
+|---|---|---|
 | `mint(to, amount)` | owner only | create new tokens |
 | `transfer` / `transferFrom` | any holder | standard ERC-20 transfer; if value > 100 tokens, the sender receives 1 reward token |
 | `burn(amount)` | any holder | destroy own tokens |
@@ -119,8 +114,7 @@ npx ts-node scripts/cap-meter-thomas0903.ts
 
 When to pick it: you want a lightweight fungible token with a loyalty mechanic for large transfers, without introducing a separate reward pool or staking contract.
 
-### 3. MyNFT — NFT collection
->>>>>>> 48d425f (added new token, test, params and updated readme)
+### MyNFT — NFT collection
 
 ERC-721 with `ERC721Enumerable` (on-chain iteration: `totalSupply()`, `tokenByIndex()`, `tokenOfOwnerByIndex()`).
 
@@ -141,8 +135,7 @@ constructor(string name_, string symbol_, string baseTokenURI_, address owner_)
 
 Note: `Enumerable` adds gas cost per transfer. Drop it if you don't need on-chain enumeration (off-chain indexers cover most cases).
 
-<<<<<<< HEAD
-### 3. Token_marmayer — casino token
+### Token_marmayer — casino token
 
 ERC-20 with a built-in fair dice game. Players bet tokens on a two-dice roll; winnings are paid from a house pool held by the contract. Zero house edge (EV = 1x per token bet).
 
@@ -169,9 +162,7 @@ constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
 
 Randomness uses `block.prevrandao` — suitable for testnet demos only. Production would require Chainlink VRF.
 
-=======
->>>>>>> 48d425f (added new token, test, params and updated readme)
-### 4. CMTATStandalone — regulated security token
+### CMTATStandalone — regulated security token
 
 [CMTAT](https://github.com/CMTA/CMTAT) (Capital Markets and Technology Association Token) is the reference open-source standard for tokenized securities under Swiss law (DLT Act). It is an ERC-20 wrapped in compliance machinery. This template deploys **v3.0.0 standalone** (immutable, no proxy).
 
