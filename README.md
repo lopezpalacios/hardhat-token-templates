@@ -248,6 +248,31 @@ When to pick it: you need a demo token with protocol revenue or operations fundi
 
 ---
 
+## Contributors & wallets
+
+Each contributor operates from their own **dedicated Sepolia deployer wallet** (Keychain-backed, not their personal MetaMask). Verified on-chain as active EOAs. Use only your own wallet for your issues.
+
+| Contributor | Deployer wallet | Explorer |
+|---|---|---|
+| @lopezpalacios | `0x664644392ecd16D81c8af69D548c7870D4436930` | [↗](https://sepolia.etherscan.io/address/0x664644392ecd16D81c8af69D548c7870D4436930) |
+| @thomas0903 | `0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36` | [↗](https://sepolia.etherscan.io/address/0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36) |
+| @sejmasijaric | `0x092E95E1c987fF29129Aa2De9AC086447147Ecd3` | [↗](https://sepolia.etherscan.io/address/0x092E95E1c987fF29129Aa2De9AC086447147Ecd3) |
+| @marmayer | `0xcBED6E8a9971baF761992cCC25f664875C1Ead52` | [↗](https://sepolia.etherscan.io/address/0xcBED6E8a9971baF761992cCC25f664875C1Ead52) |
+| @nutemmax | `0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094` | [↗](https://sepolia.etherscan.io/address/0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094) |
+
+### Sepolia protocol & token addresses (verified on-chain)
+
+| What | Address | Notes |
+|---|---|---|
+| Circle USDC | `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238` | 6 decimals; faucet at [faucet.circle.com](https://faucet.circle.com) |
+| Aave v3 Pool | `0x6Ae43d3271ff6888e7Fc43Fd7321a503ff738951` | — |
+| **Aave USDC** | `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8` | Aave lists its *own* USDC, **not** Circle's; mint via Aave faucet `0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D` |
+| aEthUSDC | `0x16dA4541aD1807f4443d92D26044C1147406EB80` | receipt token for supplied USDC |
+| variableDebtUSDC | `0x36B5dE936eF1710E1d22EabE5231b28581a92ECc` | — |
+| Uniswap v3 SwapRouter02 | `0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E` | WETH9 `0xfFf9…6B14`, factory `0x0227…aC1c` |
+
+---
+
 ## Deploy (Hardhat Ignition)
 
 Local node:
