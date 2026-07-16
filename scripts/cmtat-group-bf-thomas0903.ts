@@ -107,10 +107,16 @@ async function expectRevert(
   } catch (caught) {
     const error = caught as RevertLike;
     const data = error.data ?? error.info?.error?.data;
-    const parsed = data && contractInterface ? contractInterface.parseError(data) : null;
+    let parsed: ReturnType<Interface["parseError"]> | null = null;
+    if (data && contractInterface) {
+      try {
+        parsed = contractInterface.parseError(data);
+      } catch {
+        parsed = null;
+      }
+    }
     const observed = parsed?.name ?? error.shortMessage ?? error.message ?? "unknown revert";
     if (expectedName) assert.equal(parsed?.name, expectedName, `${label}: wrong revert`);
-    const result = `${label}: ${observed}`;
     expectedReverts.push(result);
     console.log(`expected revert — ${result}`);
     return;
