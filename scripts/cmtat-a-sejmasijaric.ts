@@ -4,6 +4,8 @@ import {
   Contract,
   ethers,
   JsonRpcProvider,
+  JsonRpcSigner,
+  NonceManager,
   TransactionReceipt,
   TransactionResponse,
   Wallet,
@@ -13,6 +15,10 @@ const CMTAT_ADDRESS = "0xb7B7ACFEb7c485143AC289315C8c7D441AF97201";
 const RPC_URL =
   process.env.CMTAT_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com";
 const KEYCHAIN_SERVICE = "eth-deployer-sejmasijaric";
+const CMTAT_ADMIN = "0x664644392ecd16D81c8af69D548c7870D4436930";
+const TEST_ISIN = "CH0000000007";
+const TEST_NAME = "CMTAT Group A Test";
+const TEST_SYMBOL = "CMTA-A";
 
 const RECIPIENT_ONE = ethers.getAddress(
   "0x000000000000000000000000000000000000dead",
@@ -29,7 +35,10 @@ const CMTAT_ABI = [
   "function MINTER_ROLE() view returns (bytes32)",
   "function BURNER_ROLE() view returns (bytes32)",
   "function BURNER_FROM_ROLE() view returns (bytes32)",
+  "function EXTRA_INFORMATION_ROLE() view returns (bytes32)",
+  "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
   "function hasRole(bytes32 role, address account) view returns (bool)",
+  "function grantRole(bytes32 role, address account)",
   "function paused() view returns (bool)",
   "function decimals() view returns (uint8)",
   "function totalSupply() view returns (uint256)",
@@ -44,6 +53,13 @@ const CMTAT_ABI = [
   "function burnAndMint(address from, address to, uint256 amountToBurn, uint256 amountToMint, bytes data)",
   "function batchTransfer(address[] recipients, uint256[] amounts) returns (bool)",
   "function batchBalanceOf(address[] accounts) view returns (uint256[] balances, uint256 totalSupply_)",
+  "function tokenId() view returns (string)",
+  "function setTokenId(string tokenId_)",
+  "function name() view returns (string)",
+  "function setName(string name_)",
+  "function symbol() view returns (string)",
+  "function setSymbol(string symbol_)",
+  "function version() view returns (string)",
 ] as const;
 
 type EvidenceRow = {
@@ -121,6 +137,120 @@ async function assertUnauthorizedRoleRevert(
   }
 }
 
+async function runLiveMetadata(
+  provider: JsonRpcProvider,
+  deployer: Wallet,
+  cmtat: Contract,
+) {
+  assert.equal((await provider.getNetwork()).chainId, 11155111n, "Not Sepolia");
+  const extraInformationRole: string = await cmtat.EXTRA_INFORMATION_ROLE();
+  assert.equal(
+    await cmtat.hasRole(extraInformationRole, deployer.address),
+    true,
+    `${deployer.address} is missing EXTRA_INFORMATION_ROLE`,
+  );
+
+  const originalTokenId: string = await cmtat.tokenId();
+  const setReceipt = await confirmTransaction(
+    "setTokenId",
+    cmtat.setTokenId(TEST_ISIN),
+  );
+  assert.equal(await cmtat.tokenId(), TEST_ISIN);
+
+  const restoreReceipt = await confirmTransaction(
+    "restore tokenId",
+    cmtat.setTokenId(originalTokenId),
+  );
+  assert.equal(await cmtat.tokenId(), originalTokenId);
+
+  const contractVersion: string = await cmtat.version();
+  assert.equal(contractVersion, "3.0.0");
+  console.log(
+    JSON.stringify(
+      {
+        mode: "live metadata",
+        deployer: deployer.address,
+        setTokenId: setReceipt.hash,
+        restoreTokenId: restoreReceipt.hash,
+        testIsin: TEST_ISIN,
+        restoredTokenId: originalTokenId,
+        version: contractVersion,
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+async function runForkMetadata(
+  provider: JsonRpcProvider,
+  deployer: Wallet,
+  cmtat: Contract,
+) {
+  assert.equal(
+    (await provider.getNetwork()).chainId,
+    31337n,
+    "Metadata fork mode requires a local Hardhat fork",
+  );
+  const defaultAdminRole: string = await cmtat.DEFAULT_ADMIN_ROLE();
+  assert.equal(await cmtat.hasRole(defaultAdminRole, CMTAT_ADMIN), true);
+  assert.equal(await cmtat.hasRole(defaultAdminRole, deployer.address), false);
+
+  await provider.send("hardhat_impersonateAccount", [CMTAT_ADMIN]);
+  await provider.send("hardhat_setBalance", [CMTAT_ADMIN, "0x56BC75E2D63100000"]);
+  const adminSigner = new JsonRpcSigner(provider, CMTAT_ADMIN);
+  const adminContract = cmtat.connect(adminSigner) as Contract;
+  const grantReceipt = await confirmTransaction(
+    "fork grant DEFAULT_ADMIN_ROLE",
+    adminContract.grantRole(defaultAdminRole, deployer.address),
+  );
+  assert.equal(await cmtat.hasRole(defaultAdminRole, deployer.address), true);
+  const forkCmtat = cmtat.connect(new NonceManager(deployer)) as Contract;
+
+  const originalName: string = await cmtat.name();
+  const originalSymbol: string = await cmtat.symbol();
+  const setNameReceipt = await confirmTransaction(
+    "fork setName",
+    forkCmtat.setName(TEST_NAME),
+  );
+  assert.equal(await cmtat.name(), TEST_NAME);
+  const setSymbolReceipt = await confirmTransaction(
+    "fork setSymbol",
+    forkCmtat.setSymbol(TEST_SYMBOL),
+  );
+  assert.equal(await cmtat.symbol(), TEST_SYMBOL);
+
+  const restoreNameReceipt = await confirmTransaction(
+    "fork restore name",
+    forkCmtat.setName(originalName),
+  );
+  const restoreSymbolReceipt = await confirmTransaction(
+    "fork restore symbol",
+    forkCmtat.setSymbol(originalSymbol),
+  );
+  assert.equal(await cmtat.name(), originalName);
+  assert.equal(await cmtat.symbol(), originalSymbol);
+  await provider.send("hardhat_stopImpersonatingAccount", [CMTAT_ADMIN]);
+
+  console.log(
+    JSON.stringify(
+      {
+        mode: "local Sepolia fork metadata",
+        deployer: deployer.address,
+        grantDefaultAdminRole: grantReceipt.hash,
+        setName: setNameReceipt.hash,
+        setSymbol: setSymbolReceipt.hash,
+        restoreName: restoreNameReceipt.hash,
+        restoreSymbol: restoreSymbolReceipt.hash,
+        restoredName: originalName,
+        restoredSymbol: originalSymbol,
+      },
+      null,
+      2,
+    ),
+  );
+}
+
 async function main() {
   const provider = new JsonRpcProvider(RPC_URL);
   const deployer = new Wallet(loadDeployerKey(), provider);
@@ -130,6 +260,15 @@ async function main() {
   console.log(`CMTAT: ${CMTAT_ADDRESS}`);
   console.log(`deployer: ${deployer.address}`);
   console.log(`chainId: ${(await provider.getNetwork()).chainId}`);
+
+  if (process.argv.includes("--metadata-live")) {
+    await runLiveMetadata(provider, deployer, cmtat);
+    return;
+  }
+  if (process.argv.includes("--metadata-fork")) {
+    await runForkMetadata(provider, deployer, cmtat);
+    return;
+  }
 
   assert.equal((await provider.getNetwork()).chainId, 11155111n, "Not Sepolia");
   assert.equal(await cmtat.paused(), false, "CMTAT is paused");

@@ -5,7 +5,7 @@ Contract: [`0xb7B7ACFEb7c485143AC289315C8c7D441AF97201`](https://sepolia.ethersc
 Deployer: [`0x092E95E1c987fF29129Aa2De9AC086447147Ecd3`](https://sepolia.etherscan.io/address/0x092E95E1c987fF29129Aa2De9AC086447147Ecd3)  
 Recipients: `0x000000000000000000000000000000000000dEaD`, `0x000000000000000000000000000000000000bEEF`
 
-The script verified `MINTER_ROLE`, `BURNER_ROLE`, and `BURNER_FROM_ROLE` with `hasRole` before sending transactions. CMTAT has 0 decimals, so all amounts below are whole tokens.
+The script verified `MINTER_ROLE`, `BURNER_ROLE`, `BURNER_FROM_ROLE`, and `EXTRA_INFORMATION_ROLE` with `hasRole` before sending the corresponding live transactions. CMTAT has 0 decimals, so all token amounts below are whole tokens.
 
 ## Results
 
@@ -21,6 +21,11 @@ The script verified `MINTER_ROLE`, `BURNER_ROLE`, and `BURNER_FROM_ROLE` with `h
 | Batch balance view | `batchBalanceOf(address[])` | Read deployer and both recipient balances together | N/A — view call | Returned 257, 18, 12 and supply 707; matched individual `balanceOf`/`totalSupply` calls ✓ |
 | Unauthorized mint | `mint(address,uint256)` | Simulated the call from unprivileged `0x…0001` | N/A — `eth_call` | Captured `AccessControlUnauthorizedAccount` with `MINTER_ROLE` (`0x9f2df0…956a6`) ✓ |
 | Unauthorized burn | `burn(address,uint256,bytes)` | Simulated the call from unprivileged `0x…0001` | N/A — `eth_call` | Captured `AccessControlUnauthorizedAccount` with `BURNER_ROLE` (`0x3c11d1…6a848`) ✓ |
+| ISIN metadata | `setTokenId(string)` / `tokenId()` | Set test ISIN `CH0000000007`, read it back, then restored the original empty value | [`set 0x549acc…9193b`](https://sepolia.etherscan.io/tx/0x549acc2294901609d21309fd17ba212ffef19d8fa8afaa6b3ebb5bd875e9193b), [`restore 0xacf629…ebd20`](https://sepolia.etherscan.io/tx/0xacf6297bb6c2c4a744fabc5a0ed2b16d79c02ee886515d9f02a9c806a68ebd20) | Live readback matched, then original value was restored ✓ |
+| Mutable identity | `setName(string)` / `setSymbol(string)` | On a local Sepolia fork, admin granted the deployer `DEFAULT_ADMIN_ROLE`; deployer set/read `CMTAT Group A Test` / `CMTA-A`, then restored `CMTA Token` / `CMTAT` | Local fork: set name `0x157835…324ed`; set symbol `0x8d6ddf…75f6c`; restore name `0x2ae830…2bead`; restore symbol `0x7934ad…7b469` | All changes and restorations asserted from the deployer wallet ✓ |
+| Contract version | `version()` | Read the live contract version | N/A — view call | Returned `3.0.0` ✓ |
+
+`setName` and `setSymbol` are restricted to `DEFAULT_ADMIN_ROLE` in CMTAT v3.0.0, not `EXTRA_INFORMATION_ROLE`. The deployer does not hold the admin role live, so these two calls were tested on an ephemeral fork to avoid granting a highly privileged role or modifying the shared live token identity.
 
 ## Final asserted state
 
