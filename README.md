@@ -195,6 +195,22 @@ constructor(string name_, string symbol_, uint256 initialSupply, address owner_)
 
 Randomness uses `block.prevrandao` — suitable for testnet demos only. Production would require Chainlink VRF.
 
+#### Uniswap v3 — CASINO/USDC swap + concentrated liquidity (marmayer)
+
+Live integration of Uniswap v3 on Sepolia: swap USDC → CASINO via SwapRouter02, then
+provide concentrated liquidity through the NonfungiblePositionManager (mint → collect →
+decrease/burn). `scripts/uniswap-v3-marmayer.ts` runs the whole flow;
+`CasinoLpVault_marmayer` is a bonus vault that parks the house pool as an LP position (it
+holds the position NFT) instead of leaving it idle.
+
+- Fee tier **3000 (0.30%)**, tick spacing 60; token0 = USDC (6 dec), token1 = CASINO (18 dec).
+- Mind the 18-vs-6 decimal gap: it is baked into `sqrtPriceX96` — scale each amount by its
+  own token's decimals. See `docs/uniswap-v3-marmayer.md` for the mechanics, slippage /
+  `amountOutMinimum` handling, and step-by-step live-run instructions.
+- Sepolia addresses: Factory `0x0227628f3F023bb0B980b67D528571c95c6DaC1c`, SwapRouter02
+  `0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E`, NonfungiblePositionManager
+  `0x1238536071E1c677A632429e3655c799b22cDA52`.
+
 ### CMTATStandalone — regulated security token
 
 [CMTAT](https://github.com/CMTA/CMTAT) (Capital Markets and Technology Association Token) is the reference open-source standard for tokenized securities under Swiss law (DLT Act). It is an ERC-20 wrapped in compliance machinery. This template deploys **v3.0.0 standalone** (immutable, no proxy).
