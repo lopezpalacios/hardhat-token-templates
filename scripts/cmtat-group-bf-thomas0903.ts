@@ -63,11 +63,25 @@ function keychainWallet(
   service: string,
   account: string
 ): Wallet {
-  const privateKey = execFileSync(
-    "/usr/bin/security",
-    ["find-generic-password", "-s", service, "-a", account, "-w"],
-    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
-  ).trim();
+  if (process.platform !== "darwin") {
+    throw new Error(
+      "Keychain-backed signer requires macOS (security CLI). On Linux, inject PRIVATE_KEY or adapt this helper to pass/secret-tool."
+    );
+  }
+
+  let privateKey: string;
+  try {
+    privateKey = execFileSync(
+      "security",
+      ["find-generic-password", "-s", service, "-a", account, "-w"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+    ).trim();
+  } catch (error) {
+    throw new Error(
+      `Failed to read Keychain key (${service}/${account}) via 'security': ${error instanceof Error ? error.message : String(error)}`
+    );
+  }
+
   return new ethers.Wallet(privateKey, ethers.provider);
 }
 
