@@ -200,29 +200,9 @@ async function main() {
   await (await casino.approve(ADDRESSES.NONFUNGIBLE_POSITION_MANAGER, lpCasino)).wait();
   console.log("approvals done");
 
-  // --- 3. exactInputSingle USDC -> CASINO ---------------------------------
-  // amountOutMinimum: for a first demo we accept any output (0). In production
-  // quote via QuoterV2 then applySlippage(quotedOut, SLIPPAGE_BPS).
-  const amountOutMinimum = 0n;
-  const swapTx = await router.exactInputSingle({
-    tokenIn: ADDRESSES.USDC,
-    tokenOut: ADDRESSES.CASINO,
-    fee: FEE,
-    recipient: wallet.address,
-    amountIn: swapIn,
-    amountOutMinimum,
-    sqrtPriceLimitX96: 0n,
-  });
-  console.log("swap tx:", swapTx.hash);
-  const swapReceipt = await swapTx.wait();
-  // amountOut isn't returned by a mined tx; read it from the CASINO balance delta
-  // or decode the Swap event. Simplest: log balance after.
-  const casinoBal = await casino.balanceOf(wallet.address);
-  console.log("CASINO balance after swap:", ethers.formatUnits(casinoBal, 18));
-  void swapReceipt;
-  void SLIPPAGE_BPS;
-
-  // --- 4. Mint a concentrated position ------------------------------------
+  // --- 3. Mint a concentrated position FIRST ------------------------------
+  // A freshly created pool has zero liquidity; exactInputSingle would revert
+  // with no counterparty liquidity to fill against. Seed the pool before swapping.
   const tickLower = nearestUsableTick(currentTick - RANGE_SPACINGS * spacing, spacing);
   const tickUpper = nearestUsableTick(currentTick + RANGE_SPACINGS * spacing, spacing);
   const [amt0, amt1] = token0 === ADDRESSES.USDC ? [lpUsdc, lpCasino] : [lpCasino, lpUsdc];
@@ -240,7 +220,7 @@ async function main() {
     amount1Min: applySlippage(amt1, SLIPPAGE_BPS),
     recipient: wallet.address,
     deadline,
-  });
+  }, { gasLimit: 600000n });
   console.log("mint tx:", mintTx.hash);
   const mintReceipt = await mintTx.wait();
   // tokenId is emitted in the Transfer(0x0 -> recipient) ERC721 event from the NPM.
@@ -248,13 +228,37 @@ async function main() {
   console.log("minted position tokenId:", tokenId?.toString());
   if (tokenId === undefined) throw new Error("could not decode minted tokenId");
 
+  // --- 4. exactInputSingle USDC -> CASINO, now that the pool has liquidity -
+  // amountOutMinimum: for a first demo we accept any output (0). In production
+  // quote via QuoterV2 then applySlippage(quotedOut, SLIPPAGE_BPS).
+  const amountOutMinimum = 0n;
+  const casinoBefore = await casino.balanceOf(wallet.address);
+  const swapTx = await router.exactInputSingle({
+    tokenIn: ADDRESSES.USDC,
+    tokenOut: ADDRESSES.CASINO,
+    fee: FEE,
+    recipient: wallet.address,
+    amountIn: swapIn,
+    amountOutMinimum,
+    sqrtPriceLimitX96: 0n,
+  }, { gasLimit: 400000n });
+  console.log("swap tx:", swapTx.hash);
+  const swapReceipt = await swapTx.wait();
+  // amountOut isn't returned by a mined tx; read it from the CASINO balance delta.
+  const casinoAfter = await casino.balanceOf(wallet.address);
+  const amountOut = casinoAfter - casinoBefore;
+  console.log("swap amountOut (CASINO):", ethers.formatUnits(amountOut, 18));
+  console.log("CASINO balance after swap:", ethers.formatUnits(casinoAfter, 18));
+  void swapReceipt;
+  void SLIPPAGE_BPS;
+
   // --- 5. Collect fees ----------------------------------------------------
   const collectTx = await npm.collect({
     tokenId,
     recipient: wallet.address,
     amount0Max: MAX_UINT128,
     amount1Max: MAX_UINT128,
-  });
+  }, { gasLimit: 300000n });
   console.log("collect tx:", collectTx.hash);
   await collectTx.wait();
 
@@ -268,7 +272,7 @@ async function main() {
     amount0Min: 0n,
     amount1Min: 0n,
     deadline: deadline2,
-  });
+  }, { gasLimit: 300000n });
   console.log("decreaseLiquidity tx:", decTx.hash);
   await decTx.wait();
   await (
@@ -277,9 +281,9 @@ async function main() {
       recipient: wallet.address,
       amount0Max: MAX_UINT128,
       amount1Max: MAX_UINT128,
-    })
+    }, { gasLimit: 300000n })
   ).wait();
-  const burnTx = await npm.burn(tokenId);
+  const burnTx = await npm.burn(tokenId, { gasLimit: 150000n });
   console.log("burn tx:", burnTx.hash);
   await burnTx.wait();
   console.log("position closed + burned. Done.");
