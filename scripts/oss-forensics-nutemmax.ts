@@ -1657,102 +1657,9 @@ async function main() {
     edges,
   };
 
-  const mdRows = edges
-    .map(
-      (edge) =>
-        `| [${edge.tx.slice(0, 10)}...](https://sepolia.etherscan.io/tx/${edge.tx}) | ${edge.action} | ${knownOrUnknown(edge.from).name} | ${knownOrUnknown(edge.to).name} | ${edge.amount} ${edge.asset} | ${edge.block} |`,
-    )
-    .join("\n");
-  const ofacRows = riskAnnotations
-    .map(
-      (annotation) =>
-        `| \`${annotation.address}\` | ${annotation.hopCount} | \`${annotation.listedAddress}\` | ${annotation.name} | ${annotation.path.map((address) => `\`${address}\``).join(" -> ")} |`,
-    )
-    .join("\n");
-  const clusterRows = Object.entries(summary.clusterSummary)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([cluster, count]) => `| ${cluster} | ${count} |`)
-    .join("\n");
-  const annotationCounts = allAnalystAnnotations.reduce<Record<string, number>>((counts, annotation) => {
-    counts[annotation.type] = (counts[annotation.type] || 0) + 1;
-    return counts;
-  }, {});
-  const annotationRows = Object.entries(annotationCounts)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([type, count]) => `| ${type} | ${count} |`)
-    .join("\n");
-  const markdown = `# OSS forensics demo — @nutemmax
-
-Script: \`scripts/oss-forensics-nutemmax.ts\`
-
-## Scope
-
-- Target wallet: \`0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094\`
-- Target wallet set: ${targetWallets.map((address) => `\`${address}\``).join(", ")}
-- Token contracts scanned: ${tokenContracts.length}
-- Block range scanned: ${FROM_BLOCK} to ${TO_BLOCK}
-- Discovered transactions: ${discoveredTxs.length}
-- Graph nodes: ${sortedNodes.length}
-- Decoded fund-flow edges: ${edges.length}
-- Ingestion method: custom \`ethers\` indexer over token \`Transfer\` logs plus native ETH transfers involving the target wallets in token-relevant blocks
-- Ethereum-ETL-style export: [oss-forensics-ethereum-etl-style.json](oss-forensics-ethereum-etl-style.json)
-- BlockSci note: not used in v1 because this demo is Sepolia/EVM/token-log focused, while BlockSci is primarily useful for Bitcoin-style chain analysis.
-
-## V1 limitations
-
-- Ethereum-ETL support is export-only; this demo does not import or run a full Ethereum-ETL pipeline.
-- Native ETH tracing is limited to token-relevant blocks so the demo stays repeatable on free Sepolia RPC.
-- Risk scoring is conservative: only OFAC matches/exposure create risk levels; activity flags are graph facts, not accusations.
-
-## Cluster summary
-
-| Cluster | Nodes |
-|---|---:|
-${clusterRows}
-
-## Analyst annotations
-
-These are factual graph notes, not accusations or sanctions findings.
-
-| Annotation | Nodes |
-|---|---:|
-${annotationRows || "| none | 0 |"}
-
-## OFAC sanctions screening
-
-- Source: OFAC SDN List digital currency identifiers
-- Method: exact match against \`Digital Currency Address - ETH\`, then 1-2 hop exposure over the decoded graph
-- OFAC ETH identifiers loaded: ${ofacEthIdentifiers}
-- Addresses screened: ${sortedNodes.length}
-- Direct exact matches found: ${directCount}
-- 1-hop exposures found: ${oneHopCount}
-- 2-hop exposures found: ${twoHopCount}
-- Source references: [OFAC Sanctions List Service](${OFAC_SOURCE_URL}), [OFAC virtual currency FAQs](${OFAC_FAQ_URL})
-
-${riskAnnotations.length ? `Annotated addresses: ${riskAnnotations.map((annotation) => annotation.address).join(", ")}` : "Annotated addresses: none"}
-
-${riskAnnotations.length ? `| Address | Hop count | Listed OFAC address | SDN name | Exposure path |
-|---|---:|---|---|---|
-${ofacRows}` : "No exact OFAC matches or 1-2 hop exposure found."}
-
-## Fund-flow edges
-
-| Tx | Action | From | To | Value | Block |
-|---|---|---|---|---:|---:|
-${mdRows}
-
-## Artifacts
-
-- Raw graph data: [oss-forensics-data.json](oss-forensics-data.json)
-- Ethereum-ETL-style export: [oss-forensics-ethereum-etl-style.json](oss-forensics-ethereum-etl-style.json)
-- Static visual: [oss-forensics-graph.svg](oss-forensics-graph.svg)
-- Interactive dashboard: [oss-forensics-dashboard.html](oss-forensics-dashboard.html)
-`;
-
   await mkdir(OUT_DIR, { recursive: true });
   await writeFile(join(OUT_DIR, "oss-forensics-data.json"), `${JSON.stringify(summary, null, 2)}\n`);
   await writeFile(join(OUT_DIR, "oss-forensics-ethereum-etl-style.json"), `${JSON.stringify(ethereumEtlExport(summary), null, 2)}\n`);
-  await writeFile(join(OUT_DIR, "oss-forensics-run.md"), markdown);
   await writeFile(
     join(OUT_DIR, "oss-forensics-graph.svg"),
     svg(summaryNodes.map((node) => [node.address, node]), edges),
@@ -1766,7 +1673,6 @@ ${mdRows}
 
   console.log(`wrote ${OUT_DIR}/oss-forensics-data.json`);
   console.log(`wrote ${OUT_DIR}/oss-forensics-ethereum-etl-style.json`);
-  console.log(`wrote ${OUT_DIR}/oss-forensics-run.md`);
   console.log(`wrote ${OUT_DIR}/oss-forensics-graph.svg`);
   console.log(`wrote ${OUT_DIR}/oss-forensics-dashboard.html`);
 }

@@ -7,6 +7,7 @@ Hardhat v2 + TypeScript template to compile, test, analyze (Slither) and deploy 
 | [`MyERC20`](contracts/MyERC20.sol) | ERC-20 | Fungible utility/payment token | OpenZeppelin v5 |
 | [`TokenThomas0903`](contracts/Token_thomas0903.sol) | ERC-20 capped | Thomas's capped contributor token | OpenZeppelin v5 |
 | [`UsdcMerkleAirdrop`](contracts/UsdcMerkleAirdrop_thomas0903.sol) | Merkle distributor | Fixed USDC claims with compact bitmap tracking | OpenZeppelin v5 |
+| [`UsdcStream_nutemmax`](contracts/UsdcStream_nutemmax.sol) | USDC stream | Linear payment stream with payer cancel and payee pull withdrawals | OpenZeppelin v5 |
 | [`Token_sejmasijaric`](contracts/Token_sejmasijaric.sol) | ERC-20 | Loyalty token that rewards large transfers with 1 reward token | OpenZeppelin v5 |
 | [`MyNFT`](contracts/MyNFT.sol) | ERC-721 | NFT collection | OpenZeppelin v5 |
 | [`Token_marmayer`](contracts/Token_marmayer.sol) | ERC-20 | Casino token with on-chain dice game (fair odds) | OpenZeppelin v5 |
@@ -129,6 +130,29 @@ The current artifact uses Circle's official Sepolia USDC at
 units (`1 USDC = 1_000_000`).
 
 Sepolia demo deployment: [`0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE`](https://sepolia.etherscan.io/address/0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE). Full deployment and claim evidence is in [`docs/usdc-merkle-airdrop-thomas0903.md`](docs/usdc-merkle-airdrop-thomas0903.md).
+
+### UsdcStream_nutemmax — linear USDC payment stream
+
+A Sablier-style stream for Circle's official Sepolia USDC. The payer approves
+USDC and creates a stream with `payee`, `totalAmount`, `startTime`, and
+`endTime`. The contract escrows the full amount. The payee can withdraw the
+vested portion over time, and the payer can cancel the stream to split vested
+funds to the payee and unvested funds back to the payer.
+
+USDC uses 6 decimals, so `1 USDC = 1_000_000` base units.
+
+```
+constructor(address usdc_)
+```
+
+| Function | Access | Effect |
+|---|---|---|
+| `createStream(payee, totalAmount, startTime, endTime)` | payer | escrow approved USDC and start a linear stream |
+| `withdraw(streamId)` | payee only | transfer currently vested, unwithdrawn USDC |
+| `cancelStream(streamId)` | payer only | send vested remainder to payee and refund unvested amount to payer |
+| `vestedAmount(streamId)` / `withdrawableAmount(streamId)` | view | inspect stream accrual |
+
+Sepolia deployment: [`0x6FB1c216b462b079641b7443441787199Dd55C98`](https://sepolia.etherscan.io/address/0x6FB1c216b462b079641b7443441787199Dd55C98). Full deployment and live-stream evidence is in [`docs/usdc-stream-nutemmax.md`](docs/usdc-stream-nutemmax.md).
 
 ### Token_sejmasijaric — loyalty ERC-20
 
@@ -316,6 +340,7 @@ Each contributor operates from their own **dedicated Sepolia deployer wallet** (
 Each contributor builds a DeFi use case on test USDC. Landed so far:
 
 - **@lopezpalacios — Aave v3 lending** (#21): `AaveVault_lopezpalacios` borrows USDC against LINK collateral (Aave's Sepolia USDC reserve is supply-cap-blocked). Live run + findings in [`docs/aave-lending-lopezpalacios.md`](docs/aave-lending-lopezpalacios.md).
+- **@nutemmax — linear USDC stream**: `UsdcStream_nutemmax` escrows Circle Sepolia USDC and releases it linearly over time. A 10-minute Sepolia stream was created and withdrawn mid-stream; details are in [`docs/usdc-stream-nutemmax.md`](docs/usdc-stream-nutemmax.md).
 
 ---
 
