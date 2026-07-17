@@ -1,0 +1,1334 @@
+{
+  "generatedAt": "2026-07-17T11:19:59.633Z",
+  "rpc": "https://sepolia.drpc.org",
+  "chain": "Ethereum Sepolia",
+  "blockRange": {
+    "from": 11270000,
+    "to": 11278050
+  },
+  "targetWallets": [
+    "0x664644392ecd16D81c8af69D548c7870D4436930",
+    "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+    "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+    "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+    "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094"
+  ],
+  "tokenContracts": [
+    "0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58",
+    "0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E",
+    "0xb7B7ACFEb7c485143AC289315C8c7D441AF97201",
+    "0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632",
+    "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    "0xf8Fb3713D459D7C1018BD0A49D19b4C44290EBE5",
+    "0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24",
+    "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8",
+    "0x16dA4541aD1807f4443d92D26044C1147406EB80",
+    "0x36B5dE936eF1710E1d22EabE5231b28581a92ECc"
+  ],
+  "tokenInfo": {
+    "0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58": {
+      "symbol": "MTK",
+      "decimals": 18
+    },
+    "0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E": {
+      "symbol": "MNFT",
+      "decimals": 0,
+      "nft": true
+    },
+    "0xb7B7ACFEb7c485143AC289315C8c7D441AF97201": {
+      "symbol": "CMTAT",
+      "decimals": 0
+    },
+    "0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632": {
+      "symbol": "NMAX",
+      "decimals": 18
+    },
+    "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238": {
+      "symbol": "USDC",
+      "decimals": 6
+    },
+    "0xf8Fb3713D459D7C1018BD0A49D19b4C44290EBE5": {
+      "symbol": "LINK",
+      "decimals": 18
+    },
+    "0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24": {
+      "symbol": "aEthLINK",
+      "decimals": 18
+    },
+    "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8": {
+      "symbol": "AaveUSDC",
+      "decimals": 6
+    },
+    "0x16dA4541aD1807f4443d92D26044C1147406EB80": {
+      "symbol": "aEthUSDC",
+      "decimals": 6
+    },
+    "0x36B5dE936eF1710E1d22EabE5231b28581a92ECc": {
+      "symbol": "variableDebtUSDC",
+      "decimals": 6
+    }
+  },
+  "discoveredTransactions": 50,
+  "riskAnnotations": [],
+  "analystAnnotations": [
+    {
+      "address": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "type": "mint_source",
+      "note": "Received assets from the zero address in this graph."
+    },
+    {
+      "address": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "type": "burn_sink",
+      "note": "Sent assets to the zero address in this graph."
+    },
+    {
+      "address": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "type": "multi_asset_counterparty",
+      "note": "Touched 4 assets in this graph."
+    },
+    {
+      "address": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "type": "mint_source",
+      "note": "Received assets from the zero address in this graph."
+    },
+    {
+      "address": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "type": "high_degree_counterparty",
+      "note": "Connected to 8 graph counterparties."
+    },
+    {
+      "address": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "type": "multi_asset_counterparty",
+      "note": "Touched 5 assets in this graph."
+    },
+    {
+      "address": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "type": "mint_source",
+      "note": "Received assets from the zero address in this graph."
+    },
+    {
+      "address": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "type": "high_degree_counterparty",
+      "note": "Connected to 6 graph counterparties."
+    },
+    {
+      "address": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "type": "multi_asset_counterparty",
+      "note": "Touched 5 assets in this graph."
+    },
+    {
+      "address": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "type": "mint_source",
+      "note": "Received assets from the zero address in this graph."
+    },
+    {
+      "address": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "type": "multi_asset_counterparty",
+      "note": "Touched 5 assets in this graph."
+    },
+    {
+      "address": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "type": "mint_source",
+      "note": "Received assets from the zero address in this graph."
+    },
+    {
+      "address": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "type": "high_degree_counterparty",
+      "note": "Connected to 7 graph counterparties."
+    },
+    {
+      "address": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "type": "multi_asset_counterparty",
+      "note": "Touched 4 assets in this graph."
+    },
+    {
+      "address": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "type": "mint_source",
+      "note": "Received assets from the zero address in this graph."
+    },
+    {
+      "address": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "type": "high_degree_counterparty",
+      "note": "Connected to 6 graph counterparties."
+    },
+    {
+      "address": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "type": "multi_asset_counterparty",
+      "note": "Touched 4 assets in this graph."
+    }
+  ],
+  "clusterSummary": {
+    "unlabeled-counterparties": 6,
+    "protocol-contracts": 3,
+    "demo-contracts": 9,
+    "demo-wallets": 6
+  },
+  "sanctionsSummary": {
+    "exactMatches": 0,
+    "oneHopExposures": 0,
+    "twoHopExposures": 0,
+    "screenedAddresses": 24,
+    "ofacEthIdentifiers": 96,
+    "source": "OFAC SDN",
+    "sourceUrl": "https://ofac.treasury.gov/sanctions-list-service",
+    "faqUrl": "https://ofac.treasury.gov/faqs/topic/1626"
+  },
+  "nodes": [
+    {
+      "address": "0x000000000000000000000000000000000000dEaD",
+      "name": "0x000000000000000000000000000000000000dEaD",
+      "kind": "unknown",
+      "source": "unlabeled",
+      "cluster": "unlabeled-counterparties",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 1,
+        "outTransfers": 1,
+        "assetsTouched": [
+          "CMTAT"
+        ],
+        "firstSeenBlock": 11271005,
+        "lastSeenBlock": 11271010
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24",
+      "name": "0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24",
+      "kind": "unknown",
+      "source": "unlabeled",
+      "cluster": "unlabeled-counterparties",
+      "metrics": {
+        "degree": 2,
+        "inTransfers": 1,
+        "outTransfers": 1,
+        "assetsTouched": [
+          "LINK"
+        ],
+        "firstSeenBlock": 11276723,
+        "lastSeenBlock": 11276731
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455",
+      "name": "0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455",
+      "kind": "unknown",
+      "source": "unlabeled",
+      "cluster": "unlabeled-counterparties",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 0,
+        "outTransfers": 1,
+        "assetsTouched": [
+          "ETH"
+        ],
+        "firstSeenBlock": 11271316,
+        "lastSeenBlock": 11271316
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x70E3Fb28e1794bb91D5bCEB7d66b731d0C61Af8e",
+      "name": "0x70E3Fb28e1794bb91D5bCEB7d66b731d0C61Af8e",
+      "kind": "unknown",
+      "source": "unlabeled",
+      "cluster": "unlabeled-counterparties",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 0,
+        "outTransfers": 1,
+        "assetsTouched": [
+          "USDC"
+        ],
+        "firstSeenBlock": 11271076,
+        "lastSeenBlock": 11271076
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0xD4c0B787aA2ff9Eb751Bb515c877EbBF2Daddaae",
+      "name": "0xD4c0B787aA2ff9Eb751Bb515c877EbBF2Daddaae",
+      "kind": "unknown",
+      "source": "unlabeled",
+      "cluster": "unlabeled-counterparties",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 0,
+        "outTransfers": 1,
+        "assetsTouched": [
+          "USDC"
+        ],
+        "firstSeenBlock": 11276677,
+        "lastSeenBlock": 11276677
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "name": "0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "kind": "unknown",
+      "source": "unlabeled",
+      "cluster": "unlabeled-counterparties",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 4,
+        "outTransfers": 0,
+        "assetsTouched": [
+          "CMTAT",
+          "MTK"
+        ],
+        "firstSeenBlock": 11271296,
+        "lastSeenBlock": 11271316
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D",
+      "name": "Aave faucet",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "protocol-contracts",
+      "metrics": {
+        "degree": 0,
+        "inTransfers": 0,
+        "outTransfers": 0,
+        "assetsTouched": [],
+        "firstSeenBlock": null,
+        "lastSeenBlock": null
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "name": "AaveVault_lopezpalacios",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "protocol-contracts",
+      "metrics": {
+        "degree": 4,
+        "inTransfers": 6,
+        "outTransfers": 7,
+        "assetsTouched": [
+          "AaveUSDC",
+          "LINK",
+          "aEthLINK",
+          "variableDebtUSDC"
+        ],
+        "firstSeenBlock": 11276723,
+        "lastSeenBlock": 11276731
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": [
+        {
+          "address": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+          "type": "mint_source",
+          "note": "Received assets from the zero address in this graph."
+        },
+        {
+          "address": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+          "type": "burn_sink",
+          "note": "Sent assets to the zero address in this graph."
+        },
+        {
+          "address": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+          "type": "multi_asset_counterparty",
+          "note": "Touched 4 assets in this graph."
+        }
+      ]
+    },
+    {
+      "address": "0x16dA4541aD1807f4443d92D26044C1147406EB80",
+      "name": "aEthUSDC",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 2,
+        "outTransfers": 1,
+        "assetsTouched": [
+          "AaveUSDC"
+        ],
+        "firstSeenBlock": 11276724,
+        "lastSeenBlock": 11276730
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "name": "Circle USDC",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 0,
+        "inTransfers": 0,
+        "outTransfers": 0,
+        "assetsTouched": [],
+        "firstSeenBlock": null,
+        "lastSeenBlock": null
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0xb7B7ACFEb7c485143AC289315C8c7D441AF97201",
+      "name": "CMTATStandalone",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 0,
+        "inTransfers": 0,
+        "outTransfers": 0,
+        "assetsTouched": [],
+        "firstSeenBlock": null,
+        "lastSeenBlock": null
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "name": "lopezpalacios",
+      "kind": "wallet",
+      "source": "readme",
+      "cluster": "demo-wallets",
+      "metrics": {
+        "degree": 8,
+        "inTransfers": 11,
+        "outTransfers": 8,
+        "assetsTouched": [
+          "AaveUSDC",
+          "CMTAT",
+          "LINK",
+          "MNFT",
+          "MTK"
+        ],
+        "firstSeenBlock": 11270723,
+        "lastSeenBlock": 11276731
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": [
+        {
+          "address": "0x664644392ecd16D81c8af69D548c7870D4436930",
+          "type": "mint_source",
+          "note": "Received assets from the zero address in this graph."
+        },
+        {
+          "address": "0x664644392ecd16D81c8af69D548c7870D4436930",
+          "type": "high_degree_counterparty",
+          "note": "Connected to 8 graph counterparties."
+        },
+        {
+          "address": "0x664644392ecd16D81c8af69D548c7870D4436930",
+          "type": "multi_asset_counterparty",
+          "note": "Touched 5 assets in this graph."
+        }
+      ]
+    },
+    {
+      "address": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "name": "marmayer",
+      "kind": "wallet",
+      "source": "readme",
+      "cluster": "demo-wallets",
+      "metrics": {
+        "degree": 6,
+        "inTransfers": 8,
+        "outTransfers": 2,
+        "assetsTouched": [
+          "CMTAT",
+          "ETH",
+          "MNFT",
+          "MTK",
+          "USDC"
+        ],
+        "firstSeenBlock": 11271248,
+        "lastSeenBlock": 11277426
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": [
+        {
+          "address": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+          "type": "mint_source",
+          "note": "Received assets from the zero address in this graph."
+        },
+        {
+          "address": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+          "type": "high_degree_counterparty",
+          "note": "Connected to 6 graph counterparties."
+        },
+        {
+          "address": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+          "type": "multi_asset_counterparty",
+          "note": "Touched 5 assets in this graph."
+        }
+      ]
+    },
+    {
+      "address": "0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58",
+      "name": "MyERC20",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 0,
+        "inTransfers": 0,
+        "outTransfers": 0,
+        "assetsTouched": [],
+        "firstSeenBlock": null,
+        "lastSeenBlock": null
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E",
+      "name": "MyNFT",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 0,
+        "inTransfers": 0,
+        "outTransfers": 0,
+        "assetsTouched": [],
+        "firstSeenBlock": null,
+        "lastSeenBlock": null
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "name": "nutemmax",
+      "kind": "wallet",
+      "source": "readme",
+      "cluster": "demo-wallets",
+      "metrics": {
+        "degree": 3,
+        "inTransfers": 5,
+        "outTransfers": 2,
+        "assetsTouched": [
+          "CMTAT",
+          "MNFT",
+          "MTK",
+          "NMAX",
+          "USDC"
+        ],
+        "firstSeenBlock": 11271313,
+        "lastSeenBlock": 11277430
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": [
+        {
+          "address": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+          "type": "mint_source",
+          "note": "Received assets from the zero address in this graph."
+        },
+        {
+          "address": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+          "type": "multi_asset_counterparty",
+          "note": "Touched 5 assets in this graph."
+        }
+      ]
+    },
+    {
+      "address": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "name": "sejmasijaric",
+      "kind": "wallet",
+      "source": "readme",
+      "cluster": "demo-wallets",
+      "metrics": {
+        "degree": 7,
+        "inTransfers": 7,
+        "outTransfers": 5,
+        "assetsTouched": [
+          "CMTAT",
+          "MNFT",
+          "MTK",
+          "USDC"
+        ],
+        "firstSeenBlock": 11271076,
+        "lastSeenBlock": 11277429
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": [
+        {
+          "address": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+          "type": "mint_source",
+          "note": "Received assets from the zero address in this graph."
+        },
+        {
+          "address": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+          "type": "high_degree_counterparty",
+          "note": "Connected to 7 graph counterparties."
+        },
+        {
+          "address": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+          "type": "multi_asset_counterparty",
+          "note": "Touched 4 assets in this graph."
+        }
+      ]
+    },
+    {
+      "address": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "name": "thomas0903",
+      "kind": "wallet",
+      "source": "readme",
+      "cluster": "demo-wallets",
+      "metrics": {
+        "degree": 6,
+        "inTransfers": 8,
+        "outTransfers": 4,
+        "assetsTouched": [
+          "CMTAT",
+          "MNFT",
+          "MTK",
+          "USDC"
+        ],
+        "firstSeenBlock": 11271242,
+        "lastSeenBlock": 11277425
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": [
+        {
+          "address": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+          "type": "mint_source",
+          "note": "Received assets from the zero address in this graph."
+        },
+        {
+          "address": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+          "type": "high_degree_counterparty",
+          "note": "Connected to 6 graph counterparties."
+        },
+        {
+          "address": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+          "type": "multi_asset_counterparty",
+          "note": "Touched 4 assets in this graph."
+        }
+      ]
+    },
+    {
+      "address": "0x8c7640fc5AdfFd57D4d24523A3566914444Af473",
+      "name": "thomas0903 MetaMask",
+      "kind": "wallet",
+      "source": "readme",
+      "cluster": "demo-wallets",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 0,
+        "outTransfers": 1,
+        "assetsTouched": [
+          "USDC"
+        ],
+        "firstSeenBlock": 11276890,
+        "lastSeenBlock": 11276890
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632",
+      "name": "Token_nutemmax",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 0,
+        "inTransfers": 0,
+        "outTransfers": 0,
+        "assetsTouched": [],
+        "firstSeenBlock": null,
+        "lastSeenBlock": null
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x9A5e5F24621B89Ba0950F95C932A560b47dc2632",
+      "name": "UsdcEscrow_sejmasijaric",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 1,
+        "inTransfers": 1,
+        "outTransfers": 0,
+        "assetsTouched": [
+          "USDC"
+        ],
+        "firstSeenBlock": 11276882,
+        "lastSeenBlock": 11276882
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE",
+      "name": "UsdcMerkleAirdrop",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 2,
+        "inTransfers": 1,
+        "outTransfers": 2,
+        "assetsTouched": [
+          "USDC"
+        ],
+        "firstSeenBlock": 11277102,
+        "lastSeenBlock": 11277107
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x57ed466a6e778e878628FcA525B0fC26F70820bb",
+      "name": "UsdcMerkleAirdrop",
+      "kind": "contract",
+      "source": "contract_list",
+      "cluster": "demo-contracts",
+      "metrics": {
+        "degree": 4,
+        "inTransfers": 1,
+        "outTransfers": 4,
+        "assetsTouched": [
+          "USDC"
+        ],
+        "firstSeenBlock": 11277424,
+        "lastSeenBlock": 11277430
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000000",
+      "name": "Zero address",
+      "kind": "system",
+      "source": "local_repo",
+      "cluster": "protocol-contracts",
+      "metrics": {
+        "degree": 6,
+        "inTransfers": 3,
+        "outTransfers": 18,
+        "assetsTouched": [
+          "AaveUSDC",
+          "CMTAT",
+          "LINK",
+          "MNFT",
+          "MTK",
+          "NMAX",
+          "aEthLINK",
+          "variableDebtUSDC"
+        ],
+        "firstSeenBlock": 11270723,
+        "lastSeenBlock": 11276731
+      },
+      "riskAnnotations": [],
+      "analystAnnotations": []
+    }
+  ],
+  "edges": [
+    {
+      "tx": "0x5be223d16d582b98842b0032b89174171755093748a85e8ca50a9ec584919f9d",
+      "block": 11270723,
+      "timestamp": "2026-07-14T12:10:24.000Z",
+      "action": "mint MTK to lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "MTK",
+      "amount": "1000000.0"
+    },
+    {
+      "tx": "0x6426ccef8c3339c7eae2d95e81287ccdc7a26e5d45f28a923b405ba25465f44e",
+      "block": 11270763,
+      "timestamp": "2026-07-14T12:19:12.000Z",
+      "action": "mint MTK to lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "MTK",
+      "amount": "50.0"
+    },
+    {
+      "tx": "0x53c5a210828c1b3e539b0e9ff98664d8aa731ab40854b94206a9d9d99cd4f2d0",
+      "block": 11270764,
+      "timestamp": "2026-07-14T12:19:24.000Z",
+      "action": "mint MNFT to lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "MNFT",
+      "amount": "#0"
+    },
+    {
+      "tx": "0x7fe924361bb57941b6028bbc97c7497b7163265435e920147bf912ed2d3f4789",
+      "block": 11270765,
+      "timestamp": "2026-07-14T12:19:36.000Z",
+      "action": "mint CMTAT to lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "CMTAT",
+      "amount": "100"
+    },
+    {
+      "tx": "0x9ccd6ff830415bf588de47af0aadf80470c368ad84c591e21ee2d087225c8e25",
+      "block": 11271005,
+      "timestamp": "2026-07-14T13:08:36.000Z",
+      "action": "lopezpalacios transfers CMTAT to 0x000000000000000000000000000000000000dEaD",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0x000000000000000000000000000000000000dEaD",
+      "asset": "CMTAT",
+      "amount": "20"
+    },
+    {
+      "tx": "0xe7890874473cc97ec43e619f96b850cfea794253fe10b30de876575fee5c7d0d",
+      "block": 11271010,
+      "timestamp": "2026-07-14T13:09:36.000Z",
+      "action": "0x000000000000000000000000000000000000dEaD transfers CMTAT to lopezpalacios",
+      "from": "0x000000000000000000000000000000000000dEaD",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "CMTAT",
+      "amount": "20"
+    },
+    {
+      "tx": "0xca9c088506219f50d8855b4b8d4750389b792ed75cf11be730f8a2fb61b6d3a6",
+      "block": 11271076,
+      "timestamp": "2026-07-14T13:23:36.000Z",
+      "action": "0x70E3Fb28e1794bb91D5bCEB7d66b731d0C61Af8e transfers USDC to sejmasijaric",
+      "from": "0x70E3Fb28e1794bb91D5bCEB7d66b731d0C61Af8e",
+      "to": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "asset": "USDC",
+      "amount": "20.0"
+    },
+    {
+      "tx": "0x623eb656731a5ec5a7847e9e7dc4a267d5de4943f69127c37b7ec7dc8b5ddbd6",
+      "block": 11271242,
+      "timestamp": "2026-07-14T13:57:12.000Z",
+      "action": "lopezpalacios transfers MTK to thomas0903",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "MTK",
+      "amount": "10.0"
+    },
+    {
+      "tx": "0xe335d69367f1a3415f72796166ef18adc44e9eb04a6574c859c72a6102bfacf5",
+      "block": 11271243,
+      "timestamp": "2026-07-14T13:57:24.000Z",
+      "action": "mint MNFT to thomas0903",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "MNFT",
+      "amount": "#1"
+    },
+    {
+      "tx": "0x595340e32ee947c791559ab94b8ff296949a0fe535a1189091e58d51557642b8",
+      "block": 11271245,
+      "timestamp": "2026-07-14T13:57:48.000Z",
+      "action": "lopezpalacios transfers MTK to sejmasijaric",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "asset": "MTK",
+      "amount": "10.0"
+    },
+    {
+      "tx": "0x94f7872826e245944fde21fe92b544bab66b99c1e67918b01804f2101882b08d",
+      "block": 11271246,
+      "timestamp": "2026-07-14T13:58:00.000Z",
+      "action": "mint MNFT to sejmasijaric",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "asset": "MNFT",
+      "amount": "#2"
+    },
+    {
+      "tx": "0xc4b1e4229f3eea20e48fd81a242f7559c1ee3e0318d735f0dc7b072a9b0b3e7d",
+      "block": 11271248,
+      "timestamp": "2026-07-14T13:58:24.000Z",
+      "action": "lopezpalacios transfers MTK to marmayer",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "MTK",
+      "amount": "10.0"
+    },
+    {
+      "tx": "0x7588236fe8c82d7b10c603f9ae6d74ed7b617129e07f54ef55d3e0be340b9977",
+      "block": 11271250,
+      "timestamp": "2026-07-14T13:58:48.000Z",
+      "action": "mint MNFT to marmayer",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "MNFT",
+      "amount": "#3"
+    },
+    {
+      "tx": "0xa5e4319c75bf22f64e24c86fc6d65378591e5cde902d8bd77aa920003bfe19ed",
+      "block": 11271287,
+      "timestamp": "2026-07-14T14:07:00.000Z",
+      "action": "mint CMTAT to thomas0903",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "CMTAT",
+      "amount": "100"
+    },
+    {
+      "tx": "0x75ea71b3b09ccd220e6cd83c7aa9db86fcfcfd5c8a8013a3d5f31b15b16a3319",
+      "block": 11271296,
+      "timestamp": "2026-07-14T14:08:48.000Z",
+      "action": "sejmasijaric transfers MTK to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "from": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "to": "0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "asset": "MTK",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0x670ce5472337f214aca56d7e30883b9aabba9f9790021bd4961d933a0960629f",
+      "block": 11271297,
+      "timestamp": "2026-07-14T14:09:00.000Z",
+      "action": "mint CMTAT to sejmasijaric",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "asset": "CMTAT",
+      "amount": "100"
+    },
+    {
+      "tx": "0x32fd193af62fae4065cd83b7925bc1102855d56a14589dad119aa333dd6973a1",
+      "block": 11271298,
+      "timestamp": "2026-07-14T14:09:12.000Z",
+      "action": "sejmasijaric transfers CMTAT to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "from": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "to": "0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "asset": "CMTAT",
+      "amount": "10"
+    },
+    {
+      "tx": "0x8c9db7447679514ffbc1516569e182fa3210e8f648d1f153c99d2f9915b13068",
+      "block": 11271298,
+      "timestamp": "2026-07-14T14:09:12.000Z",
+      "action": "marmayer transfers MTK to thomas0903",
+      "from": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "MTK",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0xe3a00305bb65f263d5ff69d4986456009ee8a8e0aa8acd2e2087a8cff2c0f507",
+      "block": 11271301,
+      "timestamp": "2026-07-14T14:09:48.000Z",
+      "action": "mint CMTAT to marmayer",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "CMTAT",
+      "amount": "100"
+    },
+    {
+      "tx": "0x90c0adbb75fa9bb1237c6d64b853d34e7dbb01c3b35a602daa671a41f2a38504",
+      "block": 11271302,
+      "timestamp": "2026-07-14T14:10:00.000Z",
+      "action": "marmayer transfers CMTAT to thomas0903",
+      "from": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "CMTAT",
+      "amount": "10"
+    },
+    {
+      "tx": "0x15a011226be4de39cbcc69472aa8a839c91e9e75b94883e7a1e274a90f1bdbcc",
+      "block": 11271313,
+      "timestamp": "2026-07-14T14:12:24.000Z",
+      "action": "lopezpalacios transfers MTK to nutemmax",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "asset": "MTK",
+      "amount": "10.0"
+    },
+    {
+      "tx": "0xc790f8d1be30cc0b8d192ebb62b12d333991e77ccbd7838bc172ba380d13b128",
+      "block": 11271313,
+      "timestamp": "2026-07-14T14:12:24.000Z",
+      "action": "sejmasijaric transfers MTK to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "from": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "to": "0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "asset": "MTK",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0x6104a589a04bc6c6ebc961cf963d06a26fe81ab8b6c8978b8d32e503768a4b96",
+      "block": 11271314,
+      "timestamp": "2026-07-14T14:12:36.000Z",
+      "action": "mint MNFT to nutemmax",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "asset": "MNFT",
+      "amount": "#4"
+    },
+    {
+      "tx": "0xa4e86cb697a4f7be88d7aeac06a91da085b345bf988e523c14c33405c4978f40",
+      "block": 11271314,
+      "timestamp": "2026-07-14T14:12:36.000Z",
+      "action": "mint CMTAT to sejmasijaric",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "asset": "CMTAT",
+      "amount": "100"
+    },
+    {
+      "tx": "0x6b72f6fa0be355baed62fbe0b7147c4719bb8bea3809125c3ef882e43966e479",
+      "block": 11271316,
+      "timestamp": "2026-07-14T14:13:00.000Z",
+      "action": "thomas0903 transfers MTK to marmayer",
+      "from": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "MTK",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0xb6b5487bc38cb6ac092bf8b5ee1e8289367e72de1235013f21073c53d20194ae",
+      "block": 11271316,
+      "timestamp": "2026-07-14T14:13:00.000Z",
+      "action": "sejmasijaric transfers CMTAT to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "from": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "to": "0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625",
+      "asset": "CMTAT",
+      "amount": "10"
+    },
+    {
+      "tx": "0xdd7c5d99bed7a14fc5acafaae8e15e66fdb6fbf0e7dc1ba001ab833c587dc676",
+      "block": 11271316,
+      "timestamp": "2026-07-14T14:13:00.000Z",
+      "from": "0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "ETH",
+      "amount": "0.138",
+      "action": "native ETH transfer"
+    },
+    {
+      "tx": "0xc01cdfb5c0d3423f08dd643e9a6fbf18f654bc6bf6c297f096d0200e5d99a9b0",
+      "block": 11271317,
+      "timestamp": "2026-07-14T14:13:12.000Z",
+      "action": "thomas0903 transfers CMTAT to marmayer",
+      "from": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "CMTAT",
+      "amount": "10"
+    },
+    {
+      "tx": "0x33b19f4d570ab873ab4c49d6452a7284fdcd3c3b5c043595d1f08de281fc48be",
+      "block": 11271336,
+      "timestamp": "2026-07-14T14:17:00.000Z",
+      "action": "nutemmax transfers MTK to lopezpalacios",
+      "from": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "MTK",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0xc80bc6d6673294bcf6a4dd9c5e4ac10ccce9fbbfb4333787fc204e2985a9aad0",
+      "block": 11271337,
+      "timestamp": "2026-07-14T14:17:12.000Z",
+      "action": "mint CMTAT to nutemmax",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "asset": "CMTAT",
+      "amount": "100"
+    },
+    {
+      "tx": "0x74ff2a57e7bb2fd7346a77fcac0749159e872ae59d51dd89057750a1310300c8",
+      "block": 11271338,
+      "timestamp": "2026-07-14T14:17:24.000Z",
+      "action": "nutemmax transfers CMTAT to lopezpalacios",
+      "from": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "CMTAT",
+      "amount": "10"
+    },
+    {
+      "tx": "0x54ffa324317bfb34977533fa69547b727b34139bb4516070766bc22894247c6b",
+      "block": 11271353,
+      "timestamp": "2026-07-14T14:20:36.000Z",
+      "action": "mint NMAX to nutemmax",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "asset": "NMAX",
+      "amount": "100000.0"
+    },
+    {
+      "tx": "0x4020285de39bf517a2716a2970cddf37724de22c466ffc7976cc143dd79c080b",
+      "block": 11276677,
+      "timestamp": "2026-07-15T08:39:36.000Z",
+      "action": "0xD4c0B787aA2ff9Eb751Bb515c877EbBF2Daddaae transfers USDC to sejmasijaric",
+      "from": "0xD4c0B787aA2ff9Eb751Bb515c877EbBF2Daddaae",
+      "to": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "asset": "USDC",
+      "amount": "20.0"
+    },
+    {
+      "tx": "0xbbdb1437d832995de5f067367ad29b585aded945acc81a940277bbd4f1ac5191",
+      "block": 11276708,
+      "timestamp": "2026-07-15T08:45:48.000Z",
+      "action": "mint AaveUSDC to lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "AaveUSDC",
+      "amount": "1000.0"
+    },
+    {
+      "tx": "0x26c6a0795d535a637a019d8349160221e054eda80ca7b0cb826a56fdf9654ee0",
+      "block": 11276721,
+      "timestamp": "2026-07-15T08:48:24.000Z",
+      "action": "mint LINK to lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "LINK",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0xa222210d8411f8070f19f1780685691f1114b7e486077a7c94dea3724e1552f9",
+      "block": 11276723,
+      "timestamp": "2026-07-15T08:48:48.000Z",
+      "action": "lopezpalacios transfers LINK to AaveVault_lopezpalacios",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "asset": "LINK",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0xa222210d8411f8070f19f1780685691f1114b7e486077a7c94dea3724e1552f9",
+      "block": 11276723,
+      "timestamp": "2026-07-15T08:48:48.000Z",
+      "action": "AaveVault_lopezpalacios transfers LINK to 0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24",
+      "from": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "to": "0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24",
+      "asset": "LINK",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0xa222210d8411f8070f19f1780685691f1114b7e486077a7c94dea3724e1552f9",
+      "block": 11276723,
+      "timestamp": "2026-07-15T08:48:48.000Z",
+      "action": "mint aEthLINK to AaveVault_lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "asset": "aEthLINK",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0x0bfb1f9268224fb698789c7c43aec7915ef1c6ee0c5fcf93d1e46f59fac03124",
+      "block": 11276724,
+      "timestamp": "2026-07-15T08:49:00.000Z",
+      "action": "mint variableDebtUSDC to AaveVault_lopezpalacios",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "asset": "variableDebtUSDC",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0x0bfb1f9268224fb698789c7c43aec7915ef1c6ee0c5fcf93d1e46f59fac03124",
+      "block": 11276724,
+      "timestamp": "2026-07-15T08:49:00.000Z",
+      "action": "aEthUSDC transfers AaveUSDC to AaveVault_lopezpalacios",
+      "from": "0x16dA4541aD1807f4443d92D26044C1147406EB80",
+      "to": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "asset": "AaveUSDC",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0x0bfb1f9268224fb698789c7c43aec7915ef1c6ee0c5fcf93d1e46f59fac03124",
+      "block": 11276724,
+      "timestamp": "2026-07-15T08:49:00.000Z",
+      "action": "AaveVault_lopezpalacios transfers AaveUSDC to lopezpalacios",
+      "from": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "AaveUSDC",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0xf16f27d16f922ff03e9338cf0d7ef79b98af204fd6a0a45d555c54d9c6d6a788",
+      "block": 11276727,
+      "timestamp": "2026-07-15T08:49:36.000Z",
+      "action": "lopezpalacios transfers AaveUSDC to AaveVault_lopezpalacios",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "asset": "AaveUSDC",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0xf16f27d16f922ff03e9338cf0d7ef79b98af204fd6a0a45d555c54d9c6d6a788",
+      "block": 11276727,
+      "timestamp": "2026-07-15T08:49:36.000Z",
+      "action": "burn variableDebtUSDC from AaveVault_lopezpalacios",
+      "from": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "to": "0x0000000000000000000000000000000000000000",
+      "asset": "variableDebtUSDC",
+      "amount": "99.999927"
+    },
+    {
+      "tx": "0xf16f27d16f922ff03e9338cf0d7ef79b98af204fd6a0a45d555c54d9c6d6a788",
+      "block": 11276727,
+      "timestamp": "2026-07-15T08:49:36.000Z",
+      "action": "AaveVault_lopezpalacios transfers AaveUSDC to aEthUSDC",
+      "from": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "to": "0x16dA4541aD1807f4443d92D26044C1147406EB80",
+      "asset": "AaveUSDC",
+      "amount": "100.0"
+    },
+    {
+      "tx": "0x60ea0b40a80894e03a0592531029ada783b3877c3974ce886fa819f819f422c8",
+      "block": 11276730,
+      "timestamp": "2026-07-15T08:50:24.000Z",
+      "action": "lopezpalacios transfers AaveUSDC to AaveVault_lopezpalacios",
+      "from": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "to": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "asset": "AaveUSDC",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0x60ea0b40a80894e03a0592531029ada783b3877c3974ce886fa819f819f422c8",
+      "block": 11276730,
+      "timestamp": "2026-07-15T08:50:24.000Z",
+      "action": "burn variableDebtUSDC from AaveVault_lopezpalacios",
+      "from": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "to": "0x0000000000000000000000000000000000000000",
+      "asset": "variableDebtUSDC",
+      "amount": "0.000074"
+    },
+    {
+      "tx": "0x60ea0b40a80894e03a0592531029ada783b3877c3974ce886fa819f819f422c8",
+      "block": 11276730,
+      "timestamp": "2026-07-15T08:50:24.000Z",
+      "action": "AaveVault_lopezpalacios transfers AaveUSDC to aEthUSDC",
+      "from": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "to": "0x16dA4541aD1807f4443d92D26044C1147406EB80",
+      "asset": "AaveUSDC",
+      "amount": "0.000074"
+    },
+    {
+      "tx": "0x2c73c4fc6bbe432358c6e1200a0f254952c1dc7722db83295dc941602ce9f757",
+      "block": 11276731,
+      "timestamp": "2026-07-15T08:50:36.000Z",
+      "action": "burn aEthLINK from AaveVault_lopezpalacios",
+      "from": "0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8",
+      "to": "0x0000000000000000000000000000000000000000",
+      "asset": "aEthLINK",
+      "amount": "100.000000000000000006"
+    },
+    {
+      "tx": "0x2c73c4fc6bbe432358c6e1200a0f254952c1dc7722db83295dc941602ce9f757",
+      "block": 11276731,
+      "timestamp": "2026-07-15T08:50:36.000Z",
+      "action": "0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24 transfers LINK to lopezpalacios",
+      "from": "0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24",
+      "to": "0x664644392ecd16D81c8af69D548c7870D4436930",
+      "asset": "LINK",
+      "amount": "100.00077952062239672"
+    },
+    {
+      "tx": "0xbcf3b3c73f2395c780890b21b18325977761a9a1c5f0eab87373cfcc31b4c0f6",
+      "block": 11276882,
+      "timestamp": "2026-07-15T09:21:24.000Z",
+      "action": "sejmasijaric transfers USDC to UsdcEscrow_sejmasijaric",
+      "from": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "to": "0x9A5e5F24621B89Ba0950F95C932A560b47dc2632",
+      "asset": "USDC",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0x52d1bd57e082528ce699e5bcd950b37225637b35db4977277376388db770243a",
+      "block": 11276890,
+      "timestamp": "2026-07-15T09:23:00.000Z",
+      "action": "thomas0903 MetaMask transfers USDC to thomas0903",
+      "from": "0x8c7640fc5AdfFd57D4d24523A3566914444Af473",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "USDC",
+      "amount": "20.0"
+    },
+    {
+      "tx": "0x9e2c03fc2280ff71604761da506a4a2577b8e67a86b672f07ade3a91792e6075",
+      "block": 11277102,
+      "timestamp": "2026-07-15T10:05:48.000Z",
+      "action": "thomas0903 transfers USDC to UsdcMerkleAirdrop",
+      "from": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "to": "0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE",
+      "asset": "USDC",
+      "amount": "2.0"
+    },
+    {
+      "tx": "0x3f70051879d2420002e3b391f6b2b689d8dcb0857171ba9e2ac2c7410acfcb36",
+      "block": 11277104,
+      "timestamp": "2026-07-15T10:06:12.000Z",
+      "action": "UsdcMerkleAirdrop transfers USDC to thomas0903",
+      "from": "0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "USDC",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0xc3a7a7bb2635ef3d90a732fd671999921d630fe6e0a180780e32300e3b6d9990",
+      "block": 11277107,
+      "timestamp": "2026-07-15T10:07:00.000Z",
+      "action": "UsdcMerkleAirdrop transfers USDC to marmayer",
+      "from": "0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "USDC",
+      "amount": "1.0"
+    },
+    {
+      "tx": "0xbc0328ad43b5199b63e1ce3def87c2f0347659a2c506488acb9532d9aca30450",
+      "block": 11277424,
+      "timestamp": "2026-07-15T11:13:36.000Z",
+      "action": "thomas0903 transfers USDC to UsdcMerkleAirdrop",
+      "from": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "to": "0x57ed466a6e778e878628FcA525B0fC26F70820bb",
+      "asset": "USDC",
+      "amount": "0.05"
+    },
+    {
+      "tx": "0x6fa41c4e57195777d5734832d2fe2bc5fab8248737c605f9dbd524415a270c7c",
+      "block": 11277425,
+      "timestamp": "2026-07-15T11:13:48.000Z",
+      "action": "UsdcMerkleAirdrop transfers USDC to thomas0903",
+      "from": "0x57ed466a6e778e878628FcA525B0fC26F70820bb",
+      "to": "0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36",
+      "asset": "USDC",
+      "amount": "0.01"
+    },
+    {
+      "tx": "0x0d4c79393ec7382faa3b3668a3b00c7a9b72140f5e19378c0e27a393c8a48bb8",
+      "block": 11277426,
+      "timestamp": "2026-07-15T11:14:00.000Z",
+      "action": "UsdcMerkleAirdrop transfers USDC to marmayer",
+      "from": "0x57ed466a6e778e878628FcA525B0fC26F70820bb",
+      "to": "0xcBED6E8a9971baF761992cCC25f664875C1Ead52",
+      "asset": "USDC",
+      "amount": "0.01"
+    },
+    {
+      "tx": "0x75d3130b5f62faf44ffbf541d35fcfbe04e68317fd9c98c69a6ebade281a330b",
+      "block": 11277429,
+      "timestamp": "2026-07-15T11:14:36.000Z",
+      "action": "UsdcMerkleAirdrop transfers USDC to sejmasijaric",
+      "from": "0x57ed466a6e778e878628FcA525B0fC26F70820bb",
+      "to": "0x092E95E1c987fF29129Aa2De9AC086447147Ecd3",
+      "asset": "USDC",
+      "amount": "0.01"
+    },
+    {
+      "tx": "0x2d048b95ac37efd6c77533a5a35c2a97b831fd8700f0f89ed62f7bb1d274b98f",
+      "block": 11277430,
+      "timestamp": "2026-07-15T11:14:48.000Z",
+      "action": "UsdcMerkleAirdrop transfers USDC to nutemmax",
+      "from": "0x57ed466a6e778e878628FcA525B0fC26F70820bb",
+      "to": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094",
+      "asset": "USDC",
+      "amount": "0.01"
+    }
+  ]
+}

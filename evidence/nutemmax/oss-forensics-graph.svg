@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa4b2"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="40" y="48" font-size="24" font-family="Arial, sans-serif" font-weight="700" fill="#0f172a">Nutemmax Sepolia Fund-Flow Graph</text>
+<text x="40" y="78" font-size="14" font-family="Arial, sans-serif" fill="#475569">Blue = wallets, green = contracts, gray = zero address, red = other addresses.</text>
+<g font-family="Arial, sans-serif">
+<line x1="527.013029281089" y1="137.60891698648277" x2="672.9869707189109" y2="682.3910830135171" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1000000.0 MTK | mint MTK to lopezpalacios</title></line>
+<line x1="527.013029281089" y1="137.60891698648277" x2="672.9869707189109" y2="682.3910830135171" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>50.0 MTK | mint MTK to lopezpalacios</title></line>
+<line x1="527.013029281089" y1="137.60891698648277" x2="672.9869707189109" y2="682.3910830135171" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>#0 MNFT | mint MNFT to lopezpalacios</title></line>
+<line x1="527.013029281089" y1="137.60891698648277" x2="672.9869707189109" y2="682.3910830135171" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100 CMTAT | mint CMTAT to lopezpalacios</title></line>
+<line x1="676.57917059962" y1="681.6765500311444" x2="603.6547333821615" y2="127.76045611846669" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>20 CMTAT | lopezpalacios transfers CMTAT to 0x000000000000000000000000000000000000dEaD</title></line>
+<line x1="603.6547333821615" y1="127.76045611846669" x2="676.57917059962" y2="681.6765500311444" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>20 CMTAT | 0x000000000000000000000000000000000000dEaD transfers CMTAT to lopezpalacios</title></line>
+<line x1="796.9892086396751" y1="207.84221784441448" x2="353.7460183549787" y2="547.954679987756" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>20.0 USDC | 0x70E3Fb28e1794bb91D5bCEB7d66b731d0C61Af8e transfers USDC to sejmasijaric</title></line>
+<line x1="655.9851926758172" y1="695.4370061496111" x2="324.81170515635307" y2="504.2339039817814" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10.0 MTK | lopezpalacios transfers MTK to thomas0903</title></line>
+<line x1="505.7660960182184" y1="134.81170515635316" x2="314.5629938503888" y2="465.98519267581713" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>#1 MNFT | mint MNFT to thomas0903</title></line>
+<line x1="654.3652770714655" y1="698.7218700433885" x2="357.4007517371401" y2="575.7151361062226" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10.0 MTK | lopezpalacios transfers MTK to sejmasijaric</title></line>
+<line x1="509.05095991199585" y1="136.4316207607049" x2="342.2472609330466" y2="539.1313730896841" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>#2 MNFT | mint MNFT to sejmasijaric</title></line>
+<line x1="652.4734478633148" y1="713.0917395317725" x2="627.7604561184667" y2="716.3452666178385" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10.0 MTK | lopezpalacios transfers MTK to marmayer</title></line>
+<line x1="523.4208294003798" y1="138.32344996885556" x2="596.3452666178385" y2="692.2395438815333" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>#3 MNFT | mint MNFT to marmayer</title></line>
+<line x1="505.7660960182184" y1="134.81170515635316" x2="314.5629938503888" y2="465.98519267581713" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100 CMTAT | mint CMTAT to thomas0903</title></line>
+<line x1="357.4007517371401" y1="554.2848638937776" x2="873.5683792392952" y2="340.48123212444114" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 MTK | sejmasijaric transfers MTK to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625</title></line>
+<line x1="509.05095991199585" y1="136.4316207607049" x2="342.2472609330466" y2="539.1313730896841" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100 CMTAT | mint CMTAT to sejmasijaric</title></line>
+<line x1="357.4007517371401" y1="554.2848638937776" x2="873.5683792392952" y2="340.48123212444114" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10 CMTAT | sejmasijaric transfers CMTAT to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625</title></line>
+<line x1="577.7861064718454" y1="702.9546799877559" x2="322.7768873785434" y2="507.2792239940256" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 MTK | marmayer transfers MTK to thomas0903</title></line>
+<line x1="523.4208294003798" y1="138.32344996885556" x2="596.3452666178385" y2="692.2395438815333" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100 CMTAT | mint CMTAT to marmayer</title></line>
+<line x1="577.7861064718454" y1="702.9546799877559" x2="322.7768873785434" y2="507.2792239940256" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10 CMTAT | marmayer transfers CMTAT to thomas0903</title></line>
+<line x1="653.1879808456875" y1="702.1900728867405" x2="407.84282096826433" y2="636.4500354307005" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10.0 MTK | lopezpalacios transfers MTK to nutemmax</title></line>
+<line x1="357.4007517371401" y1="554.2848638937776" x2="873.5683792392952" y2="340.48123212444114" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 MTK | sejmasijaric transfers MTK to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625</title></line>
+<line x1="512.5191627553478" y1="137.60891698648277" x2="388.043831095041" y2="602.157179031736" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>#4 MNFT | mint MNFT to nutemmax</title></line>
+<line x1="509.05095991199585" y1="136.4316207607049" x2="342.2472609330466" y2="539.1313730896841" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100 CMTAT | mint CMTAT to sejmasijaric</title></line>
+<line x1="322.7768873785434" y1="507.2792239940256" x2="577.7861064718454" y2="702.9546799877559" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 MTK | thomas0903 transfers MTK to marmayer</title></line>
+<line x1="357.4007517371401" y1="554.2848638937776" x2="873.5683792392952" y2="340.48123212444114" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10 CMTAT | sejmasijaric transfers CMTAT to 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625</title></line>
+<line x1="747.7530667371294" y1="168.57804796291788" x2="607.2469332628706" y2="692.954076863906" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.138 ETH | native ETH transfer</title></line>
+<line x1="322.7768873785434" y1="507.2792239940256" x2="577.7861064718454" y2="702.9546799877559" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10 CMTAT | thomas0903 transfers CMTAT to marmayer</title></line>
+<line x1="407.84282096826433" y1="636.4500354307005" x2="653.1879808456875" y2="702.1900728867405" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 MTK | nutemmax transfers MTK to lopezpalacios</title></line>
+<line x1="512.5191627553478" y1="137.60891698648277" x2="388.043831095041" y2="602.157179031736" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100 CMTAT | mint CMTAT to nutemmax</title></line>
+<line x1="407.84282096826433" y1="636.4500354307005" x2="653.1879808456875" y2="702.1900728867405" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>10 CMTAT | nutemmax transfers CMTAT to lopezpalacios</title></line>
+<line x1="512.5191627553478" y1="137.60891698648277" x2="388.043831095041" y2="602.157179031736" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100000.0 NMAX | mint NMAX to nutemmax</title></line>
+<line x1="844.2191638672117" y1="269" x2="355.78083613278835" y2="551.0000000000001" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>20.0 USDC | 0xD4c0B787aA2ff9Eb751Bb515c877EbBF2Daddaae transfers USDC to sejmasijaric</title></line>
+<line x1="527.013029281089" y1="137.60891698648277" x2="672.9869707189109" y2="682.3910830135171" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1000.0 AaveUSDC | mint AaveUSDC to lopezpalacios</title></line>
+<line x1="527.013029281089" y1="137.60891698648277" x2="672.9869707189109" y2="682.3910830135171" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 LINK | mint LINK to lopezpalacios</title></line>
+<line x1="700.0328938550049" y1="689.6380162763877" x2="879.6380162763878" y2="510.0328938550047" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 LINK | lopezpalacios transfers LINK to AaveVault_lopezpalacios</title></line>
+<line x1="885.4370061496112" y1="465.98519267581713" x2="694.2339039817814" y2="134.8117051563531" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 LINK | AaveVault_lopezpalacios transfers LINK to 0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24</title></line>
+<line x1="539.5650858914418" y1="130.36198372361218" x2="879.6380162763878" y2="470.4349141085581" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 aEthLINK | mint aEthLINK to AaveVault_lopezpalacios</title></line>
+<line x1="539.5650858914418" y1="130.36198372361218" x2="879.6380162763878" y2="470.4349141085581" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 variableDebtUSDC | mint variableDebtUSDC to AaveVault_lopezpalacios</title></line>
+<line x1="879.1830112793986" y1="539.131373089684" x2="888.7218700433887" y2="516.1025308920974" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 AaveUSDC | aEthUSDC transfers AaveUSDC to AaveVault_lopezpalacios</title></line>
+<line x1="879.6380162763878" y1="510.0328938550047" x2="700.0328938550049" y2="689.6380162763877" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 AaveUSDC | AaveVault_lopezpalacios transfers AaveUSDC to lopezpalacios</title></line>
+<line x1="700.0328938550049" y1="689.6380162763877" x2="879.6380162763878" y2="510.0328938550047" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 AaveUSDC | lopezpalacios transfers AaveUSDC to AaveVault_lopezpalacios</title></line>
+<line x1="879.6380162763878" y1="470.4349141085581" x2="539.5650858914418" y2="130.36198372361218" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>99.999927 variableDebtUSDC | burn variableDebtUSDC from AaveVault_lopezpalacios</title></line>
+<line x1="888.7218700433887" y1="516.1025308920974" x2="879.1830112793986" y2="539.131373089684" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.0 AaveUSDC | AaveVault_lopezpalacios transfers AaveUSDC to aEthUSDC</title></line>
+<line x1="700.0328938550049" y1="689.6380162763877" x2="879.6380162763878" y2="510.0328938550047" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 AaveUSDC | lopezpalacios transfers AaveUSDC to AaveVault_lopezpalacios</title></line>
+<line x1="879.6380162763878" y1="470.4349141085581" x2="539.5650858914418" y2="130.36198372361218" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.000074 variableDebtUSDC | burn variableDebtUSDC from AaveVault_lopezpalacios</title></line>
+<line x1="888.7218700433887" y1="516.1025308920974" x2="879.1830112793986" y2="539.131373089684" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.000074 AaveUSDC | AaveVault_lopezpalacios transfers AaveUSDC to aEthUSDC</title></line>
+<line x1="879.6380162763878" y1="470.4349141085581" x2="539.5650858914418" y2="130.36198372361218" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.000000000000000006 aEthLINK | burn aEthLINK from AaveVault_lopezpalacios</title></line>
+<line x1="680.2339039817814" y1="138.5629938503888" x2="680.2339039817815" y2="681.4370061496111" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>100.00077952062239672 LINK | 0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24 transfers LINK to lopezpalacios</title></line>
+<line x1="331.5321248268241" y1="537.0000000000001" x2="331.53212482682403" y2="283" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 USDC | sejmasijaric transfers USDC to UsdcEscrow_sejmasijaric</title></line>
+<line x1="293.65473338216145" y1="437.7604561184668" x2="296.90826046822735" y2="462.47344786331473" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>20.0 USDC | thomas0903 MetaMask transfers USDC to thomas0903</title></line>
+<line x1="307.8099271132594" y1="463.1879808456875" x2="373.5499645692996" y2="217.8428209682642" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>2.0 USDC | thomas0903 transfers USDC to UsdcMerkleAirdrop</title></line>
+<line x1="373.5499645692996" y1="217.8428209682642" x2="307.8099271132594" y2="463.1879808456875" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 USDC | UsdcMerkleAirdrop transfers USDC to thomas0903</title></line>
+<line x1="391.51203393839273" y1="216.66552474248633" x2="589.2848638937775" y2="694.131373089684" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>1.0 USDC | UsdcMerkleAirdrop transfers USDC to marmayer</title></line>
+<line x1="311.27812995661134" y1="464.36527707146536" x2="434.28486389377736" y2="167.40075173714013" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.05 USDC | thomas0903 transfers USDC to UsdcMerkleAirdrop</title></line>
+<line x1="434.28486389377736" y1="167.40075173714013" x2="311.27812995661134" y2="464.36527707146536" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.01 USDC | UsdcMerkleAirdrop transfers USDC to thomas0903</title></line>
+<line x1="452.24693326287047" y1="168.578047962918" x2="592.7530667371294" y2="692.954076863906" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.01 USDC | UsdcMerkleAirdrop transfers USDC to marmayer</title></line>
+<line x1="437.7530667371293" y1="168.578047962918" x2="338.7790580896947" y2="537.9540768639062" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.01 USDC | UsdcMerkleAirdrop transfers USDC to sejmasijaric</title></line>
+<line x1="441.34526661783843" y1="169.29258094529078" x2="384.4516312143319" y2="601.4426460493632" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arrow)"><title>0.01 USDC | UsdcMerkleAirdrop transfers USDC to nutemmax</title></line>
+<g>
+  <circle cx="600" cy="100" r="22" fill="#dc2626"><title>0x0000...dEaD | 0x000000000000000000000000000000000000dEaD</title></circle>
+  
+  
+  <text x="600" y="139" text-anchor="middle" font-size="13" fill="#111827">0x0000...dEaD</text>
+</g>
+<g>
+  <circle cx="680.2339039817814" cy="110.5629938503888" r="22" fill="#dc2626"><title>0x3FfA...ed24 | 0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24</title></circle>
+  
+  
+  <text x="680.2339039817814" y="149.5629938503888" text-anchor="middle" font-size="13" fill="#111827">0x3FfA...ed24</text>
+</g>
+<g>
+  <circle cx="755" cy="141.53212482682397" r="22" fill="#dc2626"><title>0x6Cc9...F455 | 0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455</title></circle>
+  
+  
+  <text x="755" y="180.53212482682397" text-anchor="middle" font-size="13" fill="#111827">0x6Cc9...F455</text>
+</g>
+<g>
+  <circle cx="819.2031021678297" cy="190.7968978321703" r="22" fill="#dc2626"><title>0x70E3...Af8e | 0x70E3Fb28e1794bb91D5bCEB7d66b731d0C61Af8e</title></circle>
+  
+  
+  <text x="819.2031021678297" y="229.7968978321703" text-anchor="middle" font-size="13" fill="#111827">0x70E3...Af8e</text>
+</g>
+<g>
+  <circle cx="868.467875173176" cy="255" r="22" fill="#dc2626"><title>0xD4c0...daae | 0xD4c0B787aA2ff9Eb751Bb515c877EbBF2Daddaae</title></circle>
+  
+  
+  <text x="868.467875173176" y="294" text-anchor="middle" font-size="13" fill="#111827">0xD4c0...daae</text>
+</g>
+<g>
+  <circle cx="899.4370061496112" cy="329.7660960182186" r="22" fill="#dc2626"><title>0xE993...6625 | 0xE993508070EB1EA74f88dbe5A99e6E2D5F1e6625</title></circle>
+  
+  
+  <text x="899.4370061496112" y="368.7660960182186" text-anchor="middle" font-size="13" fill="#111827">0xE993...6625</text>
+</g>
+<g>
+  <circle cx="910" cy="410" r="22" fill="#7c3aed"><title>Aave faucet | 0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D</title></circle>
+  
+  
+  <text x="910" y="449" text-anchor="middle" font-size="13" fill="#111827">Aave faucet</text>
+</g>
+<g>
+  <circle cx="899.4370061496112" cy="490.2339039817814" r="22" fill="#7c3aed"><title>AaveVault_lopezpalacios | 0x8E1c55D149Ff28E42Eb83Db5754279023fC6d7A8</title></circle>
+  
+  
+  <text x="899.4370061496112" y="529.2339039817814" text-anchor="middle" font-size="13" fill="#111827">AaveVault_lopezpalacios</text>
+</g>
+<g>
+  <circle cx="868.467875173176" cy="565" r="22" fill="#059669"><title>aEthUSDC | 0x16dA4541aD1807f4443d92D26044C1147406EB80</title></circle>
+  
+  
+  <text x="868.467875173176" y="604" text-anchor="middle" font-size="13" fill="#111827">aEthUSDC</text>
+</g>
+<g>
+  <circle cx="819.2031021678297" cy="629.2031021678297" r="22" fill="#059669"><title>Circle USDC | 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</title></circle>
+  
+  
+  <text x="819.2031021678297" y="668.2031021678297" text-anchor="middle" font-size="13" fill="#111827">Circle USDC</text>
+</g>
+<g>
+  <circle cx="755" cy="678.467875173176" r="22" fill="#059669"><title>CMTATStandalone | 0xb7B7ACFEb7c485143AC289315C8c7D441AF97201</title></circle>
+  
+  
+  <text x="755" y="717.467875173176" text-anchor="middle" font-size="13" fill="#111827">CMTATStandalone</text>
+</g>
+<g>
+  <circle cx="680.2339039817815" cy="709.4370061496111" r="22" fill="#2563eb"><title>lopezpalacios | 0x664644392ecd16D81c8af69D548c7870D4436930</title></circle>
+  
+  
+  <text x="680.2339039817815" y="748.4370061496111" text-anchor="middle" font-size="13" fill="#111827">lopezpalacios</text>
+</g>
+<g>
+  <circle cx="600" cy="720" r="22" fill="#2563eb"><title>marmayer | 0xcBED6E8a9971baF761992cCC25f664875C1Ead52</title></circle>
+  
+  
+  <text x="600" y="759" text-anchor="middle" font-size="13" fill="#111827">marmayer</text>
+</g>
+<g>
+  <circle cx="519.7660960182185" cy="709.4370061496112" r="22" fill="#059669"><title>MyERC20 | 0xbeB863d49B466B8CBfDDcFF4Fc77148f8a3efE58</title></circle>
+  
+  
+  <text x="519.7660960182185" y="748.4370061496112" text-anchor="middle" font-size="13" fill="#111827">MyERC20</text>
+</g>
+<g>
+  <circle cx="445.00000000000006" cy="678.467875173176" r="22" fill="#059669"><title>MyNFT | 0x4c663d83D31aD0A15df44cDDC94a5cdfaFedB99E</title></circle>
+  
+  
+  <text x="445.00000000000006" y="717.467875173176" text-anchor="middle" font-size="13" fill="#111827">MyNFT</text>
+</g>
+<g>
+  <circle cx="380.79689783217043" cy="629.2031021678299" r="22" fill="#2563eb"><title>nutemmax | 0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094</title></circle>
+  
+  
+  <text x="380.79689783217043" y="668.2031021678299" text-anchor="middle" font-size="13" fill="#111827">nutemmax</text>
+</g>
+<g>
+  <circle cx="331.5321248268241" cy="565.0000000000001" r="22" fill="#2563eb"><title>sejmasijaric | 0x092E95E1c987fF29129Aa2De9AC086447147Ecd3</title></circle>
+  
+  
+  <text x="331.5321248268241" y="604.0000000000001" text-anchor="middle" font-size="13" fill="#111827">sejmasijaric</text>
+</g>
+<g>
+  <circle cx="300.5629938503888" cy="490.2339039817814" r="22" fill="#2563eb"><title>thomas0903 | 0x4f50A9d4EC8B1f7E616467668fCbBd6D4972da36</title></circle>
+  
+  
+  <text x="300.5629938503888" y="529.2339039817814" text-anchor="middle" font-size="13" fill="#111827">thomas0903</text>
+</g>
+<g>
+  <circle cx="290" cy="410.00000000000006" r="22" fill="#2563eb"><title>thomas0903 MetaMask | 0x8c7640fc5AdfFd57D4d24523A3566914444Af473</title></circle>
+  
+  
+  <text x="290" y="449.00000000000006" text-anchor="middle" font-size="13" fill="#111827">thomas0903 MetaMask</text>
+</g>
+<g>
+  <circle cx="300.5629938503888" cy="329.7660960182187" r="22" fill="#059669"><title>Token_nutemmax | 0xd578cF6c41D46FE13B7AFBEAd8640B35ff4c5632</title></circle>
+  
+  
+  <text x="300.5629938503888" y="368.7660960182187" text-anchor="middle" font-size="13" fill="#111827">Token_nutemmax</text>
+</g>
+<g>
+  <circle cx="331.53212482682403" cy="254.99999999999997" r="22" fill="#059669"><title>UsdcEscrow_sejmasijaric | 0x9A5e5F24621B89Ba0950F95C932A560b47dc2632</title></circle>
+  
+  
+  <text x="331.53212482682403" y="294" text-anchor="middle" font-size="13" fill="#111827">UsdcEscrow_sejmasijaric</text>
+</g>
+<g>
+  <circle cx="380.7968978321702" cy="190.7968978321703" r="22" fill="#059669"><title>UsdcMerkleAirdrop | 0x251Ffd6B7BB23604480750Fa13c5e57BA4de3EbE</title></circle>
+  
+  
+  <text x="380.7968978321702" y="229.7968978321703" text-anchor="middle" font-size="13" fill="#111827">UsdcMerkleAirdrop</text>
+</g>
+<g>
+  <circle cx="444.9999999999999" cy="141.5321248268241" r="22" fill="#059669"><title>UsdcMerkleAirdrop | 0x57ed466a6e778e878628FcA525B0fC26F70820bb</title></circle>
+  
+  
+  <text x="444.9999999999999" y="180.5321248268241" text-anchor="middle" font-size="13" fill="#111827">UsdcMerkleAirdrop</text>
+</g>
+<g>
+  <circle cx="519.7660960182184" cy="110.56299385038886" r="22" fill="#7c3aed"><title>Zero address | 0x0000000000000000000000000000000000000000</title></circle>
+  
+  
+  <text x="519.7660960182184" y="149.56299385038886" text-anchor="middle" font-size="13" fill="#111827">Zero address</text>
+</g>
+</g>
+</svg>

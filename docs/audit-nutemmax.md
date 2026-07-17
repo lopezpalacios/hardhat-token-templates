@@ -48,4 +48,4 @@ No high/medium findings from manual review. Informational: users must understand
 
 ## Go/no-go
 
-**GO** for Sepolia/demo after CI Slither passes. **NO-GO** for mainnet until ownership is moved to a multisig and the supply policy is capped or otherwise governed.
+**GO** for Sepolia/demo after CI Slither passes. Mainnet use should first move ownership to a multisig and define a capped or governed supply policy.
