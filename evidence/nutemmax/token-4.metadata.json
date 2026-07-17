@@ -1,0 +1,15 @@
+{
+  "name": "Nutemmax World Cup Cat #4",
+  "description": "Evidence metadata for @nutemmax's shared Sepolia NFT token #4. The live shared NFT contract still returns ipfs://REPLACE_ME/4; this file records the image asset intended for the demo evidence.",
+  "image": "cat-world-cup-NFT.jpeg",
+  "attributes": [
+    {
+      "trait_type": "Theme",
+      "value": "World Cup cat"
+    },
+    {
+      "trait_type": "Evidence owner",
+      "value": "0x7d5A0cABCcF994edB1B55fA1f156E67e8A34D094"
+    }
+  ]
+}
