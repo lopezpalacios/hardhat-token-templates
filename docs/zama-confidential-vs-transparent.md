@@ -138,5 +138,12 @@ confidential transfer + user-decrypt. The mock-mode test suite
 (`npx hardhat test`, 7 passing for the confidential token) asserts: the minted balance is a
 ciphertext handle (not the plaintext), the holder can user-decrypt it to the correct number, a
 third party **cannot**, and a confidential transfer moves an encrypted amount between two
-addresses with both resulting balances still encrypted. The live-Sepolia scripts reproduce the
-same flow on the real coprocessor for tx-hash evidence.
+addresses with both resulting balances still encrypted.
+
+This was then run live on Sepolia (contract
+[`0x9A046F0dfc7a1C8C4d2EDEcb46Df2936f8c7FcFC`](https://sepolia.etherscan.io/address/0x9A046F0dfc7a1C8C4d2EDEcb46Df2936f8c7FcFC)):
+an encrypted mint of 1,000,000, a confidential transfer of 250,000 to a second address, and
+user-decrypt confirming 750,000 / 250,000 on each side — plus a negative-path check where an
+unrelated wallet's `userDecrypt` on the same handle was **rejected by the relayer/KMS**, which is
+the actual proof that confidentiality is enforced server-side, not just by client convention.
+Full tx hashes and the rejection message: [`evidence/marmayer/zama-confidential-token.md`](../evidence/marmayer/zama-confidential-token.md).

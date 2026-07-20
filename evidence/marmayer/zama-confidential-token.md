@@ -1,9 +1,8 @@
 # Evidence — Confidential Token (ERC-7984 / Zama fhEVM) (marmayer)
 
-**Status:** Local mock-coprocessor run is **green and complete**. Live Sepolia deploy/mint/
-transfer/decrypt is **pending a funded wallet** — the agent that built this has no
-`PRIVATE_KEY`/`SEPOLIA_RPC_URL` and cannot broadcast. `<TX_HASH>` placeholders below are filled
-in by running the documented commands with a funded wallet (see "How to run live on Sepolia").
+**Status:** Live on Sepolia — deploy, encrypted mint, one confidential transfer, and
+user-decrypt of both sides (plus a negative-path unauthorized-decrypt check) all run
+successfully with a funded wallet. Local mock-coprocessor suite is also green (7/7).
 
 - Contract: [`fhevm-marmayer/contracts/ConfidentialToken_marmayer.sol`](../../fhevm-marmayer/contracts/ConfidentialToken_marmayer.sol)
 - Isolated sub-project: [`fhevm-marmayer/`](../../fhevm-marmayer) (own `package.json`/config/lockfile; invisible to root CI)
@@ -63,18 +62,38 @@ AFTER transfer, user-decrypt (each holder, via ACL grant):
 The handles are opaque 32-byte values on-chain; only the ACL-granted holder recovers the
 plaintext (`750000` / `250000`). A non-holder's `userDecrypt` is rejected (asserted in the suite).
 
-## Live Sepolia run (to be filled in with a funded wallet)
+## Live Sepolia run
 
-| # | Action | Function | Tx | Result |
+Contract: [`0x9A046F0dfc7a1C8C4d2EDEcb46Df2936f8c7FcFC`](https://sepolia.etherscan.io/address/0x9A046F0dfc7a1C8C4d2EDEcb46Df2936f8c7FcFC)
+("Confidential Token" / cTOKEN). Deployer / initial holder:
+`0xcBED6E8a9971baF761992cCC25f664875C1Ead52`. Recipient:
+`0x97d207FC08176d80b3C9Bb3eA33556449F0A265C`.
+
+| # | Action | Function | Tx / result | Result |
 |---|---|---|---|---|
-| 1 | Deploy + encrypted mint | constructor `_mint(owner, FHE.asEuint64(INITIAL_MINT))` | `<DEPLOY_TX_HASH>` | address `<TOKEN_ADDRESS>` |
-| 2 | Verify mint is ciphertext | `confidentialBalanceOf(owner)` | n/a (view) | handle `<BALANCE_HANDLE>` (not plaintext) |
-| 3 | Confidential transfer | `confidentialTransfer(to, externalEuint64, inputProof)` | `<TRANSFER_TX_HASH>` | encrypted amount moved to `<RECIPIENT>` |
-| 4 | User-decrypt own balance | relayer-SDK `userDecrypt` | n/a (off-chain) | plaintext `<DECRYPTED_BALANCE>` (holder only) |
-| 5 | (optional) Etherscan verify | `hardhat verify` | n/a | `<ETHERSCAN_LINK>` |
+| 1 | Deploy + encrypted mint | constructor `_mint(owner, FHE.asEuint64(1_000_000))` | [`0x8c083223…14e0fc24`](https://sepolia.etherscan.io/tx/0x8c08322336613d4745aa15b3e7b2cfd8cf63a26ec29d01e1a334fce714e0fc24) | contract at `0x9A046F0d…F8c7FcFC`, 2,333,367 gas |
+| 2 | Verify mint is ciphertext | `confidentialBalanceOf(owner)` | n/a (view) | handle `0x110c9d01…aa36a70500` — as an integer, `7.71×10⁷⁵`, far beyond any `uint64` (max `1.8×10¹⁹`); cannot be the plaintext |
+| 3 | Confidential transfer (250,000) | `confidentialTransfer(to, externalEuint64, inputProof)` | [`0x823e5c18…0ee6dddb2`](https://sepolia.etherscan.io/tx/0x823e5c18aba7804fef4b9cf8f8a4fb0fb1876eddb06f88d8b5026ca0ee6dddb2) | status=1, 461,197 gas; both handles changed, amount never appears on-chain |
+| 4 | User-decrypt — sender | relayer-SDK `userDecrypt` (signed by `0xcBED…ad52`) | n/a (off-chain, ACL-gated) | **DECRYPTED balance = 750,000** (= 1,000,000 − 250,000 ✓) |
+| 5 | User-decrypt — recipient | relayer-SDK `userDecrypt` (signed by `0x97d2…A265C`) | n/a (off-chain, ACL-gated) | **DECRYPTED balance = 250,000** ✓ matches the transfer |
+| 6 | User-decrypt — **unauthorized third party** | relayer-SDK `userDecrypt` (signed by a fresh, un-granted wallet `0x26bF55…0bd35e`) | n/a (off-chain) | **REJECTED**: `"User address 0x26bF55...bd35e is not authorized to user decrypt handle 0x5c8b2700...0500!"` |
 
-Attach a screenshot/log showing the Etherscan/`eth_call` `confidentialBalanceOf` handle (opaque
-ciphertext) side-by-side with the `user-decrypt-marmayer.ts` output (plaintext for the holder).
+Row 6 is the actual confidentiality proof: the ciphertext handle itself is public (anyone can
+read `confidentialBalanceOf`), but the *plaintext* is only ever released to an address the
+contract has explicitly `FHE.allow()`'d — enforced by the relayer/KMS, not just client-side
+convention. Script: `scripts/user-decrypt-unauthorized-marmayer.ts`.
+
+### Ciphertext-vs-plaintext side by side (the deliverable's core proof)
+
+```
+on-chain (public, anyone can read):
+  confidentialBalanceOf(0xcBED…ad52) = 0x5c8b2700626c65256a8bba1aff1a0453837348d4cbff0000000000aa36a70500
+    as integer: 41,872,264,...(76 digits)... — not a plausible token balance, an opaque handle
+
+off-chain (private, ACL-gated user-decrypt):
+  same handle, decrypted by 0xcBED…ad52 (the holder) → 750000
+  same handle, decrypted by 0x26bF55…0bd35e (unauthorized) → REJECTED by the relayer/KMS
+```
 
 ## How to run live on Sepolia
 
@@ -97,9 +116,15 @@ PRIVATE_KEY=0x... SEPOLIA_RPC_URL=https://... TOKEN_ADDRESS=0x... \
 # 4. user-decrypt the caller's own balance (only the holder can)
 PRIVATE_KEY=0x... SEPOLIA_RPC_URL=https://... TOKEN_ADDRESS=0x... \
   npx hardhat run --network sepolia scripts/user-decrypt-marmayer.ts
+
+# 5. negative-path proof: an unauthorized wallet's userDecrypt is rejected
+PRIVATE_KEY=0x...unauthorized_wallet... SEPOLIA_RPC_URL=https://... TOKEN_ADDRESS=0x... \
+  TARGET_ADDRESS=0x...the_holder_you_are_not... \
+  npx hardhat run --network sepolia scripts/user-decrypt-unauthorized-marmayer.ts
 ```
 
 Each script prints the tx hash / handle / decrypted value to paste into the table above.
+Step 5's wallet needs no funding — `userDecrypt` is an off-chain relayer call, no gas spent.
 
 > Scope note: this work lives entirely in the isolated `fhevm-marmayer/` sub-project (its own
 > deps + lockfile + Hardhat config). The root repo's `hardhat.config.ts`, `package.json`,
