@@ -235,6 +235,25 @@ holds the position NFT) instead of leaving it idle.
   `0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E`, NonfungiblePositionManager
   `0x1238536071E1c677A632429e3655c799b22cDA52`.
 
+#### ConfidentialToken — FHE-encrypted-balance token (ERC-7984 / Zama fhEVM) (marmayer)
+
+The privacy counterpart to the transparent tokens above: balances and transfer amounts are
+**encrypted on-chain** with fully homomorphic encryption, yet still transferable and composable.
+Built on Zama's fhEVM (`@fhevm/solidity` + OpenZeppelin `@openzeppelin/confidential-contracts`
+ERC-7984). `confidentialBalanceOf` returns an opaque `euint64` ciphertext handle — only a holder
+with an ACL grant can user-decrypt their own balance off-chain via the Zama relayer/KMS.
+
+Because the fhEVM toolchain (Hardhat plugin, mock coprocessor, relayer SDK) can't be bolted onto
+this repo's shared config without breaking scope/CI, it lives in a **self-contained sub-project**
+[`fhevm-marmayer/`](fhevm-marmayer) — cloned from the official `zama-ai/fhevm-hardhat-template`,
+with its own `package.json`/lockfile/`hardhat.config.ts`. Root `hardhat compile`/`test`/Slither
+never descend into it, so root CI is unaffected.
+
+- Contract: [`fhevm-marmayer/contracts/ConfidentialToken_marmayer.sol`](fhevm-marmayer/contracts/ConfidentialToken_marmayer.sol) — encrypted mint in the constructor + owner-gated `mint`.
+- Mock-mode tests (no network/secrets): `cd fhevm-marmayer && npm install && npx hardhat test` — encrypted mint, confidential transfer between two signers, ciphertext-handle assertion, ACL enforcement.
+- Live-Sepolia scripts: encrypted-mint check, ONE confidential transfer, and relayer-SDK user-decrypt.
+- Writeup: [`docs/zama-confidential-vs-transparent.md`](docs/zama-confidential-vs-transparent.md) (FHE model, gas/latency tradeoffs, securities use-cases vs transparent CMTAT). Evidence: [`evidence/marmayer/zama-confidential-token.md`](evidence/marmayer/zama-confidential-token.md).
+
 ### CMTATStandalone — regulated security token
 
 [CMTAT](https://github.com/CMTA/CMTAT) (Capital Markets and Technology Association Token) is the reference open-source standard for tokenized securities under Swiss law (DLT Act). It is an ERC-20 wrapped in compliance machinery. This template deploys **v3.0.0 standalone** (immutable, no proxy).
