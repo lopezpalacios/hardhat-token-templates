@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "carbonCredits\\.push\\s*\\(\\s*CarbonCredit\\s*\\(",
+    "vintageYear",
+    "_tonnage",
+    "_standard",
+    "_dna"
+  ],
+  "min_lines": 15,
+  "hint": "Use carbonCredits.push(CarbonCredit(vintageYear, _tonnage, _standard, _dna))"
+}

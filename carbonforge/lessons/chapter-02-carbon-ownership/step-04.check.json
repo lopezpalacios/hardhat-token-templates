@@ -1,0 +1,14 @@
+{
+  "must_match": [
+    "contract\\s+Ownable",
+    "address\\s+public\\s+owner",
+    "constructor\\s*\\(\\s*\\)",
+    "owner\\s*=\\s*msg\\.sender",
+    "modifier\\s+onlyOwner",
+    "require\\s*\\(\\s*msg\\.sender\\s*==\\s*owner",
+    "_;",
+    "contract\\s+CarbonCreditFactory\\s+is\\s+Ownable"
+  ],
+  "min_lines": 20,
+  "hint": "Create Ownable with owner, constructor, onlyOwner modifier. Then 'contract CarbonCreditFactory is Ownable'"
+}

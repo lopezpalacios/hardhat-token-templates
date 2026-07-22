@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "interface\\s+IStandardRegistry",
+    "function\\s+verifyStandard\\s*\\(",
+    "external\\s+view\\s+returns\\s*\\(\\s*bool\\s*\\)",
+    "import\\s+\\\"\\.\\/IStandardRegistry\\.sol\\\"",
+    "IStandardRegistry"
+  ],
+  "min_lines": 25,
+  "hint": "Create interface IStandardRegistry with verifyStandard, import it, and reference it in the contract"
+}

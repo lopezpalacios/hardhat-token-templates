@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "retirementRecords\\.push\\s*\\(\\s*RetirementRecord\\s*\\(",
+    "_creditId",
+    "msg\\.sender",
+    "block\\.timestamp",
+    "msg\\.value"
+  ],
+  "min_lines": 25,
+  "hint": "Push RetirementRecord(_creditId, msg.sender, block.timestamp, msg.value) to retirementRecords"
+}

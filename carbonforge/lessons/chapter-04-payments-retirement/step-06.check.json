@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "struct\\s+RetirementRecord",
+    "uint\\s+creditId",
+    "address\\s+retiree",
+    "uint\\s+timestamp",
+    "uint\\s+amountPaid",
+    "RetirementRecord\\[\\]\\s+public\\s+retirementRecords"
+  ],
+  "min_lines": 15,
+  "hint": "Create RetirementRecord struct with four fields and a public array"
+}

@@ -1,0 +1,13 @@
+{
+  "must_match": [
+    "<!DOCTYPE html>",
+    "web3",
+    "connectBtn",
+    "mintBtn",
+    "creditsContainer",
+    "walletAddress",
+    "status"
+  ],
+  "min_lines": 20,
+  "hint": "Create complete HTML with all UI elements: connect, mint, display, status"
+}

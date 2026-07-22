@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "struct CarbonCredit",
+    "uint\\s+vintage",
+    "uint\\s+tonnage",
+    "string\\s+standard",
+    "uint\\s+dna"
+  ],
+  "min_lines": 10,
+  "hint": "Create a struct CarbonCredit with fields: uint vintage, uint tonnage, string standard, uint dna"
+}

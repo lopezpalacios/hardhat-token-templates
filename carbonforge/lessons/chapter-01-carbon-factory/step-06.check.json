@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "function\\s+_createCarbonCredit\\s*\\(",
+    "string\\s+memory\\s+_standard",
+    "uint\\s+_tonnage",
+    "uint\\s+_dna",
+    "private",
+    "carbonCredits\\.push\\s*\\("
+  ],
+  "min_lines": 15,
+  "hint": "Create a private function _createCarbonCredit that pushes to carbonCredits"
+}

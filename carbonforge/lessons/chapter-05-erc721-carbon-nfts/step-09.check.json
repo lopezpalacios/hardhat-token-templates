@@ -1,0 +1,9 @@
+{
+  "must_match": [
+    "@dev",
+    "@param",
+    "@return"
+  ],
+  "min_lines": 35,
+  "hint": "Add NatSpec comments with @dev, @param, and @return tags"
+}

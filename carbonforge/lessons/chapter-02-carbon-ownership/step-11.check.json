@@ -1,0 +1,9 @@
+{
+  "must_match": [
+    "renounceOwnership",
+    "address\\(0\\)",
+    "onlyOwner"
+  ],
+  "min_lines": 55,
+  "hint": "Make sure renounceOwnership sets owner to address(0) and uses onlyOwner modifier"
+}

@@ -1,0 +1,7 @@
+{
+  "must_match": [
+    "uint\\s+dnaModulus\\s*=\\s*10\\s*\\*\\*\\s*dnaDigits"
+  ],
+  "min_lines": 6,
+  "hint": "Declare 'uint dnaModulus = 10 ** dnaDigits;'"
+}

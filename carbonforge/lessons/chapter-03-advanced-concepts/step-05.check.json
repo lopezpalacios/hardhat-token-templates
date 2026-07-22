@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "uint\\s+public\\s+expiryTimestamp",
+    "block\\.timestamp\\s*\\+\\s*5\\s*years",
+    "function\\s+isExpired\\s*\\(",
+    "uint\\s+_creditId",
+    "public\\s+view\\s+returns\\s*\\(\\s*bool\\s*\\)",
+    "block\\.timestamp\\s*>=\\s*expiryTimestamp"
+  ],
+  "min_lines": 15,
+  "hint": "Add uint public expiryTimestamp = block.timestamp + 5 years; and isExpired function"
+}

@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "event\\s+NewCarbonCredit\\s*\\(",
+    "uint\\s+id",
+    "string\\s+standard",
+    "uint\\s+tonnage",
+    "uint\\s+dna",
+    "emit\\s+NewCarbonCredit"
+  ],
+  "min_lines": 28,
+  "hint": "Declare event NewCarbonCredit and emit it with id, _standard, _tonnage, _dna"
+}

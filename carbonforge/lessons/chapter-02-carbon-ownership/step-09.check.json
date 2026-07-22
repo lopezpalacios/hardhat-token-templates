@@ -1,0 +1,13 @@
+{
+  "must_match": [
+    "function\\s+transferFrom\\s*\\(",
+    "uint\\s+_fromCreditId",
+    "address\\s+_to",
+    "require\\s*\\(\\s*msg\\.sender\\s*==\\s*carbonCreditToOwner\\[_fromCreditId\\]",
+    "ownerCarbonCreditCount\\[\\s*msg\\.sender\\s*\\]--",
+    "ownerCarbonCreditCount\\[_to\\]\\+\\+",
+    "carbonCreditToOwner\\[_fromCreditId\\]\\s*=\\s*_to"
+  ],
+  "min_lines": 42,
+  "hint": "Create transferFrom that checks ownership, updates counts, and changes carbonCreditToOwner"
+}

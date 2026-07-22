@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "function\\s+verifyRetirement\\s*\\(",
+    "uint\\s+_creditId",
+    "public\\s+view\\s+returns\\s*\\(\\s*bool\\s*\\)",
+    "keccak256\\s*\\(\\s*abi\\.encodePacked\\s*\\(\\s*block\\.timestamp\\s*,\\s*_creditId\\s*\\)\\s*\\)",
+    "rand\\s*%\\s*100\\s*<\\s*95"
+  ],
+  "min_lines": 20,
+  "hint": "Use keccak256(abi.encodePacked(block.timestamp, _creditId)) and check if rand % 100 < 95"
+}

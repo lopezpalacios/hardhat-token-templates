@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "pragma solidity >=0\\.7\\.3",
+    "contract CarbonCreditFactory"
+  ],
+  "min_lines": 3,
+  "hint": "Declare 'pragma solidity >=0.7.3' and 'contract CarbonCreditFactory'"
+}

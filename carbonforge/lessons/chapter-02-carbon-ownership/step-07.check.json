@@ -1,0 +1,10 @@
+{
+  "must_match": [
+    "function\\s+getCreditDetails\\s*\\(",
+    "uint\\s+_id",
+    "public\\s+view\\s+returns\\s*\\(\\s*uint\\s*,\\s*uint\\s*,\\s*string\\s+memory\\s*,\\s*uint\\s*\\)",
+    "carbonCredits\\[_id\\]\\.vintage"
+  ],
+  "min_lines": 35,
+  "hint": "Return all four fields of the CarbonCredit struct as a tuple"
+}

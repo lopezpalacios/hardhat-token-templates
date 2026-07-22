@@ -1,0 +1,10 @@
+{
+  "must_match": [
+    "mapping\\s*\\(\\s*uint\\s*=>\\s*bool\\s*\\)\\s+.*retiredCredits",
+    "require\\s*\\(\\s*!retiredCredits\\[_creditId\\]",
+    "Already retired",
+    "retiredCredits\\[_creditId\\]\\s*=\\s*true"
+  ],
+  "min_lines": 18,
+  "hint": "Add retiredCredits mapping, check !retiredCredits[_creditId], and set it to true"
+}

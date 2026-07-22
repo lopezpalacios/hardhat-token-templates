@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "function\\s+_generateRandomDna\\s*\\(",
+    "string\\s+memory\\s+_str",
+    "private\\s+view",
+    "returns\\s*\\(\\s*uint\\s*\\)",
+    "keccak256\\s*\\(\\s*abi\\.encodePacked\\s*\\(\\s*_str\\s*\\)\\s*\\)",
+    "return.*%\\s*dnaModulus"
+  ],
+  "min_lines": 22,
+  "hint": "Create a private view function _generateRandomDna that returns keccak256 hash modulo dnaModulus"
+}

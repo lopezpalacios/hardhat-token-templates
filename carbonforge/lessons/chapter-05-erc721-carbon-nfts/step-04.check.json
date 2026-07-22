@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "function\\s+balanceOf\\s*\\(\\s*address\\s+_owner\\s*\\)",
+    "external\\s+view\\s+returns\\s*\\(\\s*uint256\\s*\\)",
+    "ownerCarbonCreditCount\\[_owner\\]",
+    "function\\s+ownerOf\\s*\\(\\s*uint256\\s+_tokenId\\s*\\)",
+    "carbonCreditToOwner\\[_tokenId\\]"
+  ],
+  "min_lines": 15,
+  "hint": "Implement balanceOf returning ownerCarbonCreditCount and ownerOf returning carbonCreditToOwner"
+}

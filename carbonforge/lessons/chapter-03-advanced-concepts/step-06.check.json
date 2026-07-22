@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "function\\s+_updateTonnage\\s*\\(",
+    "CarbonCredit\\s+storage\\s+_credit",
+    "uint\\s+_newTonnage",
+    "internal",
+    "_credit\\.tonnage\\s*=\\s*_newTonnage"
+  ],
+  "min_lines": 18,
+  "hint": "Create an internal function that takes CarbonCredit storage and updates tonnage"
+}

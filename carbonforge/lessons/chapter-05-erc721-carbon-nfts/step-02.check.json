@@ -1,0 +1,15 @@
+{
+  "must_match": [
+    "interface\\s+IERC721",
+    "event\\s+Transfer\\s*\\(\\s*address\\s+indexed\\s+_from",
+    "event\\s+Approval",
+    "function\\s+balanceOf",
+    "function\\s+ownerOf",
+    "function\\s+transferFrom",
+    "function\\s+approve",
+    "external\\s+view\\s+returns",
+    "external"
+  ],
+  "min_lines": 15,
+  "hint": "Create IERC721 interface with Transfer, Approval events and balanceOf, ownerOf, transferFrom, approve functions"
+}

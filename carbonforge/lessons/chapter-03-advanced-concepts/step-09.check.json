@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "uint\\s+len\\s*=\\s*carbonCredits\\.length",
+    "i\\s*<\\s*len"
+  ],
+  "min_lines": 30,
+  "hint": "Cache carbonCredits.length in a local variable before the loop"
+}

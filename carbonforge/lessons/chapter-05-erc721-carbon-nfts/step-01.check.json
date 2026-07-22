@@ -1,0 +1,9 @@
+{
+  "must_match": [
+    "ERC-721",
+    "Non-Fungible",
+    "carbon"
+  ],
+  "min_lines": 10,
+  "hint": "Add comments explaining ERC-721 and why it fits carbon credits"
+}

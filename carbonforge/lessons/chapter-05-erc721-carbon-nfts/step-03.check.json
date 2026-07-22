@@ -1,0 +1,7 @@
+{
+  "must_match": [
+    "contract\\s+CarbonCreditFactory\\s+is\\s+Ownable\\s*,\\s*IERC721"
+  ],
+  "min_lines": 20,
+  "hint": "Make CarbonCreditFactory inherit from both Ownable and IERC721"
+}

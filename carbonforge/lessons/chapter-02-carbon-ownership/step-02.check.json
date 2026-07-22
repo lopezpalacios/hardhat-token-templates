@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "carbonCreditToOwner\\[\\s*id\\s*\\]\\s*=\\s*msg\\.sender",
+    "ownerCarbonCreditCount\\[\\s*msg\\.sender\\s*\\]\\+\\+"
+  ],
+  "min_lines": 20,
+  "hint": "Set carbonCreditToOwner[id] = msg.sender and increment ownerCarbonCreditCount[msg.sender]"
+}

@@ -1,0 +1,10 @@
+{
+  "must_match": [
+    "contract\\.events\\.NewCarbonCredit",
+    "on\\s*\\(\\s*['\\\"]data['\\\"]",
+    "returnValues",
+    "displayCredit"
+  ],
+  "min_lines": 10,
+  "hint": "Use contract.events.NewCarbonCredit with .on('data') handler"
+}

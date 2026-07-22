@@ -1,0 +1,9 @@
+{
+  "must_match": [
+    "Gas",
+    "storage",
+    "view"
+  ],
+  "min_lines": 15,
+  "hint": "Add comments explaining gas, storage costs, and view functions"
+}

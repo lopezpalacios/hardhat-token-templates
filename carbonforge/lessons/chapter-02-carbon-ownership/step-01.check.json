@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "mapping\\s*\\(\\s*address\\s*=>\\s*uint\\s*\\)\\s+.*ownerCarbonCreditCount",
+    "mapping\\s*\\(\\s*uint\\s*=>\\s*address\\s*\\)\\s+.*carbonCreditToOwner"
+  ],
+  "min_lines": 15,
+  "hint": "Declare two mappings: one from address=>uint for counts, one from uint=>address for ownership"
+}

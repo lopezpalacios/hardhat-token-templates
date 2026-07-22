@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "function\\s+generateSampleDna\\s*\\(",
+    "public\\s+pure\\s+returns\\s*\\(\\s*uint\\[3\\]\\s+memory\\s*\\)",
+    "1234567890123456",
+    "9876543210987654",
+    "5555555555555555"
+  ],
+  "min_lines": 8,
+  "hint": "Create a pure function returning a uint[3] memory with three sample DNA values"
+}

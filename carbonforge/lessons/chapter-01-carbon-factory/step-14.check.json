@@ -1,0 +1,9 @@
+{
+  "must_match": [
+    "Web3\\.js",
+    "NewCarbonCredit",
+    "createRandomCarbonCredit"
+  ],
+  "min_lines": 35,
+  "hint": "Add a comment block showing Web3.js interaction"
+}

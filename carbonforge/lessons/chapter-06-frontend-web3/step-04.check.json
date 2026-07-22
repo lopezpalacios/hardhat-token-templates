@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "window\\.ethereum",
+    "eth_requestAccounts",
+    "accountsChanged",
+    "chainChanged",
+    "connectWallet"
+  ],
+  "min_lines": 15,
+  "hint": "Show MetaMask detection, connection request, and event listeners for accounts/network changes"
+}

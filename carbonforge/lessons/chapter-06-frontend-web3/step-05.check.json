@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "async\\s+function\\s+loadCredits",
+    "await\\s+contract\\.methods",
+    "\\.call\\s*\\(\\s*\\)",
+    "createElement",
+    "credit-card",
+    "appendChild"
+  ],
+  "min_lines": 15,
+  "hint": "Show async function that calls contract methods with .call() and creates DOM elements"
+}

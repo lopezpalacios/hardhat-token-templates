@@ -1,0 +1,10 @@
+{
+  "must_match": [
+    "function\\s+createRandomCarbonCredit\\s*\\(",
+    "string\\s+memory\\s+_standard",
+    "uint\\s+_tonnage",
+    "public"
+  ],
+  "min_lines": 18,
+  "hint": "Create a public function createRandomCarbonCredit that takes _standard and _tonnage"
+}

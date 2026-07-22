@@ -1,0 +1,7 @@
+{
+  "must_match": [
+    "using\\s+SafeMath\\s+for\\s+uint256"
+  ],
+  "min_lines": 30,
+  "hint": "Add 'using SafeMath for uint256;' inside the contract"
+}

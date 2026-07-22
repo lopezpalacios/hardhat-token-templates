@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "immutable",
+    "WARNING"
+  ],
+  "min_lines": 5,
+  "hint": "Add a comment about contract immutability at the top"
+}

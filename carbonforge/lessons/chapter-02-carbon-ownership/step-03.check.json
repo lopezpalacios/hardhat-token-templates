@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "require\\s*\\(\\s*ownerCarbonCreditCount\\[\\s*msg\\.sender\\s*\\]\\s*==\\s*0",
+    "You already own a carbon credit"
+  ],
+  "min_lines": 22,
+  "hint": "Add require(ownerCarbonCreditCount[msg.sender] == 0, 'You already own a carbon credit')"
+}

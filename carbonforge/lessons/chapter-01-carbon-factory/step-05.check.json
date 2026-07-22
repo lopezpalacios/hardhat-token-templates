@@ -1,0 +1,7 @@
+{
+  "must_match": [
+    "CarbonCredit\\[\\]\\s+public\\s+carbonCredits"
+  ],
+  "min_lines": 12,
+  "hint": "Declare 'CarbonCredit[] public carbonCredits;' inside the contract"
+}

@@ -1,0 +1,14 @@
+{
+  "must_match": [
+    "library\\s+SafeMath",
+    "function\\s+add\\s*\\(",
+    "function\\s+sub\\s*\\(",
+    "function\\s+mul\\s*\\(",
+    "internal\\s+pure",
+    "require\\s*\\(\\s*c\\s*>=\\s*a",
+    "require\\s*\\(\\s*b\\s*<=\\s*a",
+    "require\\s*\\(\\s*a\\s*==\\s*0\\s*\\|\\|\\s*c\\s*/\\s*a\\s*==\\s*b"
+  ],
+  "min_lines": 20,
+  "hint": "Create SafeMath library with add, sub, mul functions that check for overflow/underflow"
+}

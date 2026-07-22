@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "modifier\\s+onlyAdmin",
+    "require\\s*\\(\\s*msg\\.sender\\s*==\\s*owner",
+    "_;",
+    "function\\s+setVintageYear\\s*\\(",
+    "uint\\s+_year",
+    "public\\s+onlyAdmin"
+  ],
+  "min_lines": 10,
+  "hint": "Create modifier onlyAdmin with require(msg.sender==owner) and function setVintageYear(uint _year) public onlyAdmin"
+}

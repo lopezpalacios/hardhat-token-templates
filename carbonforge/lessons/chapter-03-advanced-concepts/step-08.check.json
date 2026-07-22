@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "function\\s+getTotalTonnage\\s*\\(",
+    "public\\s+view\\s+returns\\s*\\(\\s*uint\\s*\\)",
+    "for\\s*\\(",
+    "carbonCredits\\.length",
+    "total\\s*\\+?=",
+    "return\\s+total"
+  ],
+  "min_lines": 25,
+  "hint": "Create a for loop that sums carbonCredits[i].tonnage into a total variable"
+}

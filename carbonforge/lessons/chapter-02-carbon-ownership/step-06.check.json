@@ -1,0 +1,10 @@
+{
+  "must_match": [
+    "function\\s+getCarbonCredit\\s*\\(",
+    "uint\\s+_id",
+    "public\\s+view\\s+returns\\s*\\(\\s*CarbonCredit\\s+memory\\s*\\)",
+    "carbonCredits\\[_id\\]"
+  ],
+  "min_lines": 30,
+  "hint": "Create a view function that returns carbonCredits[_id] with CarbonCredit memory return type"
+}

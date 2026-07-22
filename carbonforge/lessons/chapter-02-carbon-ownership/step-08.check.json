@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "function\\s+isHighTonnage\\s*\\(",
+    "uint\\s+_id",
+    "public\\s+view\\s+returns\\s*\\(\\s*bool\\s*\\)",
+    "if\\s*\\(",
+    "carbonCredits\\[_id\\]\\.tonnage\\s*>\\s*1000"
+  ],
+  "min_lines": 38,
+  "hint": "Create an if statement checking if carbonCredits[_id].tonnage > 1000"
+}

@@ -1,0 +1,13 @@
+{
+  "must_match": [
+    "createRandomCarbonCredit",
+    "\\.send\\s*\\(",
+    "from:",
+    "gas:",
+    "transactionHash",
+    "receipt",
+    "requestAccounts"
+  ],
+  "min_lines": 15,
+  "hint": "Show contract.methods.createRandomCarbonCredit().send() with from, gas, and event handlers"
+}

@@ -1,0 +1,14 @@
+{
+  "must_match": [
+    "mapping\\s*\\(\\s*uint256\\s*=>\\s*address\\s*\\)\\s+.*creditApprovals",
+    "function\\s+approve\\s*\\(",
+    "address\\s+_approved",
+    "uint256\\s+_tokenId",
+    "external",
+    "require\\s*\\(\\s*msg\\.sender\\s*==\\s*carbonCreditToOwner\\[_tokenId\\]",
+    "creditApprovals\\[_tokenId\\]\\s*=\\s*_approved",
+    "emit\\s+Approval"
+  ],
+  "min_lines": 20,
+  "hint": "Create creditApprovals mapping and approve function with ownership check and Approval event"
+}

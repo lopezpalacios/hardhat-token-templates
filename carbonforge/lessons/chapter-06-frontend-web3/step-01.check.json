@@ -1,0 +1,10 @@
+{
+  "must_match": [
+    "web3",
+    "abi",
+    "contractAddress",
+    "Contract"
+  ],
+  "min_lines": 10,
+  "hint": "Show Web3.js setup with abi, contractAddress, and Contract instantiation"
+}

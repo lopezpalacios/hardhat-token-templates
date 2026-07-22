@@ -1,0 +1,15 @@
+{
+  "must_match": [
+    "@title",
+    "@dev",
+    "@author",
+    "SafeMath",
+    "IERC721",
+    "transferFrom",
+    "approve",
+    "emit\\s+Transfer",
+    "emit\\s+Approval"
+  ],
+  "min_lines": 50,
+  "hint": "Ensure all ERC-721 methods, SafeMath, NatSpec, and events are present"
+}

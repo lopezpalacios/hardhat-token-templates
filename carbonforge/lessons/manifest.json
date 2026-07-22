@@ -1,0 +1,38 @@
+[
+  {
+    "id": "chapter-01-carbon-factory",
+    "title": "\ud83c\udfed Ch.1: The Carbon Factory",
+    "description": "Build your first carbon credit smart contract",
+    "steps": 14
+  },
+  {
+    "id": "chapter-02-carbon-ownership",
+    "title": "\ud83d\udd10 Ch.2: Ownership & Mappings",
+    "description": "Track who owns each certificate",
+    "steps": 11
+  },
+  {
+    "id": "chapter-03-advanced-concepts",
+    "title": "\u26a1 Ch.3: Advanced Concepts",
+    "description": "Gas optimization, time, and loops",
+    "steps": 11
+  },
+  {
+    "id": "chapter-04-payments-retirement",
+    "title": "\ud83d\udcb0 Ch.4: Payments & Retirement",
+    "description": "Pay to retire credits, prevent double-counting",
+    "steps": 8
+  },
+  {
+    "id": "chapter-05-erc721-carbon-nfts",
+    "title": "\ud83c\udfab Ch.5: ERC-721 Carbon NFTs",
+    "description": "Tokenize certificates as NFTs",
+    "steps": 10
+  },
+  {
+    "id": "chapter-06-frontend-web3",
+    "title": "\ud83c\udf10 Ch.6: Frontend & Web3",
+    "description": "Build the UI with Web3.js",
+    "steps": 6
+  }
+]

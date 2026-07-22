@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "function\\s+withdraw\\s*\\(",
+    "external\\s+onlyOwner",
+    "address\\s+payable\\s+_owner",
+    "payable\\s*\\(\\s*owner\\s*\\)",
+    "_owner\\.transfer\\s*\\(\\s*address\\s*\\(\\s*this\\s*\\)\\.balance\\s*\\)"
+  ],
+  "min_lines": 15,
+  "hint": "Create withdraw() that transfers address(this).balance to a payable owner address"
+}

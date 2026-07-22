@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "uint\\s+fee\\s*=\\s*0\\.01\\s*ether",
+    "msg\\.sender\\.transfer\\s*\\(\\s*msg\\.value\\s*-\\s*fee\\s*\\)"
+  ],
+  "min_lines": 22,
+  "hint": "Add refund logic: if msg.value > fee, transfer(msg.value - fee) back to sender"
+}

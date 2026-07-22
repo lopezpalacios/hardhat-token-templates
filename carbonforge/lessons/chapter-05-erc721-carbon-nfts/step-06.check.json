@@ -1,0 +1,18 @@
+{
+  "must_match": [
+    "function\\s+transferFrom\\s*\\(",
+    "address\\s+_from",
+    "address\\s+_to",
+    "uint256\\s+_tokenId",
+    "external",
+    "carbonCreditToOwner\\[_tokenId\\]\\s*==\\s*_from",
+    "msg\\.sender\\s*==\\s*_from\\s*\\|\\|\\s*msg\\.sender\\s*==\\s*creditApprovals\\[_tokenId\\]",
+    "ownerCarbonCreditCount\\[_from\\]--",
+    "ownerCarbonCreditCount\\[_to\\]\\+\\+",
+    "carbonCreditToOwner\\[_tokenId\\]\\s*=\\s*_to",
+    "delete\\s+creditApprovals\\[_tokenId\\]",
+    "emit\\s+Transfer"
+  ],
+  "min_lines": 25,
+  "hint": "Implement full transferFrom with ownership check, approval check, count updates, and Transfer event"
+}

@@ -1,0 +1,7 @@
+{
+  "must_match": [
+    "uint\\s+id\\s*=\\s*carbonCredits\\.length\\s*-\\s*1"
+  ],
+  "min_lines": 28,
+  "hint": "Add 'uint id = carbonCredits.length - 1;' after the push"
+}

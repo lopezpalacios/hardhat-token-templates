@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "function\\s+absorbStandard\\s*\\(",
+    "string\\s+memory\\s+_standard",
+    "uint\\s+_tonnage",
+    "uint\\s+_externalDna",
+    "public\\s+onlyOwner",
+    "_externalDna\\s*%\\s*dnaModulus"
+  ],
+  "min_lines": 48,
+  "hint": "Create absorbStandard with onlyOwner modifier that uses external DNA modulo dnaModulus"
+}

@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "string\\s+memory\\s+_standard",
+    "string\\s+memory\\s+_str"
+  ],
+  "min_lines": 30,
+  "hint": "All string parameters should use 'memory' keyword"
+}

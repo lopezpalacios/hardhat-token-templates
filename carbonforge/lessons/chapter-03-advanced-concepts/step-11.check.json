@@ -1,0 +1,13 @@
+{
+  "must_match": [
+    "uint16",
+    "uint32",
+    "pure",
+    "view",
+    "validCredit",
+    "onlyAdmin",
+    "block\\.timestamp"
+  ],
+  "min_lines": 35,
+  "hint": "Ensure all advanced concepts are present: packed structs, modifiers, view/pure, time units"
+}

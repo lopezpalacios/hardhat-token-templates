@@ -1,0 +1,8 @@
+{
+  "must_match": [
+    "uint\\s+vintageYear\\s*=\\s*2026",
+    "uint\\s+dnaDigits\\s*=\\s*16"
+  ],
+  "min_lines": 5,
+  "hint": "Declare 'uint vintageYear = 2026;' and 'uint dnaDigits = 16;' inside the contract"
+}

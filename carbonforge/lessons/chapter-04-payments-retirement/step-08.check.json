@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "payable",
+    "0\\.01\\s*ether",
+    "retiredCredits",
+    "transfer",
+    "RetirementRecord",
+    "emit\\s+CreditRetired"
+  ],
+  "min_lines": 30,
+  "hint": "Ensure all retirement logic is present: payment check, ownership, double-counting, refund, record, event"
+}

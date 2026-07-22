@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonForge — Learn Blockchain with Carbon Credits</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="swiss-progress">
+        <div class="swiss-progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="swiss-header">
+        <a href="#" class="swiss-logo">
+            <div class="swiss-logo-mark">CZ</div>
+            <div class="swiss-logo-text">Carbon<span>Zombies</span></div>
+        </a>
+        <nav class="swiss-nav" id="chapter-nav">
+            <!-- Chapters loaded dynamically -->
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="swiss-hero">
+        <h1>Learn <strong>Solidity</strong>. Save the Planet.</h1>
+        <p>A gamified, interactive course that teaches blockchain development through CO₂ carbon certificate tokenization — inspired by CryptoZombies.</p>
+        <div class="swiss-hero-badge">
+            <span class="dot"></span>
+            <span>60 Interactive Steps • 6 Chapters • Open Source</span>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="swiss-main">
+        <!-- Lesson Panel -->
+        <div class="swiss-lesson">
+            <div class="swiss-lesson-header">
+                <span class="chapter-tag" id="chapter-tag">Select a Chapter</span>
+                <h2 id="lesson-title">Welcome to CarbonForge</h2>
+            </div>
+            <div class="swiss-lesson-body" id="lesson-text">
+                <p>Select a chapter from the navigation above to begin your journey into blockchain development for carbon credits.</p>
+                <p>You'll build a <strong>Carbon Credit Factory</strong> on the blockchain, learning Solidity step-by-step — from basic contracts to ERC-721 NFTs and Web3.js frontends.</p>
+                <h3>What You'll Build</h3>
+                <ul>
+                    <li>A factory that mints verifiable carbon credit certificates</li>
+                    <li>Ownership tracking with mappings and events</li>
+                    <li>Payment and retirement mechanisms</li>
+                    <li>ERC-721 compliant carbon credit NFTs</li>
+                    <li>A full Web3.js frontend with MetaMask integration</li>
+                </ul>
+                <h3>How It Works</h3>
+                <p>Each step presents a narrative challenge. You write Solidity code in the editor, then click <strong>Check Answer</strong> to validate against regex patterns. No compiler needed — instant feedback.</p>
+            </div>
+        </div>
+
+        <!-- Editor Panel -->
+        <div class="swiss-editor">
+            <div class="swiss-editor-header">
+                <span class="file-name" id="filename">code.sol</span>
+                <div class="swiss-editor-actions">
+                    <button class="swiss-btn swiss-btn-secondary" id="hint-btn">Hint</button>
+                    <button class="swiss-btn swiss-btn-primary" id="check-btn">Check Answer</button>
+                </div>
+            </div>
+            <textarea id="code-editor" spellcheck="false" placeholder="// Your code will appear here when you select a chapter..."></textarea>
+            <div class="swiss-console" id="console-output">
+                <div class="swiss-console-empty">Select a chapter and step to begin coding. Press Ctrl+Enter to check your answer.</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+        <p>CarbonForge — Open Source Educational Platform • <a href="https://github.com/YOUR_USERNAME/carbonforge" target="_blank">GitHub</a> • Built with the pedagogical engine of CryptoZombies, adapted for carbon certificate tokenization.</p>
+    </footer>
+
+    <script src="js/lessons.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

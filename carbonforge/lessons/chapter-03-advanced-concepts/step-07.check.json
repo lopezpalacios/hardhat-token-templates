@@ -1,0 +1,11 @@
+{
+  "must_match": [
+    "modifier\\s+validCredit",
+    "uint\\s+_creditId",
+    "require\\s*\\(",
+    "!isExpired\\(_creditId\\)",
+    "_;"
+  ],
+  "min_lines": 20,
+  "hint": "Create modifier validCredit(uint _creditId) that requires !isExpired(_creditId)"
+}

@@ -1,0 +1,566 @@
+:root {
+    /* Swiss Bank Palette */
+    --swiss-red: #D5121A;
+    --swiss-red-dark: #A50E15;
+    --swiss-red-light: #F0B3B5;
+    --swiss-black: #000000;
+    --swiss-dark-gray: #1A1A1A;
+    --swiss-gray: #666666;
+    --swiss-light-gray: #F5F5F5;
+    --swiss-white: #FFFFFF;
+    --swiss-border: #E0E0E0;
+    --swiss-success: #1E8E3E;
+    --swiss-warning: #D29922;
+
+    /* Typography */
+    --font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'SFMono-Regular', 'Fira Code', Consolas, monospace;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-xxl: 4rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-primary);
+    background: var(--swiss-white);
+    color: var(--swiss-black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== HEADER / NAVIGATION ===== */
+.swiss-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--swiss-white);
+    border-bottom: 1px solid var(--swiss-border);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-xl);
+}
+
+.swiss-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    text-decoration: none;
+}
+
+.swiss-logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--swiss-red);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.swiss-logo-text {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--swiss-black);
+    letter-spacing: -0.02em;
+}
+
+.swiss-logo-text span {
+    color: var(--swiss-red);
+    font-weight: 600;
+}
+
+.swiss-nav {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.swiss-nav-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--swiss-gray);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.swiss-nav-btn:hover {
+    color: var(--swiss-black);
+    background: var(--swiss-light-gray);
+}
+
+.swiss-nav-btn.active {
+    color: var(--swiss-red);
+    background: rgba(236, 0, 22, 0.06);
+    font-weight: 600;
+}
+
+/* ===== HERO SECTION ===== */
+.swiss-hero {
+    margin-top: 64px;
+    background: linear-gradient(135deg, var(--swiss-dark-gray) 0%, #2D2D2D 100%);
+    color: var(--swiss-white);
+    padding: var(--space-xxl) var(--space-xl);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.swiss-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(236,0,22,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.swiss-hero h1 {
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+    position: relative;
+}
+
+.swiss-hero h1 strong {
+    font-weight: 600;
+    color: var(--swiss-red);
+}
+
+.swiss-hero p {
+    font-size: 1.125rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+.swiss-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    margin-top: var(--space-lg);
+    color: rgba(255,255,255,0.8);
+}
+
+.swiss-hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--swiss-success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===== MAIN CONTENT ===== */
+.swiss-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--space-xl);
+    min-height: calc(100vh - 64px - 200px);
+}
+
+/* ===== LESSON PANEL ===== */
+.swiss-lesson {
+    background: var(--swiss-white);
+    border: 1px solid var(--swiss-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.swiss-lesson-header {
+    padding: var(--space-lg) var(--space-xl);
+    border-bottom: 1px solid var(--swiss-border);
+    background: var(--swiss-light-gray);
+}
+
+.swiss-lesson-header h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--swiss-black);
+    letter-spacing: -0.01em;
+}
+
+.swiss-lesson-header .chapter-tag {
+    display: inline-block;
+    background: var(--swiss-red);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: var(--space-sm);
+}
+
+.swiss-lesson-body {
+    padding: var(--space-xl);
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.swiss-lesson-body h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--swiss-black);
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.02em;
+}
+
+.swiss-lesson-body h2 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--swiss-dark-gray);
+    margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.swiss-lesson-body h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--swiss-gray);
+    margin: var(--space-md) 0 var(--space-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.8rem;
+}
+
+.swiss-lesson-body p {
+    color: var(--swiss-gray);
+    margin-bottom: var(--space-md);
+    line-height: 1.7;
+}
+
+.swiss-lesson-body strong {
+    color: var(--swiss-black);
+    font-weight: 600;
+}
+
+.swiss-lesson-body code {
+    background: var(--swiss-light-gray);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--swiss-red-dark);
+    border: 1px solid var(--swiss-border);
+}
+
+.swiss-lesson-body pre {
+    background: var(--swiss-dark-gray);
+    padding: var(--space-lg);
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: var(--space-md) 0;
+    border: none;
+}
+
+.swiss-lesson-body pre code {
+    background: none;
+    padding: 0;
+    color: #E8E8E8;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    border: none;
+    font-family: var(--font-mono);
+}
+
+.swiss-lesson-body ul, .swiss-lesson-body ol {
+    margin: var(--space-md) 0 var(--space-md) var(--space-lg);
+    color: var(--swiss-gray);
+}
+
+.swiss-lesson-body li {
+    margin-bottom: var(--space-sm);
+    line-height: 1.6;
+}
+
+/* ===== EDITOR PANEL ===== */
+.swiss-editor {
+    background: var(--swiss-white);
+    border: 1px solid var(--swiss-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    max-height: 70vh;
+}
+
+.swiss-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--swiss-light-gray);
+    border-bottom: 1px solid var(--swiss-border);
+}
+
+.swiss-editor-header .file-name {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--swiss-gray);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.swiss-editor-header .file-name::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--swiss-red);
+    border-radius: 2px;
+}
+
+.swiss-editor-actions {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.swiss-btn {
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.swiss-btn-primary {
+    background: var(--swiss-red);
+    color: white;
+}
+
+.swiss-btn-primary:hover {
+    background: var(--swiss-red-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.swiss-btn-secondary {
+    background: transparent;
+    color: var(--swiss-gray);
+    border: 1px solid var(--swiss-border);
+}
+
+.swiss-btn-secondary:hover {
+    background: var(--swiss-light-gray);
+    color: var(--swiss-black);
+}
+
+.swiss-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#code-editor {
+    flex: 1;
+    background: #1E1E1E;
+    color: #D4D4D4;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: var(--space-lg);
+    border: none;
+    resize: none;
+    outline: none;
+    line-height: 1.7;
+    min-height: 280px;
+}
+
+#code-editor::placeholder {
+    color: #666;
+}
+
+/* ===== CONSOLE OUTPUT ===== */
+.swiss-console {
+    min-height: 120px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: var(--space-lg);
+    background: var(--swiss-light-gray);
+    border-top: 1px solid var(--swiss-border);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.swiss-console-empty {
+    color: var(--swiss-gray);
+    font-style: italic;
+}
+
+.swiss-success {
+    color: var(--swiss-success);
+    background: rgba(30, 142, 62, 0.08);
+    padding: var(--space-md);
+    border-radius: 6px;
+    border-left: 3px solid var(--swiss-success);
+    margin-bottom: var(--space-sm);
+}
+
+.swiss-error {
+    color: var(--swiss-red);
+    background: rgba(236, 0, 22, 0.06);
+    padding: var(--space-md);
+    border-radius: 6px;
+    border-left: 3px solid var(--swiss-red);
+    margin-bottom: var(--space-sm);
+}
+
+.swiss-error-line {
+    color: var(--swiss-red-dark);
+    margin-left: var(--space-lg);
+    font-size: 0.75rem;
+    margin-top: var(--space-xs);
+    opacity: 0.8;
+}
+
+.swiss-hint {
+    color: var(--swiss-warning);
+    background: rgba(210, 153, 34, 0.08);
+    padding: var(--space-md);
+    border-radius: 6px;
+    border-left: 3px solid var(--swiss-warning);
+}
+
+.swiss-info {
+    color: var(--swiss-gray);
+    font-size: 0.75rem;
+    margin-top: var(--space-sm);
+}
+
+/* ===== PROGRESS BAR ===== */
+.swiss-progress {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--swiss-border);
+    z-index: 999;
+}
+
+.swiss-progress-bar {
+    height: 100%;
+    background: var(--swiss-red);
+    transition: width 0.4s ease;
+    width: 0%;
+}
+
+/* ===== FOOTER ===== */
+.swiss-footer {
+    background: var(--swiss-dark-gray);
+    color: rgba(255,255,255,0.6);
+    padding: var(--space-xl);
+    text-align: center;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.swiss-footer a {
+    color: var(--swiss-white);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.swiss-footer a:hover {
+    color: var(--swiss-red);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--swiss-border);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--swiss-gray);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .swiss-main {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+    .swiss-lesson-body, .swiss-editor {
+        max-height: none;
+    }
+    .swiss-hero h1 {
+        font-size: 2rem;
+    }
+    .swiss-nav {
+        display: none;
+    }
+    .swiss-header {
+        padding: 0 var(--space-lg);
+    }
+}
+
+@media (max-width: 640px) {
+    .swiss-hero {
+        padding: var(--space-xl) var(--space-lg);
+    }
+    .swiss-hero h1 {
+        font-size: 1.5rem;
+    }
+    .swiss-main {
+        padding: var(--space-lg);
+    }
+    .swiss-editor-header {
+        flex-direction: column;
+        gap: var(--space-sm);
+        align-items: flex-start;
+    }
+}

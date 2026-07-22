@@ -1,0 +1,9 @@
+{
+  "must_match": [
+    "function\\s+getCarbonCreditCount\\s*\\(",
+    "public\\s+view\\s+returns\\s*\\(\\s*uint\\s*\\)",
+    "carbonCredits\\.length"
+  ],
+  "min_lines": 25,
+  "hint": "Create a view function that returns carbonCredits.length"
+}

@@ -1,0 +1,15 @@
+{
+  "must_match": [
+    "struct\\s+CarbonCredit",
+    "uint16\\s+vintage",
+    "uint32\\s+tonnage",
+    "string\\s+standard",
+    "uint\\s+dna"
+  ],
+  "must_not_match": [
+    "uint\\s+vintage",
+    "uint\\s+tonnage"
+  ],
+  "min_lines": 12,
+  "hint": "Use uint16 for vintage and uint32 for tonnage in the CarbonCredit struct"
+}

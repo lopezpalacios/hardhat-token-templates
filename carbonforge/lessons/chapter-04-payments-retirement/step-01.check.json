@@ -1,0 +1,12 @@
+{
+  "must_match": [
+    "function\\s+retireCarbonCredit\\s*\\(",
+    "uint\\s+_creditId",
+    "public\\s+payable",
+    "msg\\.value\\s*>=\\s*0\\.01\\s*ether",
+    "require\\s*\\(\\s*carbonCreditToOwner\\[_creditId\\]\\s*==\\s*msg\\.sender",
+    "emit\\s+CreditRetired"
+  ],
+  "min_lines": 10,
+  "hint": "Create a payable function that requires 0.01 ether and ownership, then emits CreditRetired"
+}
