@@ -21,3 +21,14 @@ Measured wikilink density, broken links, orphans, frontmatter on the two knowled
   vaults don't). Candidate for an automated frontmatter-injection pass.
 - ✅ paycodex is a healthy graph; use its linking density as the target.
 - Next lint should also check *this* wiki (no orphans rule from [[SCHEMA]]).
+
+## [2026-07-23] Repair pass — paycodex-onchain
+
+Executed the flagged repair on [[sources/paycodex-onchain]]:
+- Created **92 concept stub pages** (each with backlinks) resolving all dangling `[[wikilinks]]`
+- **Reconnected 52 orphans** via directory READMEs
+- Removed malformed/empty links
+
+**Result: broken 26%→0%, orphans 28%→0%** (2 residual are `[[...]]` syntax examples in
+CONTRIBUTING.md). Pushed to `lopezpalacios/paycodex-onchain`. [[sources/paycodex]] was already
+healthy — no repair needed. Remaining: add YAML frontmatter to both source vaults (Dataview).

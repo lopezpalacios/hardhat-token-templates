@@ -25,3 +25,7 @@ lesson to velvet's detectors.
 ## [2026-07-23] lint | source-graph health audit
 Measured both paycodex graphs (see [[lint]]). paycodex healthy; **paycodex-onchain has 26%
 broken links + 28% orphans** — flagged for repair. Both lack frontmatter.
+
+## [2026-07-23] repair | paycodex-onchain link rot
+Fixed 182 broken links (stubbed 92 missing concepts) + 52 orphans → 0%/0%. See [[lint]].
+Pushed to the source repo.
