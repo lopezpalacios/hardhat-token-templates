@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream factories</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories">https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Stream factories</h1></header><p>A stream factory provides a template for creating <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/event-streams/">event streams</a> and a scoping of a collection of streams created from that template. Each factory provides guard rails and assistance for stream creation by defining a more precise schema for the stream creation payload than the generic workflow engine <code>/streams</code> API offers.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/reference/streamfactory/">Stream Factory</a> for the full field specification.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="defining-a-stream-factory">Defining a stream factory<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories#defining-a-stream-factory" class="hash-link" aria-label="Direct link to Defining a stream factory" title="Direct link to Defining a stream factory">​</a></h2>
+<blockquote>
+<p>Kaleido provides stream factories out of the box as part of a connector for a particular ecosystem. Defining your own stream factory is an advanced activity.</p>
+</blockquote>
+<p>A stream factory definition specifies the event source type for all streams created from it. The supported event source types are <code>handler</code> and <code>transaction</code>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="handler">Handler<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories#handler" class="hash-link" aria-label="Direct link to Handler" title="Direct link to Handler">​</a></h3>
+<p>When the event source type is <code>handler</code>:</p>
+<ul>
+<li>The factory specifies the <code>provider</code> and <code>handler</code> values. These are fixed for all streams created from the factory.</li>
+<li>The factory specifies a <strong>config type</strong> (referenced by <code>configTypeId</code>) that includes a JSON Schema describing the handler's configuration input.</li>
+</ul>
+<p>The factory can optionally include a <code>configMapping</code> and an <code>inputSchema</code>.  These have an effect on the structure of the stream creation request message when streams are created using that factory.</p>
+<ul>
+<li>The <code>configMapping</code> is a <a href="https://jsonata.org/" target="_blank" rel="noopener noreferrer">JSONata</a> expression that transforms an input, provided on stream creation, into the handler configuration.</li>
+<li>The <code>inputSchema</code> is a JSON Schema that describes the expected shape of the input to the mapping.</li>
+<li>When a <code>configMapping</code> is present, the input is first validated against the <code>inputSchema</code>, then the JSONata mapping transforms it, and the result is validated against the config type schema. This two-stage validation provides strong guardrails for stream creation.</li>
+<li>When no <code>configMapping</code> is present, the input is validated directly against the config type schema.</li>
+</ul>
+<p>Stream factories can be configured to assist and abstract the configuration of the <strong>event source</strong> part of the stream. The event processor section is specified freely by the user when creating a stream. The same factory can be used with different processor types (correlation, handler, or transaction dispatch).</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="the-factory-scoped-api">The factory-scoped API<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories#the-factory-scoped-api" class="hash-link" aria-label="Direct link to The factory-scoped API" title="Direct link to The factory-scoped API">​</a></h2>
+<p>For each stream factory, an OpenAPI document is generated that documents a CRUD interface for streams belonging to that factory. The OpenAPI specification is available at:</p>
+<ul>
+<li><code>GET /api/v1/stream-factories/{streamFactoryNameOrID}/api/openapi.json</code></li>
+<li><code>GET /api/v1/stream-factories/{streamFactoryNameOrID}/api/openapi.yaml</code></li>
+</ul>
+<p>A Swagger UI is also available for interactive exploration of the factory's API.  The Swagger UI is available by navigating your browser to <code>/api/v1/stream-factories/{streamFactoryNameOrID}/api</code></p>
+<p>The generated API includes endpoints for listing, querying, creating, getting, updating, and deleting streams -- all scoped to the factory. The schema in this generated API is tailored to the specific factory's config type and input schema, making it much more precise and discoverable than the generic <code>/streams</code> endpoint.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="uniqueness-prefix">Uniqueness prefix<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories#uniqueness-prefix" class="hash-link" aria-label="Direct link to Uniqueness prefix" title="Direct link to Uniqueness prefix">​</a></h2>
+<p>A stream factory can define a <code>uniquenessPrefix</code> that is inherited by all streams created from it, unless it is explicitly overriden when the stream is created.</p>
+<p>At runtime, this prefix is prepended to event <code>topic</code> and <code>idempotencyKey</code> values. This provides namespace isolation between streams from different factories or contexts, ensuring that events from one factory's streams do not inadvertently match triggers or idempotency keys intended for another.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-factory-streams">Managing factory streams<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories#managing-factory-streams" class="hash-link" aria-label="Direct link to Managing factory streams" title="Direct link to Managing factory streams">​</a></h2>
+<p>Streams created from a factory default to <code>started: true</code> unless the caller explicitly sets <code>started</code> to <code>false</code> in the creation request.</p>
+<p>The factory-scoped API supports full lifecycle management of streams belonging to the factory:</p>
+<ul>
+<li><strong>List and query</strong> streams belonging to the factory</li>
+<li><strong>Get</strong> a specific stream, including its current checkpoint data</li>
+<li><strong>Update</strong> a stream (PUT for full update, PATCH for sparse update) -- for example to change the name, description, or started state</li>
+<li><strong>Delete</strong> a stream from the factory</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="deleting-a-stream-factory">Deleting a stream factory<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/stream-factories#deleting-a-stream-factory" class="hash-link" aria-label="Direct link to Deleting a stream factory" title="Direct link to Deleting a stream factory">​</a></h2>
+<p>Deletion of a stream factory is blocked if there are any streams still belonging to that factory. This protects against accidental removal of a factory that is actively managing streams.</p>
+<p>To force deletion, use the <code>force</code> query parameter (<code>?force=true</code>). This will delete all streams belonging to the factory before deleting the factory itself.</p></div>
+</body>
+</html>

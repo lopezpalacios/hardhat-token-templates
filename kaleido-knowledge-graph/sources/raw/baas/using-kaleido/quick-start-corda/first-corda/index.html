@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Your First CorDapp</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda">https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Deploy Your First CorDapp</h1></header><p>Now that you have a running Corda environment, let's deploy a basic CorDapp and issue a simple transaction. If you have not yet configured your Kaleido environment, return to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain/">previous section</a> and follow the steps to stand up your Corda blockchain.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/8IzZwuhXVas?start=238" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisites">Prerequisites<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites">​</a></h3>
+<p>First, hop over to the <a href="https://github.com/kaleido-io/kaleido-corda-samples" target="_blank" rel="noopener noreferrer">Kaleido Corda Samples</a> repository and follow the steps of the README through the <strong>Build</strong> step. This library contains the business logic for the CorDapp and a simple RPC client program to communicate with your Corda node. You will first need to clone the <strong>kaleido-corda-samples</strong> repo and follow the steps to build out the required components listed below:</p>
+<ul>
+<li>IOU Contract</li>
+<li>IOU Flow</li>
+<li>RPC Client</li>
+</ul>
+<p>The java dependencies and associated prerequisites are outlined in the README.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="install-the-cordapp">Install the CorDapp<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda#install-the-cordapp" class="hash-link" aria-label="Direct link to Install the CorDapp" title="Direct link to Install the CorDapp">​</a></h3>
+<p>Once you have completed the <strong>Build</strong> step of the README, it's now time to <strong>Deploy</strong> the jar files to your Kaleido environment. Login to the Kaleido console and navigate to your Corda environment.</p>
+<p>Before uploading the CorDapp jar files, we need to ensure that the nodes have correctly initialized and entered their P2P messaging loops.</p>
+<ul>
+<li>Click into each node and use the <strong>Logs</strong> tab to see the current state.</li>
+<li>Scroll to the bottom of the logs and confirm that each node has a state of <code>Running P2PMessaging loop</code>.</li>
+<li>If your logs are empty (due to a rotation) or if you see a different state, use the <strong>SETTINGS</strong> tab to restart the runtime. This will take a few minutes for the node to fully re-initialize.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Corda Startup Logs" width="2458" height="1556" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/corda_logs_startup-4d6a6c4ca79d3fae2d5aea726a4005f9.png"></p>
+<blockquote>
+<p>NOTE: The Corda logs always contain a witty pun. Scroll through if you're in the mood for a quick chuckle.</p>
+</blockquote>
+<ul>
+<li>Once you have confirmed that your nodes are properly peering, click the <strong>Overview</strong> tab.</li>
+<li>Select the <strong>ADD CORDAPP</strong> option in the bottom right of your screen.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Add Cordapp" width="2456" height="1554" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_cordapp-0a692bd95e367c31a7930964d6b3a4bc.png"></p>
+<ul>
+<li>Now, we'll create a Contract Project that can store our CorDapp logic and provide us with easy accessibility.</li>
+<li>Provide a name for the project. Our sample app is a lender/borrower scenario, so let's name it <strong>IOU</strong>.</li>
+<li>Click the <strong>SELECT FILE</strong> button and start by uploading your <code>iou-contract-1.0.jar</code> file.
+<ul>
+<li>The file lives in the <code>/libs</code> subdirectory of your IOU Contract folder - <code>kaleido-corda-samples/iou-contract/build/libs/iou-contract-1.0.jar</code>.</li>
+<li>If you don't have the jar files, return to the <strong>Prerequisites</strong> section above and make sure you followed the steps outlined in the <a href="https://github.com/kaleido-io/kaleido-corda-samples" target="_blank" rel="noopener noreferrer">Kaleido Corda Samples</a> README to generate the packaged business logic.</li>
+</ul>
+</li>
+<li>Click <strong>FINISH</strong> to add the jar to the project.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Upload Contract" width="2458" height="1554" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/upload_contract-2ba55df23f7cd1c62ea23a180e0b10e5.png"></p>
+<ul>
+<li>Now follow the same steps and upload the <code>iou-flow-1.0.jar</code> to the <strong>IOU</strong> Contract Project.
+<ul>
+<li>Similar to the contract jar, the flow lives in the <code>/libs</code> subdirectory of the IOU Flow folder - <code>kaleido-corda-samples/iou-flow/build/libs/iou-flow-1.0.jar</code>.</li>
+</ul>
+</li>
+<li><strong>IMPORTANT</strong>: Make sure you expand the <strong>Project</strong> dropdown selector and choose the <strong>IOU</strong> Contract Project. We don't want separate contract projects for our business logic; they need to be packaged together.</li>
+<li>Click <strong>FINISH</strong> to add.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Upload Flow" width="2458" height="1486" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/upload_flow-2a4a44532717747f01e0638e0c826f3e.png"></p>
+<ul>
+<li>Click the <strong>CorDapp Management</strong> tab to see the two uploaded jars.</li>
+<li>They are currently "offline" and in the staging bucket for your Corda nodes. They need to be promoted into the core runtime so that the business logic can be processed by the JVM.</li>
+<li>Use the up arrows to promote both files.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Promote Compilations" width="2462" height="1558" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/promote_compilations_corda-f2d439ee8df8e4c0918070a4858ae68e.png"></p>
+<ul>
+<li>Once the jars have been promoted, click the <strong>RESTART CORDA RUNTIME</strong> button to re-initialize the node and load the jar files. Don't worry about signing the jar files. Kaleido will handle this operation under the covers. Your only responsibility is to promote the files and restart the runtime.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Restart Corda Runtime" width="2456" height="1554" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/restart_corda_runtime-f90b1de39eaa7d47712074829fe1d36c.png"></p>
+<ul>
+<li><strong>IMPORTANT</strong>: Be sure to perform this same process for your second node, as each node will need access to the business logic.
+<ul>
+<li>Since the jars are already uploaded, simply navigate to the second node, click on <strong>CorDapp Management</strong>, use the up arrows to promote both files and click <strong>Restart Corda Runtime</strong> to re-initilize the node.</li>
+</ul>
+</li>
+<li>Give the nodes a few minutes to fully re-initialize, then click the <strong>Logs</strong> tab to see the status.</li>
+<li>Look for an acknowledgment of <code>Loaded 2 CorDapp(s)</code> and a state of <code>Running P2PMessaging Loop</code>.</li>
+<li>Perform this check on each of your nodes.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Loaded Jars Logs" width="2460" height="1556" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/load_jars_logs-da84bef95796ead8b4d63024e0a4c877.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-user-and-role-for-rpc-client-access">Create a User and Role for RPC Client access<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda#create-a-user-and-role-for-rpc-client-access" class="hash-link" aria-label="Direct link to Create a User and Role for RPC Client access" title="Direct link to Create a User and Role for RPC Client access">​</a></h3>
+<p>As your Corda nodes run inside Kaleido in a secure container armed with layers of firewalls and load balancers, you need special credentials to access the node to submit transaction requests. Kaleido provides user management via a built-in user registry compatible with Corda specifications, so that you can easily create user accounts, define user roles and assign permissions.</p>
+<p>The client application will interface with a network bridge that is configured to communicate with the Kaleido backend securely. Incoming transactions are then further authenticated based on a defined set of user roles and permissions that are specific to each node. The username (with an underlying role defined) and its corresponding password will be passed as arguments when we drive our application.</p>
+<p>Let's start by generating a user + password, and then defining the permissions for the user.</p>
+<ul>
+<li>Make sure you are configuring against your first node (e.g. <code>Node 1</code>). This is the node that is acting as the lender in our IOU scenario, and will receive the incoming transaction from our application. As a result, the username, password, and role need to be defined on this node.</li>
+<li>Click on the <strong>User Management</strong> tab.</li>
+<li>Click the <strong>CREATE USER</strong> button in the upper right of your screen.</li>
+<li>Supply a username - e.g., <code>user1</code>.</li>
+<li>Supply an arbitrary role name - e.g. <code>transactor</code>.</li>
+<li>Create your own custom password that complies with the requirements or let Kaleido autogenerate a secret for you.</li>
+<li>Click <strong>CREATE</strong> to generate the user.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Corda User" width="2468" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_user_corda-b6d3750618963cf60ea4bf96c9d23729.png"></p>
+<ul>
+<li>You'll see a notification next to your newly created user that the attached role is missing.</li>
+<li>Click the <strong>CREATE ROLE</strong> button to create the object and define its permissions.</li>
+<li>Enter the name of the role - e.g. <code>transactor</code>.</li>
+<li>Enter <code>ALL</code> for permissions. There are more bespoke RBAC permissions that can be applied, but these are out of scope for the quick start.</li>
+<li>Click <strong>CREATE</strong> to generate the role.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Corda Role" width="2442" height="1512" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_role_corda-a7486c7d4afc92cdc61ebc887d87a558.png"></p>
+<p>Now you're all set with your client user and the associated role.</p>
+<ul>
+<li>Use the dropdown ellipses next to the user or role rows to manage these objects.</li>
+<li>They can be updated with new names or secrets, and can also be deleted.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="User Role Corda" width="2444" height="1514" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/user_role_corda-bc4a57f702f81a9f1c0a4ee6c0251b60.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-the-network-bridge-and-download-a-local-client">Create the Network Bridge and Download a Local Client<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda#create-the-network-bridge-and-download-a-local-client" class="hash-link" aria-label="Direct link to Create the Network Bridge and Download a Local Client" title="Direct link to Create the Network Bridge and Download a Local Client">​</a></h3>
+<p>Our last piece of housekeeping is to deploy a tunneler service or a "network bridge" that can speak TCP to our Corda nodes. Once it's deployed, we will download a local bridge client to interface with the Kaleido-hosted service securely. The end flow will be as follows: RPC client (i.e. app) -&gt; local bridge -&gt; Kaleido-hosted bridge -&gt; Corda Node.</p>
+<ul>
+<li>Click on the <strong>Overview</strong> tab of your first node.</li>
+<li>Click the <strong>CREATE NETWORK BRIDGE</strong> button on the right side of the screen.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Bridge" width="2504" height="1560" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_bridge-2d485aedb1990a0c883f9065540761ba.png"></p>
+<ul>
+<li>Provide a name for the service. For example, <code>kaleido-bridge</code>.</li>
+<li>Click <strong>FINISH</strong> to deploy the service.</li>
+<li>The service should take about 60 seconds to provision fully. Once the service has been deployed, click the <strong>CONNECT NETWORK BRIDGE</strong> button to generate the configuration file required by the local bridge client.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Connect Network Bridge" width="2476" height="1560" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/connect_network_bridge-a207782e7e0e32ba91e85337d3abda71.png"></p>
+<ul>
+<li>A modal will open instructing you to create application credentials. These are strongly generated username/secret pairs that offer secure TLS connection back to Kaleido endpoints (i.e., the Kaleido Bridge we just created), all of which are protected by boundary security.</li>
+<li>Enter a name for your credentials and click <strong>CREATE</strong>.
+<ul>
+<li>Kaleido does not store the secret and uses a salted hash to authenticate incoming calls. Therefore, as an operator, you are responsible for the custody/cycling/deletion of ALL security credentials.</li>
+</ul>
+</li>
+<li>The file of interest is a JSON configuration that has these credentials automatically injected into the body. It also contains the critical endpoints and port mappings for the Kaleido Bridge service and our Corda nodes.</li>
+<li>Click the <strong>DOWNLOAD CONFIG</strong> button so that you have the JSON file available for your local bridge client.</li>
+<li>The naming syntax is <code>environmentID-bridgeServiceID-client.json</code>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Download Bridge Config" width="2380" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/download_bridge_config-4284a6bb5725ba5f33178507bb06f31c.png"></p>
+<p>With the bridge config file in hand, the final task is to download a local bridge client to send RPC requests. The local client will, in turn, proxy calls back to the Kaleido-hosted bridge and ultimately to the node that we target from our application.</p>
+<ul>
+<li>From the same screen, click the <strong>DOWNLOAD NETWORK BRIDGE</strong> button.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Download Bridge Client" width="2380" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/download_bridge_client-524df010e74c62deed6d21b5b516f55f.png"></p>
+<ul>
+<li>This will open a <a href="https://downloads.kaleido.io/kldbridge/latest/" target="_blank" rel="noopener noreferrer">Kaleido Downloads</a> page, where you can download the appropriate <code>kldbridge</code> binary for your OS.</li>
+<li>Unzip the downloaded package, and you're all set with components, services, and configurations.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="run-the-bridge">Run the Bridge<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda#run-the-bridge" class="hash-link" aria-label="Direct link to Run the Bridge" title="Direct link to Run the Bridge">​</a></h3>
+<p>Open a terminal and navigate to your <code>kldbridge</code> executable. For example, if you're running on macOS, the executable will be available in the <code>kldbridge-2.0.1-macos-x64</code> folder.</p>
+<p>The bridge requires a single environment variable - <code>TUNNELER_CONFIG</code> - that points to the path of the previously downloaded JSON configuration file. Add this to your bash profile or directly within the same terminal window where you're running the bridge. For example:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export TUNNELER_CONFIG="/Path/To/Config.json"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Now you're ready to run the local bridge. On macOS, the call would look as such:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">./kldbridge-2.0.1-macos-x64</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>You're looking for a successful connection back to the Kaleido-hosted bridge service. If the connection succeeds, you should see a similar output in the terminal:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:23.989Z [INFO ]: Kaleido PrivateStack Network Bridge. Version: 2.0.1-50cc233</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:23.990Z [INFO ]: © 2019, 2020 Kaleido Inc. All rights reserved.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:23.991Z [INFO ]: Loading configuration config.json</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.010Z [INFO ]: Listening on TCP 0.0.0.0:40020.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.010Z [INFO ]: Listening on TCP 0.0.0.0:40030.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.011Z [INFO ]: Listening on TCP 0.0.0.0:40031.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.011Z [INFO ]: Listening on TCP 0.0.0.0:40050.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.011Z [INFO ]: Listening on TCP 0.0.0.0:40051.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.013Z [INFO ]: Watching configuration file for changes</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.013Z [INFO ]: No port specified. This node will not accept tunnel connections.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">2021-01-18T15:50:24.262Z [INFO ]: Successfully connected to node "u0f1380a2h-u0b9ihcxl9-server".</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="run-the-cordapp">Run the CorDapp<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda#run-the-cordapp" class="hash-link" aria-label="Direct link to Run the CorDapp" title="Direct link to Run the CorDapp">​</a></h3>
+<p>Let's finish up by using the RPC client we built way back in the Prerequisites section to drive our lender/borrower business logic. You'll want to open a second terminal window for this so that the bridge and RPC client can run in parallel. The scenario here is very basic:</p>
+<ul>
+<li>An IOU transaction is signed and issued from node 1. A default value of 100 is coded into the Kaleido RPC client; this can be modified using the <code>-v</code> flag, but for now, let's just leave the value as is.</li>
+<li>Using the RPC client, we will specify node 2 as the borrower; node 2 signs the transaction and forwards it to the notary.</li>
+<li>The notary signs the transaction and returns it to each node, where the state is stored in each node's private vault. This flow contains no UTXO-based inputs and simply deals with the output state that is arbitrarily defined when we issue the IOU transaction.</li>
+</ul>
+<p>The build output for the RPC client is located in <code>rpc-client/build/install/rpc-client/bin</code>. You can see the available flags by using the <code>-h</code> flag.</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">./rpc-client -h</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>The <a href="https://github.com/kaleido-io/kaleido-corda-samples" target="_blank" rel="noopener noreferrer">Kaleido Corda Samples README</a> contains additional information on the client flags. For our purposes, we only need to specify the endpoint that we are sending the transaction through on our locally running kaleido bridge, and then the user + password that we defined on our first node (the lender).</p>
+<ul>
+<li><code>-u</code> : The localhost port that can tunnel to the lending node. We are interested in <code>localhost:40031</code>. These ports are defined in the bridge configuration JSON file.</li>
+<li><code>-n</code> : The username (with an embedded role) that was created on our lending node.</li>
+<li><code>-p</code> : The corresponding password for the user. This was either manually ascribed or autogenerated by Kaleido.</li>
+</ul>
+<p>Call the <code>issue</code> method and then pass the appropriate arguments to the above three flags.</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">./rpc-client issue -u localhost:40031 -n &lt;username&gt; -p &lt;password&gt;</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Once you've kicked off the flow, the Kaleido RPC client will prompt you for the borrowing node's ID. Hop back into your Kaleido console and ascertain the Node ID for your second node. This is a ten character string, for example, <code>u0e3ifghvx</code>. Match that string to the available targets, and then enter the appropriate integer that corresponds to the node.</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[main] INFO net.corda.client.rpc.internal.RPCClient - Startup took 5491 msec</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[main] INFO io.kaleido.samples.IOUClient - To issue new IoU, a borrower is needed. You can specify a unique search string with -borrower-id (using the borrower node Id would be a good idea), or select from the discovered list of parties below.</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[main] INFO io.kaleido.samples.IOUClient - Found 3 parties in the network matching the borrower id</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[main] INFO io.kaleido.samples.IOUClient - Pick from the following parties:</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[main] INFO io.kaleido.samples.IOUClient -  0: CN=Node of u0q030vacn for u0g7zoroy6, O=Kaleido, L=Raleigh, C=US</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[main] INFO io.kaleido.samples.IOUClient -  1: CN=Node of u0e3ifghvx for u0g7zoroy6, O=Kaleido, L=Raleigh, C=US</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[main] INFO io.kaleido.samples.IOUClient -  2: CN=Node of u0mxiu3x4x for u0g7zoroy6, O=Kaleido, L=Raleigh, C=US</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>In the above scenario, we would enter <code>1</code> in the terminal and then hit ENTER to finish the flow. The remaining portion of the flow takes about 20 seconds for all the hops to complete. After which, you're able to see the transaction ID and available state information.</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[pool-4-thread-1] INFO io.kaleido.samples.IOUClient - Signed tx: SignedTransaction(id=01A6E4BE80EBD16076D12306F04DF3B1873160DD59258E5168C1872F1DC9CD5D)</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[pool-4-thread-1] INFO io.kaleido.samples.IOUClient - IOUState(value=100, lender=CN=Node of u0q030vacn for u0g7zoroy6, O=Kaleido, L=Raleigh, C=US, borrower=CN=Node of u0e3ifghvx for u0g7zoroy6, O=Kaleido, L=Raleigh, C=US, linearId=eccc670a-6ec7-47ab-a6be-6206d5473f52)</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">[pool-4-thread-1] INFO io.kaleido.KaleidoClient - IoU issuing transaction #1 (worker #1) successfully finalized</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">========Printing the results======</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    Total successes: 1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    Total failures: 0</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    Elapsed time: 23 seconds</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    TPS: 0</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Refer to the <a href="https://github.com/kaleido-io/kaleido-corda-samples" target="_blank" rel="noopener noreferrer">Kaleido Corda Samples README</a> for additional details on queries and accessing stored state information.</p></div>
+</body>
+</html>

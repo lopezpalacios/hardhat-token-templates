@@ -1,0 +1,18 @@
+# © Copyright Kaleido, Inc. 2023.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: ebs.csi.aws.com
+parameters:
+  fsType: ext4
+  type: gp3
+  encrypted: "true"
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer

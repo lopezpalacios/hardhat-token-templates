@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prerequisites</title>
+<meta name="source" content="https://docs.kaleido.io/software/quickstart/prerequisites">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/quickstart/prerequisites">https://docs.kaleido.io/software/quickstart/prerequisites</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Prerequisites</h1></header>
+<p>Ensure the system meets requirements and all necessary tools are installed.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="required-tools">Required tools<a href="https://docs.kaleido.io/software/quickstart/prerequisites#required-tools" class="hash-link" aria-label="Direct link to Required tools" title="Direct link to Required tools">​</a></h2>
+<table><thead><tr><th>Tool</th><th>Purpose</th><th>Installation</th></tr></thead><tbody><tr><td><strong>Docker</strong></td><td>Run KinD cluster</td><td><a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener noreferrer">Install Docker</a></td></tr><tr><td><strong>kubectl</strong></td><td>Kubernetes CLI</td><td><a href="https://kubernetes.io/docs/tasks/tools/" target="_blank" rel="noopener noreferrer">Install kubectl</a></td></tr><tr><td><strong>Helm</strong></td><td>Package manager</td><td><a href="https://helm.sh/docs/intro/install/" target="_blank" rel="noopener noreferrer">Install Helm</a></td></tr><tr><td><strong>KinD</strong></td><td>Local Kubernetes</td><td><a href="https://kind.sigs.k8s.io/docs/user/quick-start/#installation" target="_blank" rel="noopener noreferrer">Install KinD</a></td></tr><tr><td><strong>yq</strong></td><td>YAML processor</td><td><a href="https://github.com/mikefarah/yq#install" target="_blank" rel="noopener noreferrer">Install yq</a></td></tr></tbody></table>
+<p>Verify tools are installed:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">docker --version</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl version --client</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm version --short</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kind --version</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">yq --version</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="mirror-kaleido-images">Mirror Kaleido images<a href="https://docs.kaleido.io/software/quickstart/prerequisites#mirror-kaleido-images" class="hash-link" aria-label="Direct link to Mirror Kaleido images" title="Direct link to Mirror Kaleido images">​</a></h2>
+<p>The Kubernetes cluster requires access to images from the Kaleido Artifactory server. Kaleido <strong>requires</strong> mirroring these images into a local Docker registry.</p>
+<blockquote>
+<p><strong>Important:</strong> Do not configure Kubernetes clusters to pull images directly from JFrog Artifactory. Mirror images to your own registry.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="jfrog-artifactory-credentials">JFrog Artifactory credentials<a href="https://docs.kaleido.io/software/quickstart/prerequisites#jfrog-artifactory-credentials" class="hash-link" aria-label="Direct link to JFrog Artifactory credentials" title="Direct link to JFrog Artifactory credentials">​</a></h3>
+<blockquote>
+<p>For access issues, see <a target="_self" href="https://docs.kaleido.io/software/support/tickets/">Contact support</a>.</p>
+</blockquote>
+<p>Obtain credentials from the Kaleido Artifactory server:</p>
+<ol>
+<li>Navigate to <a href="https://kaleidoio.jfrog.io/ui/quick-setup" target="_blank" rel="noopener noreferrer">https://kaleidoio.jfrog.io/ui/quick-setup</a></li>
+<li>Select <strong>Type</strong>: <code>Docker</code></li>
+<li>Select <strong>Repository</strong>: <code>platform</code></li>
+<li>Click <strong>Set me up</strong></li>
+</ol>
+<p>This generates a token for authenticating with the Artifactory Docker registry. Use the email address as the username.</p>
+<p align="center"><img alt="JFrog Authentication Tokens" width="85%" src="https://docs.kaleido.io/software/images/jfrog-token.png"></p>
+<p>Verify credentials with Helm:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm registry login kaleidoio.jfrog.io</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="start-local-registry">Start local registry<a href="https://docs.kaleido.io/software/quickstart/prerequisites#start-local-registry" class="hash-link" aria-label="Direct link to Start local registry" title="Direct link to Start local registry">​</a></h3>
+<p>Run a local Docker registry configured to mirror images from JFrog Artifactory:</p>
+<blockquote>
+<p>NOTE: you may need to add <code>-e HTTP_PROXY=&lt;proxy&gt;</code> and <code>-e HTTPS_PROXY=&lt;proxy&gt;</code> args to the command below if the container cannot reach <a href="https://kaleidoio.jfrog.io/" target="_blank" rel="noopener noreferrer">https://kaleidoio.jfrog.io</a></p>
+</blockquote>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">JFROG_EMAIL=&lt;YOUR.EMAIL@YOUR-COMPANY.COM&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">JFROG_PASSWORD=&lt;YOUR_TOKEN&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># NOTE: you may need to change the localhost port if you already are using port 6000</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">REGISTRY_PORT="6000"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">docker run \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -d --restart=always \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -p "127.0.0.1:${REGISTRY_PORT}:5000" \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --name kaleido-reg \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -e REGISTRY_PROXY_REMOTEURL="https://kaleidoio.jfrog.io" \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -e REGISTRY_PROXY_USERNAME="$JFROG_EMAIL" \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -e REGISTRY_PROXY_PASSWORD="$JFROG_PASSWORD" \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  registry:2</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Verify registry is running:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">docker ps --filter name=kaleido-reg</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl http://127.0.0.1:6000/v2/_catalog</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Expected: Registry container running, catalog returns <code>{"repositories":[]}</code> initially.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/quickstart/prerequisites#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<p><strong><a target="_self" href="https://docs.kaleido.io/software/quickstart/kind-cluster/">Continue to setup →</a></strong></p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="troubleshooting">Troubleshooting<a href="https://docs.kaleido.io/software/quickstart/prerequisites#troubleshooting" class="hash-link" aria-label="Direct link to Troubleshooting" title="Direct link to Troubleshooting">​</a></h2>
+<p>Having issues? See <a target="_self" href="https://docs.kaleido.io/software/quickstart/troubleshooting/#prerequisites">Troubleshooting - prerequisites</a>.</p></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metamask</title>
+<meta name="source" content="https://docs.kaleido.io/baas/developers/smart-contracts/metamask">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/developers/smart-contracts/metamask">https://docs.kaleido.io/baas/developers/smart-contracts/metamask</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Metamask</h1></header><p>MetaMask is a secure browser wallet, providing a user interface to manage your identities on different sites and sign blockchain transactions. With MetaMask you can run DApps directly in your browser and communicate securely with your own Kaleido nodes. If you don’t have MetaMask installed in your browser, you can download the extension <a href="https://metamask.io/" target="_blank" rel="noopener noreferrer">here</a>.</p>
+<p>The following blog – <a href="https://www.kaleido.io/blockchain-blog/kaleido-meets-metamask" target="_blank" rel="noopener noreferrer">Kaleido Meets Metamask</a> – provides a useful walkthrough for connecting to a Kaleido chain via the wallet interface and funding a MetaMask account with Ether from your permissioned Kaleido environment.</p>
+<p>The <a target="_self" href="https://docs.kaleido.io/baas/developers/smart-contracts/truffle/#using-the-drizzle-front-end">Drizzle Kaleido Truffle</a> box demonstrates MetaMask as the signing utility for a React-based browser application targeting the Simple Storage smart contract.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-custom-rpc-connection">Creating a Custom RPC connection<a href="https://docs.kaleido.io/baas/developers/smart-contracts/metamask#creating-a-custom-rpc-connection" class="hash-link" aria-label="Direct link to Creating a Custom RPC connection" title="Direct link to Creating a Custom RPC connection">​</a></h2>
+<p>MetaMask can communicate with any of the public Ethereum networks and also supports customizable endpoints for private permission-based networks. To create a custom Kaleido endpoint:</p>
+<ul>
+<li>Build out the fully qualified RPC endpoint for the node you would like to target</li>
+<li>The string needs the application credentials injected inline with the following syntax – <code>https://username:password@RPCendpoint</code></li>
+<li>You can build the string manually or use the Kaleido Connect panel to autogenerate a targetable endpoint. On the details panel for your Kaleido node, simply click the <strong>CONNECT APP</strong> option to generate application credentials and expose the fully qualified JSON/RPC URL.</li>
+<li>Open your MetaMask plugin and login to your wallet. You can use your password for standard login or rebuild the accounts deterministically using the original 12 word seed phrase</li>
+<li>Expand the networks dropdown at the top of the wallet interface and select <strong>Add Network</strong></li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Metamask Custom RPC" width="1364" height="761" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/metamask_customrpc-3f37454f66892e1f40e89ad3af8aa140.png"></p>
+<ul>
+<li>In the <strong>Network Name</strong> field supply a name for your network to allow for easy identification. For example, “My Kaleido Chain”</li>
+<li>In the <strong>New RPC URL</strong> field supply your fully qualified node endpoint with the application credentials injected inline.</li>
+<li>Add the <strong>ChainID</strong> for your Kaleido environment. This can be retrieved by clicking on the <strong>Settings</strong> tab within your Kaleido environment.</li>
+<li>Optionally add the token <strong>Symbol</strong> at this step, or use the <strong>Import Token</strong> option after the fact to see the balance(s) for any token smart contracts on Kaleido. You will need to supply the token smart contract address when using the <strong>Import Token</strong> function.</li>
+<li>Click <strong>SAVE</strong> to generate the network connection profile.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Metamask Save Complete Config" width="1332" height="770" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/metamask_saveconfig-800561a3fed4391b7d19167ba3e3f5f3.png"></p>
+<ul>
+<li>If the connection is successful, your Kaleido chain will appear as a targetable endpoint in the Networks table</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Metamask Config OK" width="1386" height="708" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/metamask_configok-a30645d665702cdd902659927986a78e.png"></p>
+<ul>
+<li>You can proceed to create multiple network connections for different environments and nodes</li>
+</ul></div>
+</body>
+</html>

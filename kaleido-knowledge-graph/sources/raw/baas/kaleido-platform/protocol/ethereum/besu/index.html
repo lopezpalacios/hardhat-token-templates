@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperledger Besu</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/besu">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/besu">https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/besu</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Hyperledger Besu</h1></header><p>In 2019 Hyperledger Besu became the first public network compatible blockchain client to be accepted as a <a href="https://www.hyperledger.org/projects/besu" target="_blank" rel="noopener noreferrer">project in the Hyperledger foundation</a>. It was originally incubated by the PegaSys engineering team (with project name <em>Pantheon</em>).</p>
+<p>Besu is an Ethereum implementation purpose-built for enterprise use. Like the other Ethereum implementations, Besu is also compliant with the <a href="https://ethereum.github.io/yellowpaper/paper.pdf" target="_blank" rel="noopener noreferrer">Ethereum yellow paper</a>. Implemented in Java, Besu has a robust code base lineage that should give enterprise IT teams a relatively easy time to review for security.</p>
+<p>Besu is under Apache 2.0 license. It is supported by the open source community and maintained by the PegaSys team in ConsenSys AG.</p>
+<p>The JSON-RPC interface on Besu can be configured to be protected with <a href="https://besu.hyperledger.org/23.4.0/public-networks/how-to/use-besu-api/authenticate" target="_blank" rel="noopener noreferrer">JSON Web Tokens</a> (JWT). User repositories are easily configured on the Besu node using a toml file. After authentication, the client application is issued a JWT token that can be used to authenticate subsequent requests.</p>
+<p>Built on a modular architecture, Besu is relatively easy to extend for adding new features or providing alternative implementations. As an example, the signing wallet is a separate component that interacts with the main component via HTTP. As a result, it can be replaced with a different implementation if needed according to the HTTP API interface design. Or, the wallet component can be easily extended for additional functionalities without affecting the rest of the Besu code base.</p>
+<p>Besu supports clique and Istanbul BFT (IBFT) consensus algorithms.</p>
+<p>When running with PoA, the block period is set to 5 seconds by default. This is not configurable in the Kaleido console UI. But when creating the Besu node via the <a href="https://api.kaleido.io/platform.html#tag/Environments/paths/~1consortia~1{consortia_id}~1environments/post" target="_blank" rel="noopener noreferrer">Kaleido API</a>, the block period can be set to any integer value between 5 to 10 seconds inclusive.</p>
+<p>When running with Istanbul BFT, the block period is set to 10 seconds by default and can be set to any integer value between 5 to 20 seconds inclusive.</p></div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building blocks</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows</a></small></p>
+<div class="theme-doc-markdown markdown"><p>Connector flows encapsulate the work required to execute a blockchain operation. Getting a transaction on-chain involves many steps: validating inputs, resolving signing keys, managing sequencing (like nonces), building payloads, signing, submitting, and tracking confirmations. A connector flow orchestrates all of this as a series of stages that a transaction moves through until completion.</p>
+<p>A connector flow defines the typical sequence of stages a transaction moves through in the normal case: validation, key resolution, nonce assignment, signing, submission, and confirmation tracking. But blockchains are not always predictable. Transactions can get stuck, gas prices can spike, and chain reorganizations can invalidate confirmations. Connector flows are reactive to events. They wait for new blocks, respond to confirmation updates, and handle re-orgs by adjusting their state accordingly. This event-driven model ensures transactions are shepherded to finality even when the chain behaves unexpectedly.</p>
+<p>Connector flows also provide policy plug points as stages where you can insert custom logic before the transaction proceeds. For example, you might require approval from a policy engine before signing, enforce spending limits, check compliance rules, or route high-value transactions through additional verification. These plug points let you enforce organizational controls without modifying the core transaction logic.</p>
+<header><h1>Building blocks</h1></header>
+<p>Connector flows are built on top of the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/">workflow engine</a>. Each connector provides flows tailored to its ecosystem, using the workflow engine's capabilities for state management, sequencing, and reliable execution. The flow handles the complexity of that specific blockchain so <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/">APIs</a> can focus on the business logic.</p>
+<p>Connector flows expose <strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/subflows/">subflow operations</a></strong> which are entry points that allow the flow to be invoked by parent workflows. A flow can define multiple subflow operations, each starting at a different stage and serving a different purpose.</p>
+<p>Parent workflows (like <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/">APIs</a>) bind to these subflow operations. The subflow architecture provides three key benefits:</p>
+<p><strong>Reusability</strong> — Multiple APIs can bind to the same connector flow. A token transfer API, a contract deployment API, and a custom business API can all invoke the same submission flow's operations. This means all transactions flow through a common pipeline for transaction assembly, where you can enable policy gates, compliance checks, audit logging, or any other cross-cutting concerns in one place.</p>
+<p><strong>Global ordering</strong> — When APIs invoke a subflow operation, they specify a <code>sequenceMap</code> that groups transactions for ordering. For example, <code>public_address:network</code> ensures all transactions from the same address are processed in sequence regardless of which API submitted them. Each ecosystem exposes its own ordering constraints (nonce management for EVM, UTXO selection for Bitcoin-like chains, etc.).</p>
+<p><strong>Admission validation</strong> — Connector flows can expose an admission subflow operation that runs synchronously to validate a request before accepting it. If validation passes, the transaction is persisted and the main operation is invoked asynchronously. If validation fails, the request is rejected immediately—before any state is committed.</p>
+<p>For example, the EVM submission flow defines two subflow operations: <strong>resolve</strong> (an admission operation for validation and preparation which resolves the signing keys) and <strong>submit</strong> (the main operation for signing, submission, and confirmation tracking).</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="flow-types">Flow types<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows#flow-types" class="hash-link" aria-label="Direct link to Flow types" title="Direct link to Flow types">​</a></h2>
+<p>Connectors define flow types that categorize the kinds of operations they support. The two most common patterns across blockchain ecosystems are:</p>
+<ul>
+<li><strong>Submission flows</strong> — For operations that write to the blockchain (transactions, deployments, transfers)</li>
+<li><strong>Query flows</strong> — For operations that read from the blockchain (state queries, balance checks)</li>
+</ul>
+<p>Each connector implements these flow types according to its ecosystem's requirements. A connector may also define additional flow types for specialized operations unique to that blockchain.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="submission-flows">Submission flows<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows#submission-flows" class="hash-link" aria-label="Direct link to Submission flows" title="Direct link to Submission flows">​</a></h2>
+<p>Submission flows handle submitting a single transaction to the blockchain. They orchestrate the full transaction lifecycle:</p>
+<ul>
+<li>Validating input data</li>
+<li>Resolving signing keys</li>
+<li>Determining transaction sequence (nonce, UTXO selection, etc.)</li>
+<li>Building the transaction payload</li>
+<li>Signing the transaction</li>
+<li>Submitting to the blockchain</li>
+<li>Tracking until finality is achieved</li>
+</ul>
+<p>Each connector defines its own submission flow tailored to the specific requirements of its blockchain ecosystem. The flow comes with configuration options that control behavior such as gas estimation strategies, confirmation thresholds, and retry policies.</p>
+<p>Submission flows typically expose an optional <strong>admission subflow</strong> that validates and prepares the request synchronously before the main submission runs asynchronously. This lets APIs reject invalid requests immediately while still providing reliable background execution for valid ones.</p>
+<p>Submission flows are the core mechanism for getting data onto the chain reliably.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="query-flows">Query flows<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows#query-flows" class="hash-link" aria-label="Direct link to Query flows" title="Direct link to Query flows">​</a></h2>
+<p>Query flows handle reading state from the blockchain without submitting a transaction. They are used to:</p>
+<ul>
+<li>Read smart contract state</li>
+<li>Check balances</li>
+<li>Retrieve on-chain data</li>
+</ul>
+<p>Each connector defines its own query flow optimized for its ecosystem's RPC patterns and data structures, with configuration options for timeouts, caching, and retry behavior.</p>
+<p>Query flows can also expose an optional <strong>admission subflow</strong> for input validation as such verifying that the request is well-formed before executing the query.</p>
+<p>Query flows do not modify chain state and do not require signing or sequencing.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="extensibility">Extensibility<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows#extensibility" class="hash-link" aria-label="Direct link to Extensibility" title="Direct link to Extensibility">​</a></h2>
+<p>Because submission and query flows are built on the same foundational building blocks of stage and event handlers, they are inherently extensible. Users can:</p>
+<ul>
+<li><strong>Decouple stages</strong> — Extract individual stages from a flow to customize their behavior or replace them entirely with custom implementations.</li>
+<li><strong>Insert custom stages</strong> — Add new stages to a flow, such as policy approval, compliance checks, or custom validation logic.</li>
+<li><strong>Compose flows</strong> — Combine connector-provided flows with custom stages and handlers to create workflows that match specific business requirements.</li>
+</ul>
+<p>This architecture means you are not locked into the out-of-the-box flow behavior. You can extend or modify flows without needing to change the connector itself.</p>
+<p>To see how you can build on top of the provided connector flows, check out <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/">APIs</a>.</p></div>
+</body>
+</html>

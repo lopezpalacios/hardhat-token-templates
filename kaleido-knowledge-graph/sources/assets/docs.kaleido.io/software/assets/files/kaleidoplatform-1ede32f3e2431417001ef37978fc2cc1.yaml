@@ -1,0 +1,148 @@
+# © Copyright Kaleido, Inc. 2023.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaleidoplatform
+  annotations:
+    eks.amazonaws.com/role-arn: "arn:aws:iam::@AWS_ACCOUNT_ID@:role/@CLUSTER_NAME@-kaleidoplatform"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-admin
+stringData:
+  username: pgadmin
+  password: "Kal3!doplatform"
+---
+apiVersion: platform.kaleido.io/v1alpha1
+kind: Instance
+metadata:
+  name: kaleidoplatform
+spec:
+  accessControl:
+    enabled: true
+  awsS3:
+    bucket: @S3_BUCKET_NAME@
+    region: @REGION@
+    serverSideEncryption: AES256
+  encryption:
+    type: awsKMS
+    awsKMS:
+      keyId: @KMS_KEY@
+      region: @REGION@
+  serviceProviders:
+    - name: assetplatform
+      catalog:
+        secret:
+          secretName: assetplatform-catalog
+    - name: nodebank
+      catalog:
+        secret:
+          secretName: nodebank-catalog
+  ingress:
+    enabled: true
+    from:
+      namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/instance: ingress-nginx
+    className: nginx
+    hosts:
+      - host: '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+        type: Platform
+    tls:
+      - secretName: wildcard-tls
+        hosts:
+          - '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+  issuer:
+    kind: ClusterIssuer
+    name: selfsigned-ca
+  logLevel: debug
+  mtls:
+    enabled: true
+    issuer:
+      kind: ClusterIssuer
+      name: selfsigned-ca
+  oauth:
+    name: kaleidoplatform-oauth
+  postgres:
+    hostname: @POSTGRESQL_HOSTNAME@
+    port: 5432
+    dbname: platform
+    auth:
+      secretName: postgres-admin
+  # needed for the CSI driver to make the storage volumes accessible to runtimes
+  podSecurityContext:
+    fsGroup: 1001
+  serviceAccount:
+    name: kaleidoplatform
+  platform:
+    size: Medium
+  runtimes:
+    defaultSize: Medium
+    defaultStorageType: default
+    defaultDeploymentZone: '@AWS_REGION@'
+    deploymentZones:
+      - displayName: '@AWS_REGION@'
+        name: '@AWS_REGION@'
+        selector:
+          matchExpressions:
+            - key: topology.kubernetes.io/region
+              operator: In
+              values:
+                - '@AWS_REGION@'
+        subZones:
+           - name: '@AWS_REGION@a'
+             displayName: '@AWS_REGION@a'
+             selector:
+               matchExpressions:
+                 - key: topology.kubernetes.io/zone
+                   operator: In
+                   values:
+                     - '@AWS_REGION@a'
+           - name: '@AWS_REGION@b'
+             displayName: '@AWS_REGION@b'
+             selector:
+               matchExpressions:
+                 - key: topology.kubernetes.io/zone
+                   operator: In
+                   values:
+                     - '@AWS_REGION@b'
+           - name: '@AWS_REGION@c'
+             displayName: '@AWS_REGION@c'
+             selector:
+               matchExpressions:
+                 - key: topology.kubernetes.io/zone
+                   operator: In
+                   values:
+                     - '@AWS_REGION@c'
+    storageTypes:
+      - name: default
+        displayName: Default
+        className: '@CLUSTER_CSI@'
+        description: ""
+        # TODO edit accessModes and annotations as needed
+        accessModes:
+          - ReadWriteOnce
+        annotations: {}
+        # TODO uncomment or edit sizes and quota as needed
+        minSize: 1Gi
+        defaultSize: 50Gi
+        # quota: 1Ti
+        # maxSize: 250Gi
+    scratchStorage:
+      type: EmptyDir
+      # TODO remove EmptyDir above and uncomment below to use ephemeral storage for scratch space instead
+      # type: Ephemeral
+      # ephemeral:
+      #  accessModes:
+      #    - ReadWriteOnce
+      #  annotations: {}
+      #  className: '@CLUSTER_CSI@'
+  toggles: []

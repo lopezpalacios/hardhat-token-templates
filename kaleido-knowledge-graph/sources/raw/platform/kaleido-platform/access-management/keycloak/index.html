@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keycloak</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/access-management/keycloak">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/keycloak">https://docs.kaleido.io/platform/kaleido-platform/access-management/keycloak</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Keycloak</h1></header><h2 class="anchor anchorWithStickyNavbar_JmGV" id="on-boarding-documentation-for-kaleido-platform">On-boarding documentation for Kaleido platform<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/keycloak#on-boarding-documentation-for-kaleido-platform" class="hash-link" aria-label="Direct link to On-boarding documentation for Kaleido platform" title="Direct link to On-boarding documentation for Kaleido platform">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="initial-setup">Initial setup<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/keycloak#initial-setup" class="hash-link" aria-label="Direct link to Initial setup" title="Direct link to Initial setup">​</a></h3>
+<p>If you have elected to use Kaleido's preferred OIDC provider, Keycloak, the primary administrator for the Kaleido platform will receive an email from Kaleido prompting them to set their password. This is their new admin password and the username is their email.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="adding-users-to-the-kaleido-platform-instance">Adding users to the Kaleido platform instance<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/keycloak#adding-users-to-the-kaleido-platform-instance" class="hash-link" aria-label="Direct link to Adding users to the Kaleido platform instance" title="Direct link to Adding users to the Kaleido platform instance">​</a></h3>
+<p>Using your admin credentials, log into Keycloak.
+<img decoding="async" loading="lazy" alt="Login" width="2168" height="1452" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/login-a05baaebe0b72e5dbdf59b3eeb763a2d.png">
+Click the button <code>Add user</code>
+<img decoding="async" loading="lazy" alt="Add User" width="3454" height="1650" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/kcadduser-3a64c1cccd44e3fe0de5526945a8a3a5.png">
+Click on the <code>Username</code> field and enter a valid email address as the username.
+<img decoding="async" loading="lazy" alt="User Details" width="3450" height="1650" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/kcuserdetails-cc3ee78b77e91343e608820cbd190ee6.png">
+Provide the user's email address. This address is the address which will be used to set the user's password.
+Provide a first and last name in the appropriate fields.
+Click <code>Save</code>. For enhanced security, you can chose to select <code>Configure OTP</code> in the <code>Required user actions</code> field.</p>
+<blockquote>
+<p><code>Configure OTP</code> will prompt the user to set up MFA with Google Authenticator to log in to Kaleido platform.</p>
+</blockquote>
+<p>When returned to the user's <code>Details</code> page, click on the <code>Credentials</code> tab and the <code>Credential reset</code>.
+<img decoding="async" loading="lazy" alt="Reset Credentials" width="2806" height="828" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/kccredentialreset-22ba928f564ad4106eb83d390142e7ef.png">
+Click on the <code>Reset Actions </code> drop-down list and choose <code>Update Password</code>
+<img decoding="async" loading="lazy" alt="Reset Credentials" width="2794" height="1156" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/kccredentialreset2-41f575f9e7fc572d164b572d764f003e.png">
+This will prompt the user on initial login to define a password when they login for the first time.
+Click <code>Send email</code> which will send the new user an email prompting them to setup MFA (if configured) and update their
+password. This email will come from <a href="mailto:support@kaleido.io" target="_self" rel="noopener noreferrer">support@kaleido.io</a>. Once they have changed their password, they will have finishing setting up their user credentials.
+Once the user has been added to Keycloak, create a user for them in Kaleido platform with the appropriate role. Documented steps to do this are available <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/users/">here</a>.
+Users will have access to the Platform once the steps above are completed.</p>
+<p>For questions about how to manage users in Keycloak please reach out to Kaleido support either by opening a ticket or emailing <a href="mailto:support@kaleido.io" target="_self" rel="noopener noreferrer">support@kaleido.io</a> so that we can assist you.</p></div>
+</body>
+</html>

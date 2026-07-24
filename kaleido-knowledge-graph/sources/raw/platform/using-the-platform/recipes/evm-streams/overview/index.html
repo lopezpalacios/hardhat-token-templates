@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVM event streaming</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/overview">https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>EVM event streaming</h1></header><p><div class="flashcard-tagline">Subscribe to EVM blockchain activity and deliver it reliably to your application using the EVM connector's event stream infrastructure.</div>
+Event streams let you subscribe to on-chain activity — smart contract events, native transfers, and transaction outcomes — and receive it as an ordered, reliable stream. These recipes cover the most common patterns for building event-driven applications on EVM-compatible networks.</p>
+<details class="details_IpIu isBrowser_QD4r alert alert--info details_jERq" data-collapsed="true"><summary><strong>Good for</strong></summary><div style="display: none; overflow: hidden; height: 0px;"><div class="collapsibleContent_Fd2D"><ul><li>Indexing ERC-20, ERC-721, and other token transfers in real time</li><li>Detecting and responding to smart contract events</li><li>Tracking native ETH or token transfers between addresses</li><li>Monitoring transaction failures and reverts for alerting or retry logic</li></ul></div></div></details>
+<details class="details_IpIu isBrowser_QD4r alert alert--info details_jERq" data-collapsed="true"><summary><strong>Works well with</strong></summary><div style="display: none; overflow: hidden; height: 0px;"><div class="collapsibleContent_Fd2D"><ul><li>Asset Manager tasks and listeners (Digital Assets)</li><li>Workflow Engine for multi-step event-driven orchestration</li><li>Hosted providers for custom handler logic</li></ul></div></div></details>
+<details class="details_IpIu isBrowser_QD4r alert alert--info details_jERq" data-collapsed="true"><summary><strong>Prerequisites</strong></summary><div style="display: none; overflow: hidden; height: 0px;"><div class="collapsibleContent_Fd2D"><ul><li>A Web3 Middleware stack with an EVM connector configured</li><li>A connected EVM network (public or private)</li><li>Smart contract ABI if subscribing to contract events</li></ul></div></div></details>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="recipes">Recipes<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/overview#recipes" class="hash-link" aria-label="Direct link to Recipes" title="Direct link to Recipes">​</a></h2>
+<p>These recipes use the <strong>EVM connector</strong>, part of the Web3 Middleware stack. The EVM connector exposes an event stream API that lets you subscribe to on-chain activity and receive it as a reliable, ordered stream of events — decoupled from individual transaction submission. You need a Web3 Middleware stack with an EVM connector configured, connected to an EVM-compatible network (public or private).</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/smart-contract-events/">Smart contract events</a> — subscribe to decoded log events emitted by your contracts</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/indexing-erc20-tokens/">Indexing ERC-20 tokens</a> — track transfer and approval events for fungible tokens</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/indexing-usdc/">Indexing USDC on public networks</a> — index a widely-deployed public token via an external RPC</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/detecting-reverted-transactions/">Detecting reverted transactions</a> — capture and handle failed transactions with revert reasons</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/native-eth-transfers/">Native ETH transfers</a> — subscribe to native value transfers without a contract event</li>
+</ul></div>
+</body>
+</html>

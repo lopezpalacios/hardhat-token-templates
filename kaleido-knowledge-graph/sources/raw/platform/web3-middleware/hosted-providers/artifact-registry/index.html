@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact registry</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry">https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Artifact registry</h1></header><p>The artifact registry is an OCI-compatible container registry hosted on the Kaleido platform. It stores the container images that power your custom <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-service/">provider services</a>. Images are organized into namespaces and repositories, following the same conventions as Docker Hub or any other OCI registry.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-an-artifact-registry-service">Creating an artifact registry service<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#creating-an-artifact-registry-service" class="hash-link" aria-label="Direct link to Creating an artifact registry service" title="Direct link to Creating an artifact registry service">​</a></h3>
+<ol>
+<li>Navigate to your environment and click <strong>Services</strong> in the side navigation.</li>
+<li>Click <strong>Create service</strong>.</li>
+<li>Select <strong>Artifact registry</strong> from the service catalog.</li>
+<li>Enter a name for your registry and click <strong>Create</strong>.</li>
+</ol>
+<p>Wait for the service to reach <code>ready</code> status before pushing images.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="dashboard">Dashboard<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#dashboard" class="hash-link" aria-label="Direct link to Dashboard" title="Direct link to Dashboard">​</a></h3>
+<p>The artifact registry dashboard shows two summary cards:</p>
+<ul>
+<li><strong>Namespaces</strong> — Your most recent namespaces with quick links to drill in.</li>
+<li><strong>Repositories</strong> — Recent repositories across all namespaces.</li>
+</ul>
+<p>Click any item in either card to navigate directly to its detail page.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="managing-namespaces">Managing namespaces<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#managing-namespaces" class="hash-link" aria-label="Direct link to Managing namespaces" title="Direct link to Managing namespaces">​</a></h3>
+<p>Namespaces are the top-level organizational unit in the registry. Use them to group related repositories (e.g., by team, project, or handler type).</p>
+<p>To create a namespace:</p>
+<ol>
+<li>Click <strong>Namespaces</strong> in the side navigation.</li>
+<li>Click <strong>Add namespace</strong>.</li>
+<li>Enter a namespace name and optional description.</li>
+<li>Click <strong>Create</strong>.</li>
+</ol>
+<p>The namespace appears in the table. Click a namespace row to view its repositories.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="managing-repositories">Managing repositories<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#managing-repositories" class="hash-link" aria-label="Direct link to Managing repositories" title="Direct link to Managing repositories">​</a></h3>
+<p>Repositories live inside namespaces and contain tagged versions of your container images.</p>
+<p>To create a repository:</p>
+<ol>
+<li>Navigate into a namespace by clicking its row.</li>
+<li>Click <strong>Add repository</strong>.</li>
+<li>Enter a repository name and optional description.</li>
+<li>Click <strong>Create</strong>.</li>
+</ol>
+<p>The repository appears in the table. Click a repository row to view its tags.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="uploading-artifacts">Uploading artifacts<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#uploading-artifacts" class="hash-link" aria-label="Direct link to Uploading artifacts" title="Direct link to Uploading artifacts">​</a></h3>
+<p>Once you have a namespace and repository, you can upload container images. The artifact registry supports two upload methods.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="terminal-mode">Terminal mode<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#terminal-mode" class="hash-link" aria-label="Direct link to Terminal mode" title="Direct link to Terminal mode">​</a></h4>
+<p>Use standard Docker or ORAS CLI commands to push images directly from your terminal. The upload modal shows copy-pasteable commands with the correct registry hostname and environment variables for authentication.</p>
+<p>Example workflow:</p>
+<div class="language-bash codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-bash codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># Set up authentication using your Kaleido API key</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export REGISTRY_HOST=&lt;your-registry-hostname&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export API_KEY=&lt;your-api-key&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># Log in to the registry</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">docker login $REGISTRY_HOST -u &lt;key-name&gt; -p $API_KEY</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># Tag your image</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">docker tag my-handler:latest $REGISTRY_HOST/&lt;namespace&gt;/&lt;repository&gt;:v1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># Push the image</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">docker push $REGISTRY_HOST/&lt;namespace&gt;/&lt;repository&gt;:v1</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="browser-upload">Browser upload<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#browser-upload" class="hash-link" aria-label="Direct link to Browser upload" title="Direct link to Browser upload">​</a></h4>
+<p>Upload a pre-built image tarball directly from your browser:</p>
+<ol>
+<li>Navigate to the repository's tags page.</li>
+<li>Click <strong>Upload artifact</strong>.</li>
+<li>Select the <strong>Upload from browser</strong> option.</li>
+<li>Drag and drop a <code>.tar</code> or <code>.tar.gz</code> file into the drop zone, or click to browse.</li>
+<li>Enter a tag name (e.g., <code>v1</code>).</li>
+<li>Click <strong>Upload</strong>.</li>
+</ol>
+<p>The upload progress is tracked in the modal. Once complete, the new tag appears in the tags table.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="viewing-manifests">Viewing manifests<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#viewing-manifests" class="hash-link" aria-label="Direct link to Viewing manifests" title="Direct link to Viewing manifests">​</a></h3>
+<p>To inspect the contents of a tagged image:</p>
+<ol>
+<li>Navigate to a repository's tags page.</li>
+<li>Click a tag row to open the manifest slide panel.</li>
+</ol>
+<p>The manifest panel displays the image's layers, media types, and sizes. This is useful for verifying that the correct image was uploaded before deploying it as a provider service.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="image-path-format">Image path format<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry#image-path-format" class="hash-link" aria-label="Direct link to Image path format" title="Direct link to Image path format">​</a></h3>
+<p>The full image path follows the standard OCI convention:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">&lt;namespace&gt;/&lt;repository&gt;:&lt;tag&gt;</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>For example: <code>my-team/erc20-handler:v1</code>. This path is what you select when creating or updating a <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-service/">provider service</a>.</p></div>
+</body>
+</html>

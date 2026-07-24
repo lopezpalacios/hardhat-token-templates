@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications">https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Applications</h1></header><p>An application provides authentication and access control to external
+applications &amp; integrations connecting to the Kaleido platform using APIs.
+Applications are granted access separately to <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users/">users and groups</a>.</p>
+<p>There are two mechanisms for authenticating applications, using API keys or by identity provider.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="api-keys">API keys<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications#api-keys" class="hash-link" aria-label="Direct link to API keys" title="Direct link to API keys">​</a></h2>
+<p>API keys are generated strong static keys for authenticating access to the platform,
+with a configurable expiry.</p>
+<blockquote>
+<p>Kaleido does not store the API keys, only the mechanism to verify each API key.
+So once you have generated an API key you must store it, as Kaleido will be unable
+to provide it to you again.</p>
+</blockquote>
+<p>A single application can have multiple API keys, so that key rotation can be performed
+through the procedure:</p>
+<ol>
+<li>Generate a new (second) API key</li>
+<li>Roll out the new API key to all copies of the application</li>
+<li>Delete the old API key</li>
+</ol>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="identity-provider-oauth--jwt">Identity provider (OAuth / JWT)<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications#identity-provider-oauth--jwt" class="hash-link" aria-label="Direct link to Identity provider (OAuth / JWT)" title="Direct link to Identity provider (OAuth / JWT)">​</a></h2>
+<p>An <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/">Identity Provider</a>, or generic JWT issuer, can be bound to an application to allow
+it to federate its own OAuth 2.0 authentication realm into the APIs of the platform.</p>
+<p>The OAuth authentication flow is not orchestrated by the Kaleido platform in this case,
+and there is no need to allocate a separate Client ID and Client Secret to the Kaleido
+platform.</p>
+<p>Instead, Kaleido is simply a <strong>Resource Server</strong> in this scenario. Verifying authenticated
+requests after the external application has obtained an <strong>Access Token</strong>.</p>
+<blockquote>
+<p>The end-users of the application do <strong>not</strong> need to be added as administrative users of
+the Kaleido platform in this case. See <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications#authorization-based-on-user-context" target="_self">Authorization</a> section below.</p>
+</blockquote>
+<p>The access token must be a JSON WebToken (JWT), and a JSON Web Key Set (JWKS) must
+be configured in the Identity Provider to allow Kaleido to verify the JWT.</p>
+<p>The JWKS can be configured in two ways:</p>
+<ul>
+<li>Dynamically via a JWKS URL
+<ul>
+<li>The IAM endpoint must be available for the Kaleido platform to contact with this approach</li>
+</ul>
+</li>
+<li>Statically by uploading the JWKS payload (JSON)
+<ul>
+<li>This allows verification to be performed without connectivity to the IAM server (for example, if the IAM server is behind a firewall in a remote network).</li>
+<li>The JWKS must be kept up to date with all the keys (<code>kid</code> entries) of all keys that are valid for verifying JWTs</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="admin-applications">Admin applications<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications#admin-applications" class="hash-link" aria-label="Direct link to Admin applications" title="Direct link to Admin applications">​</a></h2>
+<p>Like users, applications can be granted the ability to act as an administrator of the
+platform. This allows automation scripting to perform administrative actions such
+as creating <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/services/">services</a>, <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes/">runtimes</a> and <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/networks/">network configurations</a>.</p>
+<blockquote>
+<p>Care should be taken to separate applications with administrative privilege from
+applications with granular API access to exercise the APIs of individual services.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="authorization-based-on-user-context">Authorization based on user context<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications#authorization-based-on-user-context" class="hash-link" aria-label="Direct link to Authorization based on user context" title="Direct link to Authorization based on user context">​</a></h2>
+<p>In addition to configuring Role-Based Access Control (RBAC) polices on the APIs of
+<a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/services/">services</a> as with <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users/">users and groups</a>, applications can propagate
+additional user context to perform fine-grained access control.</p>
+<blockquote>
+<p>Propagation of user context is only available with Identity Provider based authentication. See <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/#identity-context-mapping-policy">identity providers</a> for more information.</p>
+</blockquote></div>
+</body>
+</html>

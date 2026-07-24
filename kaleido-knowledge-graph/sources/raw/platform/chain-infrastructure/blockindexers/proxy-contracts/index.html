@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxy contracts</title>
+<meta name="source" content="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts">https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Proxy contracts</h1></header><p>A <strong>proxy contract</strong> sits at a stable on-chain address and delegates execution to a separate <strong>implementation</strong> (logic) contract using <code>delegatecall</code>, while keeping persistent <strong>storage</strong> on the proxy. This allows implementation to be upgraded without changing the contract address (and the storage) that applications already use.</p>
+<p>The block indexer recognizes common proxy patterns so it can:</p>
+<ul>
+<li>classify contracts by proxy standard</li>
+<li>resolve the active implementation when decoding transactions</li>
+<li>fetch the latest proxy metadata from the chain</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="how-the-block-indexer-uses-proxy-metadata">How the block indexer uses proxy metadata<a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts#how-the-block-indexer-uses-proxy-metadata" class="hash-link" aria-label="Direct link to How the block indexer uses proxy metadata" title="Direct link to How the block indexer uses proxy metadata">​</a></h3>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="proxy-standard-detection-when-indexing-a-contract">Proxy standard detection when indexing a contract<a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts#proxy-standard-detection-when-indexing-a-contract" class="hash-link" aria-label="Direct link to Proxy standard detection when indexing a contract" title="Direct link to Proxy standard detection when indexing a contract">​</a></h4>
+<p>When a contract is first seen (the deployment transaction or an invocation transaction of the contract), the indexer determines whether the bytecode and, where needed, on-chain state match a supported proxy standard.</p>
+<p>Metadata from a synced <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/smart-contract-management/smartcontractmanagement-overview/">Contract Manager</a> build is reused when it already encodes proxy information. Otherwise, the indexer runs detection in a fixed order across supported standards until one matches or the contract is treated as a non-proxy.</p>
+<p>The proxy standard stored on the contract is used by transaction indexing for efficient implementation resolution.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="implementation-address-resolution-when-indexing-a-transaction">Implementation address resolution when indexing a transaction<a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts#implementation-address-resolution-when-indexing-a-transaction" class="hash-link" aria-label="Direct link to Implementation address resolution when indexing a transaction" title="Direct link to Implementation address resolution when indexing a transaction">​</a></h4>
+<p>For calls to an address classified as a proxy, the indexer resolves the implementation <strong>at the transaction’s block height</strong>. That resolution is stored per transaction so historic calls stay tied to the logic contract that was effective at that block. This process normally involves a live query to the chain state at the transaction's block height. Proxies with a fixed implementation (ERC-1167 - see Supported proxy standards below ) embed the implementation address and do not need the same dynamic lookups as upgradeable storage-based patterns. The implementation address of each transaction is persisted after successful resolution.</p>
+<blockquote>
+<p>Note: transaction proxy information will not be added if querying chain state is not possible. For example, non-archive nodes typically only support state queries for a limited, implementation-dependent window of recent blocks.</p>
+</blockquote>
+<p>####&nbsp;Live proxy metadata</p>
+<p><strong>Live</strong> proxy metadata (for example, default version and registered implementations for ERC-7936 proxy) can be fetched on demand for contracts following a proxy standard. The block indexer queries the chain head state to gather the metadata per request, and the fetched metadata is not persisted.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="supported-proxy-standards">Supported proxy standards<a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts#supported-proxy-standards" class="hash-link" aria-label="Direct link to Supported proxy standards" title="Direct link to Supported proxy standards">​</a></h3>
+<p>The table below summarizes how each supported standard is <strong>detected</strong> and how the <strong>implementation address</strong> is resolved when indexing transactions.</p>
+<ul>
+<li>Standards are listed in <strong>evaluation order</strong>. The indexer tries each standard in turn and stops at the first match if more than one pattern could apply.</li>
+<li>Within a standard, the <strong>detection mechanisms</strong> in the table are also evaluated <strong>in order</strong>. A standard is assigned only when <strong>all</strong> of its listed detection conditions succeed (any step that fails causes the indexer to move on to the next standard).</li>
+</ul>
+<table><thead><tr><th>Standard</th><th>Detection mechanisms</th><th>Implementation address resolution</th></tr></thead><tbody><tr><td><a href="https://eips.ethereum.org/EIPS/eip-7936" target="_blank" rel="noopener noreferrer"><strong>ERC-7936</strong></a> (versioned proxy registry)</td><td><strong>ABI/Bytecode</strong> analysis: functions defined in the standard are present. <br> <strong>eth_call</strong> probing: <code>getDefaultVersion</code>, <code>getVersions</code>, <code>getImplementation</code>.</td><td>Via <strong>eth_call</strong>: <code>getDefaultVersion</code>, <code>getImplementation</code></td></tr><tr><td><a href="https://eips.ethereum.org/EIPS/eip-1967" target="_blank" rel="noopener noreferrer"><strong>ERC-1967</strong></a> (transparent / UUPS / beacon)</td><td><strong>Bytecode</strong> analysis: storage slots defined in the standard are present. <br> <strong>Storage slots</strong> check: logic contract address (<code>0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc</code>) or beacon contract address (<code>0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50</code>) slot.</td><td>Via <strong>storage slot</strong> for logic contract <br> Via <strong>storage slot</strong> and <strong>eth_call</strong>: <code>implementation()</code> for beacon contract</td></tr><tr><td><a href="https://eips.ethereum.org/EIPS/eip-1167" target="_blank" rel="noopener noreferrer"><strong>ERC-1167</strong></a> (minimal proxy / clone)</td><td><strong>Bytecode</strong> analysis: matches defined minimal bytecode</td><td>-</td></tr></tbody></table></div>
+</body>
+</html>

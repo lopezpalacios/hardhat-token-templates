@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/operations/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/operations/overview">https://docs.kaleido.io/software/administration/operations/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Operations</h1></header>
+<p>Manage the lifecycle of your Kaleido Platform installation including upgrades, backups, and uninstallation procedures.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="operational-procedures">Operational procedures<a href="https://docs.kaleido.io/software/administration/operations/overview#operational-procedures" class="hash-link" aria-label="Direct link to Operational procedures" title="Direct link to Operational procedures">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="high-availability-and-disaster-recovery-hadr">High-availability and disaster-recovery (HADR)<a href="https://docs.kaleido.io/software/administration/operations/overview#high-availability-and-disaster-recovery-hadr" class="hash-link" aria-label="Direct link to High-availability and disaster-recovery (HADR)" title="Direct link to High-availability and disaster-recovery (HADR)">​</a></h3>
+<p>Protect your platform data with high-availability and disaster-recovery (HADR) capabilities, including regular backups and recovery procedures.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/operations/hadr/overview/">High-availability and disaster-recovery (HADR) →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="upgrade-procedures">Upgrade procedures<a href="https://docs.kaleido.io/software/administration/operations/overview#upgrade-procedures" class="hash-link" aria-label="Direct link to Upgrade procedures" title="Direct link to Upgrade procedures">​</a></h3>
+<p>Keep your Kaleido Platform up-to-date with the latest features and security patches.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/operations/upgrade/">Upgrade guide →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="version-migrations">Version migrations<a href="https://docs.kaleido.io/software/administration/operations/overview#version-migrations" class="hash-link" aria-label="Direct link to Version migrations" title="Direct link to Version migrations">​</a></h3>
+<p>Review breaking changes and required migration steps for each version.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/operations/migrations/">Version migrations →</a></p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisites">Prerequisites<a href="https://docs.kaleido.io/software/administration/operations/overview#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites">​</a></h2>
+<p>Before performing operational tasks, ensure you have:</p>
+<ul>
+<li>Access to the Kubernetes cluster with appropriate permissions</li>
+<li>Helm CLI installed and configured</li>
+<li>Backup of critical data (databases, secrets, configurations)</li>
+<li>Maintenance window scheduled (for major upgrades)</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="upgrade-strategy">Upgrade strategy<a href="https://docs.kaleido.io/software/administration/operations/overview#upgrade-strategy" class="hash-link" aria-label="Direct link to Upgrade strategy" title="Direct link to Upgrade strategy">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="version-compatibility">Version compatibility<a href="https://docs.kaleido.io/software/administration/operations/overview#version-compatibility" class="hash-link" aria-label="Direct link to Version compatibility" title="Direct link to Version compatibility">​</a></h3>
+<p>The Kaleido Platform uses calendar versioning (CalVer) in the format <code>YY.MM.PATCH</code> (e.g., <code>25.6.0</code> for June 2025).</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="upgrade-path">Upgrade path<a href="https://docs.kaleido.io/software/administration/operations/overview#upgrade-path" class="hash-link" aria-label="Direct link to Upgrade path" title="Direct link to Upgrade path">​</a></h3>
+<ul>
+<li>Always review release notes before upgrading</li>
+<li>Review the <a target="_self" href="https://docs.kaleido.io/software/administration/operations/migrations/">version migrations guide</a> for breaking changes</li>
+<li>Test upgrades in a non-production environment first</li>
+<li>Follow the supported upgrade path documented in the migrations guide</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="backup-strategy">Backup strategy<a href="https://docs.kaleido.io/software/administration/operations/overview#backup-strategy" class="hash-link" aria-label="Direct link to Backup strategy" title="Direct link to Backup strategy">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="what-to-backup">What to backup<a href="https://docs.kaleido.io/software/administration/operations/overview#what-to-backup" class="hash-link" aria-label="Direct link to What to backup" title="Direct link to What to backup">​</a></h3>
+<ul>
+<li><strong>PostgreSQL database</strong>: Platform metadata and configuration</li>
+<li><strong>Kubernetes secrets</strong>: OAuth credentials, encryption keys</li>
+<li><strong>Platform configuration</strong>: <code>Instance</code>, <code>Environment</code>, <code>Runtime</code> resources</li>
+<li><strong>Runtime data</strong>: Blockchain data, IPFS content (if applicable)</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="backup-frequency">Backup frequency<a href="https://docs.kaleido.io/software/administration/operations/overview#backup-frequency" class="hash-link" aria-label="Direct link to Backup frequency" title="Direct link to Backup frequency">​</a></h3>
+<ul>
+<li><strong>Database</strong>: Daily automated backups with point-in-time recovery</li>
+<li><strong>Kubernetes resources</strong>: Backup on every significant configuration change</li>
+<li><strong>Runtime data</strong>: Based on data criticality and compliance requirements</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/operations/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/operations/upgrade/">Perform platform upgrade</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/operations/hadr/backups/">Configure backup procedures</a></li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="additional-resources">Additional resources<a href="https://docs.kaleido.io/software/administration/operations/overview#additional-resources" class="hash-link" aria-label="Direct link to Additional resources" title="Direct link to Additional resources">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/support/overview/">Getting help</a></li>
+</ul></div>
+</body>
+</html>

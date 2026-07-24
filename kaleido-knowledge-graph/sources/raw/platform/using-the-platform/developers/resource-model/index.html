@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST resource model</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model">https://docs.kaleido.io/platform/using-the-platform/developers/resource-model</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>REST resource model</h1></header><p>This document outlines standards that apply across the platform resource model.</p>
+<blockquote>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/resource-model/">Resource model</a> for an overview of the resources in the Kaleido platform, and how they fit together.</p>
+</blockquote>
+<p>Full details of the individual API resource paths and operations are available via the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/developers/api-reference/">Kaleido platform API</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="resource-ids">Resource IDs<a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model#resource-ids" class="hash-link" aria-label="Direct link to Resource IDs" title="Direct link to Resource IDs">​</a></h2>
+<p>Every resource in the platform is allocated an ID with a standardized structure that ensures global uniqueness within a type of resource. Every ID is in the following format:</p>
+<p><code>[RESOURCE_PREFIX]:[RESOURCE_SHORT_ID]</code></p>
+<p>where the <code>RESOURCE_PREFIX</code> is the type identifier and <code>RESOURCE_SHORT_ID</code> is a 10 character random alphanumeric unique identifier.</p>
+<p>For example <code>s:abcde12345</code> is an example identifier for a service, whereas <code>ap:zyxwv09876</code> is an example for an application.</p>
+<p>The <code>:</code> character in a resource ID is not valid in object names in the platform. As a result name-or-id semantics on URL paths are predictable.</p>
+<blockquote>
+<p>For the complete list of resource IDs in the plaform see <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/simpletypes/">Simple types</a>.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="resource-paths">Resource paths<a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model#resource-paths" class="hash-link" aria-label="Direct link to Resource paths" title="Direct link to Resource paths">​</a></h2>
+<p>The platform and the majority of the service APIs provide a uniform REST resource model, with hierarchical paths.</p>
+<p>Platform API examples:</p>
+<ul>
+<li>All environments with an account:<br>
+<code>/api/v1/environments</code></li>
+<li>A service in an environment (id semantics):<br>
+<code>/api/v1/environments/e:6dfegty06h/services/s:tpruspe9a3</code></li>
+<li>A service in an environment (name semantics):<br>
+<code>/api/v1/environments/dev-env/services/keys</code></li>
+</ul>
+<p>Service API examples:</p>
+<ul>
+<li>Keystores collection within a key manager service:<br>
+<code>/endpoint/dev-env/keys/rest/api/v2/keystores</code></li>
+<li>A keystore (id semantics):<br>
+<code>/endpoint/e:6dfegty06h/s:tpruspe9a3/rest/api/v2/keystores/w:v50o4yvfq0</code></li>
+<li>A keystore (name semantics):<br>
+<code>/endpoint/dev-env/keys/rest/api/v1/keystores/hd_wallet</code></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="collection-queries">Collection queries<a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model#collection-queries" class="hash-link" aria-label="Direct link to Collection queries" title="Direct link to Collection queries">​</a></h2>
+<p>We provide a standardized query syntax for collections.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="field-selection">Field selection<a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model#field-selection" class="hash-link" aria-label="Direct link to Field selection" title="Direct link to Field selection">​</a></h3>
+<p>Comma separated list of fields: <code>?fields=_id,name,description</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="sorting">Sorting<a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model#sorting" class="hash-link" aria-label="Direct link to Sorting" title="Direct link to Sorting">​</a></h3>
+<p>Comma separated list of fields, with <code>-</code> to invert the order: <code>?sort=name,-membership_id</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="pagination">Pagination<a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model#pagination" class="hash-link" aria-label="Direct link to Pagination" title="Direct link to Pagination">​</a></h3>
+<p>We use the limit &amp; skip convention for pagination: <code>?limit=10&amp;skip=50</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="filtering">Filtering<a href="https://docs.kaleido.io/platform/using-the-platform/developers/resource-model#filtering" class="hash-link" aria-label="Direct link to Filtering" title="Direct link to Filtering">​</a></h3>
+<table><thead><tr><th>operation</th><th>query string</th></tr></thead><tbody><tr><td>equal</td><td><code>?foo=bar</code></td></tr><tr><td>equal</td><td><code>?foo=!bar</code></td></tr><tr><td>exists</td><td><code>?foo=</code></td></tr><tr><td>not exists</td><td><code>?foo=!</code></td></tr><tr><td>greater than</td><td><code>?foo=&lt;10</code></td></tr><tr><td>less than</td><td><code>?foo=&gt;10</code></td></tr><tr><td>greater than or equal to</td><td><code>?foo=&lt;=10</code></td></tr><tr><td>less than or equal to</td><td><code>?foo=&gt;=10</code></td></tr><tr><td>starts with</td><td><code>?foo=^bar</code></td></tr><tr><td>ends with</td><td><code>?foo=$bar</code></td></tr><tr><td>contains</td><td><code>?foo=~bar</code></td></tr><tr><td>in array</td><td><code>?foo[]=bar&amp;foo[]=baz</code></td></tr><tr><td>not in array</td><td><code>?foo[]=!bar&amp;foo[]=!baz</code></td></tr></tbody></table></div>
+</body>
+</html>

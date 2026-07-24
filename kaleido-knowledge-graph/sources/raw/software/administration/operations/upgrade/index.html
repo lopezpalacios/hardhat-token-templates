@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade procedures</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/operations/upgrade">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/operations/upgrade">https://docs.kaleido.io/software/administration/operations/upgrade</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Upgrade procedures</h1></header>
+<p>Upgrade your Kaleido Platform installation to the latest version.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="before-you-begin">Before you begin<a href="https://docs.kaleido.io/software/administration/operations/upgrade#before-you-begin" class="hash-link" aria-label="Direct link to Before you begin" title="Direct link to Before you begin">​</a></h2>
+<p>Before upgrading, complete these steps:</p>
+<ol>
+<li>Review the <a target="_self" href="https://docs.kaleido.io/software/administration/operations/migrations/">version migrations guide</a> for breaking changes</li>
+<li>Create a <a target="_self" href="https://docs.kaleido.io/software/administration/operations/hadr/backups/">database backup</a></li>
+<li>Backup your <code>kaleido-values.yaml</code> configuration file</li>
+<li>Test upgrades in non-production environments first</li>
+</ol>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="upgrade-components">Upgrade components<a href="https://docs.kaleido.io/software/administration/operations/upgrade#upgrade-components" class="hash-link" aria-label="Direct link to Upgrade components" title="Direct link to Upgrade components">​</a></h2>
+<p>The Kaleido Platform consists of three main components that must be upgraded in order:</p>
+<ol>
+<li><strong>Custom Resource Definitions (CRDs)</strong> - Kubernetes API extensions</li>
+<li><strong>Platform Operator</strong> - Controller managing platform lifecycle</li>
+<li><strong>Platform Instance</strong> - The running platform installation</li>
+</ol>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="step-1-update-container-registry">Step 1: Update container registry<a href="https://docs.kaleido.io/software/administration/operations/upgrade#step-1-update-container-registry" class="hash-link" aria-label="Direct link to Step 1: Update container registry" title="Direct link to Step 1: Update container registry">​</a></h2>
+<p>Pull and mirror the new version images before upgrading.</p>
+<p>Follow the <a target="_self" href="https://docs.kaleido.io/software/administration/accessing-software/">image mirroring instructions</a>, using <code>NEW_KALEIDO_VERSION</code> as the target version.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="step-2-upgrade-crds">Step 2: Upgrade CRDs<a href="https://docs.kaleido.io/software/administration/operations/upgrade#step-2-upgrade-crds" class="hash-link" aria-label="Direct link to Step 2: Upgrade CRDs" title="Direct link to Step 2: Upgrade CRDs">​</a></h2>
+<p>Set the target version:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export NEW_KALEIDO_VERSION=&lt;target-version&gt;  # e.g., 24.10.0</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Upgrade the CRDs using Helm:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm upgrade kaleido-platform-crds \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  oci://kaleidoio.jfrog.io/platform/platform-operator-crds-helm \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --version $NEW_KALEIDO_VERSION \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --wait</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Verify CRD upgrade:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get crds | grep platform.kaleido.io</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="step-3-upgrade-platform-operator">Step 3: Upgrade platform operator<a href="https://docs.kaleido.io/software/administration/operations/upgrade#step-3-upgrade-platform-operator" class="hash-link" aria-label="Direct link to Step 3: Upgrade platform operator" title="Direct link to Step 3: Upgrade platform operator">​</a></h2>
+<p>Upgrade the operator using Helm:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export NAMESPACE=default  # or your custom namespace</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm upgrade kld -n ${NAMESPACE} \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  oci://kaleidoio.jfrog.io/platform/platform-operator-helm \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --version $NEW_KALEIDO_VERSION \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --values ./kaleido-values.yaml \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --wait</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Verify operator upgrade:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl wait --for=condition=ready pod \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -l control-plane=controller-manager \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -n ${NAMESPACE} \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --timeout=300s</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>View operator logs to view the upgrade in progress:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl logs -n ${NAMESPACE} -l control-plane=controller-manager -c manager --tail=50</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="step-4-platform-instance-auto-upgrade">Step 4: Platform instance auto-upgrade<a href="https://docs.kaleido.io/software/administration/operations/upgrade#step-4-platform-instance-auto-upgrade" class="hash-link" aria-label="Direct link to Step 4: Platform instance auto-upgrade" title="Direct link to Step 4: Platform instance auto-upgrade">​</a></h2>
+<p>The platform operator automatically upgrades the <code>Instance</code> to the new version. The operator will:</p>
+<ol>
+<li>Upgrade core platform services to their new image versions</li>
+<li>Create new Kubernetes jobs to run database migrations for services as needed</li>
+<li>Upgrade runtimes to their new image versions</li>
+</ol>
+<p>Monitor the upgrade progress:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get instance kaleidoplatform -w</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Watch pod updates:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get pods -l kaleido/instance-name=kaleidoplatform -w</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Wait for instance to become ready:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl wait --for=condition=ready instance/kaleidoplatform --timeout=5m</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="step-5-verify-upgrade">Step 5: Verify upgrade<a href="https://docs.kaleido.io/software/administration/operations/upgrade#step-5-verify-upgrade" class="hash-link" aria-label="Direct link to Step 5: Verify upgrade" title="Direct link to Step 5: Verify upgrade">​</a></h2>
+<p>Verify all pods are running and migration jobs succeeded:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get pods -l kaleido/instance-name=kaleidoplatform</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div></div>
+</body>
+</html>

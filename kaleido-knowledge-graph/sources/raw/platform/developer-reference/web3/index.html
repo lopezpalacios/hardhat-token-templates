@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web3 (JSON/RPC) libraries</title>
+<meta name="source" content="https://docs.kaleido.io/platform/developer-reference/web3">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/developer-reference/web3">https://docs.kaleido.io/platform/developer-reference/web3</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Web3 (JSON/RPC) libraries</h1></header><p><a href="https://github.com/ethereum/execution-apis" target="_blank" rel="noopener noreferrer">JSON/RPC</a> is the native communications protocol for Ethereum blockchain nodes. JSON/RPC contains a suite of low-level commands that can be sent to a node, over communications protocols including HTTPS and WebSockets.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="web3-thick-client-libraries">Web3 thick client libraries<a href="https://docs.kaleido.io/platform/developer-reference/web3#web3-thick-client-libraries" class="hash-link" aria-label="Direct link to Web3 thick client libraries" title="Direct link to Web3 thick client libraries">​</a></h2>
+<p>JSON/RPC communications are complex, dealing with binary Recursive Length Prefix (RLP) encoded payloads generated according to an Application Binary Interface (ABI) of the methods on a smart contract. To sign and submit a transaction takes many individual calls - including asynchronously polling until the transactions are mined into blocks.</p>
+<p>So decentralized application (Dapp) developers seldom program directly to the JSON/RPC APIs themselves.</p>
+<p>A Web3 thick code library handle the low-level interface, and let you build an application layer on top of the simpler programming API provided by that library - once you've taught them about your smart contract ABI. These libraries can be embedded into the application tier, and are available for the majority of popular programming languages.</p>
+<p>Many web3 libraries are compact enough to embed into a web browser or mobile device, to allow a wallet to be co-located with the end-user application - a common practice for Dapps developed for the public Ethereum network. However, in Enterprise Ethereum applications it is much more common to see the transaction signing tier hosted behind a layer of standard API security, using organization managed keys to perform the signing.</p>
+<blockquote>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/smart-contract-management/smartcontractmanagement-overview/">Smart contract management</a> and <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview/">Transaction management</a> where the platform provides this application tier pre-built according to best practice, and hosted in a scalable and reliable way.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="web3-sample-links">Web3 sample links<a href="https://docs.kaleido.io/platform/developer-reference/web3#web3-sample-links" class="hash-link" aria-label="Direct link to Web3 sample links" title="Direct link to Web3 sample links">​</a></h2>
+<p>Here are direct links to the samples, which include supplying the secure application credentials required to access a Kaleido managed Ethereum node.</p>
+<ul>
+<li><a href="https://github.com/kaleido-io/kaleido-examples/tree/master/javascript/web3js" target="_blank" rel="noopener noreferrer">Web3.js</a> for Javascript</li>
+<li><a href="https://github.com/kaleido-io/kaleido-examples/tree/master/javascript/ethers" target="_blank" rel="noopener noreferrer">Ethers.js</a> for Javascript</li>
+<li><a href="https://github.com/kaleido-io/kaleido-examples/tree/master/java/webj" target="_blank" rel="noopener noreferrer">Web3j</a> - for Java</li>
+<li><a href="https://github.com/kaleido-io/kaleido-examples/tree/master/c%23/nethereum" target="_blank" rel="noopener noreferrer">Nethereum</a> - for Microsoft .NET / C#</li>
+<li><a href="https://github.com/kaleido-io/kaleido-examples/tree/master/python/web3py" target="_blank" rel="noopener noreferrer">Web3.py</a> - for Python</li>
+</ul></div>
+</body>
+</html>

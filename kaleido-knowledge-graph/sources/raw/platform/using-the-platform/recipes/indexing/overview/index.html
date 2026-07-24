@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset indexing</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/overview">https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Asset indexing</h1></header><div class="flashcard-tagline">On and off chain data relating to an asset is indexed in a single place to allow flexible and efficient query and reporting.</div>
+<p><img decoding="async" loading="lazy" alt="asset indexing" width="5263" height="2750" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/asset-indexer-252050e0b659e59f0102874917dea015.png"></p>
+<ul>
+<li>Data change events are captured from blockchain, public off-chain storage and private data stores / core systems.</li>
+<li>Events are correlated and aggregated to compile an index.</li>
+<li>Index can be queried to produce up-to-date views and historic reports relating to the state of the asset and activity related to it.</li>
+<li>Index can be used as input to automation tasks and policy decisions.</li>
+</ul>
+<details class="details_IpIu isBrowser_QD4r alert alert--info details_jERq" data-collapsed="true"><summary><strong>Good for</strong></summary><div style="display: none; overflow: hidden; height: 0px;"><div class="collapsibleContent_Fd2D"><ul><li>Indexing token pools</li><li>Tracking transfers and balances</li><li>Account model for ownership</li><li>UTXO model for ownership</li><li>Token standards or custom asset contracts</li></ul></div></div></details>
+<details class="details_IpIu isBrowser_QD4r alert alert--info details_jERq" data-collapsed="true"><summary><strong>Works well with</strong></summary><div style="display: none; overflow: hidden; height: 0px;"><div class="collapsibleContent_Fd2D"><ul><li>Policy rules evaluation</li></ul></div></div></details>
+<details class="details_IpIu isBrowser_QD4r alert alert--info details_jERq" data-collapsed="true"><summary><strong>Prerequisites &amp; corequisites</strong></summary><div style="display: none; overflow: hidden; height: 0px;"><div class="collapsibleContent_Fd2D"><ul><li>Blockchain listener</li></ul></div></div></details>
+<details class="details_IpIu isBrowser_QD4r alert alert--info details_jERq" data-collapsed="true"><summary><strong>Consider alternatives if</strong></summary><div style="display: none; overflow: hidden; height: 0px;"><div class="collapsibleContent_Fd2D"><ul><li>Only need to index raw blockchain transactions / blocks, then consider block indexer</li></ul></div></div></details>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="variations">Variations<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/overview#variations" class="hash-link" aria-label="Direct link to Variations" title="Direct link to Variations">​</a></h2>
+<p>The asset indexing recipe is implemented in different ways depending on the nature of the asset being indexed.  The following variations of this recipe are appropriate for common token standards:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc20-indexing/">ERC-20 indexing</a> fungible token</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc721-indexing/">ERC-721 indexing</a> non-fungible token</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc1155-indexing/">ERC-1155 indexing</a> multi-token</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc1400-indexing/">ERC-1400 indexing</a> security token</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/canton-indexing/">Canton contract indexing</a> DAML contracts including standard tokens such as CIP-56</li>
+</ul></div>
+</body>
+</html>

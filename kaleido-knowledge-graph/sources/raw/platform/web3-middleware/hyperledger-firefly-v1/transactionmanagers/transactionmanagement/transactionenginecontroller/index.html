@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction engine controller</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionenginecontroller">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionenginecontroller">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionenginecontroller</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Transaction engine controller</h1></header><p>The transaction engine controller controls the lifecycle of all transaction engines. Each transaction engine is assigned a unique signing address.</p>
+<p>In an EVM-based blockchain network, transactions of each account (we will use "signing address" as a generic term to refer to this concept in this article), are ordered by nonce. For a specific signing address, when a transaction with a specific nonce cannot be mined on a blockchain, it will block other transactions with greater nonces from being mined, but not transactions of other signing addresses. Therefore, each signing address gets a separate computation thread to manage and process transactions belonging to it.</p>
+<p>The computation threads of the signing addresses are allocated using a "first come, first serve" strategy. You can customize the following configurations of this thread pool:</p>
+<ol>
+<li>The maximum number of transaction engines in the pool</li>
+<li>The duration after which the controller should attempt to stop a transaction engine once it entered the idle state.</li>
+<li>The duration after which the controller should attempt to stop a transaction engine once it entered the stale state.</li>
+<li>When the handler is overloaded (reached the configured maximum number of transaction engines), how long each in-flight transaction engine can run before it gets asked by the controller to stop.</li>
+</ol>
+<p>For transaction engine states, please refer to the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionengine/">transaction engine</a> doc.</p></div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Introduction</h1></header><p>The HTTP connector allows you to:</p>
+<ol>
+<li>Connect any HTTP endpoint into your workflows, to query data, or perform actions</li>
+<li>Stream events to a HTTP endpoint directly from event streams (webhooks)</li>
+</ol>
+<p>Each HTTP connector is configured with one backend configuration: A HTTP endpoint with managed authentication, an optional custom TLS configuration, and tuning.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h2>
+<p>The HTTP connector plugs into the workflow engine as a provider, exposing two handlers:</p>
+<ul>
+<li><strong>Transaction handler</strong> - with a <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/handlers/http-request/"><code>request</code></a> action that invokes a HTTP API from a workflow stage.</li>
+<li><strong>Event processor</strong> - with a <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/event-processor/"><code>httpBatch</code></a> event processor that delivers stream event batches to your HTTP backend.</li>
+</ul>
+<p><a href="https://docs.kaleido.io/platform/assets/files/http_connector_architecture.drawio-8d6e576349675a29bb2182f7a8194869.svg/" target="_blank"><img decoding="async" loading="lazy" alt="HTTP connector architecture" width="1127" height="449" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/http_connector_architecture.drawio-8d6e576349675a29bb2182f7a8194869.svg"></a></p>
+<p>Each HTTP Connector service instance should connect to a single backend, particularly if you have authentication configuration, or custom network transport security (TLS or Mutual TLS)</p>
+<p>Authentication is part of the configuration, with options for HTTP basic auth, a static bearer token, mutual TLS, and OAuth 2.0 client credentials that are automatically refreshed and managed for you.</p>
+<p>Workflows and event streams are bound to the HTTP Connector, and never see credentials. See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/configuration/">configuration</a> section for reference on configuring transport security and authentication.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-handler-workflow-actions">Transaction handler: Workflow actions<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http#transaction-handler-workflow-actions" class="hash-link" aria-label="Direct link to Transaction handler: Workflow actions" title="Direct link to Transaction handler: Workflow actions">​</a></h2>
+<p>A workflow stage invokes the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/handlers/http-request/"><code>request</code></a> action with a request shaped from the transaction's state. The <code>inputMap</code> builds the HTTP method, path and body to pass to the HTTP backend.</p>
+<p>A <code>responseMapping</code> can be used to classify the response based on the HTTP status code and response body, and optionally transform the data before it is stored into the transaction state.</p>
+<p>See the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/handlers/http-request/"><code>request</code> handler reference</a> for the configuration schema to add to your workflows.</p>
+<p>See the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/recipes/call-external-api/">recipes</a> for examples demonstrating common use in workflows to make requests against HTTP endpoints.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="event-processor-webhooks">Event processor: Webhooks<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http#event-processor-webhooks" class="hash-link" aria-label="Direct link to Event processor: Webhooks" title="Direct link to Event processor: Webhooks">​</a></h2>
+<p>When you configure an event stream to use the HTTP Connector <code>httpBatch</code> event processor, the events are passed efficiently to your HTTP backend in batches for processing.</p>
+<p>You can use a transform on each individual JSON event payload. The events are then passed to the HTTP backend as a JSON array that must be accepted or rejected as a single batch.</p>
+<p>A <code>2xx</code> HTTP response code from the backend acknowledges the batch and advances the stream checkpoint. Anything else request redelivery, which is managed with backoff retry.</p>
+<blockquote>
+<p>Delivery is at-least-once, so the receiving endpoint must be idempotent.</p>
+</blockquote>
+<p>Every event carries an <code>idempotencyKey</code> foro deduplication of events.</p>
+<p>See the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/event-processor/">event processor</a> reference for the batch format and stream setup.</p>
+<p>See the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/recipes/webhook-events/">recipes</a> for a webhook example event stream configuration.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="error-handling">Error handling<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http#error-handling" class="hash-link" aria-label="Direct link to Error handling" title="Direct link to Error handling">​</a></h2>
+<p>Failures are handled in two layers:</p>
+<ol>
+<li>Synchronously within the HTTP Connector as part of the workflow action, or event processor</li>
+<li>Asynchronously within the workflow engine, per the standard mechanism applied to all workflow actions and event streams</li>
+</ol>
+<p>By default only a <code>429</code> status code are retried synchronously in-line with processing (1), and all other errors are retried asynchronously (2). You can control this with the <code>retry</code> configuration, to include other status codes in the synchronous retry.</p>
+<blockquote>
+<p>Use caution when including errors in synchronous retry particularly in workflows, as you block processing of the whole executor while performing synchronous retry.</p>
+</blockquote>
+<p>This is the backend's own <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/configuration/#in-line-retry-configretry">retry configuration</a>, separate from the workflow engine's stage retry. A <code>5xx</code> is deliberately not retried here, so the response mapping sees it and decides. For OAuth backends, a <code>401</code> triggers a one-time forced token refresh and retry. That recovers from a revoked or expired token without failing the stage.</p>
+<p>Whatever survives is classified by status. A <code>2xx</code> succeeds. A non-<code>2xx</code> is an error. Transient classes (<code>408</code>, <code>429</code>, <code>5xx</code>) and network errors are retried by the engine on its own stage backoff. Anything else is terminal and routes to a failure stage. The stage's <code>responseMapping</code> classifies each response, and its <code>errorMap</code> can override the result by status code or response body to keep retrying, route to a failure stage, or converge forward. The <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/handlers/http-request/#response-handling">handler reference</a> covers the classification and the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/recipes/routing-errors/">routing errors recipe</a> shows the common patterns.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/configuration/">Configuration</a> — Backend URL, authentication, TLS, retry, throttling</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/handlers/http-request/">Handler reference</a> — The <code>request</code> transaction handler action</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/reference/event-processor/">Event processor</a> — Routing event streams to the backend, and the batch format</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/http/recipes/call-external-api/">Recipes</a> — Worked examples</li>
+</ul></div>
+</body>
+</html>

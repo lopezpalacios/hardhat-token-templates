@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key Management</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/keys">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/keys">https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/keys</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Key Management</h1></header><p>Kaleido implements the following safeguards to ensure integrity and security of key materials, certificates, configuration specifications and levelDB blockchain data.</p>
+<ul>
+<li>Key materials generated upon node initialization</li>
+<li>Never leave the container in which they manifest</li>
+<li>AES-256 encrypted at rest</li>
+<li>EthWallet supports integration with cloud HSMs for transaction signing.&nbsp;Mandate is cloud provider support for the Ethereum curve - secp256k1</li>
+<li>Master encryption keys can be integrated with nodes upon creation for additional encryption of node file system and key materials.&nbsp; AWS KMS and Azure Key Vault</li>
+<li>No plaintext key material persistence for KMS integrated nodes.&nbsp;Cipher text stored on filesystem and decrypted material held in memory only</li>
+<li>All API calls accessing a user-owned encryption key are logged by the cloud provider and fully auditable</li>
+<li>All file systems AES-256 encrypted at rest</li>
+<li>For data in transit - HTTPS/WSS/Kafka - TLS 1.2 negotiable encryption is implemented</li>
+<li>Client side calls targeting a node or service ingress are TLS secured with strongly generated 256 bit security credentials.</li>
+<li>Kaleido uses salt hash verification against supplied application credentials to authenticate any inbound calls to the network; plaintext password is never persisted by Kaleido</li>
+<li>VPC Private Link can be configured to target a node's optional private ingress, keeping all traffic streams solely on AWS backbone</li>
+</ul></div>
+</body>
+</html>

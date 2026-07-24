@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disaster recovery</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery">https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Disaster recovery</h1></header>
+<p>Restore your Kaleido Platform from backups in the event of a disaster.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h2>
+<p>This document covers the procedures for restoring a Kaleido Platform installation from backups. It assumes that backups have been taken in line with the guidance in the <a target="_self" href="https://docs.kaleido.io/software/administration/operations/hadr/backups/">backups</a> document, and that you are familiar with the Kaleido platform from a DevOps perspective.</p>
+<p>The full steps for restoration depend entirely on the nature of the disaster (either actual or simulated), but this section offers guidance assuming that all required data was correctly backed up and an installation into a totally new cluster. At a high level the steps are:</p>
+<ul>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#overview" target="_self">Overview</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#understanding-the-data-model" target="_self">Understanding the data model</a>
+<ul>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#block-storage-chain-the-canonical-source-of-truth" target="_self">Block storage: chain, the canonical source of truth</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#postgresql-the-platforms-state" target="_self">PostgreSQL: the platform's state</a></li>
+</ul>
+</li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#restore-procedure" target="_self">Restore procedure</a>
+<ul>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#1-restore-the-postgresql-database" target="_self">1. Restore the PostgreSQL database</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#2-restore-chaindata-volumes" target="_self">2. Restore chaindata volumes</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#3-restore-secrets-and-encryption-keys" target="_self">3. Restore secrets and encryption keys</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#4-prepare-the-cluster" target="_self">4. Prepare the cluster</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#5-deploy-the-operator" target="_self">5. Deploy the operator</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#6-reapply-the-instance-cr" target="_self">6. Reapply the Instance CR</a></li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#7-verify-the-restored-platform" target="_self">7. Verify the restored platform</a></li>
+</ul>
+</li>
+<li><a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#next-steps" target="_self">Next steps</a></li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="understanding-the-data-model">Understanding the data model<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#understanding-the-data-model" class="hash-link" aria-label="Direct link to Understanding the data model" title="Direct link to Understanding the data model">​</a></h2>
+<p>Before starting a restore, it helps to understand where data lives and what each layer recovers.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="block-storage-chain-the-canonical-source-of-truth">Block storage: chain, the canonical source of truth<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#block-storage-chain-the-canonical-source-of-truth" class="hash-link" aria-label="Direct link to Block storage: chain, the canonical source of truth" title="Direct link to Block storage: chain, the canonical source of truth">​</a></h3>
+<p>Stateful node runtimes (Besu, IPFS, etc.) write directly to <code>PersistentVolumeClaim</code>-backed disk persistence rather than PostgreSQL. This on-chain data is the canonical record of the blockchain ledger and cannot be reconstructed from the database alone.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="postgresql-the-platforms-state">PostgreSQL: the platform's state<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#postgresql-the-platforms-state" class="hash-link" aria-label="Direct link to PostgreSQL: the platform's state" title="Direct link to PostgreSQL: the platform's state">​</a></h3>
+<p>The platform stores all of its state across multiple databases within a single PostgreSQL RDBMS:</p>
+<ul>
+<li><strong>Platform database</strong> — the service manager's database containing all environment, runtime, and service definitions. This is what the operator reads to "regrow" the platform's Kubernetes resources. You do not need to back up individual CRs (e.g. <code>AssetManagerRuntime</code>) because the operator recreates them from this database.</li>
+<li><strong>Service databases</strong> — individual databases for middleware and digital-asset runtimes (FireFly, key manager, token indexer, etc.) containing off-chain application state such as transaction history, event streams, and indexed data.</li>
+</ul>
+<p>Both categories live in the same RDBMS instance. A single database restore (or PITR) recovers all of them together.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="restore-procedure">Restore procedure<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#restore-procedure" class="hash-link" aria-label="Direct link to Restore procedure" title="Direct link to Restore procedure">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="1-restore-the-postgresql-database">1. Restore the PostgreSQL database<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#1-restore-the-postgresql-database" class="hash-link" aria-label="Direct link to 1. Restore the PostgreSQL database" title="Direct link to 1. Restore the PostgreSQL database">​</a></h3>
+<p>Restoration is specific to your database hosting:</p>
+<ul>
+<li><strong>Cloud-managed</strong> (RDS, Cloud SQL, Azure PostgreSQL): use your provider's point-in-time recovery (PITR) to restore to a timestamp as close to the disaster as possible</li>
+<li><strong>Self-hosted</strong>: restore from your most recent base backup and replay WAL archives to the target recovery point</li>
+</ul>
+<p>The restored database must be reachable from the target cluster and must use the same connection credentials (or update the Instance CR / secrets to match).</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="2-restore-chaindata-volumes">2. Restore chaindata volumes<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#2-restore-chaindata-volumes" class="hash-link" aria-label="Direct link to 2. Restore chaindata volumes" title="Direct link to 2. Restore chaindata volumes">​</a></h3>
+<p>For each node runtime whose disk was backed up:</p>
+<ol>
+<li>Create a <code>PersistentVolume</code> (PV) from the disk snapshot in your cloud provider</li>
+<li>Create a <code>PersistentVolumeClaim</code> (PVC) in the target namespace with the <strong>same name</strong> as the original</li>
+</ol>
+<p>The naming convention the operator and platform uses is deterministic from the runtime IDs — the StatefulSet's <code>volumeClaimTemplate</code> names PVCs as <code>data-&lt;runtime-id&gt;-&lt;component-name&gt;-0</code>. When the operator later reconciles the runtime, the StatefulSet it creates will bind to the existing PVC by name rather than provisioning a new empty volume. See <a target="_self" href="https://docs.kaleido.io/software/administration/internal-orchestration/">Internal orchestration</a> for more details about component and pod naming for runtimes.</p>
+<p>Use your restored Postgres database and query the service manager runtimes table to see the ID to use for your volume name.</p>
+<blockquote>
+<p><strong>NOTE</strong>: If a PVC with the matching name does not exist, the operator will provision a new empty volume and the node will need to resync from the network. For large chains this can take significant time — restoring from a snapshot is strongly preferred. You must need at least one validator node to been have snapshotted successfully to recover a chain with guaranteed finality.</p>
+</blockquote>
+<p>Using <a href="https://velero.io/" target="_blank" rel="noopener noreferrer">Velero</a> to restore the PVCs is a good way to ensure the data is restored correctly and quickly.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="3-restore-secrets-and-encryption-keys">3. Restore secrets and encryption keys<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#3-restore-secrets-and-encryption-keys" class="hash-link" aria-label="Direct link to 3. Restore secrets and encryption keys" title="Direct link to 3. Restore secrets and encryption keys">​</a></h3>
+<p>Before deploying the operator or Instance CR, ensure these are present in the target namespace:</p>
+<ul>
+<li><strong>OAuth secret</strong> — referenced by <code>spec.oauth</code> on the Instance CR, containing OIDC client configuration</li>
+<li><strong>Encryption key access</strong> — the platform encrypts sensitive data (validator keys, API credentials) in PostgreSQL using your configured encryption provider. The key material must be accessible from the new cluster:
+<ul>
+<li><strong>AWS KMS / GCP KMS / Azure Key Vault</strong>: ensure the new cluster's IAM identity has access to the same key</li>
+<li><strong>Local AES</strong>: the secret containing the AES key must be restored to the namespace</li>
+</ul>
+</li>
+<li><strong>Any additional secrets</strong> referenced by the Instance CR (mTLS certificates, custom CA bundles, etc.)</li>
+</ul>
+<p>If you use an external secrets operator (e.g. External Secrets, Sealed Secrets), verify that your secret store is reachable from the new cluster and that synced secrets are present before proceeding.</p>
+<blockquote>
+<p><strong>Without the encryption keys, the platform cannot decrypt data in the restored database.</strong> This makes encrypted data (and by extension the entire platform) unrecoverable even if all other backups are perfect.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="4-prepare-the-cluster">4. Prepare the cluster<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#4-prepare-the-cluster" class="hash-link" aria-label="Direct link to 4. Prepare the cluster" title="Direct link to 4. Prepare the cluster">​</a></h3>
+<p>Follow the standard installation prerequisites on the new cluster:</p>
+<ul>
+<li>Install the Kaleido CRDs at the <strong>same version</strong> as the original cluster</li>
+<li>Install prerequisite components (cert-manager, ingress controller, external-dns, etc.)</li>
+<li>Ensure the target namespace exists and matches the original namespace name</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="5-deploy-the-operator">5. Deploy the operator<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#5-deploy-the-operator" class="hash-link" aria-label="Direct link to 5. Deploy the operator" title="Direct link to 5. Deploy the operator">​</a></h3>
+<p>Deploy the operator using the <strong>same version and Helm values</strong> as the original cluster. The operator must be deployed into the same namespace to match the naming conventions used by the restored PVCs and database references.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/software/administration/installation/operator/">Install the platform operator</a> for the standard procedure.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="6-reapply-the-instance-cr">6. Reapply the Instance CR<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#6-reapply-the-instance-cr" class="hash-link" aria-label="Direct link to 6. Reapply the Instance CR" title="Direct link to 6. Reapply the Instance CR">​</a></h3>
+<p>Apply the Instance CR from your backup:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl apply -f kaleidoplatform.yaml</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>The operator will:</p>
+<ol>
+<li>Start the control plane (API gateway, service manager, access manager, UI)</li>
+<li>The service manager reads its PostgreSQL database and discovers all previously configured environments, services, and runtimes</li>
+<li>The operator reconciles these into Kubernetes resources — creating Deployments, StatefulSets, Services, etc.</li>
+<li>StatefulSets for node runtimes bind to the pre-provisioned PVCs by name, mounting the restored chaindata</li>
+<li>Middleware runtimes reconnect to their existing service databases in the restored PostgreSQL</li>
+</ol>
+<p>This "regrow" process is the same mechanism the operator uses during normal reconciliation — the database is the source of truth, and Kubernetes resources are derived from it.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="7-verify-the-restored-platform">7. Verify the restored platform<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#7-verify-the-restored-platform" class="hash-link" aria-label="Direct link to 7. Verify the restored platform" title="Direct link to 7. Verify the restored platform">​</a></h3>
+<p>After the operator has reconciled:</p>
+<ul>
+<li>Check that all platform pods reach <code>Ready</code> state</li>
+<li>Verify the control plane is accessible via the API gateway</li>
+<li>Confirm that blockchain nodes are synced and participating in the network</li>
+<li>Verify middleware runtimes (FireFly, key manager, etc.) can query their data</li>
+<li>Test end-to-end transaction submission through the platform API</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/operations/hadr/disaster-recovery#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Review <a target="_self" href="https://docs.kaleido.io/software/administration/operations/hadr/backups/">Backups</a> to ensure your backup procedures cover all data layers</li>
+<li>Review <a target="_self" href="https://docs.kaleido.io/software/administration/operations/hadr/high-availability/">High availability</a> to reduce the likelihood of needing DR</li>
+</ul></div>
+</body>
+</html>

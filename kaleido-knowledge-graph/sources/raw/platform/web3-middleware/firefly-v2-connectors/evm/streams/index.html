@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Streams</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Event Streams</h1></header><blockquote>
+<p><strong>Recipes:</strong> For practical implementation examples — smart contract events, ERC-20 indexing, USDC on public networks, reverted transactions, and native ETH transfers — see <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/smart-contract-events/">EVM event streaming</a> in Guides &amp; tutorials.</p>
+</blockquote>
+<p>The EVM connector supports listening for data from the blockchain and delivering it to your applications. Transactions produce a rich set of data on EVM blockchains: event logs emitted by smart contracts, native ETH transfers during internal calls, revert reasons on failures, and decoded function inputs. The connector lets you subscribe to this data and receive it reliably as it happens on-chain.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="stream-factories">Stream factories<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams#stream-factories" class="hash-link" aria-label="Direct link to Stream factories" title="Direct link to Stream factories">​</a></h2>
+<p>The connector provides two stream factories:</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-events">Transaction events<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams#transaction-events" class="hash-link" aria-label="Direct link to Transaction events" title="Direct link to Transaction events">​</a></h3>
+<p>Indexes transactions from each block and delivers decoded event data matching your filter criteria. Each event payload contains the full transaction context: block info, receipt, decoded event logs, decoded errors, and optionally native ETH transfer traces.</p>
+<p><strong>Configuration type:</strong> <code>evmTransactions</code></p>
+<p>Transactions are filtered using log filters (matching on smart contract events) and/or trace filters (matching on call-level from/to addresses). The <code>eventMode</code> setting controls how decoded events are included in the output. See the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/reference/evmtransactioneventsconfig/">configuration reference</a> for the full set of options, and <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/smart-contract-events/">stream recipes</a> for worked examples.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="block-events">Block events<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams#block-events" class="hash-link" aria-label="Direct link to Block events" title="Direct link to Block events">​</a></h3>
+<p>Emits the latest block header whenever a new block is detected. The connector maintains a background listener (via WebSocket <code>newHeads</code> subscription or polling fallback) and delivers a single event per poll cycle containing the block number, hash, and parent hash.</p>
+<p><strong>Configuration type:</strong> <code>evmBlocks</code></p>
+<p><strong>Key settings:</strong></p>
+<table><thead><tr><th>Option</th><th>Description</th></tr></thead><tbody><tr><td><code>minWait</code></td><td>Minimum time to wait before returning, even if a new block arrives earlier. Acts as a debounce for fast chains (default: 500ms).</td></tr><tr><td><code>maxWait</code></td><td>Maximum time to wait for a new block before returning with no events (default: 5s).</td></tr></tbody></table>
+<p><strong>Use cases:</strong></p>
+<ul>
+<li><strong>Confirmation tracking</strong> — Used internally by the submission flow to know when new blocks are available for confirmation checks</li>
+<li><strong>Chain monitoring</strong> — Applications can subscribe to know when new blocks are mined</li>
+<li><strong>Triggering periodic checks</strong> — Wake up workflows to check chain state</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="stream-types">Stream types<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams#stream-types" class="hash-link" aria-label="Direct link to Stream types" title="Direct link to Stream types">​</a></h2>
+<p>When creating a stream from these factories, you choose the stream type based on how you want to process events:</p>
+<table><thead><tr><th>Stream type</th><th>Use case</th></tr></thead><tbody><tr><td><code>event_stream</code></td><td>Deliver events to your application for processing</td></tr><tr><td><code>correlation_stream</code></td><td>Match events to waiting transactions (used for confirmations)</td></tr><tr><td><code>transaction_dispatch</code></td><td>Automatically create transactions in response to events</td></tr></tbody></table>
+<p>Events are delivered reliably with at-least-once semantics. Your application must acknowledge receipt before the stream advances its checkpoint.</p></div>
+</body>
+</html>

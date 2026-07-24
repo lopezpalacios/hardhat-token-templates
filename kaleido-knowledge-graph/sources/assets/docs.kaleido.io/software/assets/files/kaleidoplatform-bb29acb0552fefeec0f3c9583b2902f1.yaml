@@ -1,0 +1,160 @@
+# © Copyright Kaleido, Inc. 2023.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaleidoplatform
+  namespace: "@NAMESPACE@"
+  annotations:
+    azure.workload.identity/client-id: "@ASSETPLATFORM_IDENTITY_CLIENT_ID@"
+    azure.workload.identity/tenant-id: "@ASSETPLATFORM_IDENTITY_TENANT_ID@"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-admin
+  namespace: "@NAMESPACE@"
+stringData:
+  username: pgadmin
+  password: "Kal3!doplatform"
+---
+apiVersion: platform.kaleido.io/v1alpha1
+kind: Instance
+metadata:
+  name: kaleidoplatform
+  namespace: "@NAMESPACE@"
+spec:
+  accessControl:
+    enabled: true
+  encryption:
+    type: azKeyVault
+    azKeyVault:
+      keyName: kld-key
+      vaultName: @KEYVAULT_NAME@
+      keyVersion: @KEY_VERSION@
+  podLabels:
+    azure.workload.identity/use: "true"
+  logLevel: debug
+  oauth:
+    name: kaleidoplatform-oauth
+  toggles: []
+  serviceAccount:
+    name: kaleidoplatform
+  postgres:
+    hostname: @POSTGRESQL_HOSTNAME@
+    port: 5432
+    dbname: kap
+    auth:
+      secretName: postgres-admin
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+        type: Platform
+      - host: 'kaleidoplatform.@CLUSTER_DOMAIN@'
+        type: Platform
+    tls:
+      - secretName: wildcard-tls
+        hosts:
+          - '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+      - secretName: wildcard-tls
+        hosts:
+          - 'kaleidoplatform.@CLUSTER_DOMAIN@'
+  serviceProviders:
+    - name: assetplatform
+      catalog:
+        secret:
+          secretName: assetplatform-catalog
+    - name: nodebank
+      catalog:
+        secret:
+          secretName: nodebank-catalog
+  azureBlob:
+    accountName: @ACCOUNT_NAME@
+    storageContainer: @STORAGE_CONTAINER@
+  securityContext:
+    runAsUser: 1001
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    runAsNonRoot: true
+  podSecurityContext:
+    fsGroup: 1001
+    runAsUser: 1001
+    runAsNonRoot: true
+  mtls:
+    enabled: true
+    issuer:
+      kind: ClusterIssuer
+      name: selfsigned-ca
+  issuer:
+    kind: ClusterIssuer
+    name: selfsigned-ca
+  platform:
+    size: Medium
+  runtimes:
+    defaultSize: Medium
+    defaultStorageType: default
+    defaultDeploymentZone: '@AZURE_REGION@'
+    deploymentZones:
+      - displayName: '@AZURE_REGION@'
+        name: '@AZURE_REGION@'
+        selector:
+          matchExpressions:
+            - key: topology.kubernetes.io/region
+              operator: In
+              values:
+                - '@AZURE_REGION@'
+        subZones: []
+          # TODO uncomment to enable subzones for your storage required runtimes
+          # - name: '@AZURE_REGION@-0'
+          #   displayName: '@AZURE_REGION@-0'
+          #   selector:
+          #     matchExpressions:
+          #       - key: topology.kubernetes.io/zone
+          #         operator: In
+          #         values:
+          #           - '0'
+          # - name: '@AZURE_REGION@-1'
+          #   displayName: '@AZURE_REGION@-1'
+          #   selector:
+          #     matchExpressions:
+          #       - key: topology.kubernetes.io/zone
+          #         operator: In
+          #         values:
+          #           - '1'
+          # - name: '@AZURE_REGION@-2'
+          #   displayName: '@AZURE_REGION@-2'
+          #   selector:
+          #     matchExpressions:
+          #       - key: topology.kubernetes.io/zone
+          #         operator: In
+          #         values:
+          #           - '2'
+    storageTypes:
+      - name: default
+        displayName: Default
+        className: '@CLUSTER_CSI@'
+        description: ""
+        # TODO edit accessModes and annotations as needed
+        accessModes:
+          - ReadWriteOnce
+        annotations: {}
+        # TODO uncomment or edit sizes and quota as needed
+        minSize: 1Gi
+        defaultSize: 50Gi
+        # quota: 1Ti
+        # maxSize: 250Gi
+    scratchStorage:
+      type: EmptyDir
+      # TODO remove EmptyDir above and uncomment below to use ephemeral storage for scratch space instead
+      # type: Ephemeral
+      # ephemeral:
+      #  accessModes:
+      #    - ReadWriteOnce
+      #  annotations: {}
+      #  className: '@CLUSTER_CSI@'
+---

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workload identities</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/workload-identities/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/workload-identities/overview">https://docs.kaleido.io/software/administration/security/workload-identities/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Workload identities</h1></header>
+<p>The Kaleido platform prefers to authenticates to cloud services, such as key management and object storage, using workload identity rather than static credentials.</p>
+<p>The Kubernetes cluster issues each platform pod a short-lived OAuth 2.0 / OIDC JSON Web Token (JWT) for its Kubernetes ServiceAccount, and the cloud provider, configured to trust the cluster's OIDC issuer and JWKS endpoint, exchanges that token for cloud credentials. No long-lived secret is stored in the cluster.</p>
+<p>Each cloud provider implements this pattern differently:</p>
+<ul>
+<li><strong>AWS</strong> — IAM Roles for Service Accounts (IRSA). See <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/aws/">AWS</a>.</li>
+<li><strong>Azure</strong> — Microsoft Entra Workload ID. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/azure/">Azure</a>.</li>
+<li><strong>Google Cloud</strong> — GKE Workload Identity. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/gcloud/">Google Cloud</a>.</li>
+</ul>
+<p>The platform's pods run under the ServiceAccount named in <code>spec.serviceAccount.name</code>; you grant that identity the permissions the enabled features require.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="permissions-the-identity-needs">Permissions the identity needs<a href="https://docs.kaleido.io/software/administration/security/workload-identities/overview#permissions-the-identity-needs" class="hash-link" aria-label="Direct link to Permissions the identity needs" title="Direct link to Permissions the identity needs">​</a></h2>
+<p>Grant the workload identity only the permissions for the features you enable:</p>
+<ul>
+<li><strong>Encryption</strong>: encrypt and decrypt on the KMS or Key Vault key. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/overview/">Encryption</a>.</li>
+<li><strong>Object storage</strong>: read and write on the bucket or container. See <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview/">Storage</a>.</li>
+<li><strong>Managed signing</strong> (AWS): permission to assume the signing roles used by the key manager.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="static-credentials">Static credentials<a href="https://docs.kaleido.io/software/administration/security/workload-identities/overview#static-credentials" class="hash-link" aria-label="Direct link to Static credentials" title="Direct link to Static credentials">​</a></h2>
+<p>If workload identity is not available in your environment, the platform can use static credentials supplied through a Secret instead. See the per-feature configuration in <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a> and <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/object-storage/">Object storage configuration</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="platform-applications">Platform applications<a href="https://docs.kaleido.io/software/administration/security/workload-identities/overview#platform-applications" class="hash-link" aria-label="Direct link to Platform applications" title="Direct link to Platform applications">​</a></h2>
+<p>The same OAuth 2.0 and JWT/JWKS pattern secures access to the platform's own API: external workloads and infrastructure-as-code automation authenticate as platform <strong>applications</strong>, presenting a JWT the platform verifies against a configured issuer and JWKS endpoint. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/kaleido-platform/">Platform applications</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/workload-identities/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure the workload identity for your provider: <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/aws/">AWS</a>, <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/azure/">Azure</a>, or <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/gcloud/">Google Cloud</a>.</li>
+</ul></div>
+</body>
+</html>

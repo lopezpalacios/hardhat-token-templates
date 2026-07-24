@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT / OAuth 2.0 / OIDC</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/baf/oauth">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth">https://docs.kaleido.io/baas/kaleido-services/baf/oauth</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>JWT / OAuth 2.0 / OIDC</h1></header><p>Verification of identity via JWT tokens has become the standard for authentication in recent years, with the
+most popular authentication flow being OAuth 2.0 combined with OpenID Connect (OIDC) identity tokens.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="typical-oauth-authorization-code-flow">Typical OAuth Authorization Code Flow<a href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth#typical-oauth-authorization-code-flow" class="hash-link" aria-label="Direct link to Typical OAuth Authorization Code Flow" title="Direct link to Typical OAuth Authorization Code Flow">​</a></h3>
+<p>Here is a typical example of an OAuth 2.0 <em>Authorization Code</em> flow
+with <a href="https://www.keycloak.org/" target="_blank" rel="noopener noreferrer">KeyCloak</a> running alongside an application backend in
+a private network.</p>
+<p><img decoding="async" loading="lazy" alt="OAuth 2.0 Flow" width="1224" height="792" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/oauth_flow-a6e1893dd30e70c479e9e221101ac5a1.png"></p>
+<p>Kaleido here is acting as the OAuth <em>Resource Server</em>.
+Notice that in this authorization flow Kaleido never needs to perform outbound communication
+with either the application or the IAM server, so the IAM can be behind your firewall.</p>
+<p>Kaleido is configured with the public keys to verify the JWT token issued by the IAM server.</p>
+<p>We use KeyCloak as an example here, as it can be run behind your firewall for an instance of
+an enterprise application managed by a participant in a business network, and be connected
+to your system of record such as an LDAP server, or Microsoft Active Directory.</p>
+<p>You could replace KeyCloak here with any OAuth 2.0 compliant <em>Authorization Server</em>. Examples include:</p>
+<ul>
+<li>Microsoft Azure Active Directory</li>
+<li>Amazon Web Services (AWS) Cognito</li>
+<li>Otka</li>
+<li>Auth0</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="single-page-web-applications-and-mobile-apps-with-no-backend">Single-page Web Applications and Mobile Apps with no backend<a href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth#single-page-web-applications-and-mobile-apps-with-no-backend" class="hash-link" aria-label="Direct link to Single-page Web Applications and Mobile Apps with no backend" title="Direct link to Single-page Web Applications and Mobile Apps with no backend">​</a></h3>
+<p>Some modern web and mobile apps are designed without a back-end at all. They run exclusively on the client
+device. In these cases the <em>Authorization Code</em> OAuth flow is not possible, as it requires a backend to
+hold the <em>client secret</em> that authenticates the application with the IAM server.</p>
+<p>In these cases you can explore whether the <em>Authorization Code Grant using Proof Key for Code Exchange (PKCE)</em>
+or <em>Implicit Grant</em> OAuth flow best fit your requirements.</p>
+<p>The Kaleido part of the flow does not change in these flows, as the results ID Token that is passed to
+Kaleido as a JWT containing the claims is the same.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="wallet-support-for-oauth">Wallet support for OAuth<a href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth#wallet-support-for-oauth" class="hash-link" aria-label="Direct link to Wallet support for OAuth" title="Direct link to Wallet support for OAuth">​</a></h3>
+<p>If you have an embedded signing wallet within your web/mobile application then it will perform nonce management and
+signing of transactions, before submission of those transactions over a JSON/RPC connection directly to the blockchain.
+In these cases you will need to update the configuration/code of that wallet to pass the JWT token.</p>
+<p>If inspecting the code to make an enhancement to your wallet, look for either:</p>
+<ul>
+<li>The connection of a new Web Socket JSON/RPC connection via a Web3 client library
+<ul>
+<li>Such as <code>new Web3.providers.WebsocketProvider()</code> in <code>web3js</code></li>
+</ul>
+</li>
+<li>The creation of a HTTPS connection via a Web3 client library
+<ul>
+<li>Such as <code>new Web3.providers.HTTPProvider()</code> in <code>web3js</code> (or passing a URL directly to the <code>Web3</code> constructor)</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>If instead you use the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/introduction/">Kaleido REST API Gateway</a> to interact with the blockchain,
+then your web/mobile application will only need to perform standard REST API calls, and you can use your favorite
+OAuth tutorial and REST API framework to submit your transactions to the chain.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="verification-schemes-of-jwt-keys">Verification Schemes of JWT Keys<a href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth#verification-schemes-of-jwt-keys" class="hash-link" aria-label="Direct link to Verification Schemes of JWT Keys" title="Direct link to Verification Schemes of JWT Keys">​</a></h2>
+<p>The Blockchain Application Firewall allows JWT tokens to be verified via any of the following public key specifications:</p>
+<ul>
+<li>A <code>PEM</code> encoded ECDSA public key</li>
+<li>A <code>PEM</code> encoded RSA public key</li>
+<li>A JSON Web Key Set (<code>JWKS</code>) array of keys</li>
+</ul>
+<p>Most Identity and Access Management systems with OAuth 2.0 support provide a <code>/.well-known/jwks.json</code> endpoint or similar to
+download the JWKS key set.</p>
+<p>If you are generating the JWT tokens in your application stack, you can choose the easiest format to export the public key to Kaleido.</p>
+<blockquote>
+<p>Kaleido does not support symmetric encryption keys for JWT tokens. Please use an RSA or ECDSA asymmetric key to generate your JWTs.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuring-oauth-server-public-keys">Configuring OAuth server public keys<a href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth#configuring-oauth-server-public-keys" class="hash-link" aria-label="Direct link to Configuring OAuth server public keys" title="Direct link to Configuring OAuth server public keys">​</a></h2>
+<p>See the <code>OAuth Configurations</code> section of <a href="https://api.kaleido.io/platform.html#tag/OAuth-Configurations" target="_blank" rel="noopener noreferrer">api.kaleido.io</a>
+for details of adding <code>JWKS</code>, <code>RSA</code> and <code>ECSDA</code> keys for verification of JWT tokens.</p>
+<p>These OAuth resource server configurations can be configured dynamically, without needing to update the BAF configuration
+or reset your node. All <code>oauth</code> configurations in the same <code>membership</code> as the blockchain application firewall will be
+dynamically configured as public keys to verify JWT tokens.</p>
+<blockquote>
+<p>It might take a short time for new public keys to be authenticated by the
+blockchain application firewall after they are created (up to 2 mins)</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="example-configuration">Example configuration<a href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth#example-configuration" class="hash-link" aria-label="Direct link to Example configuration" title="Direct link to Example configuration">​</a></h2>
+<div class="language-js codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-js codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token string-property property">"jwt"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token string-property property">"enabled"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token boolean" style="color: rgb(255, 88, 116);">true</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token string-property property">"bearer"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token boolean" style="color: rgb(255, 88, 116);">true</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain">        </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// Enable via "Authorization: Bearer JWTSTRING" header</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token string-property property">"header"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"X-Api-Key"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"> </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// Enable via "X-Api-Key: JWTSTRING" header</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token string-property property">"query"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"apikey"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain">     </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// Enable via "?apikeys=JWTSTRING" query parameter</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token string-property property">"cookie"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"apikey"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain">    </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// Enable via "apikey=JWTSTRING" cookie</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token string-property property">"mappings"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">[</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token string-property property">"claims"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token string-property property">"role-set-by-iam"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"admin"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token string-property property">"ruleset"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"admin-rules"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token string-property property">"claims"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token string-property property">"role-set-by-iam"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"user"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token string-property property">"ruleset"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"user-rules"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token punctuation" style="color: rgb(199, 146, 234);">]</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// ... additional configuration</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<blockquote>
+<p>The full schema for the <code>jwt</code> section is described in the <code>details</code> of the <code>POST</code> to <code>configurations</code> in <a href="https://api.kaleido.io/platform.html#tag/Configurations/paths/~1consortia~1%7Bconsortia_id%7D~1environments~1%7Benvironment_id%7D~1configurations/post" target="_blank" rel="noopener noreferrer">api.kaleido.io</a></p>
+</blockquote></div>
+</body>
+</html>

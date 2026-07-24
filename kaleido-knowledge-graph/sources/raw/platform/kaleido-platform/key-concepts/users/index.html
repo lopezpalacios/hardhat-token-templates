@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users and groups</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users">https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Users and groups</h1></header><p>A user must be created in each account for any user that requires a level of access
+in the Kaleido platform.</p>
+<p>The user is bound to an OAuth <strong>subject</strong> in the Identity and Access Management (IAM)
+system linked to the account through the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/">identity provider</a>.</p>
+<p>However, users are not granted any administrative permissions in the platform by default
+from the ability to login through the IAM. They must also have a User defined in the
+<a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/accounts/">account</a> to grant them a level of privilege.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="first-login-user">First login user<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users#first-login-user" class="hash-link" aria-label="Direct link to First login user" title="Direct link to First login user">​</a></h2>
+<p>The exception to this rule, is the first user to log into the system after
+the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/accounts/#the-seed-account">Seed Account</a> is created.</p>
+<p>Because no users, or resources, exist in the account it adopts the first user to
+log in as an <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users#account-administrators" target="_self">account administrator</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="inviting-users-by-email-or-oauth-subject">Inviting users by email or OAuth subject<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users#inviting-users-by-email-or-oauth-subject" class="hash-link" aria-label="Direct link to Inviting users by email or OAuth subject" title="Direct link to Inviting users by email or OAuth subject">​</a></h2>
+<p>When adding new users to the system, they can be invited by <strong>email</strong> and the access
+will be provided to a user who logs into the system through the IAM provided with
+an Open ID Connect (OIDC) identity with that <strong>email</strong> claim.</p>
+<p>Or you can specify the OAuth 2.0 <strong>subject</strong> in the invitation, to bind the user
+directly to the individual entry in your IAM system.</p>
+<blockquote>
+<p>If you are not confident that your IAM system ensures a correct <strong>email</strong> in access
+tokens, and you do not have additional restrictions on your Identity Provider
+configuration such as an <code>aud</code>/<code>azp</code> verification, then we recommend inviting
+users by <strong>subject</strong>.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="account-administrators">Account administrators<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users#account-administrators" class="hash-link" aria-label="Direct link to Account administrators" title="Direct link to Account administrators">​</a></h2>
+<p>Users can be marked as an <strong>Administrator</strong> of the Account. This provides them
+full access within that that account, as well as the ability to add and remove
+administrators.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="groups">Groups<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users#groups" class="hash-link" aria-label="Direct link to Groups" title="Direct link to Groups">​</a></h2>
+<p>Users that are not account administrators must be added to one or more <strong>Groups</strong>.</p>
+<p>Groups (along with <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/applications/">applications</a>) are assigned permissions in services, and on the core platform API, to perform tasks.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="access-control">Access control<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/users#access-control" class="hash-link" aria-label="Direct link to Access control" title="Direct link to Access control">​</a></h2>
+<p>The levels of access that can be granted to groups and applications in services, and on the core APIs, are covered in more detail in <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/introduction/">access management</a>.</p></div>
+</body>
+</html>

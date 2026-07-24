@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Blockchain Configuration</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration">https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Advanced Blockchain Configuration</h1></header><p>Depending on your requirements, Kaleido provides the ability to configure the following advanced
+settings for your environment/nodes. Note that these options are only available via the API at the
+moment. One or more of these options are only allowed if your organization is at a certain billing
+plan level.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/CtAaoQlo0q8?start=220" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="environment-configuration">Environment Configuration<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#environment-configuration" class="hash-link" aria-label="Direct link to Environment Configuration" title="Direct link to Environment Configuration">​</a></h2>
+<p>These options must be set during environment creation and cannot be changed after the environment is
+created.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="chain-id">Chain ID<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#chain-id" class="hash-link" aria-label="Direct link to Chain ID" title="Direct link to Chain ID">​</a></h3>
+<p>To configure a specific Chain ID for your environment, use the field <code>chain_id</code> in the request body
+during environment creation.</p>
+<p>API Reference:
+<a href="https://api.kaleido.io/platform.html#tag/Environments/paths/~1consortia~1%7Bconsortia_id%7D~1environments/post" target="_blank" rel="noopener noreferrer">Create Environment</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="block-period">Block Period<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#block-period" class="hash-link" aria-label="Direct link to Block Period" title="Direct link to Block Period">​</a></h3>
+<p>To configure a block interval which will be used by all nodes in the environment, use the field
+<code>block_period</code> during environment creation (available only for Enterprise plan organizations).</p>
+<p>API Reference:
+<a href="https://api.kaleido.io/platform.html#tag/Environments/paths/~1consortia~1%7Bconsortia_id%7D~1environments/post" target="_blank" rel="noopener noreferrer">Create Environment</a></p>
+<p>See below for a summary of configurable block periods for each protocol selection:</p>
+<table><thead><tr><th style="text-align: center;"></th><th>Block Period Min (seconds)</th><th>Block Period Max (seconds)</th></tr></thead><tbody><tr><td align="center">Quorum</td><td align="center">2(IBFT)</td><td align="center">20(IBFT)</td></tr><tr><td align="center">Besu</td><td align="center">5(PoA) 5(IBFT)</td><td align="center">10(PoA) 20(IBFT)</td></tr><tr><td align="center">Geth</td><td align="center">5</td><td align="center">10</td></tr></tbody></table>
+<blockquote>
+<p>NOTE: IBFT 2 second block intervals requires an administrative action by the Kaleido ops team.
+Contact <code>support@kaleido.io</code> if you would like this configuration applied. Please note that block
+intervals can <strong>ONLY</strong> be defined during environment creation, as the specified configuration is
+hard-coded within your chain's genesis block.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="prefunded-accounts">Prefunded accounts<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#prefunded-accounts" class="hash-link" aria-label="Direct link to Prefunded accounts" title="Direct link to Prefunded accounts">​</a></h3>
+<p>To configure one or more ethereum accounts with Ether balance in the genesis configuration, use the
+<code>prefunded_accounts</code> field in the request body during environment creation. For such account
+addresses, Ether pool is generated and funded automatically in the genesis configuration.</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "prefunded_accounts": {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        "44a7eed471ce4b929ecb222b35bf993a0dd7ecc3": {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">            "balance": "1000000000000000000000000000"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        },</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        "a8424e5df5280d861ade7d159c6fa0d2c128b22f": {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">            "balance": "400000000000000000000000"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        },</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    },</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="node-configuration">Node Configuration<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#node-configuration" class="hash-link" aria-label="Direct link to Node Configuration" title="Direct link to Node Configuration">​</a></h2>
+<p>Kaleido provides the ability to create a configuration profile that includes
+<code>Gas Price, Target Gas Limit, Garbage Collection Mode, Sync Mode, Log Verbosity, CORS Origin Hosts</code>
+at the environment level for each membership. A configuration profile can be assigned to a node at
+creation time for these settings to be applied. To apply a node configuration profile to an existing
+node, the node needs to be "reset" after applying the configuration profile.</p>
+<p>API Reference:
+<a href="https://api.kaleido.io/platform.html#tag/Configurations/paths/~1consortia~1%7Bconsortia_id%7D~1environments~1%7Benvironment_id%7D~1configurations/post" target="_blank" rel="noopener noreferrer">Create Node Configuration</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="garbage-collection-mode">Garbage Collection Mode<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#garbage-collection-mode" class="hash-link" aria-label="Direct link to Garbage Collection Mode" title="Direct link to Garbage Collection Mode">​</a></h3>
+<p>Use the field <code>gc_mode</code> to configure garbage collection mode for the node.</p>
+<ul>
+<li>
+<p>archive - To create an archive node that retains complete historical state (disable state trie
+pruning), use this setting for <code>gc_mode</code>. This is applicable only if the node is created as a
+<code>large</code> node. <em>The setting is ignored for Small/Medium-sized nodes</em></p>
+</li>
+<li>
+<p>full (default) - With this setting, state trie pruning is enabled, and only the latest 128 tries
+are kept in memory</p>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="sync-mode">Sync Mode<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#sync-mode" class="hash-link" aria-label="Direct link to Sync Mode" title="Direct link to Sync Mode">​</a></h3>
+<p>Use the field <code>sync_mode</code> Blockchain sync mode for the node.</p>
+<ul>
+<li>
+<p>fast - Run the node in <code>fast sync</code> mode, in which transaction receipts and blocks are downloaded,
+and a recent state database are downloaded. Still, the entire blockchain transaction history is
+not replayed locally to reconstruct local state. Only the block header chain is verified locally
+for consistency/validity. The node retrieves and performs state trie processing for only a recent
+history of blocks (1024). <strong>Note: <code>fast sync</code> is no longer supported in Geth environments on
+release version 1.0.63 or newer. We are in the process of adding support for <code>snap sync</code> to
+replace the previous usage of <code>fast sync</code>.</strong></p>
+</li>
+<li>
+<p>full (default) - Downloads block headers, block bodies and validates all transactions by replaying
+state starting from the genesis block</p>
+</li>
+<li>
+<p>light - Run the node as a 'light' client, which downloads only the block headers and fetches other
+parts of the blockchain on-demand</p>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="log-level">Log Level<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#log-level" class="hash-link" aria-label="Direct link to Log Level" title="Direct link to Log Level">​</a></h3>
+<p>Use the field <code>geth_log_verbosity</code> to configure the log verbosity of the ethereum client.</p>
+<ul>
+<li>silent</li>
+<li>error</li>
+<li>info</li>
+<li>warn</li>
+<li>debug (default)</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="gas-price">Gas Price<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#gas-price" class="hash-link" aria-label="Direct link to Gas Price" title="Direct link to Gas Price">​</a></h3>
+<p>Use the field <code>gas_price</code> to configure the minimum gas price below which the node will not accept
+any transactions submitted to it (<code>default: 0</code>).</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="target-gas-limit">Target Gas Limit<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#target-gas-limit" class="hash-link" aria-label="Direct link to Target Gas Limit" title="Direct link to Target Gas Limit">​</a></h3>
+<p>Use the field <code>target_gas_limit</code> to configure the artificial target gas floor for the blocks to mine
+(<code>default: 804247552</code>).</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="cors-origin-hosts">CORS Origin Hosts<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#cors-origin-hosts" class="hash-link" aria-label="Direct link to CORS Origin Hosts" title="Direct link to CORS Origin Hosts">​</a></h3>
+<p>Use the field <code>cors_origin_hosts</code> to configure a list of origins (as regular expressions) that are
+allowed to access RPC/WSS endpoints on nodes (<code>default: '*'</code>). When specific origins are configured
+(other than <code>*</code>), it may cause some features of the node "Connect" dashboard not to function as
+expected.</p>
+<p>Below is an example JSON payload that is used to configure an <code>archive</code> node with <code>info</code> log
+verbosity:</p>
+<p><a href="https://console.kaleido.io/api/v1/consortia/%7Bconsortia_id%7D/environments/%7Benvironment_id%7D/configurations" target="_blank" rel="noopener noreferrer">https://console.kaleido.io/api/v1/consortia/{consortia_id}/environments/{environment_id}/configurations</a></p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">{</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "membership_id": "&lt;membership_id&gt;",</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "name": "archive_node_config",</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "type": "node_config",</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "details": {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        "geth_log_verbosity": "info",</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        "gc_mode": "archive"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    },</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="applying-node-configuration">Applying Node Configuration<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration#applying-node-configuration" class="hash-link" aria-label="Direct link to Applying Node Configuration" title="Direct link to Applying Node Configuration">​</a></h2>
+<p>The node configuration that is created as described above must be associated with a node for the
+node to inherit the configuration parameters.</p>
+<ul>
+<li>To attach a node configuration during node creation, use the parameter <code>node_config_id</code> and
+specify the ID of the node configuration profile in the API request to create a node</li>
+</ul>
+<p>API Reference:
+<a href="https://api.kaleido.io/platform.html#tag/Nodes/paths/~1consortia~1%7Bconsortia_id%7D~1environments~1%7Benvironment_id%7D~1nodes/post" target="_blank" rel="noopener noreferrer">Create Node</a></p>
+<ul>
+<li>To attach a node configuration after node creation, update the node to attach a <code>node_config_id</code>
+and then reset the node for the changes to affect the node runtime. <strong>This step reboots a running
+node and results in a downtime for the node</strong>.</li>
+</ul>
+<p>API Reference:
+<a href="https://api.kaleido.io/platform.html#tag/Nodes/paths/~1consortia~1%7Bconsortia_id%7D~1environments~1%7Benvironment_id%7D~1nodes~1%7Bnode_id%7D/patch" target="_blank" rel="noopener noreferrer">Update Node</a></p>
+<p>API Reference:
+<a href="https://api.kaleido.io/platform.html#tag/Nodes/paths/~1consortia~1%7Bconsortia_id%7D~1environments~1%7Benvironment_id%7D~1nodes~1%7Bnode_id%7D~1reset/put" target="_blank" rel="noopener noreferrer">Reset Node</a></p></div>
+</body>
+</html>

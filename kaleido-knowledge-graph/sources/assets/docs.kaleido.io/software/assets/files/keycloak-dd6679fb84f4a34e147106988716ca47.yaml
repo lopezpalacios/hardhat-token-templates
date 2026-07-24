@@ -1,0 +1,213 @@
+# © Copyright Kaleido, Inc. 2023.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: keycloak-admin
+stringData:
+  username: "admin"
+  password: "z9s!ahjd7$AS0fx1"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: keycloak-kaleido-admin
+stringData:
+  username: "dev-admin"
+  password: "change-me!"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: kaleidoplatform-oauth
+stringData:
+  clientID: "kaleido-platform"
+  secret: "pi3twldg678$ndk3"
+  redirectURI: https://idp1.kaleidoplatform.@CLUSTER_DOMAIN@/oauth/callback
+  jwksURI: https://keycloak.@CLUSTER_DOMAIN@/realms/kaleido/protocol/openid-connect/certs
+  uri: https://keycloak.@CLUSTER_DOMAIN@/realms/kaleido/protocol/openid-connect/auth
+  issuerURI: https://keycloak.@CLUSTER_DOMAIN@/realms/kaleido
+  tokenURI: https://keycloak.@CLUSTER_DOMAIN@/realms/kaleido/protocol/openid-connect/token
+  logoutURI: https://keycloak.@CLUSTER_DOMAIN@/realms/kaleido/protocol/openid-connect/logout
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: keycloak
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - keycloak.@CLUSTER_DOMAIN@
+  rules:
+    - host: keycloak.@CLUSTER_DOMAIN@
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  number: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak
+spec:
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+  selector:
+    app: keycloak
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: keycloak-development
+spec:
+  serviceName: keycloak
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keycloak
+  template:
+    metadata:
+      labels:
+        app: keycloak
+    spec:
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:25.0.6
+          args: ["start-dev"]
+          env:
+            - name: KEYCLOAK_ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-admin
+                  key: username
+            - name: KEYCLOAK_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-admin
+                  key: password
+            - name: KC_PROXY
+              value: "edge"
+            - name: KC_HOSTNAME
+              value: "keycloak.@CLUSTER_DOMAIN@"
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            runAsGroup: 0
+            runAsUser: 0
+          readinessProbe:
+            httpGet:
+              path: /realms/master
+              port: 8080
+          volumeMounts:
+            - name: data
+              mountPath: /opt/keycloak/data
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        storageClassName: gp3
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: keycloak-setup-users
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: script
+          image: quay.io/keycloak/keycloak:25.0.6
+          env:
+            - name: KEYCLOAK_ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-admin
+                  key: username
+            - name: KEYCLOAK_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-admin
+                  key: password
+            - name: CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: kaleidoplatform-oauth
+                  key: clientID
+            - name: CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: kaleidoplatform-oauth
+                  key: secret
+            - name: KALEIDO_ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-kaleido-admin
+                  key: username
+            - name: KALEIDO_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-kaleido-admin
+                  key: password
+          command:
+            - sh
+            - -c
+            - |
+              REALM_NAME=kaleido
+              KCADM=/opt/keycloak/bin/kcadm.sh
+
+              # Login in master admin
+              LOGIN_RC=1
+              while [ $LOGIN_RC -ne 0 ]; do
+                sleep 5
+                $KCADM config credentials --server http://keycloak:8080 --realm master --user "$KEYCLOAK_ADMIN" --password "$KEYCLOAK_ADMIN_PASSWORD"
+                LOGIN_RC=$?
+              done
+
+              # Craete realm
+              $KCADM create realms \
+                -s realm="$REALM_NAME" \
+                -s enabled=true \
+                -s sslRequired=NONE \
+                -s accessTokenLifespan=3600 \
+                -o
+
+              # Create client for the app
+              $KCADM create clients \
+                  -r "$REALM_NAME" \
+                  -s clientId="$CLIENT_ID" \
+                  -s secret="$CLIENT_SECRET" \
+                  -s enabled=true \
+                  -s 'redirectUris=["https://idp1.kaleidoplatform.@CLUSTER_DOMAIN@*"]' \
+                  -s clientAuthenticatorType=client-secret
+
+              # Create the user
+              $KCADM create users \
+                -r $REALM_NAME \
+                -s username="$KALEIDO_ADMIN" \
+                -s firstName=Dev \
+                -s lastName=Admin \
+                -s email=dev-admin@example.com \
+                -s enabled=true
+              $KCADM set-password \
+                -r $REALM_NAME \
+                --username "$KALEIDO_ADMIN" \
+                --new-password "$KALEIDO_ADMIN_PASSWORD"
+  backoffLimit: 4

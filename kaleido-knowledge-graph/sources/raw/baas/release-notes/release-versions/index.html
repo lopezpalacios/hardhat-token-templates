@@ -1,0 +1,2861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Versions</title>
+<meta name="source" content="https://docs.kaleido.io/baas/release-notes/release-versions">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/release-notes/release-versions">https://docs.kaleido.io/baas/release-notes/release-versions</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Release Versions</h1></header><p><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/maintenance/protocol-and-services/">Learn more about Kaleido rolling upgrades</a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="known-issues">Known Issues<a href="https://docs.kaleido.io/baas/release-notes/release-versions#known-issues" class="hash-link" aria-label="Direct link to Known Issues" title="Direct link to Known Issues">​</a></h2>
+<p>For Geth environments on release version 1.0.63 or newer, runtimes using customized <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/blockchain-advanced-configuration/">node configurations</a> that use <code>fast sync</code> will fail to start due to the removal of support in Geth v1.10.14. As a workaround, the sync mode on the configuration should be updated to <code>full</code> followed by a reset of the runtime. Support for <code>snap sync</code> will be added in a future release.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1079"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1079" target="_self">Version 1.0.79</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1079" class="hash-link" aria-label="Direct link to version-1079" title="Direct link to version-1079">​</a></h2>
+<ul>
+<li>Release Date: March 25th 2026</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3) + snapshot commit threshold</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.11.6 + snapshot commit threshold</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v23.10.2</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Fabric Explorer: Updated some explorer channel queries for better performance on channels with significant activity.</li>
+<li>REST API Gateway: Fixed an issue where some newer CAs were unavailable for verification on webhook requests.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1078"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1078" target="_self">Version 1.0.78</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1078" class="hash-link" aria-label="Direct link to version-1078" title="Direct link to version-1078">​</a></h2>
+<ul>
+<li>Release Date: December 20th 2024</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3) + snapshot commit threshold</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.11.6 + snapshot commit threshold</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v23.10.2</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Cloud HSM: Fixed an issue where the cloudhsm service would enter a failed state after being configured to use AWS CloudHSM.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1077"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1077" target="_self">Version 1.0.77</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1077" class="hash-link" aria-label="Direct link to version-1077" title="Direct link to version-1077">​</a></h2>
+<ul>
+<li>Release Date: November 21st 2024</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3) + snapshot commit threshold</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.11.6 + snapshot commit threshold</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v23.10.2</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Fabric: Fixed an issue where CouchDB indexes were not being applied as expected during chaincode installation.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1076"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1076" target="_self">Version 1.0.76</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1076" class="hash-link" aria-label="Direct link to version-1076" title="Direct link to version-1076">​</a></h2>
+<ul>
+<li>Release Date: October 28th 2024</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3) + snapshot commit threshold</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.11.6 + snapshot commit threshold</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v23.10.2</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Fabric: Fixed an issue where chaincodes would fail to execute due to a missing binary in some situations.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1075"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1075" target="_self">Version 1.0.75</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1075" class="hash-link" aria-label="Direct link to version-1075" title="Direct link to version-1075">​</a></h2>
+<ul>
+<li>Release Date: October 9th 2024</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3) + snapshot commit threshold</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.11.6 + snapshot commit threshold</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v23.10.2</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>New:
+<ul>
+<li>Geth &amp; Quorum: Introduced a commit threshold for snapshot updates to allow for more frequent writing of state to disk. This provides an additional mechanism to the default size threshold allowing for state to be written to disk more frequently which in turn can help to mitigate potential rollback scenarios resulting from an unexpected or unclean shutdown in low-throughput environments.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1074"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1074" target="_self">Version 1.0.74</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1074" class="hash-link" aria-label="Direct link to version-1074" title="Direct link to version-1074">​</a></h2>
+<ul>
+<li>Release Date: March 21st 2024</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3)</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.11.6</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v23.10.2</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>All providers: Fixed an issue where an invalid key pair could be generated on first startup resulting in the environment being unable to start under certain circumstances.</li>
+<li>Ethereum providers: Fixed a race condition where, during startup, the runtime could sometimes load a default configuration resulting in the runtime becoming unresponsive to RPC requests under certain circumstances.</li>
+<li>Ethereum providers: Fixed an issue where automated chaindata backups could sometimes fail to exit as expected resulting in an unresponsive System Monitor runtime under certain circumstances.</li>
+<li>Hyperledger Fabric: Fixed an issue where removing members from a channel could result in failures under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1073"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1073" target="_self">Version 1.0.73</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1073" class="hash-link" aria-label="Direct link to version-1073" title="Direct link to version-1073">​</a></h2>
+<ul>
+<li>Release Date: February 8th 2024</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3)</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.11.6</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v23.10.2</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>New:
+<ul>
+<li>Go Ethereum: We've updated our Go Ethereum version to v1.11.6. Before upgrading to this version, your environment must have been hardforked to include support for both Muir Glacier and Berlin. All environments prior to release version 1.0.72 must first upgrade to 1.0.72 before upgrading to 1.0.73.</li>
+<li>Hyperledger Besu: We've updated our Hyperledger Besu version to v23.10.2. This release will include optional hardfork support for both Berlin and London.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger FireFly: Fixed an issue where namespaces could be initialized with an invalid name format which could result in unexpected behavior.</li>
+<li>Hyperledger Fabric: Fixed an issue causing the state database to be rebuilt under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1072"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1072" target="_self">Version 1.0.72</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1072" class="hash-link" aria-label="Direct link to version-1072" title="Direct link to version-1072">​</a></h2>
+<ul>
+<li>Release Date: December 14th 2023</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v23.4.0 (inc. Geth/v1.10.3)</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.5.4</li>
+<li>Fabric CA: v1.5.7</li>
+<li>Explorer: v2.0.0</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>New:
+<ul>
+<li>Quorum: We've updated Quorum version to v23.4.0. There are no updates to available hard fork EIPs at this time.</li>
+<li>Hyperledger Fabric: We've updated Hyperledger Fabric to v2.5.4. Newly created channels on this release or later will automatically include the new V2_5 application capabilities.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1071"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1071" target="_self">Version 1.0.71</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1071" class="hash-link" aria-label="Direct link to version-1071" title="Direct link to version-1071">​</a></h2>
+<ul>
+<li>Release Date: October 23rd 2023</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.7.6 (inc. Geth/v1.10.3)</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.6</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Geth/Quorum/Hyperledger Besu: Fixed an issue where the genesis file on the monitor node could be overwritten with default values under certain circumstances.</li>
+<li>Hyperledger FireFly: Fixed an issue where namespaces would become inactive after configuration updates under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1070"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1070" target="_self">Version 1.0.70</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1070" class="hash-link" aria-label="Direct link to version-1070" title="Direct link to version-1070">​</a></h2>
+<ul>
+<li>Release Date: September 14th 2023</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.7.6 (inc. Geth/v1.10.3)</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.6</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.2.1</li>
+<li>EthConnect: v3.3.0</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-20 ERC-721: v1.2.3</li>
+<li>Data Exchange HTTPS: v1.2.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>New:
+<ul>
+<li>Hyperledger FireFly: We updated FireFly version to <a href="https://github.com/hyperledger/firefly/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer">v1.2.1</a>. You can read more about our sandbox updates <a href="https://www.kaleido.io/blockchain-blog/hyperledger-firefly-sandbox" target="_blank" rel="noopener noreferrer">here</a>.</li>
+<li>Hyperledger Fabric: We updated the local CouchDB to v3.3.2.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Corda: Fixed an issue where only a single JAR was supported during CorDapp JAR verification.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1069"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1069" target="_self">Version 1.0.69</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1069" class="hash-link" aria-label="Direct link to version-1069" title="Direct link to version-1069">​</a></h2>
+<ul>
+<li>Release Date: July 24th 2023</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.7.6 (inc. Geth/v1.10.3)</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.6</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.1.0</li>
+<li>EthConnect: v3.2.9</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.1.4</li>
+<li>Tokens ERC-20 ERC-721: v1.1.3</li>
+<li>Data Exchange HTTPS: v1.1.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>CloudHSM: Fixed an issue where only up to 50 keys were retrieved from Azure Key Vault regardless of total number of applicable keys available.</li>
+<li>Environment Backup: Fixed an issue where some environment configurations would fail to process backup requests under certain conditions.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1068"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1068" target="_self">Version 1.0.68</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1068" class="hash-link" aria-label="Direct link to version-1068" title="Direct link to version-1068">​</a></h2>
+<ul>
+<li>Release Date: March 14th 2023</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.7.6 (inc. Geth/v1.10.3)</li>
+<li>Tessera: 21.7.3</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.6</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.1.0</li>
+<li>EthConnect: v3.2.9</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.1.4</li>
+<li>Tokens ERC-20 ERC-721: v1.1.3</li>
+<li>Data Exchange HTTPS: v1.1.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>New:
+<ul>
+<li>Quorum: We've updated Quorum version to v22.7.6. There are no updates to available hard fork EIPs at this time.</li>
+<li>Tessera: We've updated the Tessera version to 21.7.3.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Automated Environment Backups: Fixed an issue where the logs from an unsuccessful backup could fail to be recorded under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1067"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1067" target="_self">Version 1.0.67</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1067" class="hash-link" aria-label="Direct link to version-1067" title="Direct link to version-1067">​</a></h2>
+<ul>
+<li>Release Date: January 31st 2023</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.4.4 (inc. Geth/v1.10.2) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.6</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.1.0</li>
+<li>EthConnect: v3.2.9</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.1.4</li>
+<li>Tokens ERC-20 ERC-721: v1.1.3</li>
+<li>Data Exchange HTTPS: v1.1.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Blockchain Application Firewall: Significant performance improvements when under heavy load and enhanced logging to improve clarity on which users are making requests through the Firewall.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Automated Environment Backups: Fixed an issue where the monitor node could fail to start after beginning a backup under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1066"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1066" target="_self">Version 1.0.66</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1066" class="hash-link" aria-label="Direct link to version-1066" title="Direct link to version-1066">​</a></h2>
+<ul>
+<li>Release Date: October 19th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.4.4 (inc. Geth/v1.10.2) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.6</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.1.0</li>
+<li>EthConnect: v3.2.9</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.1.4</li>
+<li>Tokens ERC-20 ERC-721: v1.1.3</li>
+<li>Data Exchange HTTPS: v1.1.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Besu, Ethwallet: Fixed an issue where runtimes deployed into an Azure region would sometimes have newly created accounts be unavailable for use until after a restart.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1065"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1065" target="_self">Version 1.0.65</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1065" class="hash-link" aria-label="Direct link to version-1065" title="Direct link to version-1065">​</a></h2>
+<ul>
+<li>Release Date: October 18th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.4.4 (inc. Geth/v1.10.2) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v22.7.5</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.6</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.1.0</li>
+<li>EthConnect: v3.2.9</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.1.4</li>
+<li>Tokens ERC-20 ERC-721: v1.1.3</li>
+<li>Data Exchange HTTPS: v1.1.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu: Upgraded to v22.7.5, including JDK 17 (OpenJ9) and libjemalloc</li>
+<li>Hyperledger Fabric: Upgraded to v2.4.6, including fix for CVE-2022-31121</li>
+<li>Hyperledger Fabric: Private Collections support</li>
+<li>Hyperledger Fabric: CouchDB data store support</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger FireFly: Fixed issue encountered in some environments, where the second node added to an environment would not receive registration details from the first node</li>
+<li>Cloud HSM, EthWallet, Blockchain Application FireWall: Significant enhancements to the core signing and wallet management code. Provides improved restart performance with large numbers of keys, as well as other efficiencies.</li>
+<li>Cloud HSM - Azure Key Vault specific: Performance enhancements through additional caching of mappings to Azure key identifiers</li>
+<li>Cloud HSM - Azure Key Vault specific: Fix for edge case where a duplicate signing request was required after signing, due to the signature returned from Azure Key Vault being unverifiable by the underlying cryptography library.</li>
+<li>Log streaming - Blockchain Application FireWall and CouchDB log streaming support</li>
+<li>Public Ethereum Tether - switched the default testnet from Rinkeby to Goerli, and allows previously Rinkeby targeted tether instances to be re-configured and re-activated</li>
+<li>REST API Gateway - significant memory usage and restart performance enhancement for environments with a large number of deployed contract instances. A file based store of contract information has been replaced with LevelDB.
+<blockquote>
+<p>On first restart after upgrading, the REST API Gateway could take longer than normal to become unavailable.
+In the extreme case of hundreds of thousands of individually deployed smart contract instances, the data
+migration could take a number of minutes to complete, during which time the REST API Gateway will not
+accept requests. Progress can be tracked in the logs of the REST API Gateway.</p>
+</blockquote>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1064"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1064" target="_self">Version 1.0.64</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1064" class="hash-link" aria-label="Direct link to version-1064" title="Direct link to version-1064">​</a></h2>
+<ul>
+<li>Release Date: October 6th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.4.4 (inc. Geth/v1.10.2) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.1.0-rc.3</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.7</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.1.2</li>
+<li>Tokens ERC-20 ERC-721: v1.1.1</li>
+<li>Data Exchange HTTPS: v1.1.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>Fixes:
+<ul>
+<li>Geth &amp; Quorum: Fixed an issue due to which archive nodes were not setup with the correct configuration.</li>
+<li>Geth &amp; Quorum: Fixed a CLI input parameter for geth without which geth was printing an incorrect log message suggesting the node was running in mainnet and setting an incorrect cache size.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1063"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1063" target="_self">Version 1.0.63</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1063" class="hash-link" aria-label="Direct link to version-1063" title="Direct link to version-1063">​</a></h2>
+<ul>
+<li>Release Date: September 13th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v22.4.4 (inc. Geth/v1.10.2) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.10.18</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.1.0-rc.3</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.7</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.1.2</li>
+<li>Tokens ERC-20 ERC-721: v1.1.1</li>
+<li>Data Exchange HTTPS: v1.1.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Geth: We've updated Geth version to v1.10.18. Berlin hard fork is available after upgrading to the latest release.</li>
+<li>Quorum: We've updated Quorum version to v22.4.4. There are no updates to available hard fork EIPs at this time.</li>
+<li>Note: After the update, Geth &amp; Quorum reject transactions that do not include <a href="https://eips.ethereum.org/EIPS/eip-155" target="_blank" rel="noopener noreferrer">ChainID</a> in the signature.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Fixed an issue due to which a node would not start after invoking multiple concurrent reset operations in some situations.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1062"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1062" target="_self">Version 1.0.62</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1062" class="hash-link" aria-label="Direct link to version-1062" title="Direct link to version-1062">​</a></h2>
+<ul>
+<li>Release Date: August 26th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.2</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.4</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Hyperledger Fabric: Custom policies are now supported during channel creation.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Cloud HSM Signer: Fixed an issue where looking up keys within AWS KMS for verification could time out under certain circumstances.</li>
+<li>Quorum: Fixed an issue where automated chaindata backups would fail to read the local chaindata under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1061"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1061" target="_self">Version 1.0.61</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1061" class="hash-link" aria-label="Direct link to version-1061" title="Direct link to version-1061">​</a></h2>
+<ul>
+<li>Release Date: August 12th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.2</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.4</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Polygon Edge: We've added support for the Blockchain Application Firewall.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Fabric: Fixed an issue in chaincode management which was resulting in unnecessary blocking of all channels during chaincode installation.</li>
+<li>Hyperledger FireFly: Fixed an issue where re-initialization could fail due to a conflict when attempting to reuse the same identity as the first initialization.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1060"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1060" target="_self">Version 1.0.60</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1060" class="hash-link" aria-label="Direct link to version-1060" title="Direct link to version-1060">​</a></h2>
+<ul>
+<li>Release Date: July 29th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.2</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.4</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Polygon Edge: We've added supoprt for Kaleido Wallet and Cloud HSM Signer services.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Polygon Edge: Fixed an issue which caused startup issues on runtimes configured with KMS encryption of key material.</li>
+<li>Polygon Edge: Fixed an issue due to which Etherpool funding of accounts was hitting an error.</li>
+<li>Hyperledger Fabric: Fixed an issue that was causing Chaincode updates to fail under certain conditions.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1059"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1059" target="_self">Version 1.0.59</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1059" class="hash-link" aria-label="Direct link to version-1059" title="Direct link to version-1059">​</a></h2>
+<ul>
+<li>Release Date: July 18th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.2</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.4</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Polygon Edge:
+<ul>
+<li>Edge: v0.4.1</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1058"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1058" target="_self">Version 1.0.58</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1058" class="hash-link" aria-label="Direct link to version-1058" title="Direct link to version-1058">​</a></h2>
+<ul>
+<li>Release Date: July 8th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.2</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.3</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Fabric: Fixed an issue where log streaming configurations would fail to forward logs as expected.</li>
+<li>CloudHSM Signer: Fixed an issue where paginated results from AWS KMS key stores were not iterated upon beyond the first page.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1057"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1057" target="_self">Version 1.0.57</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1057" class="hash-link" aria-label="Direct link to version-1057" title="Direct link to version-1057">​</a></h2>
+<ul>
+<li>Release Date: June 17th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.2</li>
+<li>Explorer UI: v1.0.1</li>
+<li>EthConnect: v3.2.3</li>
+<li>FabConnect: v0.9.15</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1056"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1056" target="_self">Version 1.0.56</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1056" class="hash-link" aria-label="Direct link to version-1056" title="Direct link to version-1056">​</a></h2>
+<ul>
+<li>Release Date: May 26th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.0</li>
+<li>Explorer UI: v1.0.0</li>
+<li>EthConnect: v3.2.2</li>
+<li>FabConnect: v0.9.14</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>Fixes:
+<ul>
+<li>REST API Gateway: Updated parallel processing behaviors to support higher concurrency throughput</li>
+<li>REST API Gateway: Query parameters <code>kld-acktype=receipt&amp;kld-id=12345</code> on TX submission now allow idempotent submission: a <code>409 Conflict</code> HTTP code is returned if <code>kld-id</code> is not unique.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1055"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1055" target="_self">Version 1.0.55</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1055" class="hash-link" aria-label="Direct link to version-1055" title="Direct link to version-1055">​</a></h2>
+<ul>
+<li>Release Date: May 9th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v1.0.0</li>
+<li>Explorer UI: v1.0.0</li>
+<li>EthConnect: v3.1.8</li>
+<li>FabConnect: v0.9.14</li>
+<li>Tokens ERC-1155: v1.0.1</li>
+<li>Tokens ERC-20 ERC-721: v1.0.1</li>
+<li>Data Exchange HTTPS: v1.0.0</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Hyperledger FireFly v1.0.0 is now available on Kaleido. This release also includes:
+<ul>
+<li>FireFly Tokens ERC-20 ERC-721 plugin</li>
+<li>Kaleido themed FireFly UI Explorer with light mode display</li>
+<li>FireFly Sandbox UI to exercise features such as tokens, messages and smart contracts</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1054"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1054" target="_self">Version 1.0.54</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1054" class="hash-link" aria-label="Direct link to version-1054" title="Direct link to version-1054">​</a></h2>
+<ul>
+<li>Release Date: March 28th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v0.14.1</li>
+<li>Explorer UI: v0.6.7</li>
+<li>EthConnect: v3.1.5</li>
+<li>FabConnect: v0.9.13</li>
+<li>Tokens ERC-1155: v0.10.6</li>
+<li>Data Exchange HTTPS: v0.10.5</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Hyperledger FireFly: v0.14.1</li>
+<li>Hyperledger Fabric: Backup and logstream cloud configurations</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1053"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1053" target="_self">Version 1.0.53</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1053" class="hash-link" aria-label="Direct link to version-1053" title="Direct link to version-1053">​</a></h2>
+<ul>
+<li>Release Date: March 15th 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.4.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v0.13.0</li>
+<li>Explorer UI: v0.5.0</li>
+<li>EthConnect: v3.1.3</li>
+<li>FabConnect: v0.9.12</li>
+<li>Tokens ERC-1155: v0.10.4</li>
+<li>Data Exchange HTTPS: v0.10.4</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Hyperledger Fabric:
+<ul>
+<li>Peer and Orderer runtimes upgraded to v2.4.3</li>
+<li>Chaincode logs</li>
+<li>REST API Gateway (FabConnect) enhancements (details at <a href="https://github.com/hyperledger/firefly-fabconnect/releases/tag/v0.9.12" target="_blank" rel="noopener noreferrer">https://github.com/hyperledger/firefly-fabconnect/releases/tag/v0.9.12</a>)</li>
+<li>Less verbose logging in peer nodes</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Geth: We've fixed an issue which could result in database file handles exhaustion under certain conditions</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1052"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1052" target="_self">Version 1.0.52</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1052" class="hash-link" aria-label="Direct link to version-1052" title="Direct link to version-1052">​</a></h2>
+<ul>
+<li>Release Date: February 21st 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.10.9</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v0.13.0</li>
+<li>Explorer UI: v0.5.0</li>
+<li>EthConnect: v3.1.3</li>
+<li>FabConnect: v0.9.11</li>
+<li>Tokens ERC-1155: v0.10.4</li>
+<li>Data Exchange HTTPS: v0.10.4</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu: We've updated Besu version to v21.10.9</li>
+<li>Hyperledger Besu: Runtime support for the Orion private transaction manager has been removed. For further details, please refer to the following <a href="https://docs.kaleido.io/faqs/where-is-the-private-transaction-manager-for-besu/" target="_self" rel="noopener noreferrer">FAQ.</a></li>
+<li>Hyperledger FireFly: Upgraded core release, with preview of custom-on chain logic, and more</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Updated the Node.js version within the peer runtime to support TypeScript chaincode packages</li>
+<li>Upgraded FabConnect to release v0.9.11</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Quorum: We've fixed an issue which could result in database file handles exhaustion under certain conditions</li>
+<li>Hyperledger Fabric: Changed the default-channel chaincode endorsement policy for new Fabric environments from MAJORITY to ANY to support successful transaction validation in single node / Starter plan environments</li>
+<li>Kaleido Managed Wallet: Optimize the reading/indexing of runtimes with a large number of accounts</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1051"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1051" target="_self">Version 1.0.51</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1051" class="hash-link" aria-label="Direct link to version-1051" title="Direct link to version-1051">​</a></h2>
+<ul>
+<li>Release Date: January 3rd 2022</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.7</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3.3</li>
+<li>Fabric CA: v1.5.2</li>
+<li>Explorer: v1.1.8</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v0.11.4</li>
+<li>Explorer UI: v0.4.3</li>
+<li>EthConnect: v3.1.0</li>
+<li>FabConnect: v0.9.5</li>
+<li>Tokens ERC-1155: v0.10.2</li>
+<li>Data Exchange HTTPS: v0.9.3</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Hyperledger FireFly: Added ERC-1155 tokens implementation. Existing environment can re-initialize to add tokens support after upgrading.</li>
+<li>Hyperledger FireFly: Upgraded FabConnect release, with query support, and more</li>
+<li>Hyperledger FireFly: Upgraded core release and UI, with new statistics charting views, and more</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Block Explorer Indexer: Enhanced indexes for chains with large numbers of token transfers</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1050"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1050" target="_self">Version 1.0.50</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1050" class="hash-link" aria-label="Direct link to version-1050" title="Direct link to version-1050">​</a></h2>
+<ul>
+<li>Release Date: December 10th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.10.0 (inc. Geth/v1.9.25) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.7</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3.3</li>
+<li>Fabric CA: v1.5.2</li>
+</ul>
+</li>
+<li>Hyperledger FireFly:
+<ul>
+<li>Core: v0.11.1</li>
+<li>Explorer UI: v0.4.2</li>
+<li>EthConnect: v3.1.0</li>
+<li>FabConnect: v0.9.2</li>
+<li>Data Exchange HTTPS: v0.9.2</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.3</li>
+<li>New:
+<ul>
+<li>Quorum: We've updated Quorum version to v21.10.0</li>
+<li>Hyperledger Fabric: We've updated Fabric version to v2.3.3 and Fabric CA version to v1.5.2</li>
+<li>REST API Gateway (Ethereum): Adds a "circuit breaker" safety switch (needs to enabled via configuration) to transaction submissions so that the gateway returns errors to the sender when the gap between the consumed message offset &amp; high watermark exceeds a certain threshold.</li>
+<li>REST API Gateway (Ethereum): We've added support for an option to allow immediate querying of receipts for async transaction submissions (before a blockchain assigned receipt is available).</li>
+<li>REST API Gateway (Fabric): Fabric support is added. All Fabric peer nodes provisioned with this release or later will have the REST API Gateway built-in, which provides developer-friendly REST APIs with JSON payloads to enroll users, send transactions, subscribe to events with websocket or webhook, and perform ledger queries.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>REST API Gateway (Ethereum): Fixed an issue due to which the eventstreams would restart from the beginning block after a pause/resume or edit operation.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1049"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1049" target="_self">Version 1.0.49</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1049" class="hash-link" aria-label="Direct link to version-1049" title="Direct link to version-1049">​</a></h2>
+<ul>
+<li>Release Date: October 12th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.2 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.7</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3</li>
+<li>Fabric CA: v1.4</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Event Streams: New API option to include transaction input parameters in the events emitted from a smart contract</li>
+<li>REST API Gateway: Enhanced in-memory caching of ABIs</li>
+<li>REST API Gateway: Support <code>kaleido-id</code> query parameter to set the ID of async requests to deploy contracts, as well as transactions</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Besu: Fixed occasional errors starting nodes in a new Besu network when created via API/Terraform</li>
+<li>Event Streams: Fixed timing condition that could prevent WebSocket based event delivery after a disconnection/reconnection</li>
+<li>REST API Gateway: Fixed an error resulting in <code>duplicate receipt</code> failures when deploying multiple instances of the same smart contract code, via the deployment endpoint generated by the REST API Gateway. Caused internally by re-use of an ID.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1048"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1048" target="_self">Version 1.0.48</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1048" class="hash-link" aria-label="Direct link to version-1048" title="Direct link to version-1048">​</a></h2>
+<ul>
+<li>Release Date: September 9th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.2 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.4.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.7</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.8 + dependency updates to H2</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3</li>
+<li>Fabric CA: v1.4</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu: We've updated Tessera version to v21.4.1</li>
+<li>IPFS: We've updated IPFS version to v0.9.1</li>
+<li>Postgres: We've updated Postgres version to 13.3</li>
+<li>API Gateway: Allow clients to specify a unique request ID in transaction submissions.</li>
+<li>API Gateway: We've added support for batched read of data from the blockchain when event streams are lagging behind by a large number of blocks.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Besu Wallet: Update default log level to INFO.</li>
+<li>Kaleido Wallet: Update default log level to INFO.</li>
+<li>API Gateway: Fixed an issue which was causing a crash due to a concurrent eventstream update.</li>
+<li>API Gateway: Fixed an issue due to which the gateway would not handle an additional spurious Ack sent by an application for an event notification.</li>
+<li>API Gateway: Fixed an issue which was causing a crash when sending broadcasts across different websocket connections.</li>
+<li>App2App: Fixed an issue due to which the service would not return a error for a failed message delivery due to a non-existent topic.</li>
+<li>App2App: Fixed an issue to allow skipping a message that could not be decrypted due to an error.</li>
+</ul>
+</li>
+<li>Known Issues:
+<ul>
+<li>REST API Gateway: Potential <code>duplicate receipt</code> failures when deploying multiple instances of the same smart contract code. Fix in 1.0.49.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1047"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1047" target="_self">Version 1.0.47</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1047" class="hash-link" aria-label="Direct link to version-1047" title="Direct link to version-1047">​</a></h2>
+<ul>
+<li>Release Date: July 27th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.2 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.1.0</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.7</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3</li>
+<li>Fabric CA: v1.4</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu: We've updated Besu version to v21.1.7</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>IPFS runtimes: Fixed an issue due to which IPFS runtimes with datastore type <code>badgerds</code> would not start correctly after a Reset operation.</li>
+<li>Kaleido Wallet &amp; Hyperledger Besu Signer: Default Idle timeout on connections established with these runtimes is now set to 60 seconds to reduce intermittent HTTP 503 errors.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1046"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1046" target="_self">Version 1.0.46</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1046" class="hash-link" aria-label="Direct link to version-1046" title="Direct link to version-1046">​</a></h2>
+<ul>
+<li>Release Date: July 8th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.2 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.1.0</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.2</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3</li>
+<li>Fabric CA: v1.4</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Quorum: We've updated the Quorum version to v21.4.2</li>
+<li>Protocol Configuration: We've added the ability to configure RPC Gas Cap and various Cache tuning parameters to Geth/Quorum runtimes (API Only). Must be on release version 1.0.46 or later.</li>
+<li>Hyperledger Besu: TRACE API is now available on Hyperledger Besu runtimes.</li>
+<li>Hyperledger Fabric: In Hyperledger Fabric environments, peer nodes can now be provisioned in any deployment zone.</li>
+<li>Hyperledger Fabric: New memberships are now automatically added to the Default channel.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>All runtimes: Fixed an issue which was causing a KMS encrypted runtime to not function properly after a reset or upgrade operation.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1045"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1045" target="_self">Version 1.0.45</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1045" class="hash-link" aria-label="Direct link to version-1045" title="Direct link to version-1045">​</a></h2>
+<ul>
+<li>Release Date: June 8th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.1 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.1.0</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.2</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Hyperledger Fabric:
+<ul>
+<li>Fabric: v2.3</li>
+<li>Fabric CA: v1.4</li>
+</ul>
+</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Fabric is now a supported provider: <a href="//" target="_self" rel="noopener noreferrer">learn more about Fabric support here</a></li>
+<li>Cloud Configurations: AWS based cloud configurations now support role based authorization (API only)</li>
+<li>Gateway API: Eventstreams now support listening on transaction replies on a websocket connection</li>
+<li>Gateway API: It is now possible for multiple websocket clients to listen and receive all events on the same eventstream topic. (In previous releases, only a single websocket client would receive an event from the eventstream topic.)</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1044"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1044" target="_self">Version 1.0.44</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1044" class="hash-link" aria-label="Direct link to version-1044" title="Direct link to version-1044">​</a></h2>
+<ul>
+<li>Release Date: May 18th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.1 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.1.0</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.2</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Quorum: We've updated the Quorum version to v21.4.1 which includes the fix for <a href="https://github.com/ConsenSys/quorum/issues/1179" target="_blank" rel="noopener noreferrer">Quorum issue #1179</a>.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>API Gateway: Fixed an issue so that the gateway retries committing receipts to the receipt store when it encounters a failure.</li>
+<li>API Gateway: Fixed an issue due to which the gateway wasn't handling duplicate receipts.</li>
+<li>App2App: Fixed an issue due to which the UI would not display connected clients.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1043"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1043" target="_self">Version 1.0.43</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1043" class="hash-link" aria-label="Direct link to version-1043" title="Direct link to version-1043">​</a></h2>
+<blockquote>
+<p>Upgrade to release 1.0.43 has been disabled for Quorum environments pending investigation
+into <a href="https://github.com/ConsenSys/quorum/issues/1179" target="_blank" rel="noopener noreferrer">Quorum issue #1179</a></p>
+</blockquote>
+<ul>
+<li>Release Date: April 18th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.0 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.1.0</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.2</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>Fixes:
+<ul>
+<li>Fixed an issue resetting nodes, affecting select environments</li>
+<li>App2App: Fixed an issue due to which the UI would not display connected clients.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1042"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1042" target="_self">Version 1.0.42</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1042" class="hash-link" aria-label="Direct link to version-1042" title="Direct link to version-1042">​</a></h2>
+<blockquote>
+<p>Upgrade to release 1.0.42 has been disabled for Quorum environments pending investigation
+into <a href="https://github.com/ConsenSys/quorum/issues/1179" target="_blank" rel="noopener noreferrer">Quorum issue #1179</a></p>
+</blockquote>
+<ul>
+<li>Release Date: April 15th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v21.4.0 (inc. Geth/v1.9.20) + 128KB tx size limit</li>
+<li>Tessera: 21.1.0</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: v21.1.2</li>
+<li>Orion: v21.1.0</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Quorum: We've updated the Quorum version to v21.4.0 and Tessera private transaction manager version to 21.1.0</li>
+<li>Hyperledger Besu: We've updated the Besu version to v21.1.2 and Orion private transaction manager version to v21.1.0</li>
+<li>Hyperledger Besu: Istanbul &amp; MuirGlacier Hard Fork are now available. For upgraded environments, a hard fork must be performed to enable Istanbul &amp; MuirGlacier EVM versions</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1041"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1041" target="_self">Version 1.0.41</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1041" class="hash-link" aria-label="Direct link to version-1041" title="Direct link to version-1041">​</a></h2>
+<ul>
+<li>Release Date: March 29th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v20.10.0 (inc. Geth/v1.9.7) + 128KB tx size limit</li>
+<li>Tessera: 20.10.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Corda: PostgreSQL database is now available as a database for Corda nodes, for Sponsor Users.</li>
+<li>Corda: We've added support for Eventstreams for Corda nodes.</li>
+<li>App2app: Added <code>batch_size</code> and <code>batch_timeout</code> (millis) socket.io URL query params for send batching
+<ul>
+<li>Allows expensive public/private key PKCS#7 encryption tasks to be batched across 100s of messages</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Blockchain Application Firewall: Fixed an issue due to which JSON Web Key Sets (JWKS) were not downloaded and processed correctly, to verify JWT.</li>
+<li>IPFS: Fixed an issue due to which log file was overwritten on a restart</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1040"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1040" target="_self">Version 1.0.40</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1040" class="hash-link" aria-label="Direct link to version-1040" title="Direct link to version-1040">​</a></h2>
+<ul>
+<li>Release Date: Feb 27th 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v20.10.0 (inc. Geth/v1.9.7) + 128KB tx size limit</li>
+<li>Tessera: 20.10.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.25</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Geth: We've updated the Geth version to 1.9.25</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Ledger API: Fixed an issue due to which the ledger API could sometimes return an incorrect count for <code>/transfers</code></li>
+<li>Ledger API: Fixed an issue due to which the ledger API could sometimes return transfer details that did not match the <code>from/to</code> wallet addresses specified in <code>/transfers</code> API request</li>
+<li>REST API Gateway: Fixed an issue due to which an incorrect nonce was assigned after some transaction submissions result in failures</li>
+<li>App2App: Update delivery logic on reconnection to deliver message for an offet that is one higher than the previously delivered message.</li>
+<li>ID Registry: Fixed an issue where concurrent transactions could sometimes generate duplicate nonces</li>
+<li>Public Ethereum Tether: Fixed an issue where additional deployment attempts could be made while previous deployments were still pending confirmation</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1039"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1039" target="_self">Version 1.0.39</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1039" class="hash-link" aria-label="Direct link to version-1039" title="Direct link to version-1039">​</a></h2>
+<ul>
+<li>Release Date: Jan 2nd 2021</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v20.10.0 (inc. Geth/v1.9.7) + 128KB tx size limit</li>
+<li>Tessera: 20.10.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.17 + dependency update to golang/x/text</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Cloud HSM: Support for <code>P256K</code> key type in Azure Key Vault backed wallets</li>
+<li>App2App: Added <code>read_ahead</code> query parameter on socket.io connection URL to tune performance when using manual commit, specifying how many messages to stream to the client while awaiting commits. The client musts issue a <code>commit</code> event for each message it consumes.s</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>IPFS: Fixed an issue where a new PeerID could be generated after resetting an IPFS size, such as to change its size</li>
+<li>Blockchain Application Firewall: Support for Kaleido ops profiling of memory and CPU usage</li>
+<li>App2App: Update consume logic for manual commit to increase crash fault tolerance. Ensures <code>commit</code> events commit Kafka message offsets individually in the order the are streamed to the client, by default only streaming one message at a time to the socket.io client.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1038"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1038" target="_self">Version 1.0.38</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1038" class="hash-link" aria-label="Direct link to version-1038" title="Direct link to version-1038">​</a></h2>
+<ul>
+<li>Release Date: December 22nd 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: v20.10.0 (inc. Geth/v1.9.7) + 128KB tx size limit</li>
+<li>Tessera: 20.10.1</li>
+</ul>
+</li>
+<li>Geth: v1.9.17 + dependency update to golang/x/text</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Corda runtimes: Starter environments now track activity based on notarized transactions. You can find out more about <a href="https://docs.kaleido.io/faqs/why-is-my-environment-paused/" target="_self" rel="noopener noreferrer">activity and automatic pausing here</a></li>
+<li>Cloud HSM Signer: AWS KMS is now a supported backend! <em>Note: Older version will accept the configuration details for <code>aws_kms</code> but will be unable to start prior to upgrading.</em></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Gateway API: Fixed an issue where updating an eventstream configuration would remove any customized name</li>
+<li>Gateway API: Fixed an issue where an incorrect nonce could be assigned under load. Only applies when using HD wallet based signing, or an advanced protocol configuration policy. REST API Gateway logs show nonce <code>nonce too low</code> errors</li>
+<li>Gateway API: Fixed an issue where eventstreams could miss messages during a live update of eventstream configuration, particularly when using WebSocket based event streams</li>
+<li>Hyperledger Besu Runtimes: Fixed an issue where the Block Explorer couldn't correctly process blocks in Besu 1.5</li>
+<li>App2App: Fixed an issue where streams would sometimes stop consuming events</li>
+<li>App2App: Performance enhancement to caching of end-to-end encryption identities</li>
+<li>Public Ethereum Tether: Fixed an issue that prevented the Tether from interacting properly with Hyperledger Besu runtimes</li>
+<li>Quorum: Addressed <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-16845" target="_blank" rel="noopener noreferrer">CVE-2020-16845</a> by updating Go to v1.13.15</li>
+<li>Geth: Addressed <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-16845" target="_blank" rel="noopener noreferrer">CVE-2020-16845</a> by updating Go to v1.14.13</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1037"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1037" target="_self">Version 1.0.37</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1037" class="hash-link" aria-label="Direct link to version-1037" title="Direct link to version-1037">​</a></h2>
+<ul>
+<li>Release Date: October 22nd 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.7.0 (inc. Geth/v1.9.7) + 128KB tx size limit + dependency update to golang/x/text</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.9.17 + dependency update to golang/x/text</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>Fixes:
+<ul>
+<li>Ethereum runtimes: Fixed an issue where REST API Gateway was unable to start on some runtimes with an enabled Blockchain Application Firewall.</li>
+<li>All runtimes: Fixed an issue where log files were not regularly rotated when running in an Azure deployment zone</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1036"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1036" target="_self">Version 1.0.36</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1036" class="hash-link" aria-label="Direct link to version-1036" title="Direct link to version-1036">​</a></h2>
+<ul>
+<li>Release Date: October 20th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.7.0 (inc. Geth/v1.9.7) + 128KB tx size limit + dependency update to golang/x/text</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.9.17 + dependency update to golang/x/text</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>IPFS: We've introduced IPFS v0.5.0 to our runtime.
+<ul>
+<li><strong>The transition from v0.4 to v0.5 introduced breaking changes to the API; you can read more in the <a href="https://github.com/ipfs/kubo/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer">CLI &amp; API section here</a></strong></li>
+<li>IPFS instances can be provisioned with either <code>flatfs</code> (default) or <code>badgerds</code> as of this release</li>
+</ul>
+</li>
+<li>API Gateway: Websockets are now supported for event stream consumption</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Document Exchange: Fixed an issue where the using limit query could result in an error</li>
+</ul>
+</li>
+<li>Known Issues:
+<ul>
+<li>Ethereum runtimes: REST API Gateway is unable to start on some runtimes with an enabled Blockchain Application Firewall.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1035"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1035" target="_self">Version 1.0.35</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1035" class="hash-link" aria-label="Direct link to version-1035" title="Direct link to version-1035">​</a></h2>
+<ul>
+<li>Release Date: October 2nd 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.7.0 (inc. Geth/v1.9.7) + 128KB tx size limit + dependency update to golang/x/text</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.9.17 + dependency update to golang/x/text</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Geth: We've introduced Geth 1.9 to our runtime. In order to upgrade to the new version, the environment will need to be in 'Live' state.</li>
+<li>Quorum: We've introduced Quorum 2.7 (Geth 1.9 based) to our runtime. In order to upgrade to the new version, a new option to <code>Hard Fork and Upgrade</code> the environment must be used while the environment is in 'Live' state. The upgrade will restart all nodes together and will result in a minor downtime for the environment. For further information on <code>Hard Fork and Upgrade</code> refer to our <a href="https://docs.kaleido.io/faqs/what-is-hard-fork-and-upgrade/" target="_self" rel="noopener noreferrer">FAQ</a></li>
+<li>Geth: Istanbul Hard Fork is now available. For upgraded environments, a hard fork must be performed to enable Istanbul block.</li>
+<li>Quorum: Istanbul Hard Fork is now available. For upgraded environments, Istanbul block is configured during the <code>Hard Fork and Upgrade</code> procedure.</li>
+<li>IPFS: Allow file sizes of upto 128 MB</li>
+<li>Document Exchange + App to App Messaging: Messages can now be sent between Document Exchange and App to App Messaging instances</li>
+<li>Document Exchange:
+<ul>
+<li>Empty folders in Azure can now be deleted</li>
+<li>Metadata can now be added/deleted from documents</li>
+<li>You can now specify a storage target (Kaleido Filesystem, AWS S3, or Azure Blob) when copying documents</li>
+</ul>
+</li>
+<li>For usage information on the new Document Exchange features, check out the <a href="https://api.kaleido.io/documentstore.html#tag/Preferences/paths/~1preferences/get" target="_blank" rel="noopener noreferrer">API Docs</a>.</li>
+<li>App to App Messaging: Events are now generated when any of the following actions are carried out:
+<ul>
+<li>Document uploaded</li>
+<li>Document copied</li>
+<li>Document moved</li>
+<li>Document deleted</li>
+<li>Directory created</li>
+<li>Directory deleted</li>
+<li>Metadata set</li>
+<li>Metadata deleted</li>
+<li>Document sent</li>
+<li>Document received</li>
+<li>Transfer acknowledged</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1034"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1034" target="_self">Version 1.0.34</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1034" class="hash-link" aria-label="Direct link to version-1034" title="Direct link to version-1034">​</a></h2>
+<ul>
+<li>Release Date: September 10th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config + dependency update to golang/x/text</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862 + dependency update to golang/x/text</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu: Allow Websocket connections to Besu nodes</li>
+<li>Document Exchange: Allow empty folders in Azure</li>
+<li>Document Exchange: Return a lexicographically sorted list of documents and folders in response to API requests</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>REST API Gateway: When smart contracts contain functions with un-named parameters, generate Swagger code with auto generated names for un-unamed parameters</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1033"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1033" target="_self">Version 1.0.33</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1033" class="hash-link" aria-label="Direct link to version-1033" title="Direct link to version-1033">​</a></h2>
+<ul>
+<li>Release Date: September 4th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config + dependency update to golang/x/text</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862 + dependency update to golang/x/text</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.5.0 (1cf61ba511e859ca704fd6d1425acb022faaacc5)</li>
+<li>Orion: 1.6.0 (ca82a7d30c627f4ea0889afcfc6ca42ba984b639)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu: Embedded wallet in nodes updated to the same runtime as Kaleido managed wallets</li>
+<li>Hyperledger Besu: All new environments created have <code>contractSizeLimit</code> set to 2GB in genesis configuration</li>
+<li>Event Streams: New API to allow event stream subscriptions to be reset to a previous block - results in re-generation of events from that point.</li>
+<li>REST API Gateway: Allow update of the cached ABI for an individual node, using a <code>refresh</code> query parameter when querying the ABI or OpenAPI definition (UI console does this by default).</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>On Kaleido Managed Wallet and Cloud HSM Signer startup, increase the duration for which account registration is attempted with Kaleido address book</li>
+<li>Geth/Quorum: Addressed <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-14040" target="_blank" rel="noopener noreferrer">CVE-2020-14040</a> by updating golang/x/text dependency to v0.3.3</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1032"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1032" target="_self">Version 1.0.32</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1032" class="hash-link" aria-label="Direct link to version-1032" title="Direct link to version-1032">​</a></h2>
+<ul>
+<li>Release Date: August 14th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (4d3dd913e49758f5c95fba9eaf1b3f817c0a400f)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>Fixes:
+<ul>
+<li>Event Streams: Fixed an issue where events containing indexed fields with no data were not propagated</li>
+<li>On node startup, increase the duration for which account unlock is attempted</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1031"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1031" target="_self">Version 1.0.31</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1031" class="hash-link" aria-label="Direct link to version-1031" title="Direct link to version-1031">​</a></h2>
+<ul>
+<li>Release Date: August 10th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (4d3dd913e49758f5c95fba9eaf1b3f817c0a400f)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>API Gateway: Event streams can now be updated after creation</li>
+<li>API Gateway: Event stream events now optionally contain block timestamps</li>
+<li>API Gateway: ABIEncoderV2 is now supported for complex object input/output on auto-generated REST APIs</li>
+<li>API Gateway: HD Wallet addresses now supported for GET queries (in addition to sending transactions)</li>
+<li>Blockchain Application Firewall (BAF): Support for batch JSON/RPC operations over HTTP and Websockets</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>App2App: Fixed an issue where externally managed destinations could become unusable</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1030"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1030" target="_self">Version 1.0.30</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1030" class="hash-link" aria-label="Direct link to version-1030" title="Direct link to version-1030">​</a></h2>
+<ul>
+<li>Release Date: July 21st 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (4d3dd913e49758f5c95fba9eaf1b3f817c0a400f)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>Fixes:
+<ul>
+<li>Blockchain Application Firewall (BAF): Support for extended MIME syntax on Content-Type</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1029"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1029" target="_self">Version 1.0.29</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1029" class="hash-link" aria-label="Direct link to version-1029" title="Direct link to version-1029">​</a></h2>
+<ul>
+<li>Release Date: July 1st 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (4d3dd913e49758f5c95fba9eaf1b3f817c0a400f)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4 + dependency updates to H2 and Netty</li>
+<li>Private Stack Network Bridge: v2.0.1</li>
+<li>New:
+<ul>
+<li>Hybrid networking model for Private Stack self-managed nodes - GA release</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>App2App: Resolved issue with destinations created on 1.0.25 or earlier, becoming unavailable (not shown in UI/API) after upgrade to 1.0.26 - 1.0.28</li>
+<li>Token Explorer: Added an additional off-chain index of ERC20/ERC721 transfers by from/to/address
+<ul>
+<li>Fixes missing transaction data returned via API/UI for cases with many thousands of ERC20 transfers on a single token contract.</li>
+</ul>
+</li>
+<li>Corda: Addressed <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-11612" target="_blank" rel="noopener noreferrer">CVE-2020-11612</a> by updating Netty runtime to 4.1.49.Final</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1028"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1028" target="_self">Version 1.0.28</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1028" class="hash-link" aria-label="Direct link to version-1028" title="Direct link to version-1028">​</a></h2>
+<ul>
+<li>Release Date: June 17th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config</li>
+<li>Tessera: 0.10.5</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (4d3dd913e49758f5c95fba9eaf1b3f817c0a400f)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4</li>
+<li>New:
+<ul>
+<li>Ability to create REST Gateway API endpoints from already deployed smart contracts</li>
+<li>Tessera version updated to <code>0.10.5</code></li>
+<li>Improved Corda runtime restart management, suppressing duplicate restart requests while the node is restarting</li>
+<li>Managed Wallet now supports KMS encryption of Key materials</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Fixes an issue with indexing smart contracts instantiated using Gateway API, that deploy other contracts in the constructor. The fix ensures that the contract is recognized as a deployed instance of the Gateway API endpoint</li>
+</ul>
+</li>
+<li>Known Issues
+<ul>
+<li>App2App: Destinations created at 1.0.25 or earlier are not visible in the UI (new destinations are available). Fixed in 1.0.29</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1027"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1027" target="_self">Version 1.0.27</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1027" class="hash-link" aria-label="Direct link to version-1027" title="Direct link to version-1027">​</a></h2>
+<ul>
+<li>Release Date: May 11th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.5.0 (inc. Geth/v1.8.18) + 128KB tx size limit + Multiple Max Code size config</li>
+<li>Tessera: 0.10.4</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (4d3dd913e49758f5c95fba9eaf1b3f817c0a400f)</li>
+</ul>
+</li>
+<li>Corda: OS v4.4</li>
+<li>New:
+<ul>
+<li>Corda is now a supported provider: <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/get-running-in-minutes/">learn more about Corda support here</a></li>
+<li>Nodes now report chain config information in their <code>/status</code> output</li>
+<li>HD Wallet service now supports KMS encryption of Key materials</li>
+</ul>
+</li>
+<li>Known Issues
+<ul>
+<li>App2App: Destinations created at 1.0.25 or earlier are not visible in the UI (new destinations are available). Fixed in 1.0.29</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1026"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1026" target="_self">Version 1.0.26</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1026" class="hash-link" aria-label="Direct link to version-1026" title="Direct link to version-1026">​</a></h2>
+<ul>
+<li>Release Date: April 21st 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.4.0 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.10.2</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (4d3dd913e49758f5c95fba9eaf1b3f817c0a400f)</li>
+</ul>
+</li>
+<li>New:
+<ul>
+<li>Nodes now report protocol version information in their <code>/status</code> output</li>
+<li>CloudHSM Signer: <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/cloudhsm/introduction/">learn more about the new service here</a></li>
+<li>App2App Messaging: now capable of provisioned into any deployment zone in a multi-region deployment</li>
+<li>Document Store: now capable of provisioned into any deployment zone in a multi-region deployment</li>
+<li>EthWallet: newly provisioned instances support signing with multiple accounts</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Fixes an issue in some multi-region deployments where network updates from services were not being recognized by deployed nodes</li>
+<li>Fixes an issue where contracts deployed via the Gateway API using Solidity 0.5.9 or 0.6.x were not being tracked in the deployed contract instances</li>
+<li>Gateway API: Fixed an issue in some multi-region deployments where remote accounts were not able to be reliably resolved</li>
+<li>Gateway API: Fixed an issue where compiled contracts methods with no input/output would render with <code>: undefined</code></li>
+<li>Hyperledger Besu: Ethsigner default http timeout increased from 5 seconds to 30 seconds</li>
+</ul>
+</li>
+<li>Known Issues
+<ul>
+<li>App2App: Destinations created prior to applying this release are not visible in the UI (new destinations are available). Fixed in 1.0.29</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1025"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1025" target="_self">Version 1.0.25</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1025" class="hash-link" aria-label="Direct link to version-1025" title="Direct link to version-1025">​</a></h2>
+<ul>
+<li>Release Date: March 23rd 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.4.0 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.10.2</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (3cb37ef642c1e47af82448811c092e417062b277)</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>Event streams (ethconnect): Wildcard address subscriptions incorrectly subscribe against a nil address
+<ul>
+<li>Should have resulted in an <code>*:MyEvent(address,uint256,string)</code> subscription, matching any contracts</li>
+<li>Incorrectly resulted in an <code>0x0000000000000000000000000000000000000000:MyEvent(address,uint256,string)</code> subscription, matching no contracts, meaning no events were delivered.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1024"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1024" target="_self">Version 1.0.24</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1024" class="hash-link" aria-label="Direct link to version-1024" title="Direct link to version-1024">​</a></h2>
+<ul>
+<li>Release Date: March 3rd 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.4.0 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.10.2</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.5.0 (3cb37ef642c1e47af82448811c092e417062b277)</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Blockchain Application Firewall (BAF): Dynamic rulesets with <code>{{.claimName}}</code> inserts in <code>tx[].from</code>,<code>tx[].to</code>,<code>rpc.method</code> ruleset fields</li>
+<li>HDWallet: Hierarchical <code>index</code> support such as <code>1/2/3/4</code> - replace slashes in URL indexes with either <code>:</code> or <code>%2f</code> (URL escape char)</li>
+<li>HDWallet: <code>chainId</code> now optional in signing requests. Defaults to the chain ID of the environment</li>
+<li>Runtime: Status API for nodes contains exact release version of all applied configurations (BAF, node_config, KMS, Networking)</li>
+<li>Event Streams (ethconnect): Add <code>logIndex</code> to all events, to uniquely distinguish multiple events with the same signature in a single TX</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>REST API Gateway (ethconnect)
+<ul>
+<li>Fixes to OpenAPI exerciser UI (pinned OSS dependency to stable version)</li>
+<li>Resolved "No contract instance registered with address" error when <code>0x</code> prefix omitted in contract addresses in the URL path</li>
+<li>Resolved unexpected <code>Unauthorized</code> errors when using <code>tx</code> rulesets in BAF with the REST API Gateway</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Known Issues
+<ul>
+<li>Event streams (ethconnect): Wildcard address subscriptions incorrectly subscribe against a nil address - fixed in 1.0.25</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1023"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1023" target="_self">Version 1.0.23</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1023" class="hash-link" aria-label="Direct link to version-1023" title="Direct link to version-1023">​</a></h2>
+<ul>
+<li>Release Date: February 17th 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.4.0 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.10.2</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.3.8</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.4.0 +fixes (4b163a69752f311a47259c99060573c2ef756575)</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Blockchain Application Firewall: <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction/">learn more about the new service here</a></li>
+<li>New chains deployed with maxCodeSize 128kb</li>
+<li>REST API Gateway (ethconnect)
+<ul>
+<li>Now supports integration with the HD Wallet service</li>
+<li>New filter options available on the <code>/replies</code> endpoint</li>
+</ul>
+</li>
+<li>Event streams (ethconnect)
+<ul>
+<li>Event signatures added to all events</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>Tessera: Disables background compaction for H2 database</li>
+<li>REST API Gateway (ethconnect): when invoked in sync mode, correctly return an error when contract registration fails</li>
+</ul>
+</li>
+<li>Known Issues
+<ul>
+<li>Event streams (ethconnect): Wildcard address subscriptions incorrectly subscribe against a nil address - fixed in 1.0.25</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1022"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1022" target="_self">Version 1.0.22</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1022" class="hash-link" aria-label="Direct link to version-1022" title="Direct link to version-1022">​</a></h2>
+<ul>
+<li>Release Date: January 23rd 2020</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.3.0 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4 + fixes related to crash fault tolerance</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.2.5</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.4.0 +fixes (c80108636894981f82887ef95dcbf9d7b3151556)</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Chainlink service upgrade
+<ul>
+<li>Chainlink runtime has been updated to 0.7.0</li>
+<li>Environment Eth Pool has been updated to dispense LINK tokens</li>
+<li>Existing Chainlink services created prior to release 1.0.22 MUST be deleted and recreated</li>
+</ul>
+</li>
+<li>Improved node and service backup using data streaming</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>EthWallet may fail to start when provisioned in a non-home region in a multi-region environment</li>
+<li>Document Store: fixed document hash missing in the notification payload</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1021"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1021" target="_self">Version 1.0.21</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1021" class="hash-link" aria-label="Direct link to version-1021" title="Direct link to version-1021">​</a></h2>
+<ul>
+<li>Release Date: December 19th 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.3.0 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4 + fixes related to crash fault tolerance</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.2.5</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.4.0 +fixes</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>In Multi-Region environments, the following Services can be provisioned in any available region
+<ul>
+<li>HD Wallet</li>
+<li>IFPS</li>
+<li>Token Factory</li>
+<li>Token Swaps</li>
+<li>Zero Knowledge Tokens</li>
+<li>Chainlink</li>
+</ul>
+</li>
+<li>Quorum: Enable "istanbul.ceil2Nby3Block" genesis configuration for new environments</li>
+<li>REST API Gateway (ethconnect) - Addressbook to pick a wallet for an account address</li>
+<li>App to App Messaging - Fixes status code in API response for non-existent destinations</li>
+<li>Document Store (API only)
+<ul>
+<li>Document transfers now contain signatures from the sender and recipient. This makes it possible
+for either side to pin proof of transfer on-chain or provide proof of trnasfer to a third party</li>
+<li>Ability to filter Transfer logs by sender/recipient/document name/hash/signature</li>
+</ul>
+</li>
+<li>IPFS: Upgrade to version 0.4.22</li>
+<li>Zero knowledge Tokens: Support ethwallet &amp; all node wallet accounts as signing accounts</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>REST API Gateway (ethconnect): Allow contracts with bytecode up to 1MB to be deployed using Gateway API</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1020"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1020" target="_self">Version 1.0.20</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1020" class="hash-link" aria-label="Direct link to version-1020" title="Direct link to version-1020">​</a></h2>
+<ul>
+<li>
+<p>Release Date: October 31st 2019</p>
+</li>
+<li>
+<p>Quorum:</p>
+<ul>
+<li>Quorum: 2.3.0 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4 + fixes related to crash fault tolerance
+<ul>
+<li>Upgrade H2 database version to 1.4.200 PR#910</li>
+<li>Transactional boundary incorrectly set during re-sync PR#898</li>
+<li>Reduced transaction fetch size during re-sync</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Geth: v1.8.27 + PR19862</p>
+</li>
+<li>
+<p>Hyperledger Besu:</p>
+<ul>
+<li>Besu: 1.2.5</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.4.0 +fixes</li>
+</ul>
+</li>
+<li>
+<p>New</p>
+<ul>
+<li>Quorum: use zeros for genesis config for EIPs in new environments</li>
+<li>REST API Gateway (ethconnect) - set default EVM version to byzantium and allow customization of EVM version when deploying contracts</li>
+</ul>
+</li>
+<li>
+<p>Fixes</p>
+<ul>
+<li>Tessera: include date in logs</li>
+<li>Ledger API: Fix an issue in block explorer that displays 'null' block numbers</li>
+<li>Ledger API: fix queries which involve more than 3000 transactions</li>
+<li>REST API Gateway (ethconnect): Fix an issue with incorrect contract registration when deploy transaction fails</li>
+<li>Token Swap service: Improve robustness around initial deployment of HTLC contracts</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1019"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1019" target="_self">Version 1.0.19</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1019" class="hash-link" aria-label="Direct link to version-1019" title="Direct link to version-1019">​</a></h2>
+<ul>
+<li>Release Date: October 7th 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.5 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Hyperledger Besu:
+<ul>
+<li>Besu: 1.2.4</li>
+<li>Ethsigner: 0.3.0</li>
+<li>Orion: 1.3.2 + fixes for privacy groups</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Branding change from Pantheon -&gt; Besu</li>
+<li>Orion - support for private transactions in Besu</li>
+<li>Transaction Analzyer - automatically detect instances of contracts deployed by Kaleido Smart Contract Management</li>
+<li>REST API Gateway (ethconnect) - automatically detect new Gateway APIs deployed via Kaleido Smart Contract Management, and allow installation of instance with friendly path names available throughout the environment</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>Update to Zero Knowledge Tokens:
+<ul>
+<li>smart contract update to fix zero knowledge vulnerability</li>
+<li>smart contract update to remove register function from ZSC contract</li>
+</ul>
+</li>
+<li>Transaction Analzyer - Token Explorer incorrectly displaying incorrect information on ERC20/ERC721 transfers pages, due to overly aggressive caching</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1018"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1018" target="_self">Version 1.0.18</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1018" class="hash-link" aria-label="Direct link to version-1018" title="Direct link to version-1018">​</a></h2>
+<ul>
+<li>Release Date: September 16th 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.5 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Pantheon:
+<ul>
+<li>Pantheon: 1.2.1</li>
+<li>Ethsigner: 0.2.0</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Zero Knowledge Tokens - for private token transfers using zero knowledge proof technology
+<ul>
+<li>Supported on Quorum running Raft or IBFT consensus</li>
+<li>Integrated with any ERC20 token contract</li>
+<li>The first Kaleido Labs service offering leading edge technologies with easy buttons</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1017"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1017" target="_self">Version 1.0.17</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1017" class="hash-link" aria-label="Direct link to version-1017" title="Direct link to version-1017">​</a></h2>
+<ul>
+<li>Release Date: September 4th 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.5 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Pantheon:
+<ul>
+<li>Pantheon: 1.2.1</li>
+<li>Ethsigner: 0.2.0</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Document Store: New service for managing and transferring large, private off-chain data payloads
+<ul>
+<li>Support for AWS/Azure cloud private cloud storage</li>
+<li>Reliable end-to-end encrypted transfer over the Kaleido kafka messaging backbone</li>
+</ul>
+</li>
+<li>Quorum: Update to v2.2.5</li>
+<li>Pantheon: Update to v1.2.1 (with ethsigner 0.2.0)</li>
+<li>REST API Gateway (ethconnect): Improved HTTP error responses for failed transactions
+<ul>
+<li>Errors now include revert messages (when automatic gas estimation is used, or kld-call is specified)</li>
+<li>Transactions mined synchronously (with kld-sync) that fail, now returns 500 rather than 200</li>
+</ul>
+</li>
+<li>REST API Gateway (ethconnect): OpenAPI/Swagger document now built on demand rather than persisted, so updates automatically</li>
+<li>Event Streams (ethconnect): Subscribe from a custom block (including block zero) to catch up with previous events</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>Event Streams (ethconnect): Event streams with a batch size greater than 1, could become blocked</li>
+<li>Event Streams (ethconnect): Improvements to polling frequency (1sec), and log messages</li>
+<li>REST API Gateway (ethconnect): Fix for <code>Parsing ABI: unsupported arg type: tuple</code> when installing some contracts (via update of ABI packing library to 1.8.27)</li>
+<li>REST API Gateway (ethconnect): Invoking GET on a non read-only method (not view) should always act like kld-call</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1016"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1016" target="_self">Version 1.0.16</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1016" class="hash-link" aria-label="Direct link to version-1016" title="Direct link to version-1016">​</a></h2>
+<ul>
+<li>Release Date: August 15th 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.3 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4</li>
+</ul>
+</li>
+<li>Geth: v1.8.27 + PR19862</li>
+<li>Pantheon:
+<ul>
+<li>Pantheon: 1.2.0</li>
+<li>Ethsigner: 0.1.2</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Rotating Block Signers: New service for IBFT chains to rotate signers within a large pool</li>
+<li>REST API Gateway (ethconnect): Additional data type support for input to transactions</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>Pantheon: Problem starting environments in an Azure Kaleido zone</li>
+<li>Geth: Stability improvement for non-graceful shutdowns (PR19862)</li>
+<li>Event Streams (ethconnect): Reduce verbosity of default logging, and added additional logging</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1015"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1015" target="_self">Version 1.0.15</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1015" class="hash-link" aria-label="Direct link to version-1015" title="Direct link to version-1015">​</a></h2>
+<ul>
+<li>Release Date: August 7th 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.3 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.4</li>
+</ul>
+</li>
+<li>Geth: v1.8.27</li>
+<li>Pantheon:
+<ul>
+<li>Pantheon: 1.2.0 pre-release (commit 49264fa)</li>
+<li>Ethsigner: 0.1.2</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Tessera: Updated to 0.9.4</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>Pantheon: P2P networking fixes</li>
+<li>Node Wallet: Fixed "Failed to create new account on target node" error caused by invalid state that occurred after creating many hundreds of accounts on a node (cleared by node restart)</li>
+<li>HD Wallet: Updated HTTP 1.1 Keepalive settings to prevent occasional 502 errors observed in some environments</li>
+<li>Node Backup: Improved resource efficiency of backup process, and limited to a single in-flight backup</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1014"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1014" target="_self">Version 1.0.14</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1014" class="hash-link" aria-label="Direct link to version-1014" title="Direct link to version-1014">​</a></h2>
+<ul>
+<li>Release Date: July 26th 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.3 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.9.3 + PR755</li>
+</ul>
+</li>
+<li>Geth: v1.8.27</li>
+<li>Pantheon:
+<ul>
+<li>Pantheon: 1.2.0-dev</li>
+<li>Ethsigner: 0.1.2</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Tessera: Updated to 0.9.3</li>
+</ul>
+</li>
+<li>Fixes
+<ul>
+<li>OpenLaw: Fix for crash attempting to start with Pantheon</li>
+<li>REST Gateway / Ethconnect: Fix for problem processing a null string input</li>
+<li>REST Gateway / Ethconnect: Fix for ABI methods with a variable bytes input parameter</li>
+<li>REST Gateway / Ethconnect: Fix for POST to contact via /abi routes incorrectly deploying a new instance</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1013"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1013" target="_self">Version 1.0.13</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1013" class="hash-link" aria-label="Direct link to version-1013" title="Direct link to version-1013">​</a></h2>
+<ul>
+<li>Release Date: June 24, 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.3 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.8 + PR688</li>
+</ul>
+</li>
+<li>Geth: v1.8.27</li>
+<li>Pantheon:
+<ul>
+<li>Pantheon: 1.1.3</li>
+<li>Ethsigner: 0.1.2</li>
+</ul>
+</li>
+<li>New
+<ul>
+<li>Azure backup support</li>
+<li>Geth/Quorum: customizable garbage collection settings</li>
+<li>Geth/Quorum: customizable sync mode settings</li>
+<li>REST Gateway friendly contract name support</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1012"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1012" target="_self">Version 1.0.12</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1012" class="hash-link" aria-label="Direct link to version-1012" title="Direct link to version-1012">​</a></h2>
+<ul>
+<li>Release Date: June 6 2019</li>
+<li>Quorum:
+<ul>
+<li>Quorum: 2.2.3 (inc. Geth/v1.8.18) + 128KB tx size limit</li>
+<li>Tessera: 0.8 + PR688</li>
+</ul>
+</li>
+<li>Geth: v1.8.27</li>
+<li>Pantheon:
+<ul>
+<li>Pantheon: 1.1.1</li>
+<li>Ethsigner: 0.1.2</li>
+</ul>
+</li>
+<li>Chainlink: 0.5.2</li>
+<li>New:
+<ul>
+<li>Quorum: Increased Quorum maximum transaction size from 64KB to 128KB</li>
+<li>App2App Messaging: Performance optimization - reduced frequency of on-chain registry calls via caching</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Quorum: Nodes not fully interconnected to peers in some Raft environments, resulting in pending transactions on non-leader nodes</li>
+<li>Quorum: Certificate hostname mismatch errors on Tessera after upgrade from V1.0.10</li>
+<li>OpenLaw: Some Openlaw deployments entering failed state</li>
+<li>Quorum/Geth/Pantheon/Ethwallet: Node/Wallet hosted account information not registering in some multi-region environments</li>
+<li>Ethwallet: Wallet signed transaction submission fails when the node is not colocated in the same region as the Wallet</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1011"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1011" target="_self">Version 1.0.11</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1011" class="hash-link" aria-label="Direct link to version-1011" title="Direct link to version-1011">​</a></h2>
+<ul>
+<li>Release Date: May 15 2019</li>
+<li>Quorum version: 2.2.3 (inc. Geth v1.8.18)
+<ul>
+<li><del>Constellation</del></li>
+</ul>
+</li>
+<li>Tessera: 0.8 + PR688</li>
+<li>Pantheon: v1.1.1</li>
+<li>Geth version: v1.8.27</li>
+<li>Chainlink version: 0.5.2</li>
+<li>New:
+<ul>
+<li>Pantheon provider with IBFT/POA consensus algorithm</li>
+<li>Replaced Constellation Transaction manager with Tessera
+<ul>
+<li>Upgrade migration of private transaction database from Constellation to Tessera</li>
+</ul>
+</li>
+<li>Strict TLS trust mode with Kaleido Environment CA signed certificates</li>
+<li>Append timestamp to backup file</li>
+<li>Services:
+<ul>
+<li>Token Factory</li>
+<li>Token Swap</li>
+<li>App2App (Messaging)</li>
+<li>EthWallet</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Backup timeouts; change to asynchronous call</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-1010"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1010" target="_self">Version 1.0.10</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-1010" class="hash-link" aria-label="Direct link to version-1010" title="Direct link to version-1010">​</a></h2>
+<ul>
+<li>Release Date: April 12 2019</li>
+<li>Quorum version: 2.1.1 (inc. Geth/v1.7.2-stable)</li>
+<li>Constellation version: 0.3.0</li>
+<li>Geth version: Geth/v1.7.3-stable</li>
+<li>Chainlink version: 0.5.2</li>
+<li>New:
+<ul>
+<li>Chainlink from 0.5.0 -&gt; 0.5.2</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Applied quorum pull request: <a href="https://github.com/ConsenSys/quorum/pull/595" target="_blank" rel="noopener noreferrer">Fix for BAD BLOCK caused by "gas limit reached" for private contracts #595</a></li>
+<li>Applied quorum pull request: <a href="https://github.com/ConsenSys/quorum/pull/621" target="_blank" rel="noopener noreferrer">Raft: process sync data in parallel to download #621</a></li>
+<li>Applied quorum pull request: <a href="https://github.com/ConsenSys/quorum/pull/667" target="_blank" rel="noopener noreferrer">Check recovered sender address before including txs in the TransactionsByPriceAndNonce list #667</a></li>
+<li>Retain state of TOFU validation of constellation TLS certs for AWS single-region environments when upgrading.</li>
+<li>RAFT errors after adding nodes in some environments</li>
+<li>Monitor node stability: Ledger indexing resource leak, particularly for large blocks</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-109"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-109" target="_self">Version 1.0.9</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-109" class="hash-link" aria-label="Direct link to version-109" title="Direct link to version-109">​</a></h2>
+<ul>
+<li>Release Date: March 15 2019</li>
+<li>New: Upgrade adds new services and features to existing environments</li>
+<li>Fix: Connection stability enhancements to constellation
+<ul>
+<li>Modified the trust settings for TLS certificates. In previous releases Constellation was configured to associate certificate X509 fingerprints to remote peer IP addresses. IP address of pods can change due to HA failover scenarios and multi-region deployments. As such, comparing certificates against stored trust-on-first-use (TOFU) copies results in failed connections when certificate/IP pairings change after an automatic HA restart.</li>
+<li>TLS transport encryption remains in-place. Payloads are encrypted in addition to transport layer TLS security, and the private IP networks within Kaleido are firewall isolated.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-108"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-108" target="_self">Version 1.0.8</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-108" class="hash-link" aria-label="Direct link to version-108" title="Direct link to version-108">​</a></h2>
+<ul>
+<li>Release Date: March 8 2019</li>
+<li>Fix: Enhanced stability for long-running deployments and across lifecycle states</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-107"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-107" target="_self">Version 1.0.7</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-107" class="hash-link" aria-label="Direct link to version-107" title="Direct link to version-107">​</a></h2>
+<ul>
+<li>Release Date: Feb 21 2019</li>
+<li>Fix: Minimize usage of file descriptors to avoid node exhausting resources during full sync</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-106"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-106" target="_self">Version 1.0.6</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-106" class="hash-link" aria-label="Direct link to version-106" title="Direct link to version-106">​</a></h2>
+<ul>
+<li>Date Released: Feb 6 2019</li>
+<li>Improve: Block Explorer only processes complete transactions</li>
+<li>Improve: Block Explorer indexing</li>
+<li>Fix: Block Explorer hangs on pending transactions</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-105"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-105" target="_self">Version 1.0.5</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-105" class="hash-link" aria-label="Direct link to version-105" title="Direct link to version-105">​</a></h2>
+<ul>
+<li>Date Released: Jan 31 2019</li>
+<li>Improve: Ledger API performance</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-104"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-104" target="_self">Version 1.0.4</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-104" class="hash-link" aria-label="Direct link to version-104" title="Direct link to version-104">​</a></h2>
+<ul>
+<li>Date Released: Jan 21 2109</li>
+<li>Improve: Public Ethereum Tether</li>
+<li>Improve: Block Explorer</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-103"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-103" target="_self">Version 1.0.3</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-103" class="hash-link" aria-label="Direct link to version-103" title="Direct link to version-103">​</a></h2>
+<ul>
+<li>Date released: Jan 20 2019</li>
+<li>New: Public Ethereum Tether</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-102"><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-102" target="_self">Version 1.0.2</a><a href="https://docs.kaleido.io/baas/release-notes/release-versions#version-102" class="hash-link" aria-label="Direct link to version-102" title="Direct link to version-102">​</a></h2>
+<ul>
+<li>Date released: Jan 13 2019</li>
+<li>New: Chainlink nodes form a single oracle network per blockchain</li>
+<li>Fix: Node restart file verification</li>
+</ul></div>
+</body>
+</html>

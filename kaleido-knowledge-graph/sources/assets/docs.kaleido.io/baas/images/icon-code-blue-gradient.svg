@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon-code-blue-gradient</title>
+    <defs>
+        <linearGradient x1="0%" y1="32%" x2="100%" y2="68%" id="linearGradient-1">
+            <stop stop-color="#FF396A" offset="0%"></stop>
+            <stop stop-color="#462DE0" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Initial-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Home-Page" transform="translate(-630.000000, -832.000000)">
+            <g id="icon-code-blue-gradient" transform="translate(630.000000, 832.000000)">
+                <polygon id="Path" points="0 0 48 0 48 48 0 48"></polygon>
+                <path d="M18.8,33.2 L9.6,24 L18.8,14.8 L16,12 L4,24 L16,36 L18.8,33.2 Z M29.2,33.2 L38.4,24 L29.2,14.8 L32,12 L44,24 L32,36 L29.2,33.2 L29.2,33.2 Z" id="Shape" fill="url(#linearGradient-1)" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

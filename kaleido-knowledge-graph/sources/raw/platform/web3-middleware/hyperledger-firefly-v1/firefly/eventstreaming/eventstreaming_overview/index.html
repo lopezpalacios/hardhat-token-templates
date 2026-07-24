@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event streaming</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/eventstreaming/eventstreaming_overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/eventstreaming/eventstreaming_overview">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/eventstreaming/eventstreaming_overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Event streaming</h1></header><p>Firefly supports the ability to configure blockchain event listeners, which define specific emitted smart contract signatures that developers would like Firefly to index. This functionality is especially useful in a Consortium, or Public Chain setting where transactions might be submitted from multiple sources and only a subset of which provide important context to your application.</p>
+<p>Once an event is indexed by Firefly through a <code>Listener</code>, those events can be delivered back to your application via Webhook or Websocket connection through a <code>Subscription</code>. Additional information on event listeners and underlying configuration options are available in the open source <a href="https://hyperledger.github.io/firefly/latest/reference/types/event/" target="_blank" rel="noopener noreferrer">FireFly documentation</a></p>
+<p>Specific examples showing you how to configure a subscription from your Firefly Enterprise node to an external endpoint, distributed via Webhooks or Websockets, can be found at the links below:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/eventstreaming/webhooks/">Webhooks</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/eventstreaming/websockets/">Websockets</a></li>
+</ul></div>
+</body>
+</html>

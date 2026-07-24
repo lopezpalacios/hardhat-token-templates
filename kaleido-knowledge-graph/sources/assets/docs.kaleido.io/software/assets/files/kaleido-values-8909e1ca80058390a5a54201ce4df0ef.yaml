@@ -1,0 +1,24 @@
+# © Copyright Kaleido, Inc. 2024.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+controllerManager:
+  manager:
+    args:
+    - --health-probe-bind-address=:8081
+    - --metrics-bind-address=0.0.0.0:8080
+    - --operator-config=/etc/kaleido/config.yaml
+    - --release-manifest=/etc/kaleido/manifest.yaml
+    - --environment-manifests=/etc/kaleido/environment-manifests.yaml
+    - --leader-elect
+    image:
+      repository: image-registry.openshift-image-registry.svc:5000/default/kaleido-platform-operator
+operator:
+  configYaml: |
+    defaultRegistry: image-registry.openshift-image-registry.svc:5000/default
+    defaultPullPolicy: IfNotPresent
+    enabledOptions:
+      # - prometheus
+      - assetplatform
+      - nodebank
+      - networkpolicies

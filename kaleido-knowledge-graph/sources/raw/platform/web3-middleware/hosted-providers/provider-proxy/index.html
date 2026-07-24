@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provider proxy service</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy">https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Provider proxy service</h1></header><p>The provider proxy service acts as an aggregator and gateway for all <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-service/">provider services</a> in your environment. It automatically discovers registered providers, routes traffic to them, and gives you a single place to monitor the health and status of all your custom handlers.</p>
+<p>You need exactly one provider proxy service per environment. Individual provider services register with it automatically when they start up.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-provider-proxy">Creating a provider proxy<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy#creating-a-provider-proxy" class="hash-link" aria-label="Direct link to Creating a provider proxy" title="Direct link to Creating a provider proxy">​</a></h3>
+<ol>
+<li>Navigate to your environment and click <strong>Services</strong> in the side navigation.</li>
+<li>Click <strong>Create service</strong>.</li>
+<li>Select <strong>Provider proxy</strong> from the service catalog.</li>
+<li>Enter a name for your proxy and click <strong>Create</strong>.</li>
+</ol>
+<p>Wait for the service to reach <code>ready</code> status. Once ready, any provider services you create will automatically register with this proxy.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="monitoring-providers">Monitoring providers<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy#monitoring-providers" class="hash-link" aria-label="Direct link to Monitoring providers" title="Direct link to Monitoring providers">​</a></h3>
+<p>The <strong>Providers</strong> page (accessible from the provider proxy's side navigation) shows a table of all registered provider services with the following information:</p>
+<table><thead><tr><th>Column</th><th>Description</th></tr></thead><tbody><tr><td>Service name</td><td>The name of the provider service</td></tr><tr><td>Service ID</td><td>The unique identifier for the provider service</td></tr><tr><td>Status</td><td><code>CONNECTED</code> if the provider is healthy, <code>ERROR</code> if there is a problem</td></tr></tbody></table>
+<p>If a provider is in an <code>ERROR</code> state, click the info icon next to the status to see error details in a popover.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="provider-details">Provider details<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy#provider-details" class="hash-link" aria-label="Direct link to Provider details" title="Direct link to Provider details">​</a></h3>
+<p>Click any provider row to open a detail slide panel showing:</p>
+<ul>
+<li>Provider ID and name</li>
+<li>Current status</li>
+<li>A <strong>Go to provider</strong> button that navigates directly to the individual provider service dashboard</li>
+</ul>
+<p>This is a quick way to jump from the aggregated view into a specific provider's configuration and settings.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-new-provider">Creating a new provider<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy#creating-a-new-provider" class="hash-link" aria-label="Direct link to Creating a new provider" title="Direct link to Creating a new provider">​</a></h3>
+<p>You can initiate provider service creation directly from the provider proxy:</p>
+<ol>
+<li>Click the <strong>Create Provider</strong> button on the Providers page.</li>
+<li>This navigates you to the Provider Service creation wizard with the service name pre-populated.</li>
+</ol>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-service/">Provider service</a> for the full creation workflow.</p></div>
+</body>
+</html>

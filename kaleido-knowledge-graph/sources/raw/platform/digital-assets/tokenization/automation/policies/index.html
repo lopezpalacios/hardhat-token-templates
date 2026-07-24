@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policies</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies">https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Policies</h1></header><p>Policies allow execution of deterministic, version controlled, off-chain logic - complementing consensus-agreed Smart Contracts on-chain.</p>
+<p>Policies are not intended to replace your application code, rather to model discrete parts of it that have some/all of these characteristics:</p>
+<ul>
+<li>Need to be deterministic in their execution</li>
+<li>Need to be versioned, and easy to agree on a specific version</li>
+<li>Need to be modular and composable</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="use-cases">Use cases<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#use-cases" class="hash-link" aria-label="Direct link to Use cases" title="Direct link to Use cases">​</a></h2>
+<p>The following are example use cases:</p>
+<ul>
+<li>Evaluating a transaction for straight-through processing, after receiving an event from a blockchain</li>
+<li>Checking to determine if a party is allowed to sign/submit a given transaction, based on the asset and values involved</li>
+<li>Evaluating a condition such as KYC policy or other off-chain check based on data received from core systems</li>
+<li>Executing an agreed "notary function" as part of a decentralized system, before signing an EIP-712 attestation to the data</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="programming-model">Programming model<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#programming-model" class="hash-link" aria-label="Direct link to Programming model" title="Direct link to Programming model">​</a></h2>
+<p>Functional logic. JSON-in, JSON-out.</p>
+<p>The output from the policy is a set of evaluated decisions and computed values.
+Usually policies are encoded to include a yes/no decision, combined with a set of data upon which that decision was based.</p>
+<blockquote>
+<p>Note that use of the policy engine is completely optional in the Asset Manager. You can choose to perform all processing in traditional imperative programming languages like Java, Typescript, Go and .NET if the version control and other characteristics of a specialist policy language are not required in your use case.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="programming-language">Programming language<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#programming-language" class="hash-link" aria-label="Direct link to Programming language" title="Direct link to Programming language">​</a></h2>
+<p>Policies are programmed in the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/policy-authoring/">Rego language</a>.</p>
+<p>Rego is part of the <a href="https://www.openpolicyagent.org/" target="_blank" rel="noopener noreferrer">Open Policy Agent (OPA) framework</a>.</p>
+<p>To experiment with Rego, visit the <a href="https://play.openpolicyagent.org/" target="_blank" rel="noopener noreferrer">Rego playground</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="extensions-to-rego">Extensions to Rego<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#extensions-to-rego" class="hash-link" aria-label="Direct link to Extensions to Rego" title="Direct link to Extensions to Rego">​</a></h2>
+<p>The following functions are provided as extensions to the core Rego language, to simplify use in Web3 scenarios - particularly with EVM/token functions that use 256 bit integers combined with a <code>decimals</code> setting that defines how many of the digits in those integer numbers should be used for decimal places.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="big-integers">Big integers<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#big-integers" class="hash-link" aria-label="Direct link to Big integers" title="Direct link to Big integers">​</a></h3>
+<p>Rego has a simple type system. Scalar values can be strings, numbers, booleans, or null.</p>
+<p>Numbers are floating point numbers, and only the precision available from JSON numbers can be assumed.</p>
+<p>So all of the <code>_big</code> functions described below work using strings as the inputs/outputs.</p>
+<p>On input into the function, these strings can be:</p>
+<ul>
+<li><strong>Decimal integers</strong> such <code>1000</code>, <code>-12345</code>, <code>12300000000000000000</code></li>
+<li><strong>Hex strings</strong> with an <code>0x</code> prefix such as <code>0x3e8</code>, <code>-0x3039</code>, <code>0xAAB260D4F14E0000</code></li>
+</ul>
+<p>On output the values will always be decimal integers.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="working-with-integers-with-embedded-decimals-fixed-point-numbers">Working with integers with embedded decimals (fixed-point numbers)<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#working-with-integers-with-embedded-decimals-fixed-point-numbers" class="hash-link" aria-label="Direct link to Working with integers with embedded decimals (fixed-point numbers)" title="Direct link to Working with integers with embedded decimals (fixed-point numbers)">​</a></h3>
+<p>EVM based blockchain smart contracts do not use floating point math, rather all mathematics is performed with large integers (256bit) and where fractional value needs to be represented, some of the digits in these numbers are designated as decimal places.</p>
+<p>It is common to see tokens expressed with 18 decimals, such that <code>1 token</code> is expressed as <code>1000000000000000000</code>.
+Then <code>1.23</code> tokens would be expressed in fixed-point math as <code>1230000000000000000</code>.</p>
+<p>Then all mathematical functions operate on these integers, rather than using floating point.</p>
+<blockquote>
+<p>This practice is commonly referred to as using <em>fixed-point numbers</em>, as part of <em>fixed-point arithmetic</em>.</p>
+</blockquote>
+<p>The functions below allow the same approach to be used in Rego, avoiding problems with rounding when a combination of on-chain and off-chain logic are used.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-add_biga-b">Function <code>add_big(a, b)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-add_biga-b" class="hash-link" aria-label="Direct link to function-add_biga-b" title="Direct link to function-add_biga-b">​</a></h3>
+<p>Add two large integers.</p>
+<p><code>result = a + b</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-sub_biga-b">Function <code>sub_big(a, b)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-sub_biga-b" class="hash-link" aria-label="Direct link to function-sub_biga-b" title="Direct link to function-sub_biga-b">​</a></h3>
+<p>Subtract one large integer from another.</p>
+<p><code>results = a - b</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-mul_biga-b">Function <code>mul_big(a, b)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-mul_biga-b" class="hash-link" aria-label="Direct link to function-mul_biga-b" title="Direct link to function-mul_biga-b">​</a></h3>
+<p>Multiply two large integers</p>
+<p><code>result = a * b</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-div_biga-b">Function <code>div_big(a, b)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-div_biga-b" class="hash-link" aria-label="Direct link to function-div_biga-b" title="Direct link to function-div_biga-b">​</a></h3>
+<p>Divide one large integer by another.</p>
+<p><code>results = a / b</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-mod_biga-b">Function <code>mod_big(a, b)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-mod_biga-b" class="hash-link" aria-label="Direct link to function-mod_biga-b" title="Direct link to function-mod_biga-b">​</a></h3>
+<p>Find the remainder (modulus) of a division of one large integer by another.</p>
+<p><code>results = a % b</code></p>
+<blockquote>
+<p>Note that the rules followed for negative values are the "remainder" rules
+(or T-Division - round towards zero), rather than "euclidean division" rules.
+e.g. <code>mod_big("-21", "4") = -1</code></p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-cmp_biga-b">Function <code>cmp_big(a, b)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-cmp_biga-b" class="hash-link" aria-label="Direct link to function-cmp_biga-b" title="Direct link to function-cmp_biga-b">​</a></h3>
+<p>Compares two large integers.</p>
+<ul>
+<li><code>-1 if a &lt;  b</code></li>
+<li><code> 0 if a == b</code></li>
+<li><code>+1 if a &gt;  b</code></li>
+</ul>
+<blockquote>
+<p>The output of this function is of type <code>number</code> (not a large integer <code>string</code>)</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-format_decimal_biga-input_decimals-output_decimals">Function <code>format_decimal_big(a, input_decimals, output_decimals)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-format_decimal_biga-input_decimals-output_decimals" class="hash-link" aria-label="Direct link to function-format_decimal_biga-input_decimals-output_decimals" title="Direct link to function-format_decimal_biga-input_decimals-output_decimals">​</a></h3>
+<p>This function allows conversion of a result of some amount of fixed-point mathematics,
+into a readable decimal string with a specified number of decimal places.</p>
+<p><code>format_decimal_big("1230000000000000000", 18, 2) = "1.23"</code></p>
+<p>Rounding is performed by this function as the number of decimal places is reduced:</p>
+<p><code>format_decimal_big("1990000000000000000", 18, 2) = "1.99"</code>
+<code>format_decimal_big("1990000000000000000", 18, 1) = "2.0"</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="function-parse_decimal_biga-output_decimals">Function <code>parse_decimal_big(a, output_decimals)</code><a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#function-parse_decimal_biga-output_decimals" class="hash-link" aria-label="Direct link to function-parse_decimal_biga-output_decimals" title="Direct link to function-parse_decimal_biga-output_decimals">​</a></h3>
+<p>This function allows constants and other simple decimal inputs to be converted into
+fixed-point numbers.</p>
+<p><code>parse_decimal_big("1.99", 18) = "1990000000000000000"</code></p>
+<blockquote>
+<p>This function does <strong>not</strong> do rounding if the number of fixed-point decimal places
+is less than the number of decimal places in the input string. Simple truncation occurs
+instead of the decimal places that are discarded from the input.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="connecting-policies-to-tasks">Connecting policies to tasks<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#connecting-policies-to-tasks" class="hash-link" aria-label="Direct link to Connecting policies to tasks" title="Direct link to Connecting policies to tasks">​</a></h2>
+<p>Policies can be invoked directly over API, or they can invoked as a <code>step</code> in a <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/tasks/">Task</a>.</p>
+<p>When policies are invoked, the returned values in the <code>data</code> field are the outputs of the invocation of the policy. In the <code>info</code> field, the hash of the source, the name, and the version of the policy are also included. Given the hash of the policy source, it's possible to then prove the version of the policy that made a decision if required.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-policies-and-api-reference">Managing policies and API reference<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies#managing-policies-and-api-reference" class="hash-link" aria-label="Direct link to Managing policies and API reference" title="Direct link to Managing policies and API reference">​</a></h2>
+<p>Policies and policy versions are stored, versioned and invoked via the Asset Manager service.</p>
+<p>For reference documentation see <code>policy-spec</code> under digital-assets reference.</p></div>
+</body>
+</html>

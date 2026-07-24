@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-managed x509 certificates</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/certificates">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/certificates">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/certificates</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Self-managed x509 certificates</h1></header><p>When self-managing the x509 certificates for private data exchange encryption, the certificate must be configured
+with certain settings (common name, distinguished name, etc.) in order to properly function.</p>
+<blockquote>
+<p><strong>NOTE</strong>: self-signed certificates are not supported. Please ensure you have your certificates issued by a certificate
+authority (which can be self-signed) that allows you to customize your certificate subject and SANs as needed.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-end-to-end-encrypted-transfer-over-hosted-apache-kafka">Kaleido: End-to-end encrypted transfer over hosted Apache Kafka<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/certificates#kaleido-end-to-end-encrypted-transfer-over-hosted-apache-kafka" class="hash-link" aria-label="Direct link to Kaleido: End-to-end encrypted transfer over hosted Apache Kafka" title="Direct link to Kaleido: End-to-end encrypted transfer over hosted Apache Kafka">​</a></h2>
+<p>When end-to-end encryption is used for messaging over Kaleido hosted Apache Kafka, the <a href="https://datatracker.ietf.org/doc/html/rfc2315" target="_blank" rel="noopener noreferrer">PKCS #7</a>
+standard for cryptographic messaging is employed.</p>
+<p>The private data manager uses the <code>Organization</code> section of the certificate's subject to verify peer certificates
+before validating signatures and decrypting messages. The specified <code>Organization</code> must match the peer identity
+returned by the settings API endpoint of the Kaleido Data Exchange endpoint.</p>
+<blockquote>
+<p>The certificate is discovered and trusted in a multi-party network via the FireFly identity broadcast that registers
+a node, and its certificate, within the network.</p>
+</blockquote>
+<p>For example, if your peer ID is <code>peer.id</code> you could generate a CSR requesting a certificate valid for 10 years using
+OpenSSL with the following:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">openssl req -newkey rsa:4096 -keyout tls.key -out tls.csr -sha256 -days 3650 -nodes -subj "/O=peer.id/"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Once you have sent the <code>tls.csr</code> to your certificate provider, it is recommended to name the CA and certificate you receive
+<code>ca.crt</code> and<code>tls.crt</code> respectively. You can then upload the <code>tls.key</code>, <code>tls.crt</code>, and <code>ca.crt</code> when creating the private
+data manager with the Advanced configuration section.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="https-point-to-point-transfer-of-data-with-mutual-tls">HTTPS: Point-to-point transfer of data with mutual TLS<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/certificates#https-point-to-point-transfer-of-data-with-mutual-tls" class="hash-link" aria-label="Direct link to HTTPS: Point-to-point transfer of data with mutual TLS" title="Direct link to HTTPS: Point-to-point transfer of data with mutual TLS">​</a></h2>
+<p>For mTLS certificates, the value of the subject <code>Organization</code> can be whatever you prefer, it is only required that it
+is set. You will then need SANs for the DNS name(s) of the private data manager's hostnames its peers will use for
+connectivity.</p>
+<p>Please contact Kaleido support if you wish to self-manage the x509 certificate for HTTPS mTLS mode of the private
+data manager and require assistance.</p></div>
+</body>
+</html>

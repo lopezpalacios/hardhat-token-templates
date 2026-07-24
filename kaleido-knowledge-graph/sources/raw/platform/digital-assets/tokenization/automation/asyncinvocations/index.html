@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Async task invocations</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/asyncinvocations">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/asyncinvocations">https://docs.kaleido.io/platform/digital-assets/tokenization/automation/asyncinvocations</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Async task invocations</h1></header><p>When you invoke a task over an API, you can choose to run it synchronously in-line with the API, or you can queue it for background processing.</p>
+<p>In all cases an <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/automation/invocation/">Invocation</a> object is created that tracks the execution of the task.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="worker-pool">Worker pool<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/asyncinvocations#worker-pool" class="hash-link" aria-label="Direct link to Worker pool" title="Direct link to Worker pool">​</a></h3>
+<p>For asynchronous invocations a pool of workers is constantly monitoring for the creation of tasks, and dispatches batches of invocations - optimizing database transactions and processing for efficiency.</p>
+<p>You can control the number of workers, the maximum size of the batches, and the amount of time to wait for a batch to fill before dispatching it.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="activity">Activity<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/asyncinvocations#activity" class="hash-link" aria-label="Direct link to Activity" title="Direct link to Activity">​</a></h3>
+<p>Asynchronous invocations require an <code>activity</code> field, which is used by the worker pool to determine whether it is safe to execute tasks in parallel or they must be executed in a strict order.</p>
+<blockquote>
+<p>Two invocations on the same <code>activity</code> will never execute in parallel. Furthermore, all previous invocations on an <code>activity</code> must be marked <code>complete</code> or <code>failed</code> before the next invocation on the same activity will execute.</p>
+</blockquote>
+<p>The <code>activity</code> field can optionally refer to a <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/events-activities/activity/">Activity object</a> to provide grouping of invocations on the same grouping construct as a set of <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/events-activities/activityevent/">Activity events</a>.</p>
+<p>However, the <code>activity</code> field is just a string and you can supply any ordering context in there.</p>
+<p>Consider these two extremes carefully:</p>
+<ol>
+<li>Every invocation has a unique <code>activity</code> (for example it is the same as the <code>idempotencyKey</code>)
+<ul>
+<li>All invocations can run in parallel</li>
+<li>If an invocation encounters an error, then any invocation is eligible to be run ahead of the next retry</li>
+<li>This means even with a single worker, error conditions can result in out-of-order execution</li>
+</ul>
+</li>
+<li>Every invocation has the same <code>activity</code>
+<ul>
+<li>All invocations run sequentially</li>
+<li>If an invocation encounters an error, and retries indefinitely, then <strong>all invocations are blocked</strong></li>
+<li>The error must be cleared or one of the actions must be used on the <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/automation/invocation/">Invocation</a> to recover</li>
+</ul>
+</li>
+</ol>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="retry">Retry<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/asyncinvocations#retry" class="hash-link" aria-label="Direct link to Retry" title="Direct link to Retry">​</a></h3>
+<p>By default all invocations retry indefinitely in the case on an error.</p>
+<p>The <code>status</code> will show <code>pending</code>, and the <code>errorCount</code> will increase each time an error is encountered - with the <code>lastErrorText</code> showing the reason for the last error.</p>
+<p>If you instead would like an <code>invocation</code> to just run once, and then enter <code>failed</code> status, you can control the behavior using a the <code>retryCondition</code> field.</p>
+<blockquote>
+<p>Note the <code>retryCondition</code> is a <code>string</code> field, evaluated as <a href="https://jsonata.org/" target="_blank" rel="noopener noreferrer">JSONata</a> expression, so if you wish to disable retry you need to use the string <code>"false"</code>.</p>
+</blockquote>
+<p>The <code>retryCount</code> is supplied into the task context, so you can use that in your <code>retryCondition</code> if you wish to customize the behavior to a limited number of retries.</p>
+<p>You can also have selective retry processing, where if the <code>task</code> executed up to a particular <code>state</code> and got an error code you disable retry processing.</p>
+<blockquote>
+<p>For cases such as <code>409 Conflict</code> detection consider using a <code>stopCondition</code> in the <code>step</code> fo your <code>task</code> to mark your task <code>complete</code>, as an alternative to specifying a complex <code>retryCondition</code> in each <code>invocation</code> of that task.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="idempotency-keys">Idempotency keys<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/asyncinvocations#idempotency-keys" class="hash-link" aria-label="Direct link to Idempotency keys" title="Direct link to Idempotency keys">​</a></h3>
+<p>It is very common to want to perform a task exactly once, all the way through to the back-end system that will be integrated with through that task.</p>
+<p>Some examples:</p>
+<ul>
+<li>A task that uses Hyperledger FireFly to invoke a blockchain transaction</li>
+<li>A task that creates an event inside of a core system using an API</li>
+</ul>
+<p>Task invocations follow an <em>at least once</em> delivery model, where they will re-execute in their entirety until they complete with success. This provides reliability for transient errors through retry, and crash fault tolerance in the case of a restart of the runtime.</p>
+<p>However, this means that the core systems integrated with the task must be able to de-duplicate requests. So you are required to provide an <code>idempotencyKey</code> when creating any Asynchronous Task Invocation.</p>
+<p>The platform will prevent you from creating an invocation twice with the same <code>idempotencyKey</code> (providing a standard <code>409 Conflict</code> HTTP Code on <code>POST</code>, which is automatically handled when creating tasks from within tasks). The platform also passes that <code>idempotencyKey</code> into your invocation context, so that the task itself can pass it downstream to other systems. For example on the invocation of a blockchain transaction in Hyperledger FireFly.</p>
+<p>The <code>step</code> must then be configured to accept a <code>409 Conflict</code> HTTP status code from the down-stream system.</p>
+<blockquote>
+<p>A good summary of the operation of idempotency keys in Hyperledger FireFly is <a href="https://hyperledger.github.io/firefly/latest/reference/idempotency/" target="_blank" rel="noopener noreferrer">available here</a></p>
+</blockquote></div>
+</body>
+</html>

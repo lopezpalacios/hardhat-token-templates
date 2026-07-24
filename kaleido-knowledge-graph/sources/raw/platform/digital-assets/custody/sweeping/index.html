@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweeping</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/custody/sweeping">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping">https://docs.kaleido.io/platform/digital-assets/custody/sweeping</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Sweeping</h1></header><p>Inbound value flows require multiple steps to audit, verify and deliver assets into long term storage accounts for management.</p>
+<p>One primary flow is "sweeping", where per-customer, or per-transaction, accounts/tags are used to receive deposits of assets into an omnibus wallet structure.</p>
+<p><img decoding="async" loading="lazy" alt="Omnibus wallets" width="1103" height="849" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/custody_sweeper_tasks-349be847a9ae60816d0938aac3d3e975.png"></p>
+<p>Kaleido provides an advanced <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/">Workflow Engine</a> as well as low-code <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/tasks/">Tasks</a> to build the logic needed for sweeping function.</p>
+<p>In this article we describe the common pattern of sweeping, which is a combination of chained tasks when performed at scale.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="event-stream">Event stream<a href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping#event-stream" class="hash-link" aria-label="Direct link to Event stream" title="Direct link to Event stream">​</a></h2>
+<p>Blockchain transfer events are detected via event streams, which drive a detection flow.</p>
+<p>The detection flow queries the <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel/">data model</a> to determine if the transfer matches a deposit account that is associated with a virtual account of a customer/investor.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="virtual-account-ledger">Virtual account ledger<a href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping#virtual-account-ledger" class="hash-link" aria-label="Direct link to Virtual account ledger" title="Direct link to Virtual account ledger">​</a></h2>
+<p>Once matching is performed each inbound-transfer results in creation of</p>
+<ul>
+<li>A transfer that increments a logical balance of the account</li>
+<li>A <code>fragment</code> in the virtual account ledger, which is grouped into a <code>reserve</code> against the total balance</li>
+</ul>
+<p>This allows tracking of the available balance, separate to the logical balance, as well as tracking the individual unit of value of the inbound value flow with an identifier that ties it back to the blockchain transaction.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="confirmation-flow">Confirmation flow<a href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping#confirmation-flow" class="hash-link" aria-label="Direct link to Confirmation flow" title="Direct link to Confirmation flow">​</a></h2>
+<p>For each <code>fragment</code> a separate workflow is then dispatched, which tracks the value until it can be processed safely:</p>
+<ul>
+<li>Collecting the blockchain confirmations required for finality</li>
+<li>Performing any checks, such as Travel Rule integrations, KYT/KYC/AML checks - which can include core system integrations</li>
+</ul>
+<p>This might result in the inbound value flow being abandoned, for example due to a re-org in the head of the blockchain.</p>
+<p>It might result in the inbound value being quarantined for an extended period of time, for an exception process.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sweeper-flow">Sweeper flow<a href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping#sweeper-flow" class="hash-link" aria-label="Direct link to Sweeper flow" title="Direct link to Sweeper flow">​</a></h2>
+<p>Once inbound value becomes confirmed, this is a good trigger point for triggering the sweeper flow.</p>
+<p>However, the sweeper flow might have additional triggers. Such as a regular interval.</p>
+<p>The sweeper flow queries for inbound value flows (each is a <code>fragment</code>) that are confirmed and ready for sweeping.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sweeper-policy">Sweeper policy<a href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping#sweeper-policy" class="hash-link" aria-label="Direct link to Sweeper policy" title="Direct link to Sweeper policy">​</a></h2>
+<p>Logic might not perform sweeping immediately. Instead policy on when to perform transactions can depend on the state of the gas economy of the network, the amount of time the value has been waiting for sweeping, and the amount of value that has accrued in the deposit account.</p>
+<p>This policy can be encoded in the Kaleido policy management framework, and versioned accordingly. Including enrichment from various sources via the workflow engine.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sweep-transactions">Sweep transactions<a href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping#sweep-transactions" class="hash-link" aria-label="Direct link to Sweep transactions" title="Direct link to Sweep transactions">​</a></h2>
+<p>Once sweeping transactions are determined as necessary by the sweeper flow, the state of the fragments are updated again to mark that they have been grouped for sweeping, and the blockchain transactions to perform the sweeping are initiated and tracked to completion.</p></div>
+</body>
+</html>

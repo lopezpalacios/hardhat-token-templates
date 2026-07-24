@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource Limits</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/resource-limits">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/resource-limits">https://docs.kaleido.io/baas/using-kaleido/resource-limits</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Resource Limits</h1></header><p>The following table outlines the current resource thresholds across a Kaleido organization based on
+the selected plan. Nodes and services are billed at runtime, and with the exception of the Starter
+Plan, are only governed due to protocol/performance restrictions. The limitations of configurations
+and app credentials are stipulated per org/per environment.</p>
+<table><thead><tr><th></th><th>Starter</th><th>Team</th><th>Business</th><th>Enterprise</th></tr></thead><tbody><tr><td>Number of Consortia</td><td align="center">1</td><td align="center">unlimited</td><td align="center">unlimited</td><td align="center">unlimited</td></tr><tr><td>Orgs/Consortia</td><td align="center">1</td><td align="center">1</td><td align="center">unlimited</td><td align="center">unlimited</td></tr><tr><td>Environments/Consortia</td><td align="center">1</td><td align="center">unlimited</td><td align="center">unlimited</td><td align="center">unlimited</td></tr><tr><td>Nodes/Environment</td><td align="center">2</td><td colspan="3" align="center"><p>Raft: 30 nodes * PoA: 100 nodes (30 signers) * IBFT: 100 nodes (16
+signers)</p></td></tr><tr><td>Block Signers</td><td align="center">Monitor node only*</td><td align="center">Unlimited</td><td colspan="2" align="center"><p>Unlimited + governance</p></td></tr><tr><td>Services/Environment</td><td align="center">2</td><td align="center">unlimited</td><td align="center">unlimited</td><td align="center">unlimited</td></tr><tr><td>Memberships/Consortia</td><td align="center">unlimited</td><td align="center">unlimited</td><td align="center">unlimited</td><td align="center">unlimited</td></tr><tr><td>Configurations &amp; Keys</td><td align="center">10 &amp; 5</td><td align="center">25 &amp; 25</td><td align="center">50 &amp; 50</td><td align="center">100 &amp; 100</td></tr></tbody></table>
+<blockquote>
+<p><code>*</code> Limiting starter environments to a single block signing node in consensus algorithms like IBFT
+and PoA prevents the possibility of forks or stalls, which are possible when operating under the
+minimum fault-tolerant threshold for the consensus algorithm. See
+<a href="https://docs.kaleido.io/faqs/how-many-nodes/" target="_self" rel="noopener noreferrer">How many nodes?</a> for more info.</p>
+</blockquote>
+<p><h2 id="node-size-rate-limits">Node Size Resource Limits</h2>
+The following table serves to outline the available resource limitations based
+on the provisioned node's size. Refer to the
+<a href="https://www.kaleido.io/pricing" target="_blank" rel="noopener noreferrer">Kaleido Pricing</a> page for detailed
+information on plans and available node sizes.</p>
+<table><thead><tr><th style="text-align: center;"></th><th>Starter</th><th>Small</th><th>Medium</th><th>Large</th></tr></thead><tbody><tr><td align="center">Memory</td><td align="center">1 GB</td><td align="center">1 GB</td><td align="center">2 GB</td><td align="center">4 GB</td></tr><tr><td align="center">vCPU</td><td align="center">0.5</td><td align="center">0.5</td><td align="center">1</td><td align="center">2</td></tr><tr><td align="center">Concurrent Connections</td><td align="center">5</td><td align="center">5</td><td align="center">10</td><td align="center">50</td></tr><tr><td align="center">Requests per Second</td><td align="center">5</td><td align="center">5</td><td align="center">100</td><td align="center">1000</td></tr></tbody></table>
+<p>See additional resource limitation for App2App Messaging, Document Storage, IPFS, and HD Wallets on
+the respective specific pages</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/app2app/introduction/">App2App Messaging</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction/">Document Storage</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/ipfs/introduction/">IPFS</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/hdwallet/introduction/">HD Wallets</a></li>
+</ul></div>
+</body>
+</html>

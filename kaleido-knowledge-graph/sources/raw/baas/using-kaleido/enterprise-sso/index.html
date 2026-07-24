@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Login</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/enterprise-sso">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/enterprise-sso">https://docs.kaleido.io/baas/using-kaleido/enterprise-sso</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Enterprise Login</h1></header><p>Kaleido offers Single Sign On (SSO) Enterprise support that provides the ability for users to log in using their existing business accounts and maintain your enterprise's security standards.</p>
+<p>Kaleido Enterprise SSO is compatible with any OIDC compliant identity provider and is available for accounts on the Kaleido Enterprise plan.</p>
+<p>See below for information on setting up Enterprise SSO on Kaleido</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-your-organization">Managing your organization<a href="https://docs.kaleido.io/baas/using-kaleido/enterprise-sso#managing-your-organization" class="hash-link" aria-label="Direct link to Managing your organization" title="Direct link to Managing your organization">​</a></h2>
+<ul>
+<li>Click the user icon in the lower lefthand corner of the console</li>
+<li>Select "Manage Orgs"</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Manage Orgs" width="2380" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/manage_orgs-d2a1711b2de6c0cc685106276cf7da29.png"></p>
+<ul>
+<li>Beneath your org name, click "Manage Organization"</li>
+<li>This will take you to the management dashboard</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Click Manage" width="2380" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/click_manage_organization-21f3d92a9ddc51c10c83684812aa21fd.png"></p>
+<blockquote>
+<p>If you have been invited to other organizations, you will see them listed here too. In the below screenshot, the user is the Example Network org owner and has been invited as a co-administrator to the Test org.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Multiple Orgs" width="2238" height="1514" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/multiple_orgs-b7e0d558be816310f0451cdd164a8444.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="setting-up-sso">Setting up SSO<a href="https://docs.kaleido.io/baas/using-kaleido/enterprise-sso#setting-up-sso" class="hash-link" aria-label="Direct link to Setting up SSO" title="Direct link to Setting up SSO">​</a></h2>
+<p>When you sign up for an account on Kaleido you automatically create your own root organization. In order to set up SSO, you will need to create a Sub Organization. Through the SSO process, this sub org will detach from the original root org and become its own root org.</p>
+<p><img decoding="async" loading="lazy" alt="SSO Setup" width="3456" height="1196" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/sso_setup-af09705396b91b8f7c0d873ad611a445.png"></p>
+<ul>
+<li>Click on Security</li>
+<li>In order to set up Single Sign On, Kaleido needs to make a few configurations. Click on the Contact Support button which will open a form to submit a support ticket</li>
+<li>Supply the following information in the ticket:
+<ul>
+<li>Identity Provider URL</li>
+<li>Client ID</li>
+<li>Client Secret key
+<ul>
+<li>The Client Secret Key can also be set via <code>PATCH</code> API call to <code>/orgs/{org_id}/</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Additionally, you'll need to set your Redirect URL to be <code>https://console.kaleido.io/*</code></li>
+</ul>
+<p>Once we've processed the information from the ticket you can log into your environment using SSO. The first user who logs into the environment after SSO set up will automatically be given the role of owner. The ownership can be changed if the person to log in is not the desired owner.</p></div>
+</body>
+</html>

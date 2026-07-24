@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefits of using Smart Contract Management</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/introduction">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/introduction">https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/introduction</a></small></p>
+<div class="theme-doc-markdown markdown"><p><img decoding="async" loading="lazy" alt="Kaleido Smart Contract Management" width="5100" height="3300" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/infographic_smartcontractmangaement-95c70af0983fb89742b6d7950c8d12b8.png"></p>
+<p>With Kaleido's smart contract management, organizations in a business network can collaboratively develop and manage smart contracts as shared assets. The management capability supports flexible ways to compile Solidity source code from a github repository or uploaded archives. It also allows pre-compiled ABIs (Application Binary Interface) and bytecode to be provided directly.</p>
+<p>As shared assets, the managed smart contracts are visible to every member of the business network to inspect for collaborative governance.</p>
+<p>Managed smart contracts can be easily promoted to any Kaleido environment created under the business network, to be put into action on the blockchain network. Once promoted, they can be deployed to the blockchain network via the REST API Gateway from any of the nodes in the Kaleido environment. After deploy, Kaleido automatically generates REST APIs for all the public functions in the contract, so that transactions can be submitted via a REST API using JSON payloads, making it much easier to interact with smart contracts compared to using heavy Web3 SDKs.</p>
+<header><h1>Benefits of using Smart Contract Management</h1></header>
+<p>Compared to compiling and deploying smart contracts yourselves, using the smart contract management in Kaleido provides these benefits:</p>
+<ul>
+<li><strong>Business network-wide visibility of the contract ABI and bytecode</strong>: this allows each member organization to independently validate the deployed contracts to ensure it matches the ones their IT team have expected to use</li>
+<li><strong>REST API Gateway integration</strong>: smart contracts deployed by the management workflow are automatically supported by REST API Gateway, such that an easy-to-use REST API are available for the client applications to interact with the smart contracts for submitting transactions, querying the latest states and subscribing to events</li>
+<li><strong>Rich transaction explorer view</strong>: transactions captured by Kaleido's block explorer will display richer information with transaction input parameters, because ABI information is available to decode the input RLP string</li>
+</ul></div>
+</body>
+</html>

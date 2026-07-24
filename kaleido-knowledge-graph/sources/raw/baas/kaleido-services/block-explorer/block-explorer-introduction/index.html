@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Explorer Introduction</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/block-explorer/block-explorer-introduction">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/block-explorer/block-explorer-introduction">https://docs.kaleido.io/baas/kaleido-services/block-explorer/block-explorer-introduction</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Block Explorer Introduction</h1></header><h2 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/baas/kaleido-services/block-explorer/block-explorer-introduction#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h2>
+<p>The Kaleido block explorer is an environment-specific console that provides realtime and historical snapshots of the blockchain.</p>
+<p>It can be leveraged for both high-level analytics (e.g. chain height, commonly called contracts, transaction rate, etc.) and more granular insights (e.g. block contents, transaction hashes, sending accounts, etc.).</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="search-bar">Search Bar<a href="https://docs.kaleido.io/baas/kaleido-services/block-explorer/block-explorer-introduction#search-bar" class="hash-link" aria-label="Direct link to Search Bar" title="Direct link to Search Bar">​</a></h2>
+<p>Use the search bar to jump directly to a specific subset of the ledger. The search bar accepts three valid inputs:</p>
+<ul>
+<li><strong>Block Number</strong> – The number of the desired block for inspection.
+For example, enter&nbsp;<code class=" language-sh">0</code>&nbsp;to see the contents of the chain’s genesis block.
+Bear in mind that the Kaleido consensus mechanisms may cut blocks regardless of transaction presence (PoA and IBFT output multiple blocks in a minute).
+As a result, if you are operating in an environment with low transaction throughput and running PoA or IBFT consensus, a large allotment of blocks will be devoid of transactions.</li>
+<li><strong>Contract address</strong> – callable address of an Ethereum smart contract deployed within the environment.</li>
+<li><strong>Transaction hash</strong> – The ID of a specific transaction.
+A transaction implies that byte code has been executed by the EVM.
+These include deployments of smart contracts and subsequent invocations.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="blocks">Blocks<a href="https://docs.kaleido.io/baas/kaleido-services/block-explorer/block-explorer-introduction#blocks" class="hash-link" aria-label="Direct link to Blocks" title="Direct link to Blocks">​</a></h2>
+<p>By default, the explorer home screen displays the 25&nbsp;<em>most recent</em>&nbsp;blocks on the chain.
+As mentioned above, blocks are minted in accordance with the consensus protocol’s system configuration and do not necessarily contain transactions.
+Click the block number to see the contents of a specific block. Each block will contain:</p>
+<ul>
+<li><strong>Block number</strong> – height on the chain</li>
+<li><strong>Time</strong> – ISO timestamp when the block was minted</li>
+<li><strong>Hash</strong> – a hash of the block</li>
+<li><strong>Parent Hash</strong> – a hash of the preceding block on the chain</li>
+<li><strong>SHA-3 Uncles</strong> – SHA-3 hash of the uncle’s block</li>
+<li><strong>Mined by</strong> – the Ethereum account credited with minting the block</li>
+<li><strong>Gas Used</strong> – compute expended to mine the block</li>
+<li><strong>Transactions</strong> – if applicable, the block’s transaction hash(es) are listed in order of execution at the bottom of the page</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="transactions">Transactions<a href="https://docs.kaleido.io/baas/kaleido-services/block-explorer/block-explorer-introduction#transactions" class="hash-link" aria-label="Direct link to Transactions" title="Direct link to Transactions">​</a></h2>
+<p>Transactions are listed chronologically with the most recent transaction at the top of the list.
+The transaction table exposes truncated values for transaction hash and the sending account.
+Additionally, if the transaction is a smart contract deployment, it is denoted with a&nbsp;<code class=" language-sh">New Contract Created</code>&nbsp;tag. Each transaction will contain:</p>
+<ul>
+<li><strong>Hash</strong> – a hash of the transaction serving as the transaction’s ID</li>
+<li><strong>Block</strong> – the block containing the transaction</li>
+<li><strong>Time</strong> – ISO timestamp when the transaction was executed by the EVM</li>
+<li><strong>From</strong> – the Ethereum account sending the transaction</li>
+<li><strong>To</strong> – the Ethereum account or smart contract the transaction targeted</li>
+<li><strong>Gas Provided</strong> – the allocated compute to execute the transaction</li>
+<li><strong>Input Data</strong> – the function hash and 32 byte argument passed to the contract.</li>
+</ul></div>
+</body>
+</html>

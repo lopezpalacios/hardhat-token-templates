@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST Resource Model</title>
+<meta name="source" content="https://docs.kaleido.io/baas/developers/automation/resource-model">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/developers/automation/resource-model">https://docs.kaleido.io/baas/developers/automation/resource-model</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>REST Resource Model</h1></header><blockquote>
+<p>See <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/resource-model/">Using Kaleido -&gt; Kaleido Resource Model</a> for an overview of the resources in Kaleido, and how they fit together.</p>
+</blockquote>
+<p>Full details of the individual API resource paths and operations are available on <a href="https://api.kaleido.io/" target="_blank" rel="noopener noreferrer">api.kaleido.io</a>.</p>
+<p>This document outlines standards that apply across the Kaleido resource model.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="resource-ids">Resource IDs<a href="https://docs.kaleido.io/baas/developers/automation/resource-model#resource-ids" class="hash-link" aria-label="Direct link to Resource IDs" title="Direct link to Resource IDs">​</a></h2>
+<p>Every resource in Kaleido is allocated an ID with a standardized structure that ensures global uniqueness within a type of resource, such as:
+<code>u0j6rld2ka</code></p>
+<ul>
+<li><code>u0</code> - two character short code for <a target="_self" href="https://docs.kaleido.io/baas/developers/automation/regions/">the region</a> where this metadata is stored</li>
+<li><code>j6rld2ka</code> - 8 random alpha-numeric characters, always starting with an alphabetic character</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="resource-paths">Resource Paths<a href="https://docs.kaleido.io/baas/developers/automation/resource-model#resource-paths" class="hash-link" aria-label="Direct link to Resource Paths" title="Direct link to Resource Paths">​</a></h2>
+<p>The Kaleido Admin API provides a uniform REST resource model, with hierarchical paths.</p>
+<p>A few examples:</p>
+<ul>
+<li>Nodes collection within an environment (long form):<br>
+<code>/api/v1/consortia/:c_id/environments/:e_id/nodes</code></li>
+<li>Node (long form):<br>
+<code>/api/v1/consortia/:c_id/environments/:e_id/nodes/:n_id</code></li>
+<li>Node (short form):<br>
+<code>/api/v1/c/:c_id/e/:e_id/n/:n_id</code></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="collection-queries">Collection Queries<a href="https://docs.kaleido.io/baas/developers/automation/resource-model#collection-queries" class="hash-link" aria-label="Direct link to Collection Queries" title="Direct link to Collection Queries">​</a></h2>
+<p>We provide a standardized query syntax for collections.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="field-selection">Field selection<a href="https://docs.kaleido.io/baas/developers/automation/resource-model#field-selection" class="hash-link" aria-label="Direct link to Field selection" title="Direct link to Field selection">​</a></h3>
+<p>Comma separated list of fields: <code>?fields=_id,name,description</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="sorting">Sorting<a href="https://docs.kaleido.io/baas/developers/automation/resource-model#sorting" class="hash-link" aria-label="Direct link to Sorting" title="Direct link to Sorting">​</a></h3>
+<p>Comma separated list of fields, with <code>-</code> to invert the order: <code>?sort=name,-membership_id</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="pagination">Pagination<a href="https://docs.kaleido.io/baas/developers/automation/resource-model#pagination" class="hash-link" aria-label="Direct link to Pagination" title="Direct link to Pagination">​</a></h3>
+<p>We use the Limit &amp; Skip convention for pagination: <code>?limit=10&amp;skip=50</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="filtering">Filtering<a href="https://docs.kaleido.io/baas/developers/automation/resource-model#filtering" class="hash-link" aria-label="Direct link to Filtering" title="Direct link to Filtering">​</a></h3>
+<table><thead><tr><th>operation</th><th>query string</th></tr></thead><tbody><tr><td>equal</td><td><code>?foo=bar</code></td></tr><tr><td>equal</td><td><code>?foo=!bar</code></td></tr><tr><td>exists</td><td><code>?foo=</code></td></tr><tr><td>not exists</td><td><code>?foo=!</code></td></tr><tr><td>greater than</td><td><code>?foo=&lt;10</code></td></tr><tr><td>less than</td><td><code>?foo=&gt;10</code></td></tr><tr><td>greater than or equal to</td><td><code>?foo=&lt;=10</code></td></tr><tr><td>less than or equal to</td><td><code>?foo=&gt;=10</code></td></tr><tr><td>starts with</td><td><code>?foo=^bar</code></td></tr><tr><td>ends with</td><td><code>?foo=$bar</code></td></tr><tr><td>contains</td><td><code>?foo=~bar</code></td></tr><tr><td>in array</td><td><code>?foo[]=bar&amp;foo[]=baz</code></td></tr><tr><td>not in array</td><td><code>?foo[]=!bar&amp;foo[]=!baz</code></td></tr></tbody></table></div>
+</body>
+</html>

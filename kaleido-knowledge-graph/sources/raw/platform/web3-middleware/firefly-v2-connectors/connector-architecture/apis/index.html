@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIs</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>APIs</h1></header><p>APIs are the primary entrypoint for interacting with a connector. They expose HTTP endpoints that let you submit transactions, query blockchain state, and deploy contracts. Each API comes with an auto-generated OpenAPI specification, making it easy to integrate with any HTTP client or generate client SDKs.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/connector_api_architecture.drawio-8a5090cfe26c9e3410261f3a5a9569e1.svg/" target="_blank"><img decoding="async" loading="lazy" alt="API Architecture" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/connector_api_architecture.drawio-8a5090cfe26c9e3410261f3a5a9569e1.svg"></a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="standard-apis">Standard APIs<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#standard-apis" class="hash-link" aria-label="Direct link to Standard APIs" title="Direct link to Standard APIs">​</a></h2>
+<p>Standard APIs represent the fundamental operations available in a blockchain ecosystem: the common things you can do on that chain regardless of any specific application or contract.</p>
+<p>Each ecosystem defines its own set of standard APIs based on what that protocol supports. Common operations across distributed ledger technologies include:</p>
+<ul>
+<li><strong>Sending transactions</strong> — Transfer value or invoke operations on the network</li>
+<li><strong>Querying state</strong> — Read data from the ledger without modifying it</li>
+<li><strong>Managing accounts</strong> — Create, fund, or check balances of accounts</li>
+<li><strong>Deploying code</strong> — Deploy smart contracts or programs to the network</li>
+<li><strong>Staking</strong> — Delegate tokens to validators or participate in consensus</li>
+<li><strong>Token operations</strong> — Mint, transfer, or burn fungible and non-fungible tokens</li>
+</ul>
+<p>For example, an Ethereum mainnet connector might expose standard APIs for invoking smart contracts, deploying contracts, querying contract state, and transferring ETH. A Solana connector might expose APIs for program invocations, account management, and SPL token operations. Each connector surfaces the capabilities that make sense for its ecosystem.</p>
+<p>These are protocol-level capabilities that exist because the blockchain supports them, not because of any particular application built on top.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="the-simplest-transaction-api">The simplest transaction API<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#the-simplest-transaction-api" class="hash-link" aria-label="Direct link to The simplest transaction API" title="Direct link to The simplest transaction API">​</a></h3>
+<p>Each connector provides a standard API for submitting a basic transaction in that ecosystem. This gives developers access to the fundamental building block of blockchain interaction.</p>
+<p>For example, for EVM chains, a submitted transaction includes:</p>
+<table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><strong>from</strong></td><td>The address of the sender that will sign the transaction (must be an externally-owned account)</td></tr><tr><td><strong>to</strong></td><td>The receiving address (an EOA for value transfer, or a contract address for contract execution)</td></tr><tr><td><strong>signature</strong></td><td>Generated when the sender's private key signs the transaction, confirming authorization</td></tr><tr><td><strong>nonce</strong></td><td>A sequentially incrementing counter indicating the transaction number from this account</td></tr><tr><td><strong>value</strong></td><td>Amount of ETH to transfer from sender to recipient (in wei, where 1 ETH = 1e18 wei)</td></tr><tr><td><strong>data</strong></td><td>Optional field for arbitrary data (smart contract call data, messages, etc.)</td></tr><tr><td><strong>gasLimit</strong></td><td>Maximum gas units the transaction can consume</td></tr><tr><td><strong>maxPriorityFeePerGas</strong></td><td>Maximum tip to the validator for transaction inclusion (EIP-1559)</td></tr><tr><td><strong>maxFeePerGas</strong></td><td>Maximum total fee per gas unit, inclusive of base fee and priority fee (EIP-1559)</td></tr></tbody></table>
+<p>The connector flow handles the complexity of assembling these fields correctly: resolving the signing key, calculating gas, managing nonces, and building the properly formatted transaction. The API abstracts this into a simple interface where you specify the intent (who, what, how much) and the connector handles the rest.</p>
+<p>Other ecosystems have their own transaction structures. The Canton connector defines a model with fields relevant to Canton transactions (accounts, instructions, recent blockhash), the Bitcoin connector would expose UTXO-based inputs and outputs.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="custom-apis">Custom APIs<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#custom-apis" class="hash-link" aria-label="Direct link to Custom APIs" title="Direct link to Custom APIs">​</a></h2>
+<p>Custom APIs are APIs you create for your specific use case. They can serve:</p>
+<ul>
+<li><strong>Smart contracts</strong> — Type-safe endpoints for a specific contract, with operations for each function</li>
+<li><strong>dApps</strong> — APIs that combine multiple contract interactions into higher-level business operations</li>
+<li><strong>Custom workflows</strong> — APIs that orchestrate blockchain operations with your own logic, approvals, or integrations</li>
+</ul>
+<p>Custom APIs can be <strong>generated</strong> or <strong>manually defined</strong>:</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="generated-apis">Generated APIs<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#generated-apis" class="hash-link" aria-label="Direct link to Generated APIs" title="Direct link to Generated APIs">​</a></h3>
+<p>Connectors can provide generators that create APIs from interface definitions. For example:</p>
+<ul>
+<li>An <strong>ABI generator</strong> for EVM chains creates operations from a Solidity contract's ABI</li>
+<li>A <strong>Dar generator</strong> for Canton creates operations from templates and choices defined in a dar file.</li>
+</ul>
+<p>Generated APIs give you typed endpoints for each function instead of manually specifying the ABI and method name on every call, you get clean paths like <code>transfer</code> or <code>balanceOf</code> with validated inputs.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="manually-defined-apis">Manually defined APIs<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#manually-defined-apis" class="hash-link" aria-label="Direct link to Manually defined APIs" title="Direct link to Manually defined APIs">​</a></h3>
+<p>You can also define custom APIs directly as workflow definitions. This is useful when you want to:</p>
+<ul>
+<li>Combine multiple blockchain operations into a single API call</li>
+<li>Add custom validation, transformation, or business logic</li>
+<li>Integrate with external systems as part of the workflow</li>
+<li>Create domain-specific APIs that abstract away blockchain details</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="operation-types">Operation types<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#operation-types" class="hash-link" aria-label="Direct link to Operation types" title="Direct link to Operation types">​</a></h2>
+<p>API operations are either <strong>asynchronous</strong> or <strong>synchronous</strong>. These semantics come directly from the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/runtimemodel/">workflow engine's runtime model</a>. APIs are workflows, and each API operation maps to a workflow operation with its execution type.</p>
+<table><thead><tr><th>Type</th><th>Behavior</th><th>Use case</th></tr></thead><tbody><tr><td><code>asynchronous</code></td><td>Returns immediately with a transaction ID. Runs in background until completion, even if the caller disconnects.</td><td>Blockchain submissions where you need reliable delivery</td></tr><tr><td><code>synchronous</code></td><td>Runs inline with the API call. Returns result directly when complete.</td><td>Quick reads/queries where you need the result immediately</td></tr></tbody></table>
+<p><strong>Asynchronous operations</strong> provide the transaction monitoring and orchestration required for blockchain submissions. Once accepted, the transaction will run to completion regardless of client connectivity. This is essential for operations that may take time such as waiting for transaction finality. Asynchronous operations can still include synchronous validation by invoking an admission subflow. this lets you validate inputs, resolve keys, or perform other checks before committing to the transaction.</p>
+<p><strong>Synchronous operations</strong> are ideal for blockchain queries and reads. The caller waits for the result, which is returned directly in the API response.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="how-apis-work">How APIs work<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#how-apis-work" class="hash-link" aria-label="Direct link to How APIs work" title="Direct link to How APIs work">​</a></h2>
+<p>Under the covers, APIs are implemented as workflows. When you deploy an API, the workflow engine generates REST endpoints for each operation defined in the workflow.</p>
+<p>APIs bind to <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows/">connector flows</a> to perform the actual blockchain work. When you call an API operation:</p>
+<ol>
+<li>The API validates your request against its input schema</li>
+<li>The API invokes the bound subflow operation on the connector flow</li>
+<li>The connector flow executes the blockchain operation</li>
+<li>Results flow back through the API to your response</li>
+</ol>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="inherited-configurability">Inherited configurability<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis#inherited-configurability" class="hash-link" aria-label="Direct link to Inherited configurability" title="Direct link to Inherited configurability">​</a></h2>
+<p>Both standard and custom APIs inherit the full configurability of the underlying connector flows they bind to. When you deploy an API, you specify which connector flow instances to use. Those flows carry their own <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/configuration/">configuration profiles</a> that can control things:</p>
+<ul>
+<li><strong>Gas pricing</strong> — EIP-1559 vs legacy format, gas oracle integration, price caps</li>
+<li><strong>Gas estimation</strong> — Scale factors for safety margins</li>
+<li><strong>Confirmation tracking</strong> — Required confirmation count, resubmission timeouts</li>
+<li><strong>Error handling</strong> — How to classify and recover from different error types</li>
+<li><strong>Nonce Management</strong> - How nonce is assigned and managed</li>
+</ul>
+<p>This means a single API definition can be deployed multiple times with different configurations:</p>
+<ul>
+<li>A high-value transaction API bound to flows with conservative confirmation thresholds</li>
+<li>A high-throughput API bound to flows optimized for speed</li>
+<li>Separate deployments for mainnet vs testnet with ecosystem-appropriate settings</li>
+</ul>
+<p>The API layer focuses purely on the interface (what operations are available, what inputs they accept), while the connector flows handle the blockchain-specific mechanics.</p></div>
+</body>
+</html>

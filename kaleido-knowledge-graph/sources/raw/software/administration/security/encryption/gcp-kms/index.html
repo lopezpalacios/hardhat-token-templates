@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Cloud KMS</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms">https://docs.kaleido.io/software/administration/security/encryption/gcp-kms</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Google Cloud KMS</h1></header>
+<p>Use a Google Cloud KMS key to encrypt the platform's sensitive data at rest.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="key-requirements">Key requirements<a href="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms#key-requirements" class="hash-link" aria-label="Direct link to Key requirements" title="Direct link to Key requirements">​</a></h2>
+<ul>
+<li>A Cloud KMS key ring and a symmetric encrypt/decrypt key.</li>
+</ul>
+<p>See <a href="https://cloud.google.com/kms/docs/create-key" target="_blank" rel="noopener noreferrer">Creating keys</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="access">Access<a href="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms#access" class="hash-link" aria-label="Direct link to Access" title="Direct link to Access">​</a></h2>
+<p>The platform's service account needs encrypt and decrypt permission on the key. Bind it through <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/gcloud/">workload identity</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure encryption on the instance: <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a>. The key resource name must omit the key version.</li>
+</ul></div>
+</body>
+</html>

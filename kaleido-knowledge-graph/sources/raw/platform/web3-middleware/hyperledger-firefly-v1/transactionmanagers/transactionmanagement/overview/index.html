@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction management</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Transaction management</h1></header><p>Managing and tracking transactions on a blockchain network efficiently requires a system with multiple components coordinating with each other in an optimized way. Depending on the configurations of blockchains you are working with, and the characteristics you value the most for a specific use case, you will also need different transaction management settings per blockchain.</p>
+<p>The Kaleido platform provides a robust transaction management engine that comes with built-in default settings for different use cases, allowing you to optimize settings for a public chain or a permissioned chain. If you would like to work with more advanced use cases, the Kaleido platform provides an intuitive user interface allowing you to customize the settings of all the transaction management components listed below.</p>
+<p><img decoding="async" loading="lazy" alt="overview" width="2912" height="1373" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/transactionhandleroverview-3564af3fd27db64765d01cd2c4157169.png"></p>
+<p>As shown in the diagram above, when a transaction is received by the enterprise transaction engine, it will be processed by 3 components:</p>
+<ol>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionenginecontroller/"><strong>Transaction engine controller</strong></a> - <strong>schedules</strong> transaction engines for different signing addresses, applies fairness control, and handles requests that require information cross signing addresses.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionengine/"><strong>Transaction engine</strong></a> - <em>bound to a single signing address</em>, <strong>coordinates</strong> transaction processing between transactions of the same signing address, and handles signing address level requests.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor/"><strong>Transaction processor</strong></a> - <em>bound to a single transaction</em>, a <strong>state machine</strong> for transaction processing. This uses the concept of "stage" to track and manage inputs, both from the transaction process action and the transaction engine, that changes the state of a transaction.</li>
+</ol>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="manual-operations-on-managed-transactions">Manual operations on managed transactions<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview#manual-operations-on-managed-transactions" class="hash-link" aria-label="Direct link to Manual operations on managed transactions" title="Direct link to Manual operations on managed transactions">​</a></h3>
+<p>The Kaleido transaction management system provides several manual operations that allow users to control the lifecycle and properties of managed transactions. These operations may be required in rare circumstances when something environmental prevents the transaction manager from delivering a transaction to the underlying blockchain.</p>
+<p>The following manual operations are supported:</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="1-suspend">1. Suspend<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview#1-suspend" class="hash-link" aria-label="Direct link to 1. Suspend" title="Direct link to 1. Suspend">​</a></h4>
+<ul>
+<li><strong>Purpose:</strong> Pause the processing of a pending transaction.</li>
+<li><strong>When to Use:</strong> Use this operation if you need to pause a transaction, for example, to review its details, resolve an external dependency, or prevent it from being processed due to a detected issue.</li>
+<li><strong>Scope:</strong> Only transactions that are in a <em>pending</em> state (i.e., not confirmed) can be suspended.</li>
+<li><strong>Effect:</strong> The transaction is moved to a <em>suspended</em> state and will not be processed by the transaction engine until it is resumed.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="2-update">2. Update<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview#2-update" class="hash-link" aria-label="Direct link to 2. Update" title="Direct link to 2. Update">​</a></h4>
+<ul>
+<li><strong>Purpose:</strong> Modify certain properties of a suspended transaction. This should be used with caution as the underlying blockchain may be in the process of mining the previous version of the transaction.</li>
+<li><strong>When to Use:</strong> After suspending a transaction, you may want to update its parameters (such as gas price, gas limit, or other configurable fields) before resuming processing.</li>
+<li><strong>Scope:</strong> Only transactions that are in the <em>suspended</em> state can be updated.</li>
+<li><strong>Effect:</strong> The specified fields of the transaction are updated, which will be submitted by the transaction engine once it is resumed. The engine will still manage the transaction and make updates to the transaction properties on resubmissions based on transaction manager configuration. All submitted transaction hashes will be recorded and tracked by the transaction engine.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="3-resume">3. Resume<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview#3-resume" class="hash-link" aria-label="Direct link to 3. Resume" title="Direct link to 3. Resume">​</a></h4>
+<ul>
+<li><strong>Purpose:</strong> Continue processing a previously suspended transaction.</li>
+<li><strong>When to Use:</strong> Once you have reviewed and, if necessary, updated a suspended transaction, you can resume it to allow the transaction engine to continue processing.</li>
+<li><strong>Scope:</strong> Only transactions that are in the <em>suspended</em> state can be resumed.</li>
+<li><strong>Effect:</strong> The transaction is moved back to the <em>pending</em> state and re-enters the normal processing flow.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> These manual operations are designed to give you fine-grained control over transaction processing. They are available via the Kaleido platform UI or API.</p>
+</blockquote>
+<p>For more details on transaction states and the processing lifecycle, refer to the documentation for the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionengine/">Transaction Engine</a> and <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor/">Transaction Processor</a>.</p></div>
+</body>
+</html>

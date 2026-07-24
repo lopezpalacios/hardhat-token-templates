@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What are token standards?</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/overview">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>What are token standards?</h1></header><p>Token standards are a set of rules that a smart contract must abide by. It defines how a token works and how it can be created, transferred, mutated and destroyed.</p>
+<p>In the Ethereum world, anyone can create their own ERC token. ERC stands for Ethereum Request for Comment and is a set of technical documents that contain guidelines for developing a smart contract.</p>
+<p>The most common standards and also the ones supported on Kaleido are ERC-20, ERC-721, and ERC-1155. Below is a quick summary of each.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="erc-20">ERC-20<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/overview#erc-20" class="hash-link" aria-label="Direct link to ERC-20" title="Direct link to ERC-20">​</a></h2>
+<p>The ERC-20 token standard  is a “fungible token.” Fungibility is the ability for a token to be exchanged for something of the same value.</p>
+<p>In everyday life, an example would be a quarter. Each quarter is always worth 25 cents and can be exchanged for other quarters. Popular ERC-20 tokens include stablecoins and governance tokens.</p>
+<p>Use cases for ERC-20 tokens include fiat currencies, financial assets (i.e. stocks), reward points, commodities (i.e. gold), and more. Additionally, ERC-20 tokens are often used to fundraise through ICOs (initial coin offerings).</p>
+<p>Customizable features on the Kaleido platform for ERC-20 tokens include:</p>
+<ul>
+<li><strong>Mintable</strong>: Ability to create a new token inside a smart contract</li>
+<li><strong>Burnable</strong>: Ability to destroy a token</li>
+<li><strong>Pausable</strong>: Pausable token transfers, useful for scenarios such as preventing trades until the end of an evaluation period, or having an emergency switch for freezing all token transfers in the event of a large bug</li>
+<li><strong>Votes</strong>: Support for voting and vote delegation</li>
+<li><strong>Flash Mint</strong>: Token level support for flash loans through the minting and burning of ephemeral tokens (standardized as ERC3156)</li>
+<li><strong>Snapshots</strong>: Efficient storage of past token balances to be later queried at any point in time</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="erc-721">ERC-721<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/overview#erc-721" class="hash-link" aria-label="Direct link to ERC-721" title="Direct link to ERC-721">​</a></h2>
+<p>ERC-721 tokens are “non-fungible tokens.” They are commonly referred to as NFTs. Non-fungible is a fancy way of saying one-of-a-kind. An example in everyday life would be the Mona Lisa painting. The Mona Lisa cannot be exchanged for a replica (no matter how perfect) since it is unique.</p>
+<p>In the blockchain world, popular NFTs such as Cryptopunks cannot be exchanged for replicas since they are unique. A copied or saved image may look identical but only the original Cryptopunk NFT can be identified and verified on chain so anyone in the world can verify its authenticity.</p>
+<p>There are many use cases for NFTs including digital art, collectibles, IP, real estate, ESG, and more. To learn more, check out this <a href="https://www.kaleido.io/blockchain-blog/enterprise-nft-examples" target="_blank" rel="noopener noreferrer">article</a>.</p>
+<p>Customizable features on the Kaleido platform for ERC-721 tokens include:</p>
+<ul>
+<li><strong>Mintable</strong>: Ability to create a new token inside a smart contract</li>
+<li><strong>Autoincrement ID</strong>: Automatically increment token ID by 1 when minting a token as ERC721 tokens must be unique</li>
+<li><strong>Burnable</strong>: Ability to destroy a token</li>
+<li><strong>Pausable</strong>: Pausable token transfers, useful for scenarios such as preventing trades until the end of an evaluation period, or having an emergency switch for freezing all token transfers in the event of a large bug</li>
+<li><strong>Enumerable</strong>: Add's totalSupply(), tokenByIndex(), and tokenOfOwnerByINdex() functions allowing the ability to check total number of non-burned NFTs issue by a contract, tokenId of NFTs stored at a particular index, and tokenId of an NFT that is stored at a particular index of the owner's list of tokens.</li>
+<li><strong>URI Storage</strong>: Allows per-token metadata to be stored on-chain</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="erc-1155">ERC-1155<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/overview#erc-1155" class="hash-link" aria-label="Direct link to ERC-1155" title="Direct link to ERC-1155">​</a></h2>
+<p>ERC-1155 is a multi-token standard that supports both fungible and non-fungible tokens. An example of this in real life would be general admission event tickets. Before the event takes place, the tickets act like ERC-20 (fungible) tokens that can be exchanged for each other. Afterward, however, they lose their event value and become collectibles (non-fungible).</p>
+<p>The most popular use case for ERC-1155 tokens right now are in the Web3 gaming space. Assets in the game can act as fungible tokens such as skins or in-game currencies. However, other assets such as unique or limited edition weapons take on non-fungible characteristics. ERC-20 and ERC-721 contracts work in a way where a weapon item that only differs in aesthetics—such as color—could be minted as the same contract. An example might be a gold sword and black sword. However, new contracts would be needed if the weapon item works any differently. For example, an ice sword and a fire sword may need separate contracts because they have different functions. Similarly, a sword and gun may require different contracts.This means a game with thousands of different weapons would require thousands of smart contracts.</p>
+<p>With ERC-1155, an infinite number of items could be stored in a single contract. Exchanging different items between a group of friends can now be done in a single transaction instead of multiple. These token transfers are called batch transfers.</p>
+<p>While ERC-1155 can take on the functionality of both ERC-20 and ERC-721 tokens, there are some downsides as well which is mainly how metadata is stored. Querying an owner is more difficult as some accounts may have one token while others may have multiple. The ERC-1155 token standard is ideal for a collection of tokens while ERC-20 and ERC-721 are better suited for individual tokens.</p>
+<p>Customizable features on the Kaleido platform for ERC-1155 tokens include:</p>
+<ul>
+<li><strong>Mintable</strong>: Ability to create a new token inside a smart contract</li>
+<li><strong>Burnable</strong>: Ability to destroy a token</li>
+<li><strong>Pausable</strong>: Pausable token transfers, useful for scenarios such as preventing trades until the end of an evaluation period, or having an emergency switch for freezing all token transfers in the event of a large bug</li>
+<li><strong>Supply Tracking</strong>:Extension of ERC1155 that adds tracking of total supply per id, useful for scenarios where Fungible and Non-fungible tokens have to be clearly identified</li>
+<li><strong>Updatable URI</strong>: Set the tokenURI of a token and allows per-token metadata to be stored on-chain</li>
+</ul></div>
+</body>
+</html>

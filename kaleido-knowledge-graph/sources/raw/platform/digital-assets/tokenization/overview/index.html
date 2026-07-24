@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenization</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/tokenization/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview">https://docs.kaleido.io/platform/digital-assets/tokenization/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Tokenization</h1></header><p>Kaleido's tokenization provides the ability to manage digital asset holdings through a curated API covering asset definitions, wallet identities, accounts, operations, and transfers, including omnibus wallet structures for managing pooled assets at scale.</p>
+<p>The tokenization layer is built around a structured data model that correlates on-chain events with off-chain business data, giving teams a comprehensive and queryable view of their asset universe without having to build custom indexing infrastructure.</p>
+<p>Kaleido's asset manager service provides a highly efficient and flexible model for tracking assets of all kinds, leveraging a combination of on- and off-chain information. It also includes rich policy and task automation capabilities and reliable event streaming, allowing for a variety of choices in implementing business logic within the platform or in integrated systems.</p>
+<p>The core components of the Kaleido Asset Manager are listed below:</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="data-model">Data model<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview#data-model" class="hash-link" aria-label="Direct link to Data model" title="Direct link to Data model">​</a></h3>
+<p>The data model is the core of the Asset Manager, providing a structured and performant system for representing assets across one or many chains. It defines the canonical types — assets, collections, pools, NFTs, transfers, and balance changes — that all other components build on.</p>
+<p>You can learn more in the <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel/">Data model documentation</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="indexing">Indexing<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview#indexing" class="hash-link" aria-label="Direct link to Indexing" title="Direct link to Indexing">​</a></h3>
+<p>Indexing connects the data model to the blockchain. The Asset Manager subscribes to on-chain events and attributes them to the correct assets and accounts automatically, supporting ERC-20, ERC-721, ERC-1155, ERC-1400, and Canton contract standards.</p>
+<p>You can learn more in the <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/indexing/">Indexing documentation</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="data-query">Data query<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview#data-query" class="hash-link" aria-label="Direct link to Data query" title="Direct link to Data query">​</a></h3>
+<p>The query layer exposes the indexed data model through a rich API, allowing balance lookups, transfer history, cross-chain asset views, and custom filtering — without building custom indexing infrastructure.</p>
+<p>You can learn more in the <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/query/">Data query documentation</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="reporting">Reporting<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview#reporting" class="hash-link" aria-label="Direct link to Reporting" title="Direct link to Reporting">​</a></h3>
+<p>Reports build on the indexed data model to give end users a clean interface for querying and exporting the information that matters to their business processes, compliance requirements, and audit trails.</p>
+<p>You can learn more in the <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reporting/">Reporting documentation</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="automation--policies">Automation &amp; policies<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview#automation--policies" class="hash-link" aria-label="Direct link to Automation &amp; policies" title="Direct link to Automation &amp; policies">​</a></h3>
+<p>The Asset Manager includes a built-in automation and policy engine for building event-driven workflows. Listeners feed triggers, triggers invoke tasks, and tasks can orchestrate policy checks, connector operations, transaction signing, and arbitrary API calls. Policies are authored in the Rego language and can enforce any assertion over your data — KYC lists, circulation limits, issuance conditions, and more.</p>
+<p>You can learn more in the <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/overview/">Automation &amp; policies documentation</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="detailed-architecture-diagram">Detailed architecture diagram<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview#detailed-architecture-diagram" class="hash-link" aria-label="Direct link to Detailed architecture diagram" title="Direct link to Detailed architecture diagram">​</a></h3>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/asset_tokenization_overview.jpg/"><img decoding="async" loading="lazy" alt="Asset Management Service" width="5827" height="2745" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/asset_tokenization_overview-3f984e24ab15f5e05696a41f6f943bfe.jpg"></a></p></div>
+</body>
+</html>

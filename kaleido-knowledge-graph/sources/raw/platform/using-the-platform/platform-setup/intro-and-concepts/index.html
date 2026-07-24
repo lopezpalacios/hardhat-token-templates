@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up the Kaleido platform</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts">https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Setting up the Kaleido platform</h1></header><p>This setup guide creates the minimal set of resources needed to start developing Web 3.0 use cases on the Kaleido platform using the integrated products and tools.</p>
+<p>This guide uses <strong>Hyperledger Besu</strong> as the example blockchain protocol, however the Kaleido platform supports additional EVM-compatible networks as well as non-EVM protocols, and the same platform constructs (environments, stacks, network configurations, and services) apply across all of them.</p>
+<p>Typically a similar set of resources would have already been created as part of provisioning the platform. The following steps can serve as a helpful guide when creating resources in a different environment or account in the platform:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create-chain-infrastructure/">Create Chain Infrastructure</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create-web3/">Create Web3 Middleware</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create-digital-assets/">Create Digital Assets</a></li>
+</ul>
+<blockquote>
+<strong>Pre-requisites</strong>
+<p>For this guide you need to be a user of the Kaleido platform with <strong>administrator</strong> access to the account where resources are to be created. Consult with your Kaleido platform administrator(s) if you do not have this access.</p>
+</blockquote>
+<strong>Programmatic alternatives</strong>
+<p>Everything covered in this guide can also be managed programmatically. The <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/developers/api-reference/">Platform API</a> provides full REST endpoints for the complete lifecycle of environments, services, and runtimes. The <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/developers/terraform/">Terraform provider</a> enables infrastructure-as-code management of all Kaleido resources. The steps below describe creation through the platform UI.</p>
+<p>Before progressing there are several Kaleido platform concepts that are valuable in understanding.</p>
+<h2></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="environments">Environments<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts#environments" class="hash-link" aria-label="Direct link to Environments" title="Direct link to Environments">​</a></h3>
+<p><a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments/">Environments</a> allow you to group different resources in a single logical deployment. All resources created in the platform need to be created in an environment.</p>
+<p>When the Kaleido platform account does not yet have an environment, you can create the first by clicking the <strong>Create environment</strong> button on the account dashboard. Alternatively if you are already viewing a resource in the scope of an existing environment, you can create a new one using the environment selector from the global navigation header and select the <strong>Add a new environment </strong> option. An environment must have a unique name within the account that it is being created in.</p>
+<p>Give the environment a name, for example <strong>kaleido-guides</strong>, and click <strong>Create</strong>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="stacks">Stacks<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts#stacks" class="hash-link" aria-label="Direct link to Stacks" title="Direct link to Stacks">​</a></h3>
+<p>A <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/stacks/">stack</a> is a collection of services within one of the three Kaleido product categories: <strong>Chain Infrastructure</strong>, <strong>Web3 Middleware</strong>, or <strong>Digital Assets</strong>. Stacks provide guidance around the optimal relationships and architecture of services for a specific use case, business unit, or chain connection. They also serve as a unit of access control, granting a group of users or applications full access to all services within the stack at once.</p>
+<p>When creating a stack, the platform provides a guided experience to help determine the full set of resources that need to be created. The setup guide will walk through the stack creation process for all three Kaleido products.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="network-configurations">Network configurations<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts#network-configurations" class="hash-link" aria-label="Direct link to Network configurations" title="Direct link to Network configurations">​</a></h3>
+<p><a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/networks/">Network configurations</a> provide an anchor object for services that need to communicate together, and allow them to discover other services they need communicate with.</p>
+<p>In practice, this most commonly represents a blockchain network. the network configuration holds the shared chain parameters (such as chain ID and genesis configuration) that all nodes in that network must agree on, and nodes attached to the same network configuration are guaranteed to share a consistent setup.</p>
+<p>A <strong>Hyperledger Besu network configuration</strong> will need to be created for our blockchain node(s) to connect to.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="services">Services<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts#services" class="hash-link" aria-label="Direct link to Services" title="Direct link to Services">​</a></h3>
+<p>All components of the Kaleido platform are defined as <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/services/">Services</a>, they are the core constructs of the platform. The creation of each stack will trigger the creation of the following services.</p>
+<p>Chain Infrastructure:</p>
+<ul>
+<li><strong>EVM gateway</strong> - To expose a gateway endpoint to the blockchain network so that other services can connect to it</li>
+<li>At least one <strong>Hyperledger Besu node</strong> - To run a Hyperledger Besu blockchain where the smart contracts will be deployed</li>
+<li>(optionally)<strong>Block indexer</strong> - To provide a visual indexed view of the activity on the blockchain network</li>
+</ul>
+<p>Web3 Middleware:</p>
+<ul>
+<li><strong>FireFly v2 connectors</strong> - To connect business systems to EVM and non-EVM blockchain ecosystems, orchestrating transaction submission through a reliable pipeline (prepare, sign, submit, finality) and streaming chain events to applications</li>
+<li><strong>Workflow engine</strong> - To orchestrate transactions and events with policy decisions, custom code, and system integrations into rich automated workflows, including multi-party approval, KYC/AML checks, and inbound event-driven processing</li>
+<li><strong>Hyperledger FireFly v1.x</strong> - The original Web3 orchestration engine comprising the FireFly application layer, a transaction manager for robust transaction management, and a private data manager for secure off-chain data storage and transfer</li>
+<li><strong>Key manager</strong> - For the creation and management of keys used for signing transactions</li>
+<li><strong>Smart contract manager</strong> - To develop and manage smart contracts that will be deployed to the blockchain</li>
+</ul>
+<p>Digital Assets:</p>
+<ul>
+<li>
+<p><strong>Tokenization</strong> - To model, track and manage the full lifecycle of digital assets, providing a structured off-chain data model, automated blockchain event indexing, policy enforcement, and custom reporting.</p>
+</li>
+<li>
+<p><strong>Custody</strong> - To manage segregated and omnibus wallets across the organizational heirarchy with programmable policy and compliance enforecement baked in. Map to a variety of keystores including leading HSM providers.</p>
+</li>
+</ul></div>
+</body>
+</html>

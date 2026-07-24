@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field-level encryption architecture</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture">https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Field-level encryption architecture</h1></header>
+<p>The platform does not rely on database- or disk-level encryption alone. Each microservice that handles secrets encrypts the individual sensitive <strong>fields</strong> — OIDC client secrets, signing key material, and credentials for external services such as wallet providers, RPC endpoints, and IPFS servers — before they are written to PostgreSQL. This page describes how that works and why it allows keys to be rotated without downtime. See <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption</a> for how to configure encryption on the platform Instance.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="per-service-encrypted_secrets-table">Per-service <code>encrypted_secrets</code> table<a href="https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture#per-service-encrypted_secrets-table" class="hash-link" aria-label="Direct link to per-service-encrypted_secrets-table" title="Direct link to per-service-encrypted_secrets-table">​</a></h2>
+<p>Every microservice that stores secrets keeps them in its own <code>encrypted_secrets</code> table, isolated to that service's database. Other resource tables in the service reference a row in this table rather than storing the secret value themselves.</p>
+<p>Each row records both the ciphertext and the key it was encrypted under:</p>
+<table><thead><tr><th>Column</th><th>Purpose</th></tr></thead><tbody><tr><td><code>id</code></td><td>Unique identifier for the secret row.</td></tr><tr><td><code>owner_id</code></td><td>The resource that owns the secret (client, certificate, and so on).</td></tr><tr><td><code>secret_name</code></td><td>Human-readable identifier for the secret, unique per owner.</td></tr><tr><td><code>ciphertext</code></td><td>The encrypted value.</td></tr><tr><td><code>encryption_key_id</code></td><td>Which encryption key configuration produced the ciphertext.</td></tr><tr><td><code>encryption_key_version</code></td><td>The version of the key material used.</td></tr><tr><td><code>created</code> / <code>updated</code></td><td>Timestamps.</td></tr></tbody></table>
+<p><code>owner_id</code> + <code>secret_name</code> is unique, and <code>encryption_key_id</code> and <code>encryption_key_version</code> are indexed. Recording the key and version against every item is what lets the platform decrypt each value with the correct key, and find exactly which rows need re-encrypting during a rotation.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="how-a-field-is-encrypted">How a field is encrypted<a href="https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture#how-a-field-is-encrypted" class="hash-link" aria-label="Direct link to How a field is encrypted" title="Direct link to How a field is encrypted">​</a></h2>
+<p>When a service stores a secret, it asks the configured <strong>primary</strong> key to encrypt the value:</p>
+<ul>
+<li><strong>Small values</strong> are encrypted directly by the provider key (AWS KMS, Google Cloud KMS, Azure Key Vault, or the local AES-GCM key) and stored as the <code>ciphertext</code>.</li>
+<li><strong>Larger values</strong> use envelope (two-part) encryption. The platform generates a random 256-bit data key, encrypts the value with AES-256-GCM using that data key, then encrypts the data key itself with the provider key. The stored value is <code>AES256GCM:&lt;provider-encrypted-data-key&gt;:&lt;AES-encrypted-value&gt;</code>.</li>
+</ul>
+<p>Envelope encryption exists because provider keys — particularly asymmetric ones — limit how many bytes they will encrypt directly (for example, Azure Key Vault RSA-OAEP-256 caps at a few hundred bytes). The threshold at which the platform switches to envelope encryption is the <code>twoPartEncryptionTriggerSize</code>, which defaults per provider and can be tuned; see <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a>. On decryption the platform reads the <code>AES256GCM:</code> prefix to know whether to unwrap a data key or decrypt the ciphertext directly.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="why-rotation-is-online">Why rotation is online<a href="https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture#why-rotation-is-online" class="hash-link" aria-label="Direct link to Why rotation is online" title="Direct link to Why rotation is online">​</a></h2>
+<p>Because every row carries its own <code>encryption_key_id</code> and <code>encryption_key_version</code>, the platform always knows which key decrypts a given value, and never has to assume a single global key. During a rotation the re-encryption job:</p>
+<ol>
+<li>Decrypts each value with the key recorded on its row.</li>
+<li>Re-encrypts it with the current primary key.</li>
+<li>Updates the row's ciphertext, key id, and key version.</li>
+</ol>
+<p>New writes always use the primary key, and reads work throughout because the recorded metadata still points each existing value at the key that can decrypt it. The job re-encrypts in the background until every row is on the primary key. This per-row metadata, combined with the per-service isolation above, is what makes key rotation a non-disruptive, resumable operation.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Rotate keys and tune envelope encryption in <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a>.</li>
+<li>Review the <a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/overview/">encryption overview</a> for supported providers and key types.</li>
+</ul></div>
+</body>
+</html>

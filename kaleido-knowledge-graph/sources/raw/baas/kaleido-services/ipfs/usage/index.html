@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPFS Usage</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage">https://docs.kaleido.io/baas/kaleido-services/ipfs/usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>IPFS Usage</h1></header><p>IPFS allows you to securely store and share large files across multiple peer-to-peer file sharing protocol</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/OTZAmodPPvs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="interacting-with-ipfs">Interacting with IPFS<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#interacting-with-ipfs" class="hash-link" aria-label="Direct link to Interacting with IPFS" title="Direct link to Interacting with IPFS">​</a></h2>
+<p>The easiest way to interact with IPFS is via the Kaleido console and the simple IPFS user interface. From your environment panel:</p>
+<ul>
+<li>Hover on <strong>IPFS</strong> in the left-hand navigation and click the runtime name that you wish to access.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="IPFS Selection" width="2250" height="1302" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ipfs_select-7b81d0f47528b7364dae26ac59a0f82a.png"></p>
+<ul>
+<li>Click the <strong>OPEN WEB UI</strong> button at the side of the screen.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Open IPFS Home" width="2224" height="1090" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ipfs_ui_open-2ff295d829d2ba4be59bd0855e7d7196.png"></p>
+<ul>
+<li>This will open a new window within which you can interact with your IPFS node and the rest of the network.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="ipfs-web-ui">IPFS Web UI<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#ipfs-web-ui" class="hash-link" aria-label="Direct link to IPFS Web UI" title="Direct link to IPFS Web UI">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="home-screen">Home screen<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#home-screen" class="hash-link" aria-label="Direct link to Home screen" title="Direct link to Home screen">​</a></h3>
+<p>The Home screen within the IPFS UI will display specific details about the IPFS node.
+Namely it exposes: Peer ID, Protocol Version, Agent Version and Public Key.</p>
+<p><img decoding="async" loading="lazy" alt="IPFS Home" width="2128" height="1256" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ipfs_home-de4bb2e28ae47e0e3bb003e5a7c71a1f.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="connections-screen">Connections screen<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#connections-screen" class="hash-link" aria-label="Direct link to Connections screen" title="Direct link to Connections screen">​</a></h3>
+<p>The Connections screen displays all other IPFS nodes that are active in the environment.
+A peer to peer gossip protocol allows all IPFS nodes to immediately discover newly joined peers.</p>
+<p><img decoding="async" loading="lazy" alt="IPFS Connections" width="2128" height="1256" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ipfs_connections-e3c579e9756080768ba5f0ebd4ed464e.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="files-screen">Files screen<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#files-screen" class="hash-link" aria-label="Direct link to Files screen" title="Direct link to Files screen">​</a></h3>
+<p>Use the Files screen to create directory structures and upload files/images to the network.
+Create a new directory by clicking the Create Folder hyperlink and inputting a name for the folder.
+Add a new file to the network by clicking the Upload hyperlink and then selecting the desired file on your local system.
+If you want to upload the file into an existing directory, click into the folder and then use the Upload hyperlink.</p>
+<p><img decoding="async" loading="lazy" alt="IPFS Files" width="2130" height="1260" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ipfs_files-c196e575263c90a5a551617cfcac6670.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="directed-acyclic-graph-dag-screen">Directed Acyclic Graph (DAG) screen<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#directed-acyclic-graph-dag-screen" class="hash-link" aria-label="Direct link to Directed Acyclic Graph (DAG) screen" title="Direct link to Directed Acyclic Graph (DAG) screen">​</a></h3>
+<p>Use the DAG screen to view directory contents and to see the various shards of specific files.
+The DAG screen is particularly useful when you want to see a listing of all files in a directory and/or you want to download specific portions of a file.
+For example, perhaps you only want the first five minutes of an uploaded video.</p>
+<p><img decoding="async" loading="lazy" alt="IPFS DAG" width="2132" height="1256" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ipfs_dag-66a49ff3337ea6b8e221d12e43a68cad.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="ipfs-api">IPFS API<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#ipfs-api" class="hash-link" aria-label="Direct link to IPFS API" title="Direct link to IPFS API">​</a></h2>
+<blockquote>
+<p>Since <code>1.0.36</code> , IPFS version available on kaleido is <code>0.5.0</code>, which comes with some breaking API changes. See details <a href="https://github.com/ipfs/kubo/blob/master/CHANGELOG.md#post-only" target="_blank" rel="noopener noreferrer">here</a></p>
+</blockquote>
+<p>If you prefer to programmatically interact with your IPFS node(s) there are two convenient endpoints for file upload and retrieval – <code>/add</code> &amp; <code>/cat</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="upload">Upload<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#upload" class="hash-link" aria-label="Direct link to Upload" title="Direct link to Upload">​</a></h3>
+<p>To upload a file use the <code>/add</code> endpoint and specify the path to file on your local machine.
+This call is a --form entry with the name of the entry specified as “path” and the route to the local file supplied as a value.
+The IPFS endpoint must be fronted by a valid set of application credentials created against the same membership that provisioned the node.</p>
+<p>For example, to upload a text file named <code>file.txt</code> from your <code>$HOME</code> directory:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl --form "path=@/Users/johndoe/file.txt" https://u0kxkv4m7p:YFdCpp72cShpFqrhmy-EvBPUBzo9wgN1kVL5bs2e8Kg@zzol84uiv1-u0m93jbc8p-ipfs.kaleido.io/api/v0/add | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>This will return a JSON object containing the file name, the hash and the file size.</p>
+<p>For example:</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"Name"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"file.txt"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"Hash"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"Size"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"21"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="download">Download<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#download" class="hash-link" aria-label="Direct link to Download" title="Direct link to Download">​</a></h3>
+<p>Use the <code>/cat</code> endpoint along with a file hash to retrieve an uploaded file.
+By default files are returned as text representations of the referenced hash, therefore you are responsible for supplying a file name with the proper extension in order to successfully download properly formatted files.
+For example, to retrieve a .png file and output it into your <code>$HOME</code> directory:</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="pre-ipfs-v05">Pre IPFS v0.5<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#pre-ipfs-v05" class="hash-link" aria-label="Direct link to Pre IPFS v0.5" title="Direct link to Pre IPFS v0.5">​</a></h4>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl https://u0kxkv4m7p:YFdCpp72cShpFqrhmy-EvBPUBzo9wgN1kVL5bs2e8Kg@zzol84uiv1-u0m93jbc8p-ipfs.kaleido.io/api/v0/cat/{file-hash} -o /Users/johndoe/image.png</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="ipfs-v05-or-greater">IPFS v0.5 or greater<a href="https://docs.kaleido.io/baas/kaleido-services/ipfs/usage#ipfs-v05-or-greater" class="hash-link" aria-label="Direct link to IPFS v0.5 or greater" title="Direct link to IPFS v0.5 or greater">​</a></h4>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X POST https://u0kxkv4m7p:YFdCpp72cShpFqrhmy-EvBPUBzo9wgN1kVL5bs2e8Kg@zzol84uiv1-u0m93jbc8p-ipfs.kaleido.io/api/v0/cat/{file-hash} -o /Users/johndoe/image.png</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div></div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Factor Authentication</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/multi-factor-authentication">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/multi-factor-authentication">https://docs.kaleido.io/baas/using-kaleido/multi-factor-authentication</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Multi-Factor Authentication</h1></header><p>Heighten access security to your Kaleido account by incorporating multi-factor authentication into your sign-in flow.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="enabling-multi-factor-authentication">Enabling multi-factor authentication<a href="https://docs.kaleido.io/baas/using-kaleido/multi-factor-authentication#enabling-multi-factor-authentication" class="hash-link" aria-label="Direct link to Enabling multi-factor authentication" title="Direct link to Enabling multi-factor authentication">​</a></h2>
+<p>To enable multi-factor authentication on your Kaleido account:</p>
+<ul>
+<li>Login to the Kaleido console and click the user icon in the lower lefthand corner of the screen.</li>
+<li>Select "Profile Settings."</li>
+<li>Click the "Security" tab in the lefthand navigation.</li>
+<li>Click "Enable" next to Multi-Factor authentication.</li>
+</ul>
+<p>A modal will appear containing a scannable barcode, as well as a unique authentication code for your account.</p>
+<p><img decoding="async" loading="lazy" alt="MFA Barcode" width="3360" height="1696" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/mfa_barcode-972d365e7f1c4b46d83b5630e9f43d12.png"></p>
+<ul>
+<li>Next, utilize an MFA app (e.g., Google Authenticator, Duo, etc.) and scan the barcode or manually enter the unique code.</li>
+<li>Finish by entering the confirmation code from your app into the Kaleido modal, and click "Confirm".</li>
+<li>If the MFA flow is successful, you will be presented with a new modal displaying 10 one-time-use recovery codes. Copy or download these recovery strings; Kaleido does not persist this information.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="MFA Recovery" width="3360" height="1696" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/mfa_recovery-767bf86242965317602895208387d9b0.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-your-mfa">Managing your MFA<a href="https://docs.kaleido.io/baas/using-kaleido/multi-factor-authentication#managing-your-mfa" class="hash-link" aria-label="Direct link to Managing your MFA" title="Direct link to Managing your MFA">​</a></h2>
+<p>Within the "Profile Settings" section of your Kaleido account, you can administratively manage your authentication app:</p>
+<ul>
+<li><strong>Disable</strong> - Remove the MFA flow from your Kaleido login. Requires a six-digit code from your authentication app or one of the unused recovery strings.</li>
+<li><strong>Reset</strong> - Cycle the keys for your MFA flow. Nullifies the existing recovery strings and currently generated codes for the existing authentication app. Requires a six-digit code from your authentication app or one of the unused recovery strings. Useful for organizational security compliance mandates or in scenarios where the authentication app is compromised.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="MFA Manage" width="3360" height="1696" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/mfa_manage-c95e6c17c66ad34b466e290390448cf7.png"></p>
+<p>If you are running on a Business or Enterprise subscription, you can optionally apply an MFA requirement for all members added to your Kaleido organization.</p>
+<ul>
+<li>Click the user icon in the lower lefthand corner of the console and select "Manage Orgs."</li>
+<li>Click "Manage."</li>
+<li>Click the "Security" tab in the lefthand navigation.</li>
+<li>Click "Change" next to Multi-Factor Authentication.</li>
+<li>Click "Apply" in the modal to enforce MFA as part of your Organizational Security.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="MFA Organizational Security" width="3360" height="1704" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/mfa_orgs-137740864a694f4f0a853b6ea9584aa7.png"></p></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy the ERC-20 smart contract</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/getting-started/firefly-v1-getting-started/deploy-erc20-contract">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/getting-started/firefly-v1-getting-started/deploy-erc20-contract">https://docs.kaleido.io/platform/using-the-platform/getting-started/firefly-v1-getting-started/deploy-erc20-contract</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Deploy the ERC-20 smart contract</h1></header><p>We will be creating and deploying a simple solidity smart contract that uses the <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="noopener noreferrer">ERC-20 token standard</a>. We will use the contract manager to first create the contract, build, and deploy it to the blockchain network.</p>
+<h3>Build the contract</h3>
+<p>Select <strong>Builds</strong> under <strong>Smart contracts</strong> from any stack navigation menu and click <strong>Create build</strong>. For the build, keep the default smart contract <strong>source</strong> set to "Generate a new smart contract". Update the settings for the smart contract as follows:</p>
+<ul>
+<li>Contract type: <strong>Fungible: ERC-20</strong></li>
+<li>Name: <strong>GuideERC20</strong></li>
+<li>Symbol: <strong>ERC20TKN</strong></li>
+<li>Premint: <strong>10</strong></li>
+<li>Features: select <strong>Mintable</strong> and <strong>Burnable</strong></li>
+</ul>
+<p>Click <strong>Next</strong> and then provide the configuration for the build itself as follows:</p>
+<ul>
+<li>Name: <strong>GuideERC20_build</strong></li>
+<li>Path: Set path to <strong>contracts</strong> and click <strong>Add</strong></li>
+<li>Compile settings: Keep the selected default values</li>
+</ul>
+<p>Click <strong>Create</strong> to create the build.</p>
+<h3>Deploy the contract</h3>
+<p>Select the created build under the <strong>contracts</strong> path, and click <strong>Deploy</strong>. Provide the following values for deploying the build:</p>
+<ul>
+<li>FireFly service - select the <strong>FireFly service</strong></li>
+<li>Keystore - select an existing keystore if not already selected or create a new one.</li>
+<li>Keystore key - Select the <strong>key</strong> that will be used sign the transaction. Click <strong>Select</strong> to then choose an existing key or create a new one.</li>
+<li>Action name - give the deploy action a name, for example <strong>GuideERC20_deploy</strong></li>
+</ul>
+<p>Click <strong>Deploy</strong> to deploy the build with the above settings.</p>
+<p>You should see that for the build there is a new <strong>Deploy</strong> action that should have <strong>Succeeded</strong>. This means that the contract was succesfully deployed to the blockchain network. We can verify this by viewing the transaction in the Web3 Middleware that contains the FireFly service that was used to deploy the contract. Navigate to the Web3 Middleware and select <strong>Activity -&gt; Transactions</strong> in the navigation menu. Observe an entry of type <strong>Contract deploy</strong> for the smart contract deployment.</p>
+<p>You can also use the block indexer (if you have one in your blockchain network's Chain Infrastrcture) to observe the contract being deployed to the blockchain.</p></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Key Vault</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/encryption/azure-keyvault">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/encryption/azure-keyvault">https://docs.kaleido.io/software/administration/security/encryption/azure-keyvault</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Azure Key Vault</h1></header>
+<p>Use an Azure Key Vault key to encrypt the platform's sensitive data at rest.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="key-requirements">Key requirements<a href="https://docs.kaleido.io/software/administration/security/encryption/azure-keyvault#key-requirements" class="hash-link" aria-label="Direct link to Key requirements" title="Direct link to Key requirements">​</a></h2>
+<ul>
+<li>A Key Vault key. An RSA 4096-bit key works with the default configuration; an RSA 2048-bit key requires <code>twoPartEncryptionTriggerSize: 190</code> (see <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a>).</li>
+</ul>
+<p>See <a href="https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal" target="_blank" rel="noopener noreferrer">Create a key vault</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="access">Access<a href="https://docs.kaleido.io/software/administration/security/encryption/azure-keyvault#access" class="hash-link" aria-label="Direct link to Access" title="Direct link to Access">​</a></h2>
+<p>The platform's workload identity needs the following Key Vault key permissions: <code>Get</code>, <code>WrapKey</code>, <code>UnwrapKey</code>, <code>Encrypt</code>, and <code>Decrypt</code>. Bind the identity through <a target="_self" href="https://docs.kaleido.io/software/administration/security/workload-identities/azure/">workload identity</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/encryption/azure-keyvault#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure encryption on the instance: <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a>.</li>
+</ul></div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/architecture-reference/architecture">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/architecture-reference/architecture">https://docs.kaleido.io/platform/kaleido-platform/architecture-reference/architecture</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Architecture</h1></header><p>The following diagram serves to outline the core functional components of the Kaleido platform. These features and services are elaborated upon throughout this library of documentation.</p>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/architecture.jpg/"><img decoding="async" loading="lazy" alt="Architecture" width="2920" height="1678" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/architecture-13ed4a86f35012968f070195455e6fd1.jpg"></a></p>
+<ul>
+<li>OpenID Connect protocol (OIDC) provider backed user on-boarding with configurable account permissions.</li>
+<li>Platform resources (services, runtimes, network configurations etc.) and security credentials confined solely to their account.</li>
+<li>Platform and services are protected with basic authentication API keys or valid OAuth bearer token credentials controlled unilaterally by an account administrators.&nbsp;These include platform resources, signing keys, blockchain nodes and more.</li>
+<li>An account can reference multiple blockchain networks through network configurations, alongside other account-specific resources.&nbsp; No cross chatter or data leakage.</li>
+<li>Private transaction support via Ethereum clients with private state information residing in a separate Patricia state trie.&nbsp; Non-privy participants will be unable to decrypt transaction payload for execution.</li>
+<li>Optional node and service integrations available with native cloud services such as key management stores and backup utilities.</li>
+<li>Block explorer supports granular inspection of transactions, blocks and smart contracts, with source code verification supported.</li>
+<li>Operate as a centralized network with a single organization owning and operating platform resources, or as decentralized with shared ownership across multiple entities.</li>
+</ul></div>
+</body>
+</html>

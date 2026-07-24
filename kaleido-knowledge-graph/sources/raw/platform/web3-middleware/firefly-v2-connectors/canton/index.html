@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canton connector</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Canton connector</h1></header><p>The Canton connector enables applications to interact with Canton networks, including the <a href="https://www.canton.network/" target="_blank" rel="noopener noreferrer">Canton Network</a> backed by the <a href="https://www.canton.network/global-synchronizer" target="_blank" rel="noopener noreferrer">Global Synchronizer</a>, through HTTP APIs with JSON payloads and event streams. Applications can use it to submit transactions, query ledger state, and stream contract events.</p>
+<p>To create a Canton connector against your participant node, see <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/creating-a-connector/">Creating a Canton connector</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="what-is-canton">What is Canton?<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton#what-is-canton" class="hash-link" aria-label="Direct link to What is Canton?" title="Direct link to What is Canton?">​</a></h2>
+<p><a href="https://docs.canton.network/" target="_blank" rel="noopener noreferrer">Canton</a> is a privacy-enabled distributed ledger that is programmable through DAML smart contracts.</p>
+<p>Unlike blockchain protocols that operate with a single shared ledger that all participants can see and validate, Canton uses a distributed model:</p>
+<ul>
+<li>Each participant has its own ledger and data, managed on a node it trusts.</li>
+<li>Transaction synchronization across participants is coordinated by a mutually trusted synchronizer.</li>
+<li>A Canton network can use a centralized synchronizer operated by a single entity, or a decentralized synchronizer made up of multiple sequencer nodes running BFT consensus among them.</li>
+<li>Each participant node can connect to one or more Canton networks via synchronizers.</li>
+</ul>
+<p>This model enables:</p>
+<ul>
+<li><strong>Privacy by design</strong> — Transactions are visible only to their stakeholders. Multi-party workflows can involve selective disclosure without revealing details to uninvolved parties.</li>
+<li><strong>Deterministic finality</strong> — Transactions are final once synchronized and committed to the local ledger of a participant. Once committed, they cannot be reversed.</li>
+<li><strong>DAML smart contracts</strong> — Smart contracts are written in <a href="https://docs.daml.com/daml/reference/index.html" target="_blank" rel="noopener noreferrer">DAML</a>, a functional language designed for distributed ledgers with strong typing, formal verification, and built-in privacy guarantees.</li>
+<li><strong>Active Contract Set (ACS)</strong> — Each participant maintains its own set of active contracts, updated in real time as transactions occur.</li>
+<li><strong>UTXO-like model</strong> - Individual contracts are immutable in the sense that an active contract can not be changed. You can only change the active contract set by creating a new contract, or archiving an old one.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="what-the-canton-connector-does">What the Canton connector does<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton#what-the-canton-connector-does" class="hash-link" aria-label="Direct link to What the Canton connector does" title="Direct link to What the Canton connector does">​</a></h2>
+<p>The Canton connector operator acts as a provider for the Kaleido workflow engine, providing event sources, and transaction handlers:</p>
+<ul>
+<li><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis/#standard-api-generic-protocol-level-operations">DAR file processing</a></strong> — Parse DAML archives (DAR files) and extract template metadata from DAML-LF bytecode</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/#generated-apis">API generation</a></strong> — Auto-generate REST endpoints from DAML templates with type-safe schemas for each contract and choice</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/flows/#direct-submission-flow">Transaction submission</a></strong> — Create contracts and exercise choices asynchronously with automatic correlation to completion events. The connector supports multiple commands in one atomic transaction, direct submissions for locally hosted parties, and interactive submissions signed by external parties through the prepare-sign-execute flow.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/flows/#query-flow">Contract queries</a></strong> — Query active contracts directly from Canton's StateService with optional point-in-time snapshots</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams/">Event streaming</a></strong> — Real-time Canton ledger updates via gRPC <code>GetUpdates</code> stream with filtering by party and template</li>
+</ul>
+<p>The API generation, state management, and transaction orchestration is provided by the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/">Workflow Engine</a> of the Kaleido platform. This allows the transaction ordering, submission, confirmation tracking, synchronous/asynchronous signing, and event checkpointing to be handled consistently across all the connectors on the platform.</p>
+<blockquote>
+<p>In Canton, remember that your local participant node is your private ledger, and stores of your private data. The connector does not replace the role, or reduce importance of maintaining your participant node reliably.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="canton-connector-programming-concepts">Canton connector programming concepts<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton#canton-connector-programming-concepts" class="hash-link" aria-label="Direct link to Canton connector programming concepts" title="Direct link to Canton connector programming concepts">​</a></h2>
+<p>Canton's programming model is based on DAML (Digital Asset Modeling Language). The Kaleido Canton connector supports the native DAML and Canton constructs exposed by participant nodes.</p>
+<table><thead><tr><th>Concept</th><th>What it is</th></tr></thead><tbody><tr><td>DAR (DAML Archive)</td><td>A package file containing compiled DAML smart contracts</td></tr><tr><td>Template</td><td>A DAML contract type. A template defines both data, through fields, and behavior, through choices</td></tr><tr><td>Choice</td><td>An action that can be exercised on an existing contract instance, defined as part of the contract template. Choices specify who is authorized to exercise them (controllers), what logic runs, and whether the original contract is archived by the transaction (consuming) or kept active (non-consuming). They can create new contracts and return values. Loosely analogous to a <code>function</code> or <code>method</code> on an object.</td></tr><tr><td>Party</td><td>An entity, such as a user, organization, or automated service, that can create and act on contracts. Parties can be managed within your participant node and share the key of that node (backed by Kaleido KMS). Or parties can be external and use the Kaleido KMS directly with individual keys for each party</td></tr><tr><td>Contract</td><td>A unique ledger state created from a template. Loosely analogous to an Unspent Transaction Output (UTXO) or "state" on other blockchains.</td></tr><tr><td>Active Contract Set (ACS)</td><td>The set of contracts that are currently active, meaning they have not been archived. Loosely analogous to "unspent" outputs/states on other blockchains</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-spec">Transaction Spec<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton#transaction-spec" class="hash-link" aria-label="Direct link to Transaction Spec" title="Direct link to Transaction Spec">​</a></h2>
+<p>Every Canton connector transaction builds up and submits a <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/transactionspec/">Transaction Specification</a>, which once complete fully describes all information needed to submit the transaction to your participant node.</p>
+<p>The Transaction Specification contains <code>actAs</code> parties, an ordered list of <code>CreateCommand</code> and <code>ExerciseCommand</code> entries, and optional fields for <code>readAs</code>, <code>synchronizerId</code>, <code>disclosedContracts</code>, and DAR <code>metadata</code>. When you use a generated API, the connector constructs the spec automatically—you provide only <code>actAs</code> and the template-specific arguments.</p>
+<p>Which pattern you use depends on your target <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel/">workflow</a>: an out-of-the-box flow, or one you <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/#application-integration">develop yourself</a>.</p>
+<ul>
+<li><strong>Caller-built transactions</strong> — The API caller supplies a complete transaction spec and the workflow submits it. Connector-generated APIs build the spec from your <code>actAs</code> parties and template arguments.</li>
+<li><strong>Workflow-built transactions</strong> — The flow assembles the spec by selecting indexed contracts that satisfy a logical operation.</li>
+</ul>
+<p>A common example of workflow-built transactions is a value transfer backed by UTXO-like contract states that carry an amount and an owner (for example, token "coins"). The workflow performs coin selection to gather enough inputs, then builds a transaction spec whose commands authorize spending those coins on the Canton network.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="direct-and-interactive-submission">Direct and interactive submission<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton#direct-and-interactive-submission" class="hash-link" aria-label="Direct link to Direct and interactive submission" title="Direct link to Direct and interactive submission">​</a></h3>
+<p>The Canton connector supports two submission modes that determine how transactions are authorized and signed:</p>
+<ul>
+<li>
+<p><strong>Direct submission</strong> — The participant node signs on behalf of the submitting party using its own key. Use this when all <code>actAs</code> parties are locally hosted on the participant. You provide <code>actAs</code> and <code>arguments</code>, and the participant handles signing internally. Managing parties like this simplifies the connector flow by delegating the majority of processing to the participant node. Note that in this mode, multiple parties are secured by the same key.</p>
+</li>
+<li>
+<p><strong>Interactive submission</strong> — The transaction is prepared by the participant node, then signed externally by keys held in the platform's Key Manager (Kaleido KMS), before being submitted to the participant node. Use this when <code>actAs</code> includes externally managed parties — parties whose signing keys live outside the participant node. The flow is: prepare → sign externally → execute.</p>
+</li>
+</ul>
+<p>The distinction maps directly to how parties are managed:</p>
+<ul>
+<li>Parties managed <strong>within</strong> your participant node share its signing key → use <strong>direct</strong> submission.</li>
+<li>Parties managed <strong>externally</strong> each with their individual keys → use <strong>interactive</strong> submission.</li>
+</ul>
+<p>When generating an API from a DAR, the <code>signingMode</code> parameter selects which flow the generated endpoints bind to. See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis/#signing-modes-direct-vs-interactive">Flows</a> for stage-by-stage flow diagrams, and <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/external-signing/">External signing</a> for onboarding requirements and supported key specifications.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="disclosed-contracts">Disclosed contracts<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton#disclosed-contracts" class="hash-link" aria-label="Direct link to Disclosed contracts" title="Direct link to Disclosed contracts">​</a></h3>
+<p>Canton's privacy model means a party only sees contracts where it is a stakeholder, such as a signatory or observer. Some workflows still need a party to exercise a choice that depends on a contract it has not previously observed.</p>
+<p>For example, in a <a href="https://github.com/hyperledger-labs/splice/blob/main/token-standard/" target="_blank" rel="noopener noreferrer">CIP-56 token</a> workflow, a token holder may need to use a registry-owned <code>TransferFactory</code> contract to transfer a <code>Holding</code>. The token holder might not be a stakeholder on that <code>TransferFactory</code>, so the contract is not part of the holder's participant view.</p>
+<p>It would have been impossible for the token holder to be a stakeholder in the transaction when the factory was created. In the Canton privacy model, this would have required every possible token holder to be known up-front at the time the factory was created.</p>
+<p>The <code>disclosedContracts</code> field solves this by allowing the submitter to include the contract data needed by the DAML engine for that transaction. Each disclosed contract includes a <code>createdEventBlob</code>: a base64-encoded serialized contract payload that proves the contract's creation and lets the participant reconstruct it for command interpretation. The blob is typically obtained from an off-ledger channel, such as a registry API.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/transactionspec/#disclosedcontractinput"><code>DisclosedContractInput</code></a> for the full field reference.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="idempotency">Idempotency<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton#idempotency" class="hash-link" aria-label="Direct link to Idempotency" title="Direct link to Idempotency">​</a></h2>
+<p>Every submission accepts an optional <code>idempotencyKey</code>. Submitting the same key twice returns <code>409 Conflict</code>, preventing duplicate transactions. It is important you always use a business-specific idempotency key to identify your transactions, like <code>"invoice-2026-001"</code> to ensure exactly-once execution.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/transactions/#idempotency-keys">Idempotency keys</a> for more details.</p></div>
+</body>
+</html>

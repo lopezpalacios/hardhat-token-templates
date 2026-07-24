@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<meta name="source" content="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview">https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Overview</h1></header><h3 class="anchor anchorWithStickyNavbar_JmGV" id="introduction">Introduction<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview#introduction" class="hash-link" aria-label="Direct link to Introduction" title="Direct link to Introduction">​</a></h3>
+<p>Interplanetary file system (IPFS) nodes leverage a peer-to-peer file sharing protocol and present a decentralized, censorship resistant mechanism for storing large files and data structures off-chain. Shared and randomly disseminated upon upload, files can be referenced by one or more hashes rather than including them in their entirety on the chain.</p>
+<p>When a IPFS node is created it is defined as part of a network. It will be configured with connectivity details to all other nodes in that network. Every node in the network is using the same swarm key as other nodes in the network. However each node can be configured with custom options such as the IPFS profile.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="why-ipfs-on-kaleido">Why IPFS on Kaleido?<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview#why-ipfs-on-kaleido" class="hash-link" aria-label="Direct link to Why IPFS on Kaleido?" title="Direct link to Why IPFS on Kaleido?">​</a></h3>
+<p>IPFS, in a similar manner to blockchain, addresses the issue of central server data ownership by dispersing file contents across multiple nodes. This peer-to-peer file sharing technique removes the possibility of censorship or unilateral deletion, because no single party owns or controls the data once it has been uploaded to the network. In fact, if a user chooses to “pin” a file to one or more of their IPFS nodes, the file will always be available for themselves and the entirety of the network to retrieve.</p>
+<p>The IPFS user interface provides a clean and simple experience for uploading, retrieving and viewing files. Upon upload, files are carved into 256kb shards, designated with a unique identifying hash and randomly disseminated to various nodes in the network. Files can then be immediately retrieved and inspected by simply referencing the corresponding hash. This combination of distributed computing and content-based addressing (as opposed to location-based addressing) makes IPFS both highly-performant and reliably persistent. As such, IPFS can serve as a trusted data store for high memory files (e.g. images and multi-page contracts) with the blockchain layer needing only a reference to the hash.</p>
+<p>Kaleido provides IPFS nodes for private and public IPFS networks. Private IPFS networks can have their access scoped to their multiparty networks running on Kaleido. Public IPFS network access is most commonly leveraged for use cases connecting into public blockchain networks, where the pinned data is intended and required to be accessible to anyone.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="using-ipfs-on-kaleido">Using IPFS on Kaleido<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview#using-ipfs-on-kaleido" class="hash-link" aria-label="Direct link to Using IPFS on Kaleido" title="Direct link to Using IPFS on Kaleido">​</a></h3>
+<p>There are two endpoints that are exposed in the configuration section of the IPFS service for programmatic access:</p>
+<ol>
+<li><strong>The API</strong>: The IPFS API supports a wide range of IPFS operations, the most common of which is adding data to the IPFS node.</li>
+<li><strong>The Gateway</strong>: Allows easy access to retrive data from your IPFS node - this is the most commonly used endpoint for GETs on your IPFS service.</li>
+</ol>
+<p>The syntax for the two most common actions, adding data and retrieving data, are below:</p>
+<ul>
+<li>Adding Data using the API:</li>
+</ul>
+<div class="language-string codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-string codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">POST (base url for the service)/api/api/v0/add</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<ul>
+<li>Retrieving Data using the Gateway:</li>
+</ul>
+<div class="language-string codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-string codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">GET (base url for the service)/gateway/ipfs/(cid)</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="ipfs-and-firefly">IPFS and FireFly<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview#ipfs-and-firefly" class="hash-link" aria-label="Direct link to IPFS and FireFly" title="Direct link to IPFS and FireFly">​</a></h3>
+<p>IPFS services can be optionally linked to <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/firefly-intro/">FireFly services</a> to serve as a public data store for relevant data. FireFly primarily relies on IPFS for two core functions:</p>
+<ol>
+<li><strong>Publishing Data Objects</strong>: Adds an existing FireFly data object to IPFS and returns the hash for subsequent lookups.</li>
+<li><strong>Broadcasting Data Objects to a FireFly Network</strong>: Notifies all members of a FireFLy multiparty network that a new data object exists in IPFS, along with the hash for lookup and other arbitrary metadata.</li>
+</ol></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon-fast-server-blue-gradient</title>
+    <defs>
+        <linearGradient x1="0%" y1="18%" x2="100%" y2="82%" id="linearGradient-1">
+            <stop stop-color="#FF396A" offset="0%"></stop>
+            <stop stop-color="#462DE0" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Initial-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Home-Page" transform="translate(-630.000000, -552.000000)">
+            <g id="icon-fast-server-blue-gradient" transform="translate(630.000000, 552.000000)">
+                <rect id="Rectangle" x="0" y="0" width="48" height="48"></rect>
+                <path d="M26,22 L8,22 C5.8,22 4,20.2 4,18 L4,12 C4,9.8 5.8,8 8,8 L26,8 L26,22 Z M8,18 L22,18 L22,12 L8,12 L8,18 Z M30,40 L8,40 C5.8,40 4,38.2 4,36 L4,30 C4,27.8 5.8,26 8,26 L30,26 L30,40 Z M8,36 L26,36 L26,30 L8,30 L8,36 Z M44,18 L40,18 L44,8 L30,8 L30,22 L34,22 L34,40 L44,18 Z M9.5,34.5 L12.5,34.5 L12.5,31.5 L9.5,31.5 L9.5,34.5 Z M9.5,16.5 L12.5,16.5 L12.5,13.5 L9.5,13.5 L9.5,16.5 Z" id="Shape" fill="url(#linearGradient-1)" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

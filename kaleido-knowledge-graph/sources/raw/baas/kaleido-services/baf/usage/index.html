@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Firewall Usage</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/baf/usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage">https://docs.kaleido.io/baas/kaleido-services/baf/usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>App Firewall Usage</h1></header><p>The Blockchain Application Firewall (BAF) is configured via a policy stored in a <code>configuration</code> object attached
+to your blockchain node.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/7LTtX-FoeiE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-syntax">Configuration syntax<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#configuration-syntax" class="hash-link" aria-label="Direct link to Configuration syntax" title="Direct link to Configuration syntax">​</a></h2>
+<p>The full schema is described in the <code>details</code> of the <code>POST</code> to <code>configurations</code> in <a href="https://api.kaleido.io/platform.html#tag/Configurations/paths/~1consortia~1%7Bconsortia_id%7D~1environments~1%7Benvironment_id%7D~1configurations/post" target="_blank" rel="noopener noreferrer">api.kaleido.io</a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="updating-the-configuration">Updating the configuration<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#updating-the-configuration" class="hash-link" aria-label="Direct link to Updating the configuration" title="Direct link to Updating the configuration">​</a></h2>
+<p>When a new BAF configuration is attached to a node, or an existing configuration is changed, the node must be reset to pick up the change.</p>
+<blockquote>
+<p>See <a href="https://api.kaleido.io/platform.html#tag/Nodes/paths/~1consortia~1%7Bconsortia_id%7D~1environments~1%7Benvironment_id%7D~1nodes~1%7Bnode_id%7D~1reset/put" target="_blank" rel="noopener noreferrer">api.kaleido.io</a>
+for details of how to submit a reset.</p>
+</blockquote>
+<p>The reset requires a restart of the Blockchain Node and App Firewall runtimes to pick up the new configuration.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="dynamic-update-for-application-credentials-public-keys-and-tenants">Dynamic update for Application Credentials, Public keys and Tenants<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#dynamic-update-for-application-credentials-public-keys-and-tenants" class="hash-link" aria-label="Direct link to Dynamic update for Application Credentials, Public keys and Tenants" title="Direct link to Dynamic update for Application Credentials, Public keys and Tenants">​</a></h3>
+<p>A reset is <strong>not required</strong> to pick up the following changes, which propagate to the configuration automatically a short period after they are updated in the UI/API.</p>
+<ul>
+<li>Application Credentials - including regenerating secret keys (which retains the id of the key)</li>
+<li>Public keys for verification of JWT tokens - configured via OAuth resources</li>
+<li>Tenants used to dynamically generate a list of mappings - see <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/multi-tenancy/">Multi-tenant Nodes</a></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="authentication">Authentication<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#authentication" class="hash-link" aria-label="Direct link to Authentication" title="Direct link to Authentication">​</a></h2>
+<p>Two systems of authentication are supported by the Blockchain Application Firewall, and can be enabled/disabled independently:</p>
+<ul>
+<li><code>jwt</code>: Authenticate using a JSON Web Token signed by a known public key, within its expiration period
+<ul>
+<li>See <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/oauth/">OAuth 2.0 / OpenID Connect</a> more more information</li>
+</ul>
+</li>
+<li><code>appcreds</code>: Authenticate using strong generated credentials issued by Kaleido - passed as an API Key or in a Basic Authentication header
+<ul>
+<li>See <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/appcreds/">Application Credentials</a> more more information</li>
+</ul>
+</li>
+</ul>
+<p>When both forms of authentication are enabled, authentication is attempted using a JWT first.</p>
+<blockquote>
+<p>Please note that if you remove/restrict access to Application Credentials with Basic Authentication credentials,
+then parts of the Kaleido console such as the <code>+ Connect</code> panel and REST API explorer will be unable to connect to your nodes.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="authorization-and-access-control">Authorization and Access Control<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#authorization-and-access-control" class="hash-link" aria-label="Direct link to Authorization and Access Control" title="Direct link to Authorization and Access Control">​</a></h2>
+<p>Once authenticated, a set of <code>mappings</code> are evaluated against the details established about that connection during authentication (the <code>claims</code>),
+to establish whether the application is authorized, and with what level of access.</p>
+<p>The mappings are evaluated in turn until one matches. If none match the request fails.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/mappings/">Claim Mappings</a> for more information</p>
+<p>The connection is then assigned to a <code>ruleset</code>, which defines a set of permissions that are evaluated against <em>every JSON/RPC call made via that connection</em>.</p>
+<p>HTTPS and WebSocket JSON/RPC connections are supported. For HTTPS connections the authentication is performed for each individual request. For Web Socket connections, authentication is performed once during the initial "upgrade" request, and then applied to all JSON/RPC commands performed over that connection.</p>
+<p>The parameters of transaction related JSON/RPC methods are processed in detail. For example to extract the <code>from</code> and <code>to</code>
+address as well as the type of command being performed.</p>
+<blockquote>
+<p>This includes externally signed <code>eth_sendRawTransaction</code> transactions, using EIP155 compliant signing with the correct Chain ID</p>
+</blockquote>
+<p>As a result a granular set of permissions can be assigned to different connection types, such as the following examples:</p>
+<ul>
+<li>Only perform <code>call</code> (read--only) operations <code>to</code> smart contracts with a particular Ethereum address</li>
+<li>Send <code>raw</code> externally signed transactions <code>from</code> a particular set of addresses</li>
+<li>Send transactions for signing by a particular <code>from</code> address</li>
+</ul>
+<p>The model of the blockchain application firewall is a whitelist approach, so any permissions not explicitly granted will be denied.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/rulesets/">Rulesets</a> for more information</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="rest-api-gateway-integration">REST API Gateway Integration<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#rest-api-gateway-integration" class="hash-link" aria-label="Direct link to REST API Gateway Integration" title="Direct link to REST API Gateway Integration">​</a></h2>
+<p>The REST API Gateway is an embedded part of every Kaleido blockchain node, and it translates simple REST
+commands into a set of JSON/RPC requests.</p>
+<p>The JSON/RPC requests might run synchronously against a node during the REST call, or to be queued for
+reliable ordered delivery to the node via a managed Apache Kafka transport.</p>
+<p>In order to provide a single ruleset for determining the JSON/RPC permissions enabled for connections to a node, the REST API Gateway
+also acts as an enforcement point of the ruleset that is assigned to a connection. This is performed by creating an internally signed JWT
+token that is exchanged between the BAF and REST API Gateway runtime components (which remain separated runtimes for standard risk isolation
+purposes in a reverse proxy scenario). A JWT token is passed alongside the Kafka messages for asynchronous transactions, so the original
+security context of the application that submitted the asynchronous transaction is retained (even though the original JWT token or app credential
+is not persisted).</p>
+<p>The generation and enforcement of this internal JWT is transparent to your application when performing REST operations.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="compatibility-with-native-ethereum-node-permissioning-schemes">Compatibility with native Ethereum node permissioning schemes<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#compatibility-with-native-ethereum-node-permissioning-schemes" class="hash-link" aria-label="Direct link to Compatibility with native Ethereum node permissioning schemes" title="Direct link to Compatibility with native Ethereum node permissioning schemes">​</a></h2>
+<p>Both the Quroum and Hyperledger Besu communities are working on native permissioning systems for access to internal data, based on JWT
+authentication on the network interfaces of the node.</p>
+<p>For example, to restrict access to a private enclave of transaction data signed by a particular key in a private transaction manager
+(such as Quorum Tessera).</p>
+<p>The blockchain application firewall architecture is designed to allow mapping to these permissioning schemes via efficient exchange
+of a front-end OAuth authentication JWT, with a back-end protocol permissioning JWT.</p>
+<blockquote>
+<p>Please <a href="https://www.kaleido.io/contact-us" target="_blank" rel="noopener noreferrer">contact us</a> if you have a project that requires configuration of the built-in permissioning
+infrastructure of the ethereum node itself.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="logging">Logging<a href="https://docs.kaleido.io/baas/kaleido-services/baf/usage#logging" class="hash-link" aria-label="Direct link to Logging" title="Direct link to Logging">​</a></h2>
+<p>The default logging level (level <code>1</code>) of the blockchain application firewall is designed to provide an audit trail logging
+of the type of commands invoked against a node, and the timings of those requests.</p>
+<p>You can increase the level of logging (to <code>2</code>) as follows. This is helpful to debug why an application is not being authenticated,
+or a JSON/RPC request is being rejected as unauthorized:</p>
+<div class="language-js codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-js codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token string-property property">"logging"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token string-property property">"level"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token number" style="color: rgb(247, 140, 108);">2</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// ... additional configuration</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div></div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-chain (trusted)</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-trusted">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-trusted">https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-trusted</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Off-chain (trusted)</h1></header><p>Some assets are not part of a digital ledger, but all parties have contractually established mutual trust</p>
+<p><img decoding="async" loading="lazy" alt="off-chain-trusted" width="1920" height="1080" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/off-chain-trusted-3e3d503c889345727beacf9cab2abffc.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-trusted#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h2>
+<p>In this variant of DvP, an off-chain or "real world" process is also a part of the trade. This includes physical delivery of goods or digital delivery of items not backed by a programmable ledger.</p>
+<p>The "trusted" process here requires that the transacting parties:</p>
+<ul>
+<li>are known to each other</li>
+<li>have a level of trust in each other to behave according to a set of rules</li>
+<li>have a mutually acceptable means of communicating proof of off-chain actions such as deliveries or financial transfers</li>
+<li>have an established process for resolving disputes, such as legal recourse</li>
+</ul>
+<p>While the above conditions are rarely true in the public blockchain world, they are commonly the case in enterprise ecosystems, making this variant a very common pattern.</p>
+<p>Because the assets on the digital ledger are easiest to lock, the atomicity of this trade is usually accomplished by locking the digital assets in escrow until confirmation of the off-chain process(es) is received.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="representative-flow">Representative flow<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-trusted#representative-flow" class="hash-link" aria-label="Direct link to Representative flow" title="Direct link to Representative flow">​</a></h2>
+<ul>
+<li>A smart contract is deployed to the ledger where the assets reside, with the ability to describe a desired portion of a trade of some assets (commonly tokens such as <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc20-indexing/">ERC-20</a> or <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc721-indexing/">ERC-721</a>).</li>
+<li>One of the transacting parties initializes a trade on the smart contract, specifying up-front which tokens will be provided on that chain, and choosing an identifier for the trade.
+<ul>
+<li>Initialization of the on-chain portion of the trade may or may not include advertising some details about the required off-chain portion(s).</li>
+</ul>
+</li>
+<li>Each transacting party allocates the necessary tokens to the contracts. - As noted in the overview, this must generally transfer ownership of the tokens to the contract, or otherwise lock them in place.
+<ul>
+<li>After all parties have committed the on-chain portion(s) of the trade, the off-chain portions are executed via "traditional" means.</li>
+</ul>
+</li>
+<li>Appropriate parties confirm completion of the off-chain processes by notifying the smart contract. This may be as simple as invoking a method that attests to the trade's completion, or may include more sophisticated evidence of the executed process, such as via <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/document-pinning/">document pinning</a>. - Upon confirmation of this process, the tokens are released.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="example">Example<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-trusted#example" class="hash-link" aria-label="Direct link to Example" title="Direct link to Example">​</a></h2>
+<p>To achieve this variant of DvP, the on-chain handling from the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain/">single chain</a> or <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/multi-chain/">multi-chain</a> examples can be combined with <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/activity-handling/">activity handling</a> to track the off-chain portion.</p></div>
+</body>
+</html>

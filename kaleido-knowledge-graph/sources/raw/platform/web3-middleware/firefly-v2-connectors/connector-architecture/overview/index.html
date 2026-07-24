@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>overview</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/overview">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>overview</h1></header><p><a href="https://docs.kaleido.io/platform/assets/files/connector_architecture.drawio-1b284857facf0c722c57fcd8f70e20de.svg/" target="_blank"><img decoding="async" loading="lazy" alt="Connector Architecture" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/connector_architecture.drawio-1b284857facf0c722c57fcd8f70e20de.svg"></a></p>
+<p>FireFly v2 connectors are built entirely on the platform's <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/">workflow engine</a>. Rather than hard-coding transaction and event handling logic, each flow is defined as a series of composable stages. This means every aspect of a connector from how a transaction is submitted to how an event triggers downstream actions can be inspected, modified, or extended.</p>
+<p>The workflow engine executes these flows reliably at scale, handling state management, retries, and coordination across distributed systems. This architecture gives you production-grade infrastructure with the ability to customize behavior without writing low-level integration code.</p>
+<p>Each connector offers ready-made patterns for transaction and event orchestration tailored to each blockchain ecosystem, while exposing a consistent API surface to your applications. Connector resources are configurable and custom combinations of resources can be created to support bespoke use cases.</p>
+<p>The connector resources work together as follows:</p>
+<ul>
+<li>
+<p><strong>Connector flows</strong> define a set of stages to handle an operation. For example, an operation may be a transaction submission, and the stages in the connector flow may include gas estimation , signing and submitting that transaction to the chain. Connector flows are a type of workflow, and are processed by the platform’s workflow engine. See more details about <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows/">Connector flows</a></p>
+</li>
+<li>
+<p>Through <strong>Configuration</strong> a user controls connector's behavior at multiple levels, from global ecosystem settings down to individual transactions:</p>
+<ul>
+<li>
+<p><strong>Ecosystem configuration</strong> — Global settings for the blockchain ecosystem, including RPC endpoints, chain IDs, and network-specific defaults. These settings apply to all operations within the connector.</p>
+</li>
+<li>
+<p><strong>Configuration profiles</strong> — Reusable sets of properties bound to connector flows, determining behavior like finality criteria, gas calculation strategies, or retry policies. Connectors come with out-of-the-box profiles for common use cases, but you can fine-tune these settings or create custom profiles when setting up the connector.</p>
+</li>
+<li>
+<p><strong>Per-transaction</strong> — Overrides that can be specified at runtime, allowing individual transactions to use different settings (e.g., higher gas limits or different confirmation requirements) without changing the bound profiles.</p>
+</li>
+</ul>
+<p>See more details in the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows/">connector flows</a></p>
+</li>
+<li>
+<p><strong>Event streams</strong> listen to a filtered set of events from the chain or from a service within the platform. Streams can drive connector flows or deliver events directly to your application. For example, a new block event stream can notify a submission flow that a new block has been mined, allowing the flow to check whether the transaction has reached the required number of confirmations and move past the confirmation stage. Or a contract event stream can deliver token transfer events to your application for indexing or user notification. See more details about <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams/">Event streams</a></p>
+</li>
+<li>
+<p><strong>Standard APIs</strong> are a set of standard Web3 interfaces that a FireFly v2 connector provides out of the box so applications can talk to a blockchain via the connector. They are tailored for the specific ecosystem of the connector. Each standard API is scoped to a single connector and is itself a workflow that typically invokes one or more connector flows (as subflows) to perform on-chain work. Each standard API offers a swagger view and the option to download the API. See more details about <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/#standard-apis">Standard APIs</a></p>
+</li>
+<li>
+<p><strong>Custom APIs</strong> can be created in addition to standard APIs, to provide an interface to a specific smart contract (or ecosystem equivalent logic) which is deployed to a given chain. See more details about <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/#custom-apis">Custom APIs</a></p>
+</li>
+</ul></div>
+</body>
+</html>

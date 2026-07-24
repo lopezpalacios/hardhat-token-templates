@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireFly in the Kaleido platform</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/firefly-intro">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/firefly-intro">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/firefly-intro</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>FireFly in the Kaleido platform</h1></header><p>Firefly serves as the interface for your application to interact with the underlying blockchain and serving two important functions; exposing a configurable RESTful API Interface that works with any smart contracts to ensure exactly transaction delivery, and reliably listening and indexing smart contract events.</p>
+<p>In first generation Web3 Applications, many enterprises and early solutions utilized libraries such as ethers, or web3 to handle transaction submission and signing. While this works for transactions that take the "Happy Path" (i.e. those that work correctly, the first time, every time) the complexity becomes apparently when developers begin to account for error cases in a transaction's lifecycle. Through extensive experience helping build these first generation solutions, Kaleido recognized the need for a standard, open source, community supported middleware layer, leading us to develop and open source the code base that became Firefly.</p>
+<p>It deals with the two most important layers of transport which is getting data in and out with proper idempotency, sequencing, and retries. Additionally, FireFly comes with a variety of modules including pluggability of OAuth systems, keys, and databases along with an Open API generator and event delivery mechanisms. To learn more, visit the <a href="https://hyperledger.github.io/firefly/latest/" target="_blank" rel="noopener noreferrer">FireFly docs</a>.</p>
+<p>FireFly on the Kaleido platform contains enterprise-grade enhancements over the open-source version. These enhancements are manifested throughout the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/services/">various services</a> and include out of the box support for <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso/">OpenID</a>, <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/introduction/">key management providers</a>, and much more.</p>
+<p>FireFly underpins the Kaleido platform and is an open-source codebase donated by Kaleido to LF Decentralized Trust, the leading community for open source Web3 and blockchain solutions.</p>
+<p><img decoding="async" loading="lazy" alt="FireFly" width="1734" height="1298" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/firefly_architecture-f4fd0ed7d10f19d001b9fc42fdbdf38a.png"></p></div>
+</body>
+</html>

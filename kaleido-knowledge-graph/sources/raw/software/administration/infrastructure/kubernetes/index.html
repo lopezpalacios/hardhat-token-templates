@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/kubernetes">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes">https://docs.kaleido.io/software/administration/infrastructure/kubernetes</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Kubernetes</h1></header>
+<p>The Kaleido Enterprise platform runs as a set of workloads on Kubernetes, installed and reconciled from the custom resources described in the <a target="_self" href="https://docs.kaleido.io/software/administration/architecture/">architecture reference</a>. The cluster supplies the compute, the custom resource APIs, and the storage and networking the platform builds on.</p>
+<p>Kaleido does not provide Kubernetes. The platform is designed to run on any conformant cluster. Work with your platform engineering and compliance teams to run clusters that meet your organization's performance, security, and operational standards.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-support">Version support<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#version-support" class="hash-link" aria-label="Direct link to Version support" title="Direct link to Version support">​</a></h2>
+<p><strong>Recommended version</strong>: 1.33
+<strong>Worker node OS and architecture</strong>: linux/amd64</p>
+<p>Tested versions:</p>
+<ul>
+<li>1.30, 1.31, 1.32 (end of life)</li>
+<li>1.33</li>
+<li>1.34</li>
+<li>1.35</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="cluster-requirements">Cluster requirements<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#cluster-requirements" class="hash-link" aria-label="Direct link to Cluster requirements" title="Direct link to Cluster requirements">​</a></h2>
+<p>The platform installs its own custom resource definitions and a namespace-scoped control plane. A Kubernetes cluster running the platform provides:</p>
+<ul>
+<li><strong>Custom resource definitions</strong>: cluster-admin access to install the platform CRDs and operator, during <a target="_self" href="https://docs.kaleido.io/software/administration/installation/overview/">installation</a>.</li>
+<li><strong>Secrets encryption</strong>: encryption at rest for Kubernetes Secrets, using a KMS-backed <a href="https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/" target="_blank" rel="noopener noreferrer">EncryptionConfiguration</a> or your provider's secrets encryption. The platform stores sensitive material such as private keys in Secrets.</li>
+<li><strong>Networking</strong>: a Container Network Interface (CNI) dataplane, and an <code>Ingress</code> controller to expose the platform, with optional network policy enforcement. See <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/overview/">Networking</a>.</li>
+<li><strong>DNS</strong>: resolvable records for the platform hostnames. See <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview/">DNS</a>.</li>
+<li><strong>Persistent storage</strong>: a Container Storage Interface (CSI) driver and StorageClass for stateful runtimes in chain infrastructure. Object storage is optional but recommended for blob filestores; see <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview/">Object storage</a>.</li>
+<li><strong>Database</strong>: a PostgreSQL instance reachable from the cluster. See <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/database/overview/">Database</a>.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="recommended-features">Recommended features<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#recommended-features" class="hash-link" aria-label="Direct link to Recommended features" title="Direct link to Recommended features">​</a></h3>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/network-policies/">Network policies</a></li>
+<li><strong>Workload identity</strong>: federated identity so platform workloads reach cloud encryption, signing, and storage without static credentials. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a>.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="optional-integrations">Optional integrations<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#optional-integrations" class="hash-link" aria-label="Direct link to Optional integrations" title="Direct link to Optional integrations">​</a></h3>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns/">External DNS</a></li>
+<li><a href="https://cert-manager.io/" target="_blank" rel="noopener noreferrer">cert-manager</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/istio/">Istio</a></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="supported-distributions">Supported distributions<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#supported-distributions" class="hash-link" aria-label="Direct link to Supported distributions" title="Direct link to Supported distributions">​</a></h2>
+<p>The following distributions are supported, each with a reference tutorial that provisions an example cluster and its prerequisite services. The tutorials are worked examples, not production-ready configurations; consult your platform engineering teams to meet your organization's standards.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="aws-eks">AWS EKS<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#aws-eks" class="hash-link" aria-label="Direct link to AWS EKS" title="Direct link to AWS EKS">​</a></h3>
+<p><a target="_self" href="https://docs.kaleido.io/software/tutorials/aws/">AWS EKS tutorial</a></p>
+<ul>
+<li>IAM Roles for Service Accounts (IRSA) for credential-free access to AWS APIs</li>
+<li>Managed node groups</li>
+<li>Amazon Elastic Block Store (EBS) Container Storage Interface (CSI) driver, with an SSD-backed StorageClass</li>
+<li>Amazon Virtual Private Cloud Container Network Interface (VPC CNI)</li>
+<li>Route 53 with ExternalDNS</li>
+<li>Network Load Balancer fronting the ingress controller, with optional PrivateLink for internal access</li>
+<li>Elastic Container Registry (ECR) for mirrored images</li>
+<li>AWS Key Management Service (KMS) for encryption and signing, and Amazon S3 for object storage</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="azure-aks">Azure AKS<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#azure-aks" class="hash-link" aria-label="Direct link to Azure AKS" title="Direct link to Azure AKS">​</a></h3>
+<p><a target="_self" href="https://docs.kaleido.io/software/tutorials/azure/">Azure AKS tutorial</a></p>
+<ul>
+<li>Microsoft Entra Workload ID, through a user-assigned managed identity with federated credentials</li>
+<li>Managed CSI disk driver with a disk encryption set</li>
+<li>Azure DNS with ExternalDNS</li>
+<li>Azure Load Balancer fronting the ingress controller</li>
+<li>Azure Container Registry (ACR) for mirrored images</li>
+<li>Azure Key Vault for encryption and signing</li>
+<li>Azure Database for PostgreSQL flexible server</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="google-cloud-gke">Google Cloud GKE<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#google-cloud-gke" class="hash-link" aria-label="Direct link to Google Cloud GKE" title="Direct link to Google Cloud GKE">​</a></h3>
+<p><a target="_self" href="https://docs.kaleido.io/software/tutorials/google-cloud/">Google Cloud GKE tutorial</a></p>
+<ul>
+<li>Workload Identity Federation for access to Google Cloud APIs</li>
+<li>Standard (non-Autopilot) clusters</li>
+<li>Compute Engine persistent disk CSI driver, using the <code>standard-rwo</code> StorageClass</li>
+<li>Cloud DNS with ExternalDNS</li>
+<li>Google Cloud Load Balancing fronting the ingress controller</li>
+<li>Artifact Registry for mirrored images</li>
+<li>Cloud KMS for encryption and signing</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="red-hat-openshift">Red Hat OpenShift<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#red-hat-openshift" class="hash-link" aria-label="Direct link to Red Hat OpenShift" title="Direct link to Red Hat OpenShift">​</a></h3>
+<p><a target="_self" href="https://docs.kaleido.io/software/tutorials/redhat-openshift/">Red Hat OpenShift tutorial</a></p>
+<ul>
+<li>Installs into an existing cluster, with no cloud provisioning</li>
+<li>OperatorHub for the cert-manager and Prometheus operators</li>
+<li>OpenShift Routes for external access, in place of an ingress controller</li>
+<li>Security context constraints and the RBAC required for restricted environments</li>
+<li>Internal OpenShift image registry for mirrored images</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="alibaba-cloud-ack">Alibaba Cloud ACK<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#alibaba-cloud-ack" class="hash-link" aria-label="Direct link to Alibaba Cloud ACK" title="Direct link to Alibaba Cloud ACK">​</a></h3>
+<p><a target="_self" href="https://docs.kaleido.io/software/tutorials/alibaba/">Alibaba Cloud ACK tutorial</a></p>
+<blockquote>
+<p>Alibaba Cloud support is in preview. Contact Kaleido support for object storage, or key encryption and signing integrations.</p>
+</blockquote>
+<ul>
+<li>RAM Roles for Service Accounts (RRSA), through the cluster OIDC provider</li>
+<li>Terway Container Network Interface (CNI) for VPC-native networking</li>
+<li>Alibaba Cloud Disk CSI driver, using an Enhanced SSD (ESSD) StorageClass</li>
+<li>Alibaba Cloud DNS with ExternalDNS</li>
+<li>NGINX ingress</li>
+<li>ApsaraDB RDS for PostgreSQL</li>
+<li>Container Registry (ACR) for mirrored images</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/overview/">Networking</a></li>
+</ul></div>
+</body>
+</html>

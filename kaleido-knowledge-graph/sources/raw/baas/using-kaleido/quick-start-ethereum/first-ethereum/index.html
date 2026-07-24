@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Your First Ethereum Transaction</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum">https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Issue Your First Ethereum Transaction</h1></header><p>Now that you have an Ethereum environment with some active nodes, it's time to deploy a basic smart contract and issue some transactions.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-an-app-project">Create an App project<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum#create-an-app-project" class="hash-link" aria-label="Direct link to Create an App project" title="Direct link to Create an App project">​</a></h2>
+<p>We'll start by leveraging Kaleido's <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/rest-apis/">Smart Contract Management</a> component. This feature provides the collective business network with a transparent and auditable source code management utility. It delivers decisive mappings of your on-chain transactions and state changes directly back to your business logic. Additionally, it simplifies Ethereum transaction submission and application development by providing clean RESTful interfaces for interaction with your smart contract methods. No custom programming or blockchain expertise is necessary, and otherwise esoteric features of the protocol such as a nonce management and type mapping are removed from the equation. Simply upload some solidity code, and Kaleido will provide an interactive Swagger interface along with downloadable API specifications for click button simple interaction and swift application development.</p>
+<ul>
+<li>Navigate to your business network dashboard and click on the <strong>Apps</strong> icon in the left navigation pane.</li>
+<li>Select the <strong>CREATE APP</strong> button within the Apps frame.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="First Contract Project" width="2478" height="1210" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/first_contract_project-0b447852d6a2ee32c4241885854df852.png"></p>
+<ul>
+<li>Select the Ethereum tile and click <strong>NEXT</strong></li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="First Contract Project" width="2484" height="1756" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/first_ethereum_tile-a9fe42acbdce99b52d5b4722f532282d.png"></p>
+<ul>
+<li>Provide a name for your App project. We'll use <code>Simple Storage</code> for this example.</li>
+<li>Click on the <strong>Managed Compilation from Github</strong> option. Kaleido also allows you to supply bytecode and an accompanying binary interface directly. However, we want to avoid compilation procedures and unnecessary complexity, so we'll just import some basic solidity code from Github and let Kaleido do all of the heavy lifting.</li>
+<li>Click <strong>FINISH</strong> to create the project namespace.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Contract Project Details" width="2478" height="1696" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/app_project_details-cb0996fb7cbe62f1bcfb7b4d2fed11e3.png"></p>
+<ul>
+<li>What is generated is an empty App project namespace with an "import from Github" configuration. We now need to populate it with some source code. Click the <strong>CREATE NEW VERSION</strong> button in the upper right portion of your screen.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="New Compilation" width="2480" height="1196" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/new_compilation-1097fc69183993b4e7a00c5c0848f9b8.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-new-version">Create a new Version<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum#create-a-new-version" class="hash-link" aria-label="Direct link to Create a new Version" title="Direct link to Create a new Version">​</a></h2>
+<p>Now we need to populate the required fields to generate our first compilation. We're going to use Kaleido's publicly available <a href="https://github.com/kaleido-io/kaleido-js/blob/master/deploy-transact/contracts/simplestorage_v5.sol" target="_blank" rel="noopener noreferrer">SimpleStorage</a> smart contract for this example. It's a trivially simple piece of source code, with a single uint global variable - <code>storedData</code> - and two methods - <code>set</code> and <code>get</code>. We only need to supply arguments for the version of our compilation and the URL to the source code. Feel free to copy and paste the two strings below.</p>
+<ul>
+<li>Description/Version: <code>v1 ss</code></li>
+<li>Github URL to solidty: <code>https://github.com/kaleido-io/kaleido-js/blob/master/deploy-transact/contracts/simplestorage_v5.sol</code></li>
+</ul>
+<p>There is only a single smart contract within this solidity file, so we can forgo the <strong>Contract to be compiled</strong> field. And this is a public Github repository, so we don't need an access token. Let Kaleido autodetect the compiler in the source and leave the EVM engine as <code>Constantinople</code>.</p>
+<ul>
+<li>Click <strong>FINISH</strong> to generate the compilation of SimpleStorage.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Compilation Config" width="2482" height="1822" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/compilation_config-8e407bee622e3ac4c25259f2a30c30b3.png"></p>
+<p>The process should take roughly 5-10 seconds to complete. After which, you're left with a screen displaying the compilation details: the bytecode, the binary interface, the embedded developer docs, the URL of our source, and even the git commit hash! Every on-chain contract that leverages this compilation will be mapped directly back to this source of truth.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="promote-the-compilation-to-an-environment">Promote the Compilation to an Environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum#promote-the-compilation-to-an-environment" class="hash-link" aria-label="Direct link to Promote the Compilation to an Environment" title="Direct link to Promote the Compilation to an Environment">​</a></h2>
+<p>Now is the fun part. We will take this compilation and turn it into a set of Open APIs for easy deployment and even easier reads and writes against our Ethereum blockchain.</p>
+<ul>
+<li>In the top right portion of your screen, click Promote to Environment to promote this compilation to your existing environment.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Promote Compilation" width="2484" height="1814" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/promote_compilation-20f2bb7d39c0448fd86fd6e7f5059e6f.png"></p>
+<ul>
+<li>Promoting a compilation results in the generation of Open APIs for the smart contract methods. We refer to this as an API Gateway in Kaleido. Think of a compilation as having a one-to-one mapping with a Gateway API.</li>
+<li>Provide a name for the Gateway API, for example, <code>simplestorage</code>.</li>
+<li>Click <strong>FINISH</strong> to generate and promote the API to your environment.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Name Gateway" width="2332" height="1370" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/name_gateway-c57bf8a69180cecc35ce50dba60fc985.png"></p>
+<ul>
+<li>Now, you're brought into the <strong>Gateway APIs</strong> view within your environment. And specifically within the <code>simplestorage</code> Gateway API.</li>
+<li>Our next task is to turn these APIs into an actual on-chain smart contract deployment. As of now, all we've done is generate a compilation and a subsequent Gateway API for the compilation.</li>
+<li>Click the <strong>Deploy Instance</strong> button to turn your Gateway API into a proper smart contract instantiation.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Deploy Instance" width="2482" height="1628" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/deploy_instance-1a46038ab438343cd5f5ca9fa1e8f148.png"></p>
+<ul>
+<li>This will open a new modal where you will first be tasked with selecting the node that will receive the deployment transaction. Select one of your nodes from the dropdown menu.</li>
+<li>Next, choose an account to sign the transaction. By default, Kaleido will detect and enumerate the node's first Ethereum account (generated upon node creation) as the signing address for the transaction. If you have additional accounts in your Kaleido node wallet or in another Kaleido managed wallet service, you can use the signing account dropdown to select the relevant address.</li>
+<li>Next, click the <strong>View API</strong> button</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Select Node" width="2480" height="1194" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/gateway_select_node-8722578e135c154b9f770653fd612811.png"></p>
+<ul>
+<li>You'll now see an interactive dropdown with a Swagger interface.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="View API" width="2490" height="1630" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/view_api_window-77aef3544f4bafa37f1b0116af901ff9.png"></p>
+<ul>
+<li>This Swagger interface will only contain a single REST method, a root <code>POST</code> method that allows you to instantiate the Gateway API and turn it into an on-chain smart contract instance.</li>
+<li>Expand the root <code>POST</code> method to see the available Kaleido submission parameters.</li>
+<li>This transaction paradigm leverages the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/introduction/">Kaleido REST API Gateway</a> for simplified interaction with your Ethereum blockchain, and it also exposes several parameters for further customization of your smart contracts and transaction submission approaches. The REST API Gateway's nuances are out of scope for this quick start, but we'll take a look at a handful of essential parameters.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Swagger Interface" width="2126" height="1338" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/swagger_interface-04db48c7b0606b9e2baa5247beb3d488.png"></p>
+<ul>
+<li><code>kld-from</code> - The Ethereum address that is going to sign the transaction. By default, you receive the existing Ethereum account on the node through which you're viewing this API instance. Any key held in a Kaleido managed wallet (e.g., HD Wallet) or integrated utility (e.g., Cloud HSM) can be passed to this field.</li>
+<li><code>kld-sync</code> - Synchronous (true) or asynchronous (false) transaction submission. Synchronous requests will wait until the transaction is mined before returning a transaction receipt. Asynchronous requests simply wait for an acknowledgment from the Kafka Requests Topic and return almost immediately.</li>
+<li><code>kld-register</code> - Allows for arbitrary names to be applied to smart contract instances instead of hexadecimal address representation. Human-friendly naming techniques can be leveraged for easy identification across the business network. Also useful for easy delineation amongst multiple instances deployed against the same Gateway API.</li>
+</ul>
+<p>The Body Data is the input payload for the transaction. In our case, we need to initialize our smart contract with a value because the constructor requires an argument to be passed.</p>
+<ul>
+<li>Click <strong>TRY IT OUT</strong> to open the Swagger Interface for interaction.</li>
+<li>In the <code>kld-register</code> query parameter add a human-friendly name for your smart contract. For example, <code>ss123</code></li>
+<li>Overwrite the placeholder syntax in the JSON body, and supply an unsigned integer. For example, <code>12345</code></li>
+<li>Scroll to the bottom of the Swagger and click <strong>Execute</strong> to invoke the root <code>POST</code> method and deploy the smart contract.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Swagger Instantiate" width="2424" height="1200" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/swagger_instantiate-30190064731e899c3d9c24ddf0df52b5.png"></p>
+<ul>
+<li>Look for a 200 status code and a response payload containing the details of your deployment (timestamp, blockhash, transaction hash, gas, etc.)</li>
+<li>Now, close this Swagger Interface to return to the Gateway APIs view within your environment (you can use the breadcrumbs at the top of screen or the lefthand navigation). If the deployment was successful, you will see your smart contract listed beneath the <strong>Contract Instances</strong> row.</li>
+<li>If you utilized the <code>kld-register</code> parameter, then your contract will inherit the ascribed name. If you withheld this field, your contract will have a standard hexadecimal address provided as an extension to the API Gateway's name.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Contract Instances" width="2484" height="1594" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_instances-547e40ba6fcbf8781e3b690f465f53e9.png"></p>
+<ul>
+<li>Use the ellipsis dropdown next to your instance to interact with the smart contract (e.g. <code>get</code> &amp; <code>set</code>) or view the contract details to see additional information and transaction-specific data.</li>
+<li>For an interactive walkthrough that performs the same steps, take a look at the <a href="https://www.kaleido.io/blockchain-platform/smart-contract-management" target="_blank" rel="noopener noreferrer">Smart Contract Management</a> and <a href="https://www.kaleido.io/blockchain-platform/rest-api-gateway" target="_blank" rel="noopener noreferrer">REST API Gateway</a> product videos.</li>
+</ul></div>
+</body>
+</html>

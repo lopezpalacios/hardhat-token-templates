@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated triggers</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/triggers">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/triggers">https://docs.kaleido.io/platform/digital-assets/tokenization/automation/triggers</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Automated triggers</h1></header><p>Automated trigger patterns (Event -&gt; Action) are a core capability of the Asset Manager, where you trigger some action(s) as a response to a stream of events coming from a blockchain or some other event source. The asyncronous nature of blockchain development makes this a crucial capability for any viable web3 application.</p>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/trigger_event_action.png/"><img decoding="async" loading="lazy" alt="Trigger Event -&amp;gt; Action" width="9343" height="5244" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/trigger_event_action-90dd80de62bb4bad2aaf2516abd6328b.png"></a></p>
+<p>Automated triggers in the Asset Manager are typically comprised of:</p>
+<ul>
+<li>A set of critiera to begin the workflow, either contained within a listener or derived from an external system</li>
+<li>A task to be invoked once an event is captured by a listener</li>
+<li>A series of steps making up the task logic to be executed once the task is invoked</li>
+<li>Resulting change or action from the steps contained in the task, commonly an API call to FireFly, an update to the Data Model or a trigger to an external system</li>
+</ul>
+<p>Common scenarios include:</p>
+<ul>
+<li>Invoking an external API to trigger a workflow - Core system integration</li>
+<li>Querying data from an external system - Oracle pattern</li>
+<li>Evaluating business rules / logic and triggering new blockchain transactions - Event-driven blockchain integration</li>
+<li>Triggering transactions in other blockchain networks - Bridging and interop</li>
+</ul></div>
+</body>
+</html>

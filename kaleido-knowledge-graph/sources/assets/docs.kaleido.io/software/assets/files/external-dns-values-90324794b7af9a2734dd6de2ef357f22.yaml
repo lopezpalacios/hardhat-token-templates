@@ -1,0 +1,12 @@
+# © Copyright Kaleido, Inc. 2023.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+domainFilters:
+  - "@CLUSTER_DOMAIN@"
+fullnameOverride: "external-dns"
+# needed in order to create CNAME records
+txtPrefix: "_external-dns"
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: "arn:aws:iam::@AWS_ACCOUNT_ID@:role/@CLUSTER_NAME@-external-dns"

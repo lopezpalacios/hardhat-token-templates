@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy authoring</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/policy-authoring">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/policy-authoring">https://docs.kaleido.io/platform/kaleido-platform/key-concepts/policy-authoring</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Policy authoring</h1></header><p>The Kaleido platform incorporates policy based decision making and output mapping, into multiple areas of the platform. Policies are written in <a href="https://www.openpolicyagent.org/docs/latest/policy-language/" target="_blank" rel="noopener noreferrer">Rego</a>, which is <a href="https://www.openpolicyagent.org/" target="_blank" rel="noopener noreferrer">Open Policy Agent's</a> policy language.</p>
+<p>To author and validate the correctness of a policy, the Kaleido platform UI offers a policy builder that allows for a visual develop and test user experience.</p>
+<p><img decoding="async" loading="lazy" alt="Policy builder" width="3202" height="1526" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/policy-builder-fc802bff8c9b628e03d1977f000b00ca.png"></p>
+<p>The policy builder is comprised of 3 main components.</p>
+<ul>
+<li>
+<p>A <strong>policy editor</strong> for composing REGO policy documents. A helpful sample policy in the context of the current user task is provided as a starting point. This can be edited, or policy content can be pasted in from another source.</p>
+</li>
+<li>
+<p>An editable <strong>test input</strong> editor for providing the relevant inputs that the policy may reference. Test input data must be a valid JSON object. Test input data can also be imported from a <code>.json</code> file source.</p>
+</li>
+<li>
+<p>A <strong>test output</strong> panel that outputs the results of evaluating the latest policy.</p>
+</li>
+</ul>
+<p>The policy builder can <strong>Evaluate</strong> the current policy so that you can observe the output of its evaluation when provided with the test input.</p>
+<p>When the policy is being authored in the context of making an <strong>allow</strong> decision, any evaluation result of a policy will addtionally provide an <code>allow = true</code> or <code>allow = false</code> statement when evaluating the current policy with the current inputs.</p></div>
+</body>
+</html>

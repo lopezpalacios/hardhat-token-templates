@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running IPFS nodes</title>
+<meta name="source" content="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes">https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Running IPFS nodes</h1></header><h3 class="anchor anchorWithStickyNavbar_JmGV" id="ipfs-in-the-kaleido-platform">IPFS in the Kaleido platform<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes#ipfs-in-the-kaleido-platform" class="hash-link" aria-label="Direct link to IPFS in the Kaleido platform" title="Direct link to IPFS in the Kaleido platform">​</a></h3>
+<p>To add a IPFS node, click <em>Add Service</em> and select <em>IPFS Node</em>.</p>
+<p><img decoding="async" loading="lazy" alt="IPFS Node" width="1224" height="580" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/selectipfs-be5a5c865175f8bb0910b6163bd86a99.png"></p>
+<p>You will be prompted to give your IPFS node a name, select a IPFS network, and customize your IPFS node via the different properties. If you do not have a IPFS network already, create an IPFS network. Give it a name and a swarm key will be automatically generated if you do not provide one. Properties that may be configured are below:</p>
+<p><img decoding="async" loading="lazy" alt="Create IPFS Node" width="1224" height="816" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/createipfsnode-064385e96c3498a9d72cbc465f3a01d3.png"></p>
+<h6 class="anchor anchorWithStickyNavbar_JmGV" id="node-mode">Node Mode<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes#node-mode" class="hash-link" aria-label="Direct link to Node Mode" title="Direct link to Node Mode">​</a></h6>
+<ul>
+<li><strong><code>Node mode</code>:</strong> Active or standby determines if the node can receive API requests.</li>
+</ul>
+<h6 class="anchor anchorWithStickyNavbar_JmGV" id="ipfs-profile">IPFS Profile<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes#ipfs-profile" class="hash-link" aria-label="Direct link to IPFS Profile" title="Direct link to IPFS Profile">​</a></h6>
+<ul>
+<li><strong><code>server</code></strong>: Disables local host discovery, recommended for IPFS on machines with public IPv4 addresses.</li>
+<li><strong><code>flatfs</code></strong>: A simple, reliable datastore. Ideal for small (&lt;= 10GiB) datastores; prioritizes garbage collection efficiency and low memory usage. Slower but more stable compared to <code>badgerds</code>.</li>
+<li><strong><code>default-network</code></strong>: Standard network setup for IPFS nodes, balancing data exchange efficiency with network stability. Includes peer connections and data transfer protocols.</li>
+<li><strong><code>lowpower</code></strong>: Suitable for power-constrained devices (mobile, IoT), reducing power consumption and resource usage.</li>
+<li><strong><code>badgerds</code></strong>: High performance, suitable for large data volumes. Less efficient for datastores under several gigabytes. May consume several gigabytes of memory.</li>
+</ul>
+<h6 class="anchor anchorWithStickyNavbar_JmGV" id="garbage-collection">Garbage Collection<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes#garbage-collection" class="hash-link" aria-label="Direct link to Garbage Collection" title="Direct link to Garbage Collection">​</a></h6>
+<ul>
+<li><strong><code>Garbage collection period</code>:</strong> Interval for removing unnecessary data, optimizing storage utilization.</li>
+<li><strong><code>Garbage collection limit</code>:</strong> Threshold for initiating storage cleanup, based on data size or quantity.</li>
+</ul>
+<h6 class="anchor anchorWithStickyNavbar_JmGV" id="node-storage-size">Node Storage Size<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes#node-storage-size" class="hash-link" aria-label="Direct link to Node Storage Size" title="Direct link to Node Storage Size">​</a></h6>
+<ul>
+<li><strong><code>Node Storage Size</code>:</strong> Total data capacity, dependent on the device's storage capabilities. Influences data hosting and retrieval capacity.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="running-nodes-in-separate-networks">Running nodes in separate networks<a href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/running-nodes#running-nodes-in-separate-networks" class="hash-link" aria-label="Direct link to Running nodes in separate networks" title="Direct link to Running nodes in separate networks">​</a></h3>
+<p>It is possible to run multiple separate IPFS nodes in a Kaleido platform instance. To run IPFS nodes that are not connected to each other, first create a new network for each blockchain. Then create nodes in the appropriate network. Nodes in different networks will not be part of the same chain.</p></div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environments</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments">https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Environments</h1></header><p>Environments group multiple <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/services/">services</a>, <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes/">runtimes</a> and
+<a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/networks/">network configurations</a> together in a single logical deployment.</p>
+<p>Within an instance, using multiple environments allows you to group together services
+that are used for different purposes, without the administrative overhead
+of creating separate <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/accounts/">accounts</a> with separate overall administrators.</p>
+<p>This is useful for grouping infrastructure being used by different teams within
+a single organization, such as multiple development environments within a single
+development account.</p>
+<p>Separate RBAC access control rules can be applied to the services in these separate
+environments, such that access control can be managed between teams/projects sharing
+an account. See the platform's <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/access-control-model/">Access control model</a> for details on what control can be enforced.</p>
+<blockquote>
+<p>Please contact us for details of linking environments across accounts and instances.</p>
+</blockquote>
+<h2></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="administering-environments">Administering environments<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments#administering-environments" class="hash-link" aria-label="Direct link to Administering environments" title="Direct link to Administering environments">​</a></h3>
+<p>An environment has an administration lifecycle that allows for it to be renamed, stopped / started, and deleted. Only users with account administration privileges are able to administer environments (see the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/access-control-model/#environments">Environments access control</a>).</p>
+<p>When you create a new environment it has a stopped state of <code>false</code>, and resources can be created within it. An environment can be administered to have a stopped state of <code>true</code>. When an environment is stopped the following behaviours are enforced:</p>
+<ul>
+<li>All services and runtimes within the stopped environment will themselves be stopped and won't be available for use.</li>
+<li>A service or runtime cannot be started and return to running state until their environment is moved out of a stopped state.</li>
+<li>The creation of service and runtime resources in a stopped environment is not possible, and the environment must be started in order to create new resources.</li>
+<li>When starting a stopped environment, this will start all resources that are not themselves in a stopped state.</li>
+</ul>
+<p>Deleting an environment will mean that the environment is removed from the account. By default only an empty environment (one with no services, runtimes and network configurations) can be deleted. For environments that do have at least one of these resources at the time of deletion, an additional confirmation must be provided to permit the deletion. In the platform UI checking the <strong>Force the deletion of the environment</strong> allows for deletion to proceed. If administering the environment deletion using the platform API then the query parameter of <code>force=true</code> must be set.</p>
+<blockquote>
+<p><strong>WARNING</strong>: Deleting an environment that contains resources will also result in the deletion of all those resources and cannot be undone.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="environment-versions">Environment versions<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments#environment-versions" class="hash-link" aria-label="Direct link to Environment versions" title="Direct link to Environment versions">​</a></h3>
+<p>An environment has a version associated with it. The environment version is represented in the form YY.MM.vv-e{buildId} where YY is the year of release, MM is the month of release, vv is the version of the release and {buildId} is an identifier for the specific build. A particular environment version represents a collection of services and runtimes at specific levels that have been tested together for compatibility. As Kaleido updates the platform new environment versions may become available and other environment versions may be removed. To provide a greater level of control over when updates are made to your specific resources each environment has an "upgrade strategy" property.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="when-the-upgrade-strategy-is-set-to-automatic">When the upgrade strategy is set to automatic<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments#when-the-upgrade-strategy-is-set-to-automatic" class="hash-link" aria-label="Direct link to When the upgrade strategy is set to automatic" title="Direct link to When the upgrade strategy is set to automatic">​</a></h4>
+<p>The environment will be automatically updated to the latest version as soon as new update become available. For most use cases this is the preferred option as it always ensures that your services and resources are running with the latest fixes and security updates.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="when-the-upgrade-strategy-is-set-to-manual">When the upgrade strategy is set to manual<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments#when-the-upgrade-strategy-is-set-to-manual" class="hash-link" aria-label="Direct link to When the upgrade strategy is set to manual" title="Direct link to When the upgrade strategy is set to manual">​</a></h4>
+<p>You may nominate a specific supported environment version for an environment and as long as this version remains supported the environment will not be automatically upgraded to a newer version. If the nominated environment version becomes unsupported then the environment will be automatically updated to the latest version. This option is best used when you want to synchronize updates of your infrastructure, for example if you want to update a test environment to validate changes before applying these to a production environment, if you have runtimes that need to be updated in synchronization with external services or if you need to make version upgrades within a maintenance window that you nominate.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="how-can-i-find-out-what-environment-versions-are-supported">How can I find out what environment versions are supported?<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments#how-can-i-find-out-what-environment-versions-are-supported" class="hash-link" aria-label="Direct link to How can I find out what environment versions are supported?" title="Direct link to How can I find out what environment versions are supported?">​</a></h4>
+<p>The platform user interface will display a list of supported versions when you are viewing an environment that has it's update strategy set to manual. Additionally the <code>/api/v1/versions</code> API end point will return a list of all supported environment versions. Finally the release notes for the current platform release contain a list of the supported environment versions. The platform release notes are available at the following location: <a href="https://help.kaleido.io/hc/en-us/articles/25542351157517-Kaleido-Platform-Releases" target="_blank" rel="noopener noreferrer">Kaleido Platform Releases</a></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="how-do-i-know-when-automatic-updates-will-be-applied">How do I know when automatic updates will be applied?<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/environments#how-do-i-know-when-automatic-updates-will-be-applied" class="hash-link" aria-label="Direct link to How do I know when automatic updates will be applied?" title="Direct link to How do I know when automatic updates will be applied?">​</a></h4>
+<p>Automatic updates to envrionments will happen as soon as a new Kaleido platfrom release is available. The platform relese notes are avialable at the following location: <a href="https://help.kaleido.io/hc/en-us/articles/25542351157517-Kaleido-Platform-Releases" target="_blank" rel="noopener noreferrer">Kaleido platform releases</a>
+The Kaleido service status page is also updated to show details of any scheduled maintenance windows: <a href="https://status.kaleido.io/" target="_blank" rel="noopener noreferrer">Kaleido service status</a></p></div>
+</body>
+</html>

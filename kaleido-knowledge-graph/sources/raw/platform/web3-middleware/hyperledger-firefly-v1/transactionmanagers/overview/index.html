@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction manager</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/overview">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Transaction manager</h1></header><p>The Kaleido platform provides a robust and customizable transaction manager that is built upon the <a href="https://hyperledger.github.io/firefly/latest/overview/key_components/connectors/#blockchain-connector-framework" target="_blank" rel="noopener noreferrer">Firefly Blockchain Connector Framework</a>. It is equipped with a customized enterprise transaction handler that provides a comprehensive, efficient and reliable transaction signing and management capability.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="blockchain-connection-and-event-processing">Blockchain connection and event processing<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/overview#blockchain-connection-and-event-processing" class="hash-link" aria-label="Direct link to Blockchain connection and event processing" title="Direct link to Blockchain connection and event processing">​</a></h3>
+<p>In order to connect to a blockchain network, you must at least provide either a connection to an EVM Gateway service (which in turn points to a backend set of nodes), or the JSON-RPC endpoint URL for the chain you wish to connect to.</p>
+<p>Optionally, you can:</p>
+<ul>
+<li>provide authentication credentials and other HTTP client related settings to establish secure and reliable connections between the transaction manager and the blockchain network.</li>
+<li>customize the polling and caching settings for retrieving data from the blockchain network to control the performance and the computing resource consumption of the transaction manager.</li>
+<li>configure the event listener to control the blockchain event indexing speed and depth.</li>
+<li>set the confirmations settings to define the "finality" of managed transactions.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-management-settings">Transaction management settings<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/overview#transaction-management-settings" class="hash-link" aria-label="Direct link to Transaction management settings" title="Direct link to Transaction management settings">​</a></h3>
+<p>Using the pre-configured settings, the enterprise transaction handler can handle most of the use cases and provide a robust management strategy for blockchain transactions. However, to achieve more customized behavior, you will need to understand how transaction management works in the Kaleido platform so that you can do more advanced tuning for your specific requirement. For more information see <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/overview/">Transaction Management</a>.</p></div>
+</body>
+</html>

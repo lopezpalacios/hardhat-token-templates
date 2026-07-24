@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/access-management/applications">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/applications">https://docs.kaleido.io/platform/kaleido-platform/access-management/applications</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Applications</h1></header><p>The Kaleido platform allows you to connect applications and control access granted to those application. Applications may be authenticated by either presenting a valid API key in a basic auth header or by presenting a valid OAuth bearer token.</p>
+<p>Applications can be assigned with account administrator permissions, thereby granting full access to the platform administration and full access to all services, or they can be added to services individually, thereby granting them access only to those services.</p>
+<p>To begin managing applications, open the Access Management panels by clicking on the lock icon in the top right of your screen. Select <strong>Applications</strong> from the navigation menu on the resulting page.</p>
+<p><img decoding="async" loading="lazy" alt="Applications Table" width="2628" height="1108" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/applicationstable-46d3b2eda1a172e68f1d7b2b1dbadc7f.png"></p>
+<blockquote>
+<p>You must be logged in as an account administrator user to manage applications. If the current logged in user is not an account administrator, then the lock icon to open access control panels will not be visible in the top right of your screen.</p>
+</blockquote>
+<p>Click the <strong>Create application</strong> button to begin creating an application</p>
+<p><img decoding="async" loading="lazy" alt="Create application" width="3456" height="2160" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/createapplication-00be8c54b9b400947c712f730d0cbabd.png"></p>
+<p>Provide a name for the application and choose whether or not to grant account administrator permissions. See account administrator for details of what this enables.</p>
+<p>Choose between <strong>API Keys</strong> or <strong>OAuth</strong> based authentication. If you choose API Keys, then you can manage the API keys later. If you choose OAuth then you will see additional configuration options to control how the OAuth tokens are validated.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="oauth">OAuth<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/applications#oauth" class="hash-link" aria-label="Direct link to OAuth" title="Direct link to OAuth">​</a></h3>
+<p>Creating an application with OAuth based authentication requires a minimal set of configuration to be provided so that authentication can be performed for that application. One of the following OAuth options need to be chosen:</p>
+<p><strong>Use account OAuth configuration</strong> - Use this option when the OAuth configuration values should be sourced from the Identity Provider of the current account. This is typical if the application will be authenticating users from the same OIDC provider as the account.</p>
+<p><strong>Provide values</strong> - The following values need to be provided with this option:</p>
+<ul>
+<li>
+<p><strong>Issuer</strong> - Enter the value that is expected to be present in the <code>iss</code> claim of the OAuth token. Consult with the administrator of your OIDC provider to learn what this value should be.</p>
+</li>
+<li>
+<p><strong>Audience</strong> - Typically, with OIDC, the same issuer will sign tokens for many different applications and for many different scopes. The <code>aud</code> claim is often used to precisely indicate the intended audience for a given token. You may provide a value for <strong>audience</strong> here. If you do, then only tokens whose <code>aud</code> claim matches this value (in addition to the <code>iss</code> claim matching the issuer) will be authenticated and assume the permissions that are granted to this application. A token's <code>aud</code> claim may contain a single value or a list of values; note that an application which configures an <strong>Audience</strong> is matched only by tokens that carry that exact single audience. See <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso/#matching-access-to-a-single-application">Access token validation</a> for how matching works in either case.</p>
+</li>
+<li>
+<p><strong>JWKS</strong> - All OAuth tokens must have a valid signature and an expiry time that is in the future. Signatures are validated using a JWKS (Javascript Web Key Set). You may provide this JWKS either by uploading a JSON file or by specifying a URL that should be used to retreive the JWKS. The former is useful in cases where the OIDC issuer is on a private network. Consult with the administrator of your OIDC provider to find out what option to choose here and what values to provide.</p>
+</li>
+</ul>
+<blockquote>
+<p>If you do not provide a value for audience then any valid token that has an <code>iss</code> claim matching the <strong>Issuer</strong> field will succesfully be authenticated and will assume the permissions that are granted to this application.</p>
+</blockquote>
+<p><strong>Provide URL</strong> - The OIDC configuration URL for your OAuth provider, that will be used to source the OAuth configuration for the application.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="authenticating-with-an-oauth-application">Authenticating with an OAuth application<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/applications#authenticating-with-an-oauth-application" class="hash-link" aria-label="Direct link to Authenticating with an OAuth application" title="Direct link to Authenticating with an OAuth application">​</a></h4>
+<p>When providing OAuth configuration for an application the resulting Issuer and Audience values must be unique. There must be no other application defined on the Kaleido platform account with the same value for Issuer and Audience. Other applications may have the same value for Issuer and different Audience, or the same Audience and different issuer but the combination of the two must be unique. If Audience has no value, then Issuer must be unique. More information on application validation and matching criteria is outlined in <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso/#access-token-validation">Access token validation</a>.</p>
+<p>The above restriction can be overcome through providing additional policy known as identity validation policy, for the validation of the access token when attempting to authenticate and match with an application. This a Rego policy that takes the access token claims as input and produces a true / false output defining whether the access token should be accepted or not. For more information see <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/#identity-validation-policy">Identity Validation Policy</a>.</p>
+<blockquote>
+<p>Access tokens that carry more than one audience are matched only to applications that configure no <strong>Audience</strong> - an application that configures an <strong>Audience</strong> accepts only single-audience tokens. To accept multi-audience tokens and still scrutinise the audiences (for example, to reject a token that carries an additional, untrusted audience), leave <strong>Audience</strong> unset and use an identity validation policy. See <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso/#matching-access-to-a-single-application">Access token validation</a> for matching behavior and the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/#policies-for-applications">application policy examples</a> for how to author such a policy.</p>
+</blockquote>
+<p>To define an identity validation policy, check the <strong>Define policy to validate the identity of the application</strong> option to then author the policy on the next step when creating the application. For more information on policy authoring see <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/policy-authoring/">Policy Authoring</a>.</p>
+<blockquote>
+<p>When the validation of an access token for a given request matches with more than one application, then the request will be granted access as defined for the first application (as sorted in date of created, oldest first).</p>
+</blockquote>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="propagating-user-context-with-an-oauth-application">Propagating user context with an OAuth application<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/applications#propagating-user-context-with-an-oauth-application" class="hash-link" aria-label="Direct link to Propagating user context with an OAuth application" title="Direct link to Propagating user context with an OAuth application">​</a></h4>
+<p>Separately from any authentication configuration for an OAuth application, you can optionally specify a policy known as identity context mapping policy. The purpose of this policy is to output contextual information about the identity that has authenticated with the application. For more information see <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/#identity-context-mapping-policy">Identity context mapping policy</a>.</p>
+<p>To define a identity context mapping policy, check the <strong>Define policy to output an identity context for the application</strong> option to then author the policy on the next step when creating the application. For more information on policy authoring see <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/policy-authoring/">Policy Authoring</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="api-keys">API Keys<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/applications#api-keys" class="hash-link" aria-label="Direct link to API Keys" title="Direct link to API Keys">​</a></h2>
+<p><img decoding="async" loading="lazy" alt="Applications Table2" width="2628" height="818" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/applicationstable2-23ff371944cca02a70a5777cc23f75f5.png"></p>
+<p>After creating an application, if you had chosen <strong>API Keys</strong> as the Authentication mode, you can then manage API keys by clicking on that application's row in the applications table, then clicking the <strong>API keys</strong> tab.</p>
+<p><img decoding="async" loading="lazy" alt="API Keys" width="2626" height="1312" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/apikeystable0-6ef8b3016645356fe27061fc0198bce0.png"></p>
+<p>Click <strong>Create API key</strong> to create a new API key.</p>
+<p><img decoding="async" loading="lazy" alt="Create API key" width="3456" height="2160" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/createapikey-898759d548e33ccf88213348bfbbf85b.png"></p>
+<p>Provide a name and expiry time. Expiry cannot be changed later. Once keys have expired, they must be replaced with new API keys. You can create multiple API Keys with different names and expiry times. Name must be unique across all API keys for a given application.</p>
+<p>Click <strong>Generate</strong> and your API key will be generated</p>
+<p><img decoding="async" loading="lazy" alt="Generate API key" width="3456" height="2160" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/generateapikey-c2bf02c32d2a3f0efe5108961e595dec.png"></p>
+<p>A random value is generated and you must take a copy of this because it can never be retrieved again. You are advised to keep this in a secure location because if any party obtains a copy of this value, they could connect to Kaleido platform APIs and assume the permissions granted to this application.</p>
+<p>The Kaleido platform does not store a copy of this value. It stores a salted hash which is used to validate.</p>
+<p>To use this API key in a request to the Kaleido platform API, provide a basic authentication header with the name of the API key as the user name and the API key value as the password.</p>
+<p>e.g. If using curl with the API key generated above...</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -u "key1:2d94e2dd-de61-4ad8-abdd-0c8b6b01f06bbdf43ee1-46e8-4cc8-a7b0-a474ea4b9c19" ....</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p><img decoding="async" loading="lazy" alt="API Key table" width="2626" height="1010" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/apikeystable-d0b5f6ac7ab13540d4b289f29c2ec7d9.png"></p>
+<p>You can review a list of all API keys that have been created for a given application, when they expire, when they were last used and who created them (i.e. which user has seen the generated API key value).</p>
+<p>You can delete an API key by clicking on the bin icon. Once an API key has been deleted, all API calls that provide that value in the basic auth header will be rejected with HTTP status <code>401</code>. Once deleted, an API key cannot be recreated. You can create a new API key with the same name as before but the API key value (the password part of the basic auth header) will have a new randomly generated value.</p></div>
+</body>
+</html>

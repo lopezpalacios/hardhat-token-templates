@@ -1,0 +1,132 @@
+# © Copyright Kaleido, Inc. 2024.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaleidoplatform
+  namespace: "@NAMESPACE@"
+  annotations:
+    iam.gke.io/gcp-service-account: @SERVICE_ACCOUNT_EMAIL@
+---
+apiVersion: platform.kaleido.io/v1alpha1
+kind: Instance
+metadata:
+  name: kaleidoplatform
+spec:
+  accessControl:
+    enabled: true
+  encryption:
+    type: gcloudKMS
+    gcloudKMS:
+      keyResourceName: '@KEY_RESOURCE_NAME@' # Note that this is a parent key, and not a specific cryptoKeyVersion
+  serviceProviders:
+    - name: assetplatform
+      catalog:
+        secret:
+          secretName: assetplatform-catalog
+    - name: nodebank
+      catalog:
+        secret:
+          secretName: nodebank-catalog
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+        type: Platform
+    tls:
+      - secretName: wildcard-tls
+        hosts:
+          - '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+  issuer:
+    kind: ClusterIssuer
+    name: selfsigned-ca
+  logLevel: debug
+  mtls:
+    enabled: true
+    issuer:
+      kind: ClusterIssuer
+      name: selfsigned-ca
+  oauth:
+    name: kaleidoplatform-oauth
+  postgres:
+    hostname: postgresql
+    port: 5432
+    dbname: kld
+    auth:
+      secretName: postgres-admin
+  gcpCloudStorage:
+    projectId: '@GOOGLE_PROJECT_ID@'
+    bucket: '@GCP_BUCKET_NAME@'
+  podSecurityContext:
+    fsGroup: 1001
+  serviceAccount:
+    name: kaleidoplatform
+  platform:
+    size: Medium
+  runtimes:
+    defaultSize: Medium
+    defaultStorageType: default
+    defaultDeploymentZone: '@GCP_REGION@'
+    deploymentZones:
+      - displayName: '@GCP_REGION@'
+        name: '@GCP_REGION@'
+        selector:
+          matchExpressions:
+            - key: topology.kubernetes.io/region
+              operator: In
+              values:
+                - '@GCP_REGION@'
+        subZones: []
+          # TODO uncomment to enable subzones for your storage required runtimes
+          # - name: '@GCP_REGION@-a'
+          #   displayName: '@GCP_REGION@-a'
+          #   selector:
+          #     matchExpressions:
+          #       - key: topology.kubernetes.io/zone
+          #         operator: In
+          #         values:
+          #           - '@GCP_REGION@-a'
+          # - name: '@GCP_REGION@-b'
+          #   displayName: '@GCP_REGION@-b'
+          #   selector:
+          #     matchExpressions:
+          #       - key: topology.kubernetes.io/zone
+          #         operator: In
+          #         values:
+          #           - '@GCP_REGION@-b'
+          # - name: '@GCP_REGION@-c'
+          #   displayName: '@GCP_REGION@-c'
+          #   selector:
+          #     matchExpressions:
+          #       - key: topology.kubernetes.io/zone
+          #         operator: In
+          #         values:
+          #           - '@GCP_REGION@-c'
+    storageTypes:
+      - name: default
+        displayName: Default
+        className: '@CLUSTER_CSI@'
+        description: ""
+        # TODO edit accessModes and annotations as needed
+        accessModes:
+          - ReadWriteOnce
+        annotations: {}
+        # TODO uncomment or edit sizes and quota as needed
+        minSize: 1Gi
+        defaultSize: 50Gi
+        # quota: 1Ti
+        # maxSize: 250Gi
+    scratchStorage:
+      type: EmptyDir
+      # TODO remove EmptyDir above and uncomment below to use ephemeral storage for scratch space instead
+      # type: Ephemeral
+      # ephemeral:
+      #  accessModes:
+      #    - ReadWriteOnce
+      #  annotations: {}
+      #  className: '@CLUSTER_CSI@'
+  toggles: []

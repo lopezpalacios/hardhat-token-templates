@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instances</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/instances">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/instances">https://docs.kaleido.io/platform/kaleido-platform/key-concepts/instances</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Instances</h1></header><p>An instance is a dedicated copy of the Kaleido platform configured through DevOps automation with all of the pre-requisite and cloud configuration needed to run the services.</p>
+<p>All runtimes within an instance share some common infrastructure:</p>
+<ul>
+<li>One or more DNS zones that all fully-qualified domain names of account and service URLs exist within</li>
+<li>A database server for state storage (noting individual services have individual databases)</li>
+<li>An API Gateway for external traffic routing</li>
+<li>A Service catalog and deployment orchestration engine</li>
+</ul>
+<blockquote>
+<p>Learn more about the physical make-up of an instance in the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/architecture-reference/architecture/">Architecture reference</a> section.</p>
+</blockquote>
+<p>Depending on your chosen deployment model or isolation-level, your dedicated instance might be co-located in the same cloud environment and/or kubernetes cluster as other instances.</p>
+<p>Strong network security firewall policies ensure network and runtime isolation, orchestrated through Kubernetes, and enforced through native cloud networking facilities (AWS / Azure).</p>
+<p>An instance can be further subdivided into multiple <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/accounts/">accounts</a>, allowing logical partitioning of an instance
+between multiple security domains.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="dns-zones">DNS Zones<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/instances#dns-zones" class="hash-link" aria-label="Direct link to DNS Zones" title="Direct link to DNS Zones">​</a></h2>
+<p>A DNS zone is a portion of the DNS namespace that is managed by an individual instance.</p>
+<p>Cloud DNS zone configuration and TLS certificate management is configured such that
+any Fully-qualified Domain Name (FQDN) in that DNS zone will be routed to the instance.</p>
+<p>For example if the DNS Zone is <code>myassetplatform.kaleido.cloud</code> then all of the following
+hostnames would be routed to it without any additional configuration:</p>
+<ul>
+<li><code>myaccount.myassetplatform.kaleido.cloud</code></li>
+<li><code>myidp.myassetplatform.kaleido.cloud</code></li>
+<li><code>myservice.myassetplatform.kaleido.cloud</code></li>
+</ul>
+<p>This allows dynamic configuration of a <code>hostname</code> for an <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/accounts/">account</a>,
+<a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/">identity provider</a> or <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/services/">service</a> using the
+administration console or API, without additional DevOps coordination.</p>
+<blockquote>
+<p>Where you configure a <code>hostname</code> this is the first (single) segment of the
+<code>domain</code>. Such as <code>myaccount</code>, <code>myidp</code> or <code>myservice</code> in the above examples.</p>
+</blockquote>
+<p>If multiple DNS Zones are bound to an Instance, then all Accounts and Services
+will be made available on all DNS Zones.</p></div>
+</body>
+</html>

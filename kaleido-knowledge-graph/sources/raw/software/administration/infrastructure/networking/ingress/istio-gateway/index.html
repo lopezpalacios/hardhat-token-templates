@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Istio gateway</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/istio-gateway">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/istio-gateway">https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/istio-gateway</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Istio gateway</h1></header>
+<p>When the platform runs inside an <a href="https://istio.io/" target="_blank" rel="noopener noreferrer">Istio</a> service mesh, an Istio gateway handles external traffic and the mesh secures pod-to-pod communication with mTLS. These responsibilities move from the platform to Istio.</p>
+<p>To use an Istio gateway:</p>
+<ul>
+<li><strong>Disable platform ingress management.</strong> An Istio Gateway and VirtualServices route external traffic to the API gateway. The platform host is still required so the platform can generate service URLs and OAuth redirect URIs.</li>
+<li><strong>Disable platform mTLS.</strong> Istio's automatic mTLS secures traffic between workloads.</li>
+<li><strong>Optionally delegate network isolation to Istio.</strong> PeerAuthentication and AuthorizationPolicy can replace platform-managed NetworkPolicies.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/istio-gateway#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>For a full installation covering the gateway, mTLS, and platform configuration, see the <a target="_self" href="https://docs.kaleido.io/software/tutorials/istio/">Istio tutorial</a>.</li>
+</ul></div>
+</body>
+</html>

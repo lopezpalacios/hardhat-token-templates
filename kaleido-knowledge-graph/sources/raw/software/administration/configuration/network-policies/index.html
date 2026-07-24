@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network policies</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/configuration/network-policies">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/configuration/network-policies">https://docs.kaleido.io/software/administration/configuration/network-policies</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Network policies</h1></header>
+<p>Enable <code>NetworkPolicies</code> to isolate the platform control plane and manage environment and network communications.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="enable-network-policies">Enable network policies<a href="https://docs.kaleido.io/software/administration/configuration/network-policies#enable-network-policies" class="hash-link" aria-label="Direct link to Enable network policies" title="Direct link to Enable network policies">​</a></h2>
+<p>Enable the <code>networkpolicies</code> option in the operator config values:</p>
+<div class="language-yaml codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-yaml codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token key atrule">operator</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">configYaml</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">|</span><span class="token scalar string" style="color: rgb(195, 232, 141);"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token scalar string" style="color: rgb(195, 232, 141);">    enabledOptions:</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token scalar string" style="color: rgb(195, 232, 141);">      - networkpolicies</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>and ensure you have the <code>networkPolicies.enabled</code> value set in the <code>platform-operator-options-rbac</code> chart values. See <a target="_self" href="https://docs.kaleido.io/software/administration/installation/operator/#install-the-options-rbac">Install the options RBAC</a> for more details.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="platform-isolation">Platform isolation<a href="https://docs.kaleido.io/software/administration/configuration/network-policies#platform-isolation" class="hash-link" aria-label="Direct link to Platform isolation" title="Direct link to Platform isolation">​</a></h2>
+<p>When enabled, the platform defines allowed <strong>ingress</strong> communications to isolate the control plane:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get networkpolicy | grep kaleidoplatform</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Expected output:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kaleidoplatform-am               app.kubernetes.io/component=accessmanager</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kaleidoplatform-apigw            app.kubernetes.io/component=apigateway</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kaleidoplatform-instance-apigw   app.kubernetes.io/component notin (besunoderuntime)</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kaleidoplatform-operator         kaleido/instance-name</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kaleidoplatform-sm               app.kubernetes.io/component=servicemanager</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="environment-isolation">Environment isolation<a href="https://docs.kaleido.io/software/administration/configuration/network-policies#environment-isolation" class="hash-link" aria-label="Direct link to Environment isolation" title="Direct link to Environment isolation">​</a></h2>
+<p>Each environment gets isolated policies allowing proper runtime-to-runtime flows:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get networkpolicy | grep environment</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="network-peer-to-peer-communications">Network peer-to-peer communications<a href="https://docs.kaleido.io/software/administration/configuration/network-policies#network-peer-to-peer-communications" class="hash-link" aria-label="Direct link to Network peer-to-peer communications" title="Direct link to Network peer-to-peer communications">​</a></h2>
+<p>Network policies manage peer-to-peer communications for blockchain networks:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get networkpolicy | grep network</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="istio-service-mesh">Istio service mesh<a href="https://docs.kaleido.io/software/administration/configuration/network-policies#istio-service-mesh" class="hash-link" aria-label="Direct link to Istio service mesh" title="Direct link to Istio service mesh">​</a></h2>
+<p>When running an Istio service mesh, enable the <code>istio</code> operator option alongside <code>networkpolicies</code>. Network policies are recommended even with Istio: they enforce isolation at the network layer (L3/L4) beneath Istio's application-layer authorization, for defense in depth. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/network-security/">Network security</a>.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="performance-considerations">Performance considerations<a href="https://docs.kaleido.io/software/administration/configuration/network-policies#performance-considerations" class="hash-link" aria-label="Direct link to Performance considerations" title="Direct link to Performance considerations">​</a></h2>
+<p>The platform creates <code>NetworkPolicies</code> per network and per environment per runtime type to maintain isolation and define allowed flows.</p>
+<blockquote>
+<p><strong>Note</strong>: This can be performance intensive for large environments with many networks and runtimes. If using kube-proxy, run in either <code>ipvs</code> or <code>nftables</code> mode. An eBPF-based CNI for <code>NetworkPolicies</code> is recommended for best performance.</p>
+</blockquote>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/configuration/network-policies#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/pod-scheduling/">Configure pod scheduling</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/resource-limits/">Configure resource limits</a></li>
+</ul></div>
+</body>
+</html>

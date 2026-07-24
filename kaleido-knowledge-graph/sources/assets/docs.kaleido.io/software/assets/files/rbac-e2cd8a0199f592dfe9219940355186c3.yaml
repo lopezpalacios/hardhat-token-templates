@@ -1,0 +1,545 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: helm-releases
+rules:
+  - verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - delete
+    apiGroups:
+      - ""
+    resources:
+      - secrets
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kaleidoplatform-operator-leader-election
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - coordination.k8s.io
+    resources:
+      - leases
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - create
+      - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kaleidoplatform-operator
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+      - persistentvolumeclaims
+      - secrets
+      - serviceaccounts
+      - services
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ""
+    resources:
+      - endpoints
+      - pods
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - apps
+    resources:
+      - deployments
+      - statefulsets
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerruntimes
+      - assetmanagerservices
+      - contractmanagerruntimes
+      - contractmanagerservices
+      - evmconnectorruntimes
+      - evmconnectorservices
+      - fireflyruntimes
+      - fireflyservices
+      - keymanagerruntimes
+      - keymanagerservices
+      - nftruntimes
+      - nftservices
+      - policymanagerruntimes
+      - policymanagerservices
+      - privatedatamanagerruntimes
+      - privatedatamanagerservices
+      - tokenindexerruntimes
+      - tokenindexerservices
+      - transactionmanagerruntimes
+      - transactionmanagerservices
+      - walletmanagerruntimes
+      - walletmanagerservices
+      - workflowengineruntimes
+      - workflowengineservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerruntimes/finalizers
+      - assetmanagerservices/finalizers
+      - contractmanagerruntimes/finalizers
+      - contractmanagerservices/finalizers
+      - evmconnectorruntimes/finalizers
+      - evmconnectorservices/finalizers
+      - fireflyruntimes/finalizers
+      - fireflyservices/finalizers
+      - keymanagerruntimes/finalizers
+      - keymanagerservices/finalizers
+      - nftruntimes/finalizers
+      - nftservices/finalizers
+      - policymanagerruntimes/finalizers
+      - policymanagerservices/finalizers
+      - privatedatamanagerruntimes/finalizers
+      - privatedatamanagerservices/finalizers
+      - tokenindexerruntimes/finalizers
+      - tokenindexerservices/finalizers
+      - transactionmanagerruntimes/finalizers
+      - transactionmanagerservices/finalizers
+      - walletmanagerruntimes/finalizers
+      - walletmanagerservices/finalizers
+      - workflowengineruntimes/finalizers
+      - workflowengineservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerruntimes/status
+      - assetmanagerservices/status
+      - contractmanagerruntimes/status
+      - contractmanagerservices/status
+      - evmconnectorruntimes/status
+      - evmconnectorservices/status
+      - fireflyruntimes/status
+      - fireflyservices/status
+      - keymanagerruntimes/status
+      - keymanagerservices/status
+      - nftruntimes/status
+      - nftservices/status
+      - policymanagerruntimes/status
+      - policymanagerservices/status
+      - privatedatamanagerruntimes/status
+      - privatedatamanagerservices/status
+      - tokenindexerruntimes/status
+      - tokenindexerservices/status
+      - transactionmanagerruntimes/status
+      - transactionmanagerservices/status
+      - walletmanagerruntimes/status
+      - walletmanagerservices/status
+      - workflowengineruntimes/status
+      - workflowengineservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - autoscaling
+    resources:
+      - horizontalpodautoscalers
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - batch
+    resources:
+      - jobs
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - cert-manager.io
+    resources:
+      - certificates
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - externaldns.k8s.io
+    resources:
+      - dnsendpoints
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - metrics.k8s.io
+    resources:
+      - pods
+    verbs:
+      - get
+      - list
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - apikeysets
+      - basenetworks
+      - besunetworks
+      - besunoderuntimes
+      - besunodeservices
+      - bitcoingatewayruntimes
+      - bitcoingatewayservices
+      - bitcoinnetworks
+      - bitcoinnoderuntimes
+      - bitcoinnodeservices
+      - blockindexerruntimes
+      - blockindexerservices
+      - boundarynodesets
+      - cantonparticipantnoderuntimes
+      - cantonparticipantnodeservices
+      - cantonsupervalidatornoderuntimes
+      - cantonsupervalidatornodeservices
+      - cantonsynchronizernetworks
+      - cantonsynchronizernoderuntimes
+      - cantonsynchronizernodeservices
+      - cantonvalidatornetworks
+      - erigonnoderuntimes
+      - erigonnodeservices
+      - ethereumposnetworks
+      - evmgatewayruntimes
+      - evmgatewayservices
+      - gnosisnetworks
+      - ipfsnetworks
+      - ipfsnoderuntimes
+      - ipfsnodeservices
+      - nethermindnoderuntimes
+      - nethermindnodeservices
+      - networks
+      - nodegateways
+      - nodes
+      - paladinnetworks
+      - paladinnoderuntimes
+      - paladinnodeservices
+      - stellargatewayruntimes
+      - stellargatewayservices
+      - stellarhorizonnoderuntimes
+      - stellarhorizonnodeservices
+      - stellarnetworks
+      - stellarrpcnoderuntimes
+      - stellarrpcnodeservices
+      - subnetworks
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - apikeysets/finalizers
+      - basenetworks/finalizers
+      - besunetworks/finalizers
+      - besunoderuntimes/finalizers
+      - besunodeservices/finalizers
+      - bitcoingatewayruntimes/finalizers
+      - bitcoingatewayservices/finalizers
+      - bitcoinnetworks/finalizers
+      - bitcoinnoderuntimes/finalizers
+      - bitcoinnodeservices/finalizers
+      - blockindexerruntimes/finalizers
+      - blockindexerservices/finalizers
+      - boundarynodesets/finalizers
+      - cantonparticipantnoderuntimes/finalizers
+      - cantonparticipantnodeservices/finalizers
+      - cantonsupervalidatornoderuntimes/finalizers
+      - cantonsupervalidatornodeservices/finalizers
+      - cantonsynchronizernetworks/finalizers
+      - cantonsynchronizernoderuntimes/finalizers
+      - cantonsynchronizernodeservices/finalizers
+      - cantonvalidatornetworks/finalizers
+      - erigonnoderuntimes/finalizers
+      - erigonnodeservices/finalizers
+      - ethereumposnetworks/finalizers
+      - evmgatewayruntimes/finalizers
+      - evmgatewayservices/finalizers
+      - gnosisnetworks/finalizers
+      - ipfsnetworks/finalizers
+      - ipfsnoderuntimes/finalizers
+      - ipfsnodeservices/finalizers
+      - nethermindnoderuntimes/finalizers
+      - nethermindnodeservices/finalizers
+      - networks/finalizers
+      - nodegateways/finalizers
+      - nodes/finalizers
+      - paladinnetworks/finalizers
+      - paladinnoderuntimes/finalizers
+      - paladinnodeservices/finalizers
+      - stellargatewayruntimes/finalizers
+      - stellargatewayservices/finalizers
+      - stellarhorizonnoderuntimes/finalizers
+      - stellarhorizonnodeservices/finalizers
+      - stellarnetworks/finalizers
+      - stellarrpcnoderuntimes/finalizers
+      - stellarrpcnodeservices/finalizers
+      - subnetworks/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - apikeysets/status
+      - basenetworks/status
+      - besunetworks/status
+      - besunoderuntimes/status
+      - besunodeservices/status
+      - bitcoingatewayruntimes/status
+      - bitcoingatewayservices/status
+      - bitcoinnetworks/status
+      - bitcoinnoderuntimes/status
+      - bitcoinnodeservices/status
+      - blockindexerruntimes/status
+      - blockindexerservices/status
+      - boundarynodesets/status
+      - cantonparticipantnoderuntimes/status
+      - cantonparticipantnodeservices/status
+      - cantonsupervalidatornoderuntimes/status
+      - cantonsupervalidatornodeservices/status
+      - cantonsynchronizernetworks/status
+      - cantonsynchronizernoderuntimes/status
+      - cantonsynchronizernodeservices/status
+      - cantonvalidatornetworks/status
+      - erigonnoderuntimes/status
+      - erigonnodeservices/status
+      - ethereumposnetworks/status
+      - evmgatewayruntimes/status
+      - evmgatewayservices/status
+      - gnosisnetworks/status
+      - ipfsnetworks/status
+      - ipfsnoderuntimes/status
+      - ipfsnodeservices/status
+      - nethermindnoderuntimes/status
+      - nethermindnodeservices/status
+      - networks/status
+      - nodegateways/status
+      - nodes/status
+      - paladinnetworks/status
+      - paladinnoderuntimes/status
+      - paladinnodeservices/status
+      - stellargatewayruntimes/status
+      - stellargatewayservices/status
+      - stellarhorizonnoderuntimes/status
+      - stellarhorizonnodeservices/status
+      - stellarnetworks/status
+      - stellarrpcnoderuntimes/status
+      - stellarrpcnodeservices/status
+      - subnetworks/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - externalnetworks
+      - jwksets
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - networking.k8s.io
+    resources:
+      - ingresses
+      - networkpolicies
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - accessmanagers
+      - apigateways
+      - dnsregistrations
+      - environments
+      - hostnames
+      - instances
+      - logmanagers
+      - nameservers
+      - natsservers
+      - networkauthenticatednodesets
+      - observabilitymanagers
+      - runtimeresourceoverrides
+      - servicemanagers
+      - uis
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - accessmanagers/finalizers
+      - apigateways/finalizers
+      - dnsregistrations/finalizers
+      - environments/finalizers
+      - hostnames/finalizers
+      - instances/finalizers
+      - logmanagers/finalizers
+      - nameservers/finalizers
+      - natsservers/finalizers
+      - networkauthenticatednodesets/finalizers
+      - observabilitymanagers/finalizers
+      - servicemanagers/finalizers
+      - uis/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - accessmanagers/status
+      - apigateways/status
+      - dnsregistrations/status
+      - environments/status
+      - hostnames/status
+      - instances/status
+      - logmanagers/status
+      - nameservers/status
+      - natsservers/status
+      - networkauthenticatednodesets/status
+      - observabilitymanagers/status
+      - runtimeresourceoverrides/status
+      - servicemanagers/status
+      - uis/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - externalpeers
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - policy
+    resources:
+      - poddisruptionbudgets
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - rbac.authorization.k8s.io
+    resources:
+      - rolebindings
+      - roles
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kaleidoplatform-operator-auth-proxy
+rules:
+  - apiGroups:
+      - authentication.k8s.io
+    resources:
+      - tokenreviews
+    verbs:
+      - create
+  - apiGroups:
+      - authorization.k8s.io
+    resources:
+      - subjectaccessreviews
+    verbs:
+      - create

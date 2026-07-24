@@ -1,0 +1,20 @@
+controllerManager:
+  manager:
+    args:
+    - --health-probe-bind-address=:8081
+    - --metrics-bind-address=0.0.0.0:8080
+    - --operator-config=/etc/kaleido/config.yaml
+    - --release-manifest=/etc/kaleido/manifest.yaml
+    - --environment-manifests=/etc/kaleido/environment-manifests.yaml
+    - --leader-elect
+    image:
+      repository: @AZURE_ACR@/kaleido/kaleido-platform-operator
+operator:
+  configYaml: |
+    defaultRegistry: @AZURE_ACR@/kaleido
+    defaultPullPolicy: IfNotPresent
+    enabledOptions:
+      - prometheus
+      - assetplatform
+      - nodebank
+      - networkpolicies

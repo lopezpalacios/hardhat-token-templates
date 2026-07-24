@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/database/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/database/overview">https://docs.kaleido.io/software/administration/infrastructure/database/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Database</h1></header>
+<p>The Kaleido platform requires PostgreSQL to persist platform state, and for each service that stores relational data. Run PostgreSQL in a highly available configuration for production, with regular backups for disaster recovery.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="version-support">Version support<a href="https://docs.kaleido.io/software/administration/infrastructure/database/overview#version-support" class="hash-link" aria-label="Direct link to Version support" title="Direct link to Version support">​</a></h2>
+<p><strong>Minimum version</strong>: 15</p>
+<p>PostgreSQL 14 and earlier are end of life and not supported.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="extensions">Extensions<a href="https://docs.kaleido.io/software/administration/infrastructure/database/overview#extensions" class="hash-link" aria-label="Direct link to Extensions" title="Direct link to Extensions">​</a></h2>
+<p>The platform requires the <a href="https://www.postgresql.org/docs/current/uuid-ossp.html" target="_blank" rel="noopener noreferrer"><code>uuid-ossp</code></a> extension. Ensure it is enabled on the PostgreSQL the platform connects to.</p>
+<p>AWS RDS, Google Cloud SQL, and Alibaba ApsaraDB RDS require no explicit action to enable it. Azure Database for PostgreSQL Flexible Server gates extensions, so <code>uuid-ossp</code> must be allowlisted on the <code>azure.extensions</code> server parameter. See <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/database/azure-postgres/">Azure Database for PostgreSQL</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="access">Access<a href="https://docs.kaleido.io/software/administration/infrastructure/database/overview#access" class="hash-link" aria-label="Direct link to Access" title="Direct link to Access">​</a></h2>
+<p>The platform connects to PostgreSQL over the network and expects:</p>
+<ul>
+<li><strong>Network reachability</strong>: the database is reachable from the cluster on its PostgreSQL port (5432 by default), typically over a private network. The per-provider guides cover the cloud-specific controls, such as security groups, private endpoints, and IP whitelists.</li>
+<li><strong>TLS in transit</strong>: connections are encrypted.</li>
+<li><strong>A privileged user</strong>: the platform connects as an administrative user whose credentials are supplied through a Kubernetes secret.</li>
+</ul>
+<p>Create the credentials secret the platform reads:</p>
+<div class="language-yaml codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-yaml codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token key atrule">apiVersion</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> v1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">kind</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> Secret</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">metadata</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">name</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> postgres</span><span class="token punctuation" style="color: rgb(199, 146, 234);">-</span><span class="token plain">admin</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">stringData</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">username</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"postgres"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">password</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"&lt;admin-password&gt;"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">host</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"&lt;database-hostname&gt;"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">port</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"5432"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>The per-provider guides show how to retrieve the host once the instance is provisioned.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="automatic-and-manual-database-management">Automatic and manual database management<a href="https://docs.kaleido.io/software/administration/infrastructure/database/overview#automatic-and-manual-database-management" class="hash-link" aria-label="Direct link to Automatic and manual database management" title="Direct link to Automatic and manual database management">​</a></h2>
+<p>Each service that stores relational data, such as the key manager, asset manager, transaction manager, and block indexer, uses its own database.</p>
+<ul>
+<li><strong>Automatic</strong> (default): the platform creates each service database, runs its schema migrations, and deletes the database when the service is removed. This requires the privileged user to have the <code>CREATEDB</code> privilege.</li>
+<li><strong>Manual</strong>: you pre-create each database; the platform runs migrations against the existing databases but never creates or deletes them. Enable this only when creating a brand-new instance.</li>
+</ul>
+<p>The toggle for manual management and the database naming rules are applied when <a target="_self" href="https://docs.kaleido.io/software/administration/installation/operator/">installing the platform</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managed-options">Managed options<a href="https://docs.kaleido.io/software/administration/infrastructure/database/overview#managed-options" class="hash-link" aria-label="Direct link to Managed options" title="Direct link to Managed options">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/database/aws-rds/">AWS RDS PostgreSQL</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/database/azure-postgres/">Azure Database for PostgreSQL</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/database/gcp-cloudsql/">GCP Cloud SQL PostgreSQL</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/database/alibaba-rds/">Alibaba ApsaraDB RDS</a></li>
+</ul>
+<p>For development, a non-production PostgreSQL can run in-cluster; the per-provider tutorials include an example.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/database/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Provision a database with one of the managed options above.</li>
+<li>Continue to <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview/">Storage</a>.</li>
+</ul></div>
+</body>
+</html>

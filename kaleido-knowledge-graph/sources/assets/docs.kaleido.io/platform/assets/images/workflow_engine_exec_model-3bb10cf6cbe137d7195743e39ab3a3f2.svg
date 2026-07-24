@@ -1,0 +1,2629 @@
+<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg width="2780.15px" height="1128.82px"
+		style="transform-origin: 0px 0px 0px;" version="1.1"
+		xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><style xmlns="http://www.w3.org/2000/svg" type="text/css"><![CDATA[
+		* {
+			text-rendering: geometricprecision !important;
+		}
+		]]><![CDATA[@font-face {
+  font-family: 'OpenSans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("https://mirostatic.com/app/static/800985e1502d12bf.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'OpenSans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://mirostatic.com/app/static/d8a7ca42a20caea5.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'OpenSans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://mirostatic.com/app/static/3cc74c1d3919bd5c.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'OpenSans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://mirostatic.com/app/static/f0481285dc248cf0.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'OpenSans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://mirostatic.com/app/static/2f5e8dcf6e47bf00.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'OpenSans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://mirostatic.com/app/static/0e625f45b71a26f1.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'OpenSans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("https://mirostatic.com/app/static/645c27eb7d93eca8.woff2") format('woff2');
+}
+]]><![CDATA[@font-face {
+  font-family: 'Noto Sans Hebrew';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Noto Sans Hebrew Regular'), local('Noto Sans Hebrew-Regular'), url("https://mirostatic.com/app/static/7ebe1dcf0343326c.woff2") format('woff2'), url("https://mirostatic.com/app/static/6c11f037d6968262.woff") format('woff');
+}
+@font-face {
+  font-family: 'Noto Sans Hebrew';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Noto Sans Hebrew Bold'), local('Noto Sans Hebrew-Bold'), url("https://mirostatic.com/app/static/d2883e2f177d0dad.woff2") format('woff2'), url("https://mirostatic.com/app/static/8546991909eadbc9.woff") format('woff');
+}
+]]><![CDATA[@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Noto Sans'), local('NotoSans'), url("https://mirostatic.com/app/static/a73798e3d459e1bc.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: italic;
+  font-weight: 400;
+  src: local('Noto Sans Italic'), local('NotoSans-Italic'), url("https://mirostatic.com/app/static/a8edd710f88715d4.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: local('Noto Sans Medium'), local('NotoSans-Medium'), url("https://mirostatic.com/app/static/006d7e33e60b9e12.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: italic;
+  font-weight: 500;
+  src: local('Noto Sans Medium Italic'), local('NotoSans-MediumItalic'), url("https://mirostatic.com/app/static/31387059566a3171.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 600;
+  src: local('Noto Sans SemiBold'), local('NotoSans-SemiBold'), url("https://mirostatic.com/app/static/526dd53b40975c37.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: italic;
+  font-weight: 600;
+  src: local('Noto Sans SemiBold Italic'), local('NotoSans-SemiBoldItalic'), url("https://mirostatic.com/app/static/e73d4fdd87d7e319.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Noto Sans Bold'), local('NotoSans-Bold'), url("https://mirostatic.com/app/static/9f11d6779c14d2bc.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: italic;
+  font-weight: 700;
+  src: local('Noto Sans Bold Italic'), local('NotoSans-BoldItalic'), url("https://mirostatic.com/app/static/888e13e017cedc15.woff2") format('woff2');
+}
+]]><![CDATA[@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Noto Sans Japanese Regular'), local('Noto Sans Japanese-Regular'), url("https://mirostatic.com/app/static/9320b3c07ab79383.woff2") format('woff2'), url("https://mirostatic.com/app/static/a43be2cbcfc0b250.woff") format('woff');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Noto Sans Japanese Bold'), local('Noto Sans Japanese-Bold'), url("https://mirostatic.com/app/static/7ab032c73212439f.woff2") format('woff2'), url("https://mirostatic.com/app/static/29f177f4466bd7a1.woff") format('woff');
+}
+]]><![CDATA[@font-face {
+  font-family: 'Noto Sans KR';
+  font-style: normal;
+  font-weight: 400;
+  src: local(''), url("https://mirostatic.com/app/static/7a5b625774730d22.woff2") format('woff2'), url("https://mirostatic.com/app/static/2d84dc606f1fb88e.woff") format('woff');
+}
+@font-face {
+  font-family: 'Noto Sans KR';
+  font-style: normal;
+  font-weight: 700;
+  src: local(''), url("https://mirostatic.com/app/static/fa5a3d9073cdd58f.woff2") format('woff2'), url("https://mirostatic.com/app/static/7ded243557c83342.woff") format('woff');
+}
+]]><![CDATA[@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Roboto Mono'), local('RobotoMono-Regular'), url("https://mirostatic.com/app/static/17632d99ee175311.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Roboto Mono Bold'), local('RobotoMono-Bold'), url("https://mirostatic.com/app/static/6879189d32491181.woff2") format('woff2');
+}
+]]></style></defs><rect id="svg-board-background-color" width="100%" height="100%" fill="#f2f2f2"></rect><image href="data:image/svg+xml;utf8,%3Csvg%0A%09width%3D%227999.2086226340325%22%0A%09height%3D%229561.488551387049%22%0A%09shape-border-width%3D%22shape-background%22%0A%09style%3D%22width%3A7999.2086226340325px%3B%20height%3A%209561.488551387049px%3B%22%0A%09class%3D%22shape-background%22%0A%09preserveAspectRatio%3D%22none%22%0A%09version%3D%221.1%22%0A%09xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0A%3E%0A%09%3CclipPath%20id%3D%22155901284817%22%3E%0A%09%09%3Crect%0A%09%09%09x%3D%220%22%0A%09%09%09y%3D%220%22%0A%09%09%09width%3D%227999.2086226340325%22%0A%09%09%09height%3D%229561.488551387049%22%0A%09%09%09rx%3D%220%22%0A%09%09%09ry%3D%220%22%0A%09%09%3E%3C%2Frect%3E%0A%09%3C%2FclipPath%3E%0A%09%3Cg%20id%3D%22Page-1%22%20stroke%3D%22none%22%20stroke-width%3D%220%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%09%09%3Crect%0A%09%09%09class%3D%22shape-element%20shape-element-rect%22%0A%09%09%09stroke%3D%22%23000000%22%0A%09%09%09stroke-width%3D%220%22%0A%09%09%09stroke-dasharray%3D%22%22%0A%09%09%09stroke-opacity%3D%22%22%0A%09%09%09fill%3D%22%23ffffff%22%0A%09%09%09fill-opacity%3D%22%22%0A%09%09%09x%3D%220%22%0A%09%09%09y%3D%220%22%0A%09%09%09width%3D%227999.2086226340325%22%0A%09%09%09height%3D%229561.488551387049%22%0A%09%09%09rx%3D%220%22%0A%09%09%09ry%3D%220%22%0A%09%09%09clip-path%3D%22url(%23155901284817)%22%0A%09%09%3E%3C%2Frect%3E%0A%09%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" width="7999.21px" height="9561.49px" data-frame="true" preserveAspectRatio="none" data-frame-id="3458764647328540311" transform="translate(-4635.75, -2549.89) scale(1) rotate(0, 3999.605, 4780.745)" /><g width="2823.07px" height="1160.02px"  transform="translate(-23.86, -16.99) scale(1) rotate(0, 1411.535, 580.01)"><svg
+	width="2823.067062263882"
+	height="1160.0236699160725"
+	shape-border-width="shape-background"
+	style="width:2823.067062263882px; height: 1160.0236699160725px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1752439223234">
+		<rect
+			x="0"
+			y="0"
+			width="2823.067062263882"
+			height="1160.0236699160725"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="#1a1a1a"
+			stroke-width="10"
+			stroke-dasharray="20 20"
+			stroke-opacity="1"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="2823.067062263882"
+			height="1160.0236699160725"
+			rx="0"
+			ry="0"
+			clip-path="url(#1752439223234)"
+		></rect>
+	</g>
+</svg>
+</g><g width="2823.07px" height="1160.02px"  transform="translate(-23.86, -16.99) rotate(0, 1411.535, 580.01)"><g transform="translate(58.00118349580363, 58.00118349580363)"></g></g><g width="171.62px" height="628.72px"  transform="translate(1218.93, 182.08) scale(1) rotate(0, 85.81, 314.36)"><svg
+	width="171.6160008105845"
+	height="628.720066808332"
+	shape-border-width="shape-background"
+	style="width:171.6160008105845px; height: 628.720066808332px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1192293440449">
+		<rect
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="#808080"
+			stroke-width="16"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+			clip-path="url(#1192293440449)"
+		></rect>
+	</g>
+</svg>
+</g><g width="171.62px" height="628.72px"  transform="translate(1218.93, 182.08) rotate(0, 85.81, 314.36)"><g transform="translate(8.580800040529224, 8.580800040529224)"></g></g><g width="171.62px" height="628.72px"  transform="translate(1470.73, 182.08) scale(1) rotate(0, 85.81, 314.36)"><svg
+	width="171.6160008105845"
+	height="628.720066808332"
+	shape-border-width="shape-background"
+	style="width:171.6160008105845px; height: 628.720066808332px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="911046145711">
+		<rect
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="#808080"
+			stroke-width="16"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+			clip-path="url(#911046145711)"
+		></rect>
+	</g>
+</svg>
+</g><g width="171.62px" height="628.72px"  transform="translate(1470.73, 182.08) rotate(0, 85.81, 314.36)"><g transform="translate(8.580800040529224, 8.580800040529224)"></g></g><g width="171.62px" height="628.72px"  transform="translate(1722.53, 182.08) scale(1) rotate(0, 85.81, 314.36)"><svg
+	width="171.6160008105845"
+	height="628.720066808332"
+	shape-border-width="shape-background"
+	style="width:171.6160008105845px; height: 628.720066808332px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1252087581586">
+		<rect
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="#808080"
+			stroke-width="16"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+			clip-path="url(#1252087581586)"
+		></rect>
+	</g>
+</svg>
+</g><g width="171.62px" height="628.72px"  transform="translate(1722.53, 182.08) rotate(0, 85.81, 314.36)"><g transform="translate(8.580800040529224, 8.580800040529224)"></g></g><g width="171.62px" height="628.72px"  transform="translate(2170.49, 182.08) scale(1) rotate(0, 85.81, 314.36)"><svg
+	width="171.6160008105845"
+	height="628.720066808332"
+	shape-border-width="shape-background"
+	style="width:171.6160008105845px; height: 628.720066808332px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1360488939507">
+		<rect
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="#808080"
+			stroke-width="16"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+			clip-path="url(#1360488939507)"
+		></rect>
+	</g>
+</svg>
+</g><g width="171.62px" height="628.72px"  transform="translate(2170.49, 182.08) rotate(0, 85.81, 314.36)"><g transform="translate(8.580800040529224, 8.580800040529224)"></g></g><g width="24px" height="20px"  transform="translate(1950.56, 362.21) scale(9.163672191137596) rotate(0, 12, 10)"><svg
+	width="24"
+	height="20"
+	shape-border-width="shape-background"
+	style="width:24px; height: 20px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="951621576880">
+		<rect
+			x="0"
+			y="0"
+			width="24"
+			height="20"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="24"
+			height="20"
+			rx="0"
+			ry="0"
+			clip-path="url(#951621576880)"
+		></rect>
+	</g>
+</svg>
+</g><g width="219.92813258730231px" height="183.27344382275191px"  transform="translate(1950.56, 362.21) rotate(0, 109.96406629365116, 91.63672191137596)"><g transform="translate(0, 0)"><text xml:space="preserve" x="0" y="128.29141067592636" width="163.997516186316" textLength="163.997516186316" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"OpenSans", Arial, sans-serif, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="128.29141067592636" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">. . .</text></g></g><g width="98.12px" height="30.06px"  transform="translate(1258.25, 731.83) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="490626414718">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#490626414718)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1258.25, 731.83) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1258.25, 669.3) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="996760572941">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffb9b9"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#996760572941)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1258.25, 669.3) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 607.16) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="36640752278">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#36640752278)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 607.16) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 545.03) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="878834444545">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#878834444545)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 545.03) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 482.89) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="119438127600">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#119438127600)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 482.89) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 739.2) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1350237450962">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1350237450962)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 739.2) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 669.3) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="583813331466">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#583813331466)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 669.3) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 607.16) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="65462297660">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#65462297660)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 607.16) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 739.2) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1242069095626">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffb9b9"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1242069095626)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 739.2) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 669.3) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="930334935864">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#930334935864)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 669.3) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 607.16) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="603200197249">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#603200197249)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 607.16) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 545.03) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="916483261078">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#916483261078)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 545.03) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 481.41) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="849556060432">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#849556060432)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 481.41) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 417.27) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="4862142168">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#4862142168)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 417.27) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 739.2) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1316701433378">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1316701433378)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 739.2) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 669.3) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="845608425809">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#845608425809)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 669.3) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 609.62) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="331938382503">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#b0b0b0"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#331938382503)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 609.62) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1142.13, 898.39) scale(1) rotate(-90, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1568702877697">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#1568702877697)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1142.13, 898.39) rotate(-90, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1874.54, 898.39) scale(1) rotate(-90, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="192261686392">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#192261686392)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1874.54, 898.39) rotate(-90, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="730.97px" height="16.04px"  transform="translate(1192.63, 898.39) scale(1) rotate(180, 365.485, 8.02)"><svg
+	width="730.9722998748875"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:730.9722998748875px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1578409891271">
+		<rect
+			x="0"
+			y="0"
+			width="730.9722998748875"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="730.9722998748875"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#1578409891271)"
+		></rect>
+	</g>
+</svg>
+</g><g width="730.97px" height="16.04px"  transform="translate(1192.63, 898.39) rotate(180, 365.485, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 614.17) scale(1) rotate(-180, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="157838077306">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#157838077306)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 614.17) rotate(-180, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 420.76) scale(1) rotate(-180, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="306443036398">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#306443036398)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 420.76) rotate(-180, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 353.13) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1169806566726">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#b0b0b0"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1169806566726)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 353.13) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 288.99) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1066209386732">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#b0b0b0"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1066209386732)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1759.28, 288.99) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 420.76) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1577785678312">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1577785678312)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 420.76) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 358.62) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="760497648286">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#b0b0b0"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#760497648286)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1255.68, 358.62) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 545.03) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="225691752473">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#ffdc4a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#225691752473)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(1507.48, 545.03) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="193.42px" height="16.04px"  transform="translate(1006.61, 517.47) scale(1) rotate(90, 96.71, 8.02)"><svg
+	width="193.41693819882494"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:193.41693819882494px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1708160541558">
+		<rect
+			x="0"
+			y="0"
+			width="193.41693819882494"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="193.41693819882494"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#1708160541558)"
+		></rect>
+	</g>
+</svg>
+</g><g width="193.42px" height="16.04px"  transform="translate(1006.61, 517.47) rotate(90, 96.71, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 372.65) scale(1) rotate(-180, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1183561293503">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#1183561293503)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 372.65) rotate(-180, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 221.64) scale(1) rotate(-180, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="724345425534">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#724345425534)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 221.64) rotate(-180, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="159.02px" height="16.04px"  transform="translate(1023.81, 293.14) scale(1) rotate(90, 79.51, 8.02)"><svg
+	width="159.0221286499557"
+	height="16.03642633450538"
+	shape-border-width="shape-background"
+	style="width:159.0221286499557px; height: 16.03642633450538px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="769087749337">
+		<rect
+			x="0"
+			y="0"
+			width="159.0221286499557"
+			height="16.03642633450538"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="159.0221286499557"
+			height="16.03642633450538"
+			rx="0"
+			ry="0"
+			clip-path="url(#769087749337)"
+		></rect>
+	</g>
+</svg>
+</g><g width="159.02px" height="16.04px"  transform="translate(1023.81, 293.14) rotate(90, 79.51, 8.02)"><g transform="translate(0.801821316725269, 0.801821316725269)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 791.23) scale(1) rotate(-180, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="950453417975">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#950453417975)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 791.23) rotate(-180, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 669.3) scale(1) rotate(-180, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="432775128469">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#432775128469)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(1054.26, 669.3) rotate(-180, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="124.22px" height="16.04px"  transform="translate(1041.21, 731.41) scale(1) rotate(90, 62.11, 8.02)"><svg
+	width="124.21683052217124"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:124.21683052217124px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="175779604753">
+		<rect
+			x="0"
+			y="0"
+			width="124.21683052217124"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="124.21683052217124"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#175779604753)"
+		></rect>
+	</g>
+</svg>
+</g><g width="124.22px" height="16.04px"  transform="translate(1041.21, 731.41) rotate(90, 62.11, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(2097.23, 898.39) scale(1) rotate(-90, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="667367426460">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#667367426460)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(2097.23, 898.39) rotate(-90, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(2314.58, 898.39) scale(1) rotate(-90, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="428329235928">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#428329235928)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(2314.58, 898.39) rotate(-90, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="217.35px" height="16.04px"  transform="translate(2146.29, 898.39) scale(1) rotate(180, 108.675, 8.02)"><svg
+	width="217.34566820864723"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:217.34566820864723px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="681499379904">
+		<rect
+			x="0"
+			y="0"
+			width="217.34566820864723"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="217.34566820864723"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#681499379904)"
+		></rect>
+	</g>
+</svg>
+</g><g width="217.35px" height="16.04px"  transform="translate(2146.29, 898.39) rotate(180, 108.675, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="171.62px" height="628.72px"  transform="translate(2422.29, 182.08) scale(1) rotate(0, 85.81, 314.36)"><svg
+	width="171.6160008105845"
+	height="628.720066808332"
+	shape-border-width="shape-background"
+	style="width:171.6160008105845px; height: 628.720066808332px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="215847243883">
+		<rect
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="#808080"
+			stroke-width="16"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="171.6160008105845"
+			height="628.720066808332"
+			rx="0"
+			ry="0"
+			clip-path="url(#215847243883)"
+		></rect>
+	</g>
+</svg>
+</g><g width="171.62px" height="628.72px"  transform="translate(2422.29, 182.08) rotate(0, 85.81, 314.36)"><g transform="translate(8.580800040529224, 8.580800040529224)"></g></g><g width="98.12px" height="30.06px"  transform="translate(2459.03, 739.2) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="892894836483">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#892894836483)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(2459.03, 739.2) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(2459.03, 669.3) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1127618124364">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#2dc75c"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1127618124364)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(2459.03, 669.3) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 549.49) scale(1) rotate(0, 49.06, 15.03)"><svg
+	width="98.11814339448178"
+	height="30.061883816865507"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 30.061883816865507px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1402784541231">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#b0b0b0"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="30.061883816865507"
+			rx="0"
+			ry="0"
+			clip-path="url(#1402784541231)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="30.06px"  transform="translate(2207.24, 549.49) rotate(0, 49.06, 15.03)"><g transform="translate(1.5030941908432753, 1.5030941908432753)"></g></g><g width="98.12px" height="16.04px"  transform="translate(2356.09, 897.95) scale(1) rotate(-90, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1217374893951">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#1217374893951)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(2356.09, 897.95) rotate(-90, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="98.12px" height="16.04px"  transform="translate(2573.44, 897.95) scale(1) rotate(-90, 49.06, 8.02)"><svg
+	width="98.11814339448178"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:98.11814339448178px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1596456712360">
+		<rect
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="98.11814339448178"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#1596456712360)"
+		></rect>
+	</g>
+</svg>
+</g><g width="98.12px" height="16.04px"  transform="translate(2573.44, 897.95) rotate(-90, 49.06, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="217.35px" height="16.04px"  transform="translate(2405.15, 897.95) scale(1) rotate(180, 108.675, 8.02)"><svg
+	width="217.34566820864723"
+	height="16.036426334490795"
+	shape-border-width="shape-background"
+	style="width:217.34566820864723px; height: 16.036426334490795px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1023531576736">
+		<rect
+			x="0"
+			y="0"
+			width="217.34566820864723"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="1"
+			fill="#1a1a1a"
+			fill-opacity="1"
+			x="0"
+			y="0"
+			width="217.34566820864723"
+			height="16.036426334490795"
+			rx="0"
+			ry="0"
+			clip-path="url(#1023531576736)"
+		></rect>
+	</g>
+</svg>
+</g><g width="217.35px" height="16.04px"  transform="translate(2405.15, 897.95) rotate(180, 108.675, 8.02)"><g transform="translate(0.8018213167245398, 0.8018213167245398)"></g></g><g width="51px" height="19px"  transform="translate(747.42, 278.3) scale(3.4363770716765987) rotate(0, 25.5, 9.5)"><svg
+	width="51"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:51px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="471910136887">
+		<rect
+			x="0"
+			y="0"
+			width="51"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="51"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#471910136887)"
+		></rect>
+	</g>
+</svg>
+</g><g width="175.25523065550652px" height="65.29116436185538px"  transform="translate(747.42, 278.3) rotate(0, 87.62761532775326, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="0" y="48.10927900347238" width="173.22159344316668" textLength="173.22159344316668" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Queued</text></g></g><g width="77px" height="19px"  transform="translate(747.42, 493.17) scale(3.4363770716765987) rotate(0, 38.5, 9.5)"><svg
+	width="77"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:77px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="882126227764">
+		<rect
+			x="0"
+			y="0"
+			width="77"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="77"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#882126227764)"
+		></rect>
+	</g>
+</svg>
+</g><g width="264.6010345190981px" height="65.29116436185538px"  transform="translate(747.42, 493.17) rotate(0, 132.30051725954905, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="0" y="48.10927900347238" width="259.8793718825268" textLength="259.8793718825268" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">In-​flight</text></g></g><g width="85px" height="19px"  transform="translate(747.42, 707.37) scale(3.4363770716765987) rotate(0, 42.5, 9.5)"><svg
+	width="85"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:85px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="199171148765">
+		<rect
+			x="0"
+			y="0"
+			width="85"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="85"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#199171148765)"
+		></rect>
+	</g>
+</svg>
+</g><g width="292.09205109251087px" height="65.29116436185538px"  transform="translate(747.42, 707.37) rotate(0, 146.04602554625544, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="0" y="48.10927900347238" width="288.7026557386111" textLength="288.7026557386111" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Historical</text></g></g><g width="51px" height="19px"  transform="translate(1470.49, 955.46) scale(3.4363770716765987) rotate(0, 25.5, 9.5)"><svg
+	width="51"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:51px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="931012648176">
+		<rect
+			x="0"
+			y="0"
+			width="51"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="51"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#931012648176)"
+		></rect>
+	</g>
+</svg>
+</g><g width="175.25523065550652px" height="65.29116436185538px"  transform="translate(1470.49, 955.46) rotate(0, 87.62761532775326, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="0" y="48.10927900347238" width="173.22159344316668" textLength="173.22159344316668" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Active</text></g></g><g width="46.86px" height="38px"  transform="translate(2181.08, 955.46) scale(3.4363770716765987) rotate(0, 23.43, 19)"><svg
+	width="46.86"
+	height="38"
+	shape-border-width="shape-background"
+	style="width:46.86px; height: 38px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="570338794564">
+		<rect
+			x="0"
+			y="0"
+			width="46.86"
+			height="38"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="46.86"
+			height="38"
+			rx="0"
+			ry="0"
+			clip-path="url(#570338794564)"
+		></rect>
+	</g>
+</svg>
+</g><g width="161.02862957876542px" height="130.58232872371076px"  transform="translate(2181.08, 955.46) rotate(0, 80.51431478938271, 65.29116436185538)"><g transform="translate(0, 0)"><text xml:space="preserve" x="8.33346536635358" y="48.10927900347238" width="144.35132786930555" textLength="144.35132786930555" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Paged</text><text xml:space="preserve" x="37.20373094021469" y="113.40044336532776" width="86.61079672158334" textLength="86.61079672158334" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">out</text></g></g><g width="76.51px" height="38px"  transform="translate(2397.14, 955.02) scale(3.4363770716765987) rotate(0, 38.255, 19)"><svg
+	width="76.51"
+	height="38"
+	shape-border-width="shape-background"
+	style="width:76.51px; height: 38px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="246386360309">
+		<rect
+			x="0"
+			y="0"
+			width="76.51"
+			height="38"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="76.51"
+			height="38"
+			rx="0"
+			ry="0"
+			clip-path="url(#246386360309)"
+		></rect>
+	</g>
+</svg>
+</g><g width="262.9172097539766px" height="130.58232872371076px"  transform="translate(2397.14, 955.02) rotate(0, 131.4586048769883, 65.29116436185538)"><g transform="translate(0, 0)"><text xml:space="preserve" x="15.985203651152" y="48.10927900347238" width="230.9621245908889" textLength="230.9621245908889" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Inactive</text></g></g><g width="125.04px" height="40px"  transform="translate(31.44, 240.25) scale(4.571428571428571) rotate(0, 62.52, 20)"><svg
+	width="125.04"
+	height="40"
+	shape-border-width="shape-background"
+	style="width:125.04px; height: 40px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1102518104145">
+		<rect
+			x="0"
+			y="0"
+			width="125.04"
+			height="40"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="125.04"
+			height="40"
+			rx="0"
+			ry="0"
+			clip-path="url(#1102518104145)"
+		></rect>
+	</g>
+</svg>
+</g><g width="571.6114285714285px" height="182.85714285714283px"  transform="translate(31.44, 240.25) rotate(0, 285.80571428571426, 91.42857142857142)"><g transform="translate(0, 0)"><text xml:space="preserve" x="0" y="64" width="541" textLength="541" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"OpenSans", Arial, sans-serif, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="64" 
+				fill="#1a1a1a" direction="ltr" font-weight="bold">Workflow engine</text><text xml:space="preserve" x="0" y="155.42857142857142" width="478.09375" textLength="478.09375" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"OpenSans", Arial, sans-serif, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="64" 
+				fill="#1a1a1a" direction="ltr" font-weight="bold">runtime model</text></g></g><g width="1205.6px" height="4.23px"  transform="translate(744.96, 400.54) scale(1) rotate(0, 602.8, 2.115)"><path  stroke-dasharray="0.1,8" stroke-linecap="round" 
+			stroke="#b0b0b0" stroke-width="4" fill="transparent"
+			d="M 0 4.226614131748647 L 1205.6008254999615 0" /></g><g transform="translate(15.56, 98.79) scale(0.9430923993688229) rotate(0, 250, 75)"><image href="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjE1MHB4IiB3aWR0aD0iNTAwcHgiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTAwIDE1MCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTAwIDE1MDsiPjxzdHlsZT4uc3Qwe2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6IzQ2MkRFMDt9PC9zdHlsZT48dGl0bGU+TGV0dGVyIENvcHk8L3RpdGxlPjxkZXNjPkNyZWF0ZWQgd2l0aCBTa2V0Y2guPC9kZXNjPjxnIGlkPSJMZXR0ZXItQ29weSI+PGcgaWQ9Ikdyb3VwLTEzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMi40NzUyNDgsIDE1LjAwMDAwMCkiPjxwYXRoIGlkPSJDb21iaW5lZC1TaGFwZSIgY2xhc3M9InN0MCIgZD0iTTE2OS41IDkxLjlsLTE5LjYtMjMuNHYyMy40aC0xMC40VjIxLjVoMTAuNFY2NUwxNjggNDIuN2gxMy40TDE2MSA2Ni4xbDIyIDI1LjdIMTY5LjV6bTM3LjEtMjJjLTIuNi4wLTExIC41LTExIDcuNS4wIDEuNC42IDUuOSA4LjggNS45IDEuMi4wIDExLjgtLjIgMTUuNy02LjZ2LS4xLTMuOWwtLjEtLjFDMjE1LjEgNzAuOCAyMDkuNyA2OS45IDIwNi42IDY5Ljl6TTIwNCA5Mi45Yy0xMS41LjAtMTguNy01LjktMTguNy0xNS41LjAtMTAgNy43LTE1LjcgMjEuMS0xNS43IDQuNS4wIDkgMS4xIDEzLjUgMy4ybC4zLjF2LTIuNmMwLTYuOS01LTExLjQtMTIuNy0xMS40LTUuMy4wLTEwLjkgMi43LTE0IDYuN2wtNi02LjRjNi4xLTguNSAxNS42LTkuNyAyMC43LTkuNyAxNC40LjAgMjIuNCA3LjQgMjIuNCAyMC44djI5LjRoLTEwLjRWODZsLS40LjVDMjE1LjQgOTIuMSAyMDggOTIuOSAyMDQgOTIuOXptMzguNS0xVjIxLjVIMjUzdjcwLjRIMjQyLjV6bTQ1LjMtNDEuMWMtOCAwLTEzLjggNC45LTE0LjkgMTIuNHYuMmgyOS4zdi0uMkMzMDEgNTUuNSAyOTUuNiA1MC44IDI4Ny44IDUwLjh6bTAgNDIuMWMtMTQuNi4wLTI1LjMtMTAuOC0yNS4zLTI1LjguMC03LjUgMi42LTEzLjkgNy40LTE4LjYgNC42LTQuNCAxMC45LTYuOSAxNy45LTYuOSAxNC41LjAgMjQuNiAxMC41IDI0LjYgMjUuNS4wIDEuMS4wIDIuOC0uMSAzLjhoLTM5LjR2LjJjMS4xIDcuNyA3LjEgMTIuNiAxNS40IDEyLjYgNS44LjAgMTEuMS0yLjggMTMuNi03IDEuNi44IDMuNSAxLjYgNS4zIDIuMyAxLjEuNSAyLjIgMSAzLjMgMS40QzMwNi40IDg4LjMgMjk4IDkyLjkgMjg3LjggOTIuOXptMzMuNi0xVjQyLjdoMTAuNHY0OS4xSDMyMS40em00NS40LTQwYy04LjcuMC0xNS4xIDYuNC0xNS4xIDE1LjMuMCA5IDYuMyAxNS42IDE1LjEgMTUuNiA3LjYuMCAxNS40LTUuNCAxNS40LTE1LjZDMzgyLjIgNTcuMiAzNzQuMyA1MS45IDM2Ni44IDUxLjl6TTM2NS40IDkyLjljLTE0IDAtMjQuNS0xMS0yNC41LTI1LjYuMC0xNC45IDEwLjMtMjUuNyAyNC41LTI1LjcgNy40LjAgMTMuOCAzLjEgMTYuNiA4LjFsLjQuN3YtMjloMTAuNHY3MC40aC0xMC40Vjg0bC0uNC43QzM3OS4xIDg5LjcgMzcyLjYgOTIuOSAzNjUuNCA5Mi45ek00MjguMiA1MmMtOC44LjAtMTUuMiA2LjQtMTUuMiAxNS4yLjAgOSA2LjQgMTUuNiAxNS4yIDE1LjYgOC45LjAgMTUuMy02LjYgMTUuMy0xNS42QzQ0My41IDU4LjMgNDM3LjEgNTIgNDI4LjIgNTJ6bTAgNDAuOWMtNi45LjAtMTMuMy0yLjUtMTgtNy00LjktNC43LTcuNi0xMS40LTcuNi0xOC43LjAtMTQuOCAxMC44LTI1LjUgMjUuNi0yNS41IDE0LjkuMCAyNS44IDEwLjcgMjUuOCAyNS41LjAgNy40LTIuNyAxNC03LjYgMTguN0M0NDEuNiA5MC40IDQzNS4yIDkyLjkgNDI4LjIgOTIuOXpNMzI2LjYgMzMuNGMtMy45LjAtNy4xLTMtNy4xLTYuN3MzLjItNi43IDcuMS02LjdjMy45LjAgNyAyLjkgNyA2LjdzLTMgNi43LTcgNi43eiIvPjxnIGlkPSJHcm91cC0xMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMDAwMDAsIDAuMzQ2MzU1KSI+PHBhdGggaWQ9IkZpbGwtMTEiIGNsYXNzPSJzdDAiIGQ9Ik05OS4zIDM5LjJ2MTIuOUw2MS45IDMwLjYgNzguNSAyMWwxNS40IDguOUM5Ny4yIDMxLjggOTkuMyAzNS40IDk5LjMgMzkuMnpNOC40IDY2LjNsMzcuNCAyMS42LTE2LjYgOS42LTE1LjQtOC45Yy0zLjMtMS45LTUuNC01LjUtNS40LTkuM3YtMTN6bTI0LjcgNVY1MS44bDM3LjYgMjEuNy0xNi44IDkuN0wzMy4xIDcxLjN6TTUzLjkgMzUuMmwyMC44IDEydjE5LjRMMzcuMSA0NC45bDE2LjgtOS43em0wLTI2LjdjMS45LjAgMy44LjUgNS40IDEuNGwxMS4yIDYuNUwzMy4xIDM4VjE4LjlMNDguNiAxMEM1MC4xIDkgNTIgOC41IDUzLjkgOC41ek0xMy44IDI5LjkgMjUgMjMuNHY0My4yTDguNCA1Ny4xVjM5LjJjMC0zLjggMi4xLTcuNCA1LjQtOS4zek03NC43IDk5LjZsLTE1LjUgOC45Yy0xLjYuOS0zLjUgMS40LTUuNCAxLjRzLTMuOC0uNS01LjQtMS40TDM3LjIgMTAybDM3LjQtMjEuNkw3NC43IDk5LjZ6bTE5LjItMTFMODIuNyA5NVY1MS44bDE2LjYgOS41djE3LjlDOTkuMyA4My4xIDk3LjIgODYuNyA5My45IDg4LjZ6TTk4LjEgMjIuNmwtMzQuNi0yMEM2MC42LjkgNTcuMi4wIDUzLjkuMGMtMy40LjAtNi43LjktOS42IDIuNmwtMzQuNiAyMEMzLjcgMjYgMCAzMi40LjAgMzkuMnY0MEMwIDg2IDMuNyA5Mi40IDkuNiA5NS44bDM0LjYgMjBjMi45IDEuNyA2LjIgMi42IDkuNiAyLjZzNi43LS45IDkuNi0yLjZsMzQuNi0yMGM1LjktMy40IDkuNi05LjggOS42LTE2LjZ2LTQwQzEwNy43IDMyLjQgMTA0LjEgMjYgOTguMSAyMi42eiIvPjwvZz48L2c+PC9nPjwvc3ZnPg==" width="500px" height="150px" id="IMG_0" /></g><g width="54.37px" height="19px"  transform="translate(1211.32, 97.33) scale(3.4363770716765987) rotate(0, 27.185, 9.5)"><svg
+	width="54.37"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:54.37px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1462627028913">
+		<rect
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#1462627028913)"
+		></rect>
+	</g>
+</svg>
+</g><g width="186.83582138705665px" height="65.29116436185538px"  transform="translate(1211.32, 97.33) rotate(0, 93.41791069352833, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="35.6726733131996" y="48.10927900347238" width="115.48106229544445" textLength="115.48106229544445" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Exec</text></g></g><g width="1914.24px" height="6.72px"  transform="translate(746.29, 647.27) scale(1) rotate(0, 957.12, 3.36)"><path  stroke-dasharray="0.1,8" stroke-linecap="round" 
+			stroke="#b0b0b0" stroke-width="4" fill="transparent"
+			d="M 0 0 L 1914.2401032876805 6.71800819238706" /></g><g width="54.37px" height="19px"  transform="translate(1707.32, 97.33) scale(3.4363770716765987) rotate(0, 27.185, 9.5)"><svg
+	width="54.37"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:54.37px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1623993591995">
+		<rect
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#1623993591995)"
+		></rect>
+	</g>
+</svg>
+</g><g width="186.83582138705665px" height="65.29116436185538px"  transform="translate(1707.32, 97.33) rotate(0, 93.41791069352833, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="35.6726733131996" y="48.10927900347238" width="115.48106229544445" textLength="115.48106229544445" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Exec</text></g></g><g width="54.37px" height="19px"  transform="translate(2162.88, 97.33) scale(3.4363770716765987) rotate(0, 27.185, 9.5)"><svg
+	width="54.37"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:54.37px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="700584171315">
+		<rect
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#700584171315)"
+		></rect>
+	</g>
+</svg>
+</g><g width="186.83582138705665px" height="65.29116436185538px"  transform="translate(2162.88, 97.33) rotate(0, 93.41791069352833, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="35.6726733131996" y="48.10927900347238" width="115.48106229544445" textLength="115.48106229544445" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Exec</text></g></g><g width="107px" height="19px"  transform="translate(2324.25, 97.33) scale(3.4363770716765987) rotate(0, 53.5, 9.5)"><svg
+	width="107"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:107px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="1740453185869">
+		<rect
+			x="0"
+			y="0"
+			width="107"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="107"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#1740453185869)"
+		></rect>
+	</g>
+</svg>
+</g><g width="367.69234666939604px" height="65.29116436185538px"  transform="translate(2324.25, 97.33) rotate(0, 183.84617333469802, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="126.1056421869758" y="48.10927900347238" width="115.48106229544445" textLength="115.48106229544445" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Exec</text></g></g><g width="110px" height="19px"  transform="translate(1680.83, 12.2) scale(3.4363770716765987) rotate(0, 55, 9.5)"><svg
+	width="110"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:110px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="605419303929">
+		<rect
+			x="0"
+			y="0"
+			width="110"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="110"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#605419303929)"
+		></rect>
+	</g>
+</svg>
+</g><g width="378.00147788442587px" height="65.29116436185538px"  transform="translate(1680.83, 12.2) rotate(0, 189.00073894221293, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="0" y="48.10927900347238" width="375.31345246019447" textLength="375.31345246019447" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Executor pool</text></g></g><g width="54.37px" height="19px"  transform="translate(1459.24, 97.33) scale(3.4363770716765987) rotate(0, 27.185, 9.5)"><svg
+	width="54.37"
+	height="19"
+	shape-border-width="shape-background"
+	style="width:54.37px; height: 19px;"
+	class="shape-background"
+	preserveAspectRatio="none"
+	version="1.1"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<clipPath id="134000922690">
+		<rect
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+		></rect>
+	</clipPath>
+	<g id="Page-1" stroke="none" stroke-width="0" fill="none" fill-rule="evenodd">
+		<rect
+			class="shape-element shape-element-rect"
+			stroke="transparent"
+			stroke-width="0"
+			stroke-dasharray=""
+			stroke-opacity="0"
+			fill="transparent"
+			fill-opacity="0"
+			x="0"
+			y="0"
+			width="54.37"
+			height="19"
+			rx="0"
+			ry="0"
+			clip-path="url(#134000922690)"
+		></rect>
+	</g>
+</svg>
+</g><g width="186.83582138705665px" height="65.29116436185538px"  transform="translate(1459.24, 97.33) rotate(0, 93.41791069352833, 32.64558218092769)"><g transform="translate(0, 0)"><text xml:space="preserve" x="35.6726733131996" y="48.10927900347238" width="115.48106229544445" textLength="115.48106229544445" lengthAdjust="spacingAndGlyphs" letter-spacing="0" font-family='"Roboto Mono", "Lucida Console", "Andale Mono", AndaleMono, monospace, Noto Sans Hebrew, Noto Sans, Noto Sans JP, Noto Sans KR' font-size="48.10927900347238" 
+				fill="#1a1a1a" direction="ltr" font-style="italic">Exec</text></g></g></svg>

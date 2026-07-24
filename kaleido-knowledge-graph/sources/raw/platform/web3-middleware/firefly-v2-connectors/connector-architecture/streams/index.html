@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event streams</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Event streams</h1></header><p>Event streams listen for blockchain events and deliver them to your applications, business systems, or off-chain components. While <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/">APIs</a> handle sending transactions to the blockchain, streams handle receiving events from it.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/connector_streams.drawio-e94e45c2a1a3d42649edb9f57d108b90.svg/" target="_blank"><img decoding="async" loading="lazy" alt="Event Streams" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/connector_streams.drawio-e94e45c2a1a3d42649edb9f57d108b90.svg"></a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="how-streams-work">How streams work<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams#how-streams-work" class="hash-link" aria-label="Direct link to How streams work" title="Direct link to How streams work">​</a></h2>
+<p>A stream consists of</p>
+<ul>
+<li>event source</li>
+<li>transformation</li>
+<li>event processor</li>
+</ul>
+<p>A stream continuously polls for events from the event source, maintains a checkpoint to track progress, applies any transformation specified and delivers events to the event processor. If the system restarts, the stream resumes from its last checkpoint, ensuring no events are missed.</p>
+<p>Connectors provide event source handlers which are responsible for interacting with whatever backend makes sense for that ecosystem: a blockchain node's RPC interface, an indexing service, a dedicated event infrastructure, or any other source of blockchain data. This is an implementation detail hidden from the stream consumer.</p>
+<p>The guarantee established between the consumer of the stream and the connector providing the event source, is that the events delivered will be in the order they have occurred on the blockchain.</p>
+<p>Event processors can be one of 3 types</p>
+<table><thead><tr><th>Stream type</th><th>Behavior</th></tr></thead><tbody><tr><td><code>handler</code></td><td>Delivers events to custom handlers that may integrate with external systems or other Kaleido services such as asset manager</td></tr><tr><td><code>correlation</code></td><td>Matches events to waiting transactions (e.g., confirmations)</td></tr><tr><td><code>transactionDispatch</code></td><td>Creates new workflow transactions from events and submit them to a specified workflow operation</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="how-connectors-leverage-event-streams">How connectors leverage event streams<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams#how-connectors-leverage-event-streams" class="hash-link" aria-label="Direct link to How connectors leverage event streams" title="Direct link to How connectors leverage event streams">​</a></h2>
+<p>Connectors provide a set of stream factories which are templates that define how to create streams for a particular purpose. Each connector provides stream factories appropriate for its ecosystem.</p>
+<p>Examples across different ecosystems:</p>
+<ul>
+<li><strong>EVM chains</strong> — Contract event logs, new block notifications</li>
+<li><strong>Solana</strong> — Program account changes, token balances</li>
+<li><strong>Bitcoin chains</strong> — New transactions by an address, UTXO changes for watched addresses</li>
+</ul>
+<p>When you create a stream, you specify which factory to use and provide configuration (like which addresses to watch, or which event types to filter).</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="event-streams-for-applications">Event streams for applications<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams#event-streams-for-applications" class="hash-link" aria-label="Direct link to Event streams for applications" title="Direct link to Event streams for applications">​</a></h2>
+<p>Event streams let your business systems subscribe to blockchain events they care about. Instead of polling the blockchain directly, your applications receive a reliable stream of filtered, decoded events.</p>
+<p>It's essential to understand that there could be different levels of streams, from streams that provide raw blockchain data to streams that decode specific events and state data from smart contracts.</p>
+<p>These event streams can drive common use cases such as:</p>
+<ul>
+<li><strong>Payment notifications</strong> — A treasury system listening for incoming transfers to trigger reconciliation</li>
+<li><strong>Token activity</strong> — A compliance system monitoring token transfers for reporting</li>
+<li><strong>Contract state changes</strong> — An application reacting to state updates in a smart contract</li>
+<li><strong>Protocol events</strong> — Monitoring DeFi protocol activity, NFT mints, or governance votes</li>
+</ul>
+<p>Events are delivered reliably with at-least-once semantics. The stream maintains checkpoints so your system can reconnect and resume without missing events.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="event-driven-transactions">Event-driven transactions<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams#event-driven-transactions" class="hash-link" aria-label="Direct link to Event-driven transactions" title="Direct link to Event-driven transactions">​</a></h2>
+<p>Along with stream events to your applications, you can also stream them into the Workflow Engine to create transactions. This works by configuring:</p>
+<ol>
+<li>A stream to listen for specific events</li>
+<li>A transaction template that maps event data to API inputs</li>
+<li>The workflow and operation to invoke</li>
+</ol>
+<p>When an event arrives, the stream transforms it using the template and submits a transaction to the specified API. This enables reactive patterns like:</p>
+<ul>
+<li>Responding to on-chain events with follow-up transactions</li>
+<li>Building event-driven automation pipelines</li>
+<li>Triggering off-chain processes from blockchain activity</li>
+</ul>
+<p>Since workflows are programmable, you can combine platform capabilities with your own custom logic such as adding validation, calling external services, or applying business rules before submitting the transaction.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuration">Configuration<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/streams#configuration" class="hash-link" aria-label="Direct link to Configuration" title="Direct link to Configuration">​</a></h2>
+<p>Streams are configured through their stream factory's configuration type. Common options include:</p>
+<ul>
+<li><strong>Checkpoint position</strong> — Where to start reading events from (e.g., from a specific block, or "latest")</li>
+<li><strong>Batch settings</strong> — How many events to process at once, timeouts for batching</li>
+<li><strong>Filters</strong> — Which events to listen for (addresses, event signatures, topics)</li>
+</ul>
+<p>Like <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows/">connector flows</a>, streams can use <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/configuration/">configuration profiles</a> to manage this configuration.</p></div>
+</body>
+</html>

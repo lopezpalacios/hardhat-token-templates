@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Ethereum (Geth)</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/geth">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/geth">https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/geth</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Go Ethereum (Geth)</h1></header><p>Geth, or Go Ethereum, is one of the Ethereum implementations. Like all Ethereum implementations, Geth is compliant with the formal specification, the <a href="https://ethereum.github.io/yellowpaper/paper.pdf" target="_blank" rel="noopener noreferrer">yellow paper</a>. It has been running in the public Ethereum networks, both the Mainnet and testnet Rinkeby, since early 2015. Geth is the most popular implementation in terms of the number of nodes participating in the Mainnet and it also powers the popular test net, Rinkeby.</p>
+<p>The Geth binary used inside Kaleido is under the GPL v3.0 license. The source code is supported by the Ethereum community and maintained by a group of core Ethereum developers including one of the original Ethereum founders, Jeffrey Wilcke, as well as Péter Szilágyi.</p>
+<p>For consensus algorithms, Geth supports Proof-of-Work which is appropriate when running in the Mainnet, and clique Proof-of-Authority, which is more suitable for a by-invitation-only, or permissioned, blockchain.</p>
+<p>All Geth nodes running inside Kaleido are configured to be full nodes, so they all have the full blockchain maintained locally and are able to validate blocks and state transitions.</p>
+<p>On Kaleido, the only consensus algorithm available for Geth is clique Proof-of-Authority (PoA). Block period is set to 5 seconds by default for all Geth+PoA environments. The block period is configurable when creating the environment via the <a href="https://api.kaleido.io/platform.html#tag/Environments/paths/~1consortia~1{consortia_id}~1environments/post" target="_blank" rel="noopener noreferrer">Kaleido API</a>, but not when creating in the Kaleido UI console. When setting a block period in the API call, the value must be in the range of 5 to 10 seconds inclusive.</p>
+<p>Geth supports a full range of APIs for deploying smart contracts, submitting transactions, querying states, as well as administrative operations. Both HTTP and WebSocket transports are supported.</p></div>
+</body>
+</html>

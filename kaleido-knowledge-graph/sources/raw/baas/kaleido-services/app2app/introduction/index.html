@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App2App Introduction</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/app2app/introduction">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/app2app/introduction">https://docs.kaleido.io/baas/kaleido-services/app2app/introduction</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>App2App Introduction</h1></header><p><img decoding="async" loading="lazy" alt="Kaleido App to App Messaging" width="5100" height="3300" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/infographic_app2app-d1f4e13e821e6b0db27ef785c3ff5822.png"></p>
+<p>The Kaleido messaging service offers a Kafka-backed bilateral app-to-app pipeline for the
+encryption, submission and decryption of messages between members of an environment. Apps can
+securely subscribe to pertinent topics for consumption and delivery of data, without reliance on
+ancillary messaging constructs and subsequent integration of offline data.</p>
+<p>The service leverages the On-Chain Registry to establish and verify membership identities. Messages
+are automatically encrypted and signed, thereby ensuring that only the intended recipient can access
+the content while also providing proof of the sender’s identity.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/qzGk2pZidd8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="deploying-an-app-to-app-messaging-service-instance">Deploying an App to App Messaging Service Instance<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/introduction#deploying-an-app-to-app-messaging-service-instance" class="hash-link" aria-label="Direct link to Deploying an App to App Messaging Service Instance" title="Direct link to Deploying an App to App Messaging Service Instance">​</a></h2>
+<p>You can elect for one of two approaches to provision App to App Messaging Service Instances: Kaleido
+Console UI or Admin API. For users unfamiliar with the Kaleido REST API, the console interface is
+the recommended happy path. Both approaches will ultimately result in a new instance of the App to
+App Messaging Service instance running within the specified environment.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="via-the-console">Via the console<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/introduction#via-the-console" class="hash-link" aria-label="Direct link to Via the console" title="Direct link to Via the console">​</a></h3>
+<ul>
+<li>Navigate to an existing environment and click the&nbsp;<strong>+ ADD&nbsp;</strong>dropdown in the top
+portion right of the screen and click <strong>Add Services</strong>.</li>
+<li>Select the App to App Messaging Service and click&nbsp;<strong>ADD</strong>.</li>
+<li>Supply an arbitrary name for the service and click&nbsp;<strong>ADD</strong>.
+click&nbsp;<strong>DONE</strong>&nbsp;to finish the deployment.
+<ul>
+<li>The newly created App to App Service instance will appear at the bottom of your environment
+panel under&nbsp;<strong>MEMBER SERVICES</strong>.</li>
+</ul>
+</li>
+<li>The service is ready for use when a green dot appears next to it.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="via-the-api">Via the API<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/introduction#via-the-api" class="hash-link" aria-label="Direct link to Via the API" title="Direct link to Via the API">​</a></h3>
+<blockquote>
+<p>NOTE: The following deployment approach assumes a strong understanding of the Kaleido APIs. Please
+refer to the&nbsp;<a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/resource-model/">Kaleido Resource Model</a>&nbsp;for object relationships,
+the&nbsp;<a target="_self" href="https://docs.kaleido.io/baas/developers/automation/api-101/">API 101</a> topic for sample CRUD operations
+and&nbsp;<a href="https://api.kaleido.io/" target="_blank" rel="noopener noreferrer">api.kaleido.io</a> for detailed descriptions of the various endpoints
+and routes.</p>
+</blockquote>
+<p>App to app service instances are provisioned against the&nbsp;<code>/services</code>&nbsp;API endpoint and exist as
+“member” type services.&nbsp; In other words, the resource is fully-owned and controlled by the
+provisioning member.</p>
+<p>To programmatically create an App to app service instance, specify the consortia and environment IDs
+in the path and&nbsp;<code>POST</code>&nbsp;to the&nbsp;<code>/services</code>&nbsp;endpoint with a name, the service type and membership ID
+in the body of the call. The forthcoming sample commands assume that the following environment
+variables have been set as follows:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console.kaleido.io/api/v1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIKEY="YOUR_API_KEY"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export HDR_AUTH="Authorization: Bearer $APIKEY"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export HDR_CT="Content-Type: application/json"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>If you are targeting an environment outside of the US, make sure to modify your URL accordingly.
+The&nbsp;<code>ap</code>&nbsp;qualifier resolves to Sydney, while&nbsp;<code>ko</code>&nbsp;resolves to Seoul:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console-eu.kaleido.io/api/v1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console-ap.kaleido.io/api/v1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console-ko.kaleido.io/api/v1"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Use the&nbsp;<code>POST</code>&nbsp;method to provision the service and optionally format the output using&nbsp;<code>jq</code>:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># replace the membership_id placeholder with one of your membership IDs</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X POST -H "$HDR_AUTH" -H "$HDR_CT" "$APIURL/consortia/{consortia_id}/environments/{environment_id}/services" -d '{"name":"exampleApp2appService", "service":"app2app", "membership_id":"{membership_id}"}' | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>This will return you a JSON payload containing the service ID.&nbsp; Next, you can call a&nbsp;<code>GET</code>&nbsp;on
+the&nbsp;<code>/services</code>&nbsp;endpoint and specify the service ID for your App to App Service instance.&nbsp; For
+example:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X GET -H "$HDR_AUTH" -H "$HDR_CT" "$APIURL/consortia/{consortia_id}/environments{environment_id}/services/{service_id}" | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>This call returns a JSON payload containing the service instance specific details.&nbsp; Namely it
+provides the targetable WebSocket URL for sending and receiving messages via Socket IO API.</p>
+<p>As is the case with a regular node, the ingress to the App to App service instance is TLS protected.
+All calls require the presence of application credentials that have been generated against the same
+membership ID that provisioned the node.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="resource-sizing">Resource Sizing<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/introduction#resource-sizing" class="hash-link" aria-label="Direct link to Resource Sizing" title="Direct link to Resource Sizing">​</a></h3>
+<p>The following table serves to outline the available resource limitations based on the provisioned
+App2App service's size.</p>
+<table><thead><tr><th style="text-align: center;"></th><th>Starter</th><th>Small</th><th>Medium</th><th>Large</th></tr></thead><tbody><tr><td align="center">vCPU</td><td align="center">0.3</td><td align="center">0.3</td><td align="center">0.5</td><td align="center">1</td></tr><tr><td align="center">Memory</td><td align="center">256 Mi</td><td align="center">512 Mi</td><td align="center">512 Mi</td><td align="center">1024 Mi</td></tr><tr><td align="center">Max Message Size</td><td align="center">4 KB</td><td align="center">4 KB</td><td align="center">64 KB</td><td align="center">1024 KB</td></tr><tr><td align="center">Replicas</td><td align="center">2</td><td align="center">2</td><td align="center">2</td><td align="center">2</td></tr><tr><td align="center">Partitions</td><td align="center">1</td><td align="center">3</td><td align="center">3</td><td align="center">100</td></tr><tr><td align="center">Chunk transfer per Month</td><td align="center">500</td><td align="center">10000</td><td align="center">50000</td><td align="center">Unlimited</td></tr><tr><td align="center">Max socket.io connections</td><td align="center">4</td><td align="center">4</td><td align="center">16</td><td align="center">128</td></tr><tr><td align="center">Threadpool Size</td><td align="center">8</td><td align="center">8</td><td align="center">16</td><td align="center">132</td></tr></tbody></table></div>
+</body>
+</html>

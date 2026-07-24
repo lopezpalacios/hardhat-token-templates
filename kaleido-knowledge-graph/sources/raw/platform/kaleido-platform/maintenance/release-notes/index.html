@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaleido Platform Releases</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes">https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Kaleido Platform Releases</h1></header><p>List of Kaleido Platform releases for self-hosted environments (software releases) and Kaleido-hosted environments.</p>
+<p>All releases of the Kaleido Platform use calendar version (calver) names. Not every release is made available as both a self-hosted and a Kaleido-hosted offering.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="software-releases">Software releases<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#software-releases" class="hash-link" aria-label="Direct link to Software releases" title="Direct link to Software releases">​</a></h3>
+<p>All of the currently supported releases are available from the Kaleido JFrog artifactory repository to users who have the necessary entitlement. To receive a notification whenever a new version of the platform is released, follow the instructions <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/software-release-notifications/">here</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-hosted-releases">Kaleido-hosted releases<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-hosted-releases" class="hash-link" aria-label="Direct link to Kaleido-hosted releases" title="Direct link to Kaleido-hosted releases">​</a></h3>
+<p>If you have a Kaleido-hosted environment, these releases will be applied to your environment automatically.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="list-of-platform-releases">List of platform releases<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#list-of-platform-releases" class="hash-link" aria-label="Direct link to List of platform releases" title="Direct link to List of platform releases">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-patch-v2670-p14832">Kaleido Platform Patch v26.7.0 (p14832)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-patch-v2670-p14832" class="hash-link" aria-label="Direct link to Kaleido Platform Patch v26.7.0 (p14832)" title="Direct link to Kaleido Platform Patch v26.7.0 (p14832)">​</a></h3>
+<ul>
+<li>
+<p>Release date: July 2026</p>
+</li>
+<li>
+<p>Release type: Kaleido-hosted and Software release</p>
+</li>
+<li>
+<p>New:</p>
+<ul>
+<li><strong>Kaleido platform</strong>
+<ul>
+<li>Added a 180-day API key expiry option</li>
+<li>OIDC support for multiple audience claims in JWTs</li>
+</ul>
+</li>
+<li><strong>Kaleido web3 middleware</strong>
+<ul>
+<li>EVM event decoding enhancements: on transaction completion events, and with
+a new API and action to decode a historical EVM transaction on-demand</li>
+<li>New HTTP Connector service, enhancing the platform integration toolkit by enabling
+direct HTTP API calla &amp; Webhooks from the Workflow Engine (without requiring a low-code task)</li>
+<li>Labels now propagate across related middleware resources for easier filtering</li>
+<li>Workflow engine auto-labelling of transactions by workflows, supporting faster filtering
+of transactions associated with workflows, and better visibility of key transaction properties (like nonce)</li>
+</ul>
+</li>
+<li><strong>Kaleido key management</strong>
+<ul>
+<li>Keystores can now be renamed</li>
+<li>New key manager operational metrics</li>
+<li>Internal KMS caching extended to public identifiers for faster key resolution</li>
+</ul>
+</li>
+<li><strong>Kaleido chain infrastructure</strong>
+<ul>
+<li>Besu: v26.5.0</li>
+<li>Paladin: v1.0.0</li>
+<li>Canton: v0.6.9</li>
+<li>Stellar: Protocol 27</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Fixes:</p>
+<ul>
+<li><strong>Kaleido platform</strong>
+<ul>
+<li>Logged out page to prevent automatic login and redirect loops</li>
+<li>Enhanced JWKS caching and OIDC client connection pooling for faster, more reliable token grants and verification</li>
+<li>Corrected pagination metadata in keystore listing APIs</li>
+<li>Fixed identifier resolution for legacy single-key wallets</li>
+<li>Fixed categorized operation response schemas</li>
+<li>Improved OpenAPI specs for key manager and contract manager</li>
+</ul>
+</li>
+<li><strong>Kaleido chain infrastructure</strong>
+<ul>
+<li>Node gateway WebSocket keep-alive improvements for long-lived connections and WARN-level logging</li>
+</ul>
+</li>
+<li><strong>Operator</strong>
+<ul>
+<li>Corrected edge cases of chain infrastructure node rolling upgrades</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Supported environment versions:</p>
+<ul>
+<li>26.7.0 (e6145) <strong>new</strong></li>
+<li>26.6.0 (e5541)</li>
+<li>26.4.2 (e4534)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-patch-v2660-p13953">Kaleido Platform Patch v26.6.0 (p13953)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-patch-v2660-p13953" class="hash-link" aria-label="Direct link to Kaleido Platform Patch v26.6.0 (p13953)" title="Direct link to Kaleido Platform Patch v26.6.0 (p13953)">​</a></h3>
+<ul>
+<li>Release date: June 2026</li>
+<li>Release type: Software patch release (delta on p13350)</li>
+<li>Fixes:
+<ul>
+<li><strong>Kaleido web3 middleware</strong>
+<ul>
+<li>Fix for a situation where legacy transactions (EIP-155 or older) on pre-London forks with the latest generation connector in <code>legacy</code> transaction mode, receive a <code>wrong chainId</code> error, preventing the transaction from being submitted.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.6.0 (e5541) <strong>updated</strong></li>
+<li>26.4.2 (e4534)</li>
+<li>26.4.1 (e4163)</li>
+<li>26.4.0 (e3731)</li>
+<li>26.3.0 (e3518)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2660-p13350">Kaleido Platform v26.6.0 (p13350)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2660-p13350" class="hash-link" aria-label="Direct link to Kaleido Platform v26.6.0 (p13350)" title="Direct link to Kaleido Platform v26.6.0 (p13350)">​</a></h3>
+<ul>
+<li>Release date: June 2026</li>
+<li>Release type: Kaleido-hosted and Software release</li>
+<li>New:
+<ul>
+<li><strong>Kaleido platform:</strong>
+<ul>
+<li>Support for SCIM [System for Cross-domain Identity Management] enabled IDPs
+<ul>
+<li>enables your identity provider (IdP) to automatically provision, update, and de-provision users and groups in an application - closing the identity lifecycle and authorization gaps between OIDC and SAML.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido key management</strong>
+<ul>
+<li>Remote module keystore list keys support
+<ul>
+<li>Key manager keystores that use a remote signing module to connect to a remote HSM (e.g. Azure Cloud HSM) can now request the listing of signing keys available on the HSM.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido Chain Infrastructure</strong>
+<ul>
+<li>Blockchain Application Firewall - stacks
+<ul>
+<li>Dedicated stack and evm gateway for your blockchain application application firewall.</li>
+<li>Target Besu Chain Infrastructure stacks of nodes, apply specific fine grained access policy whilst maintaining a separate gateway for internal traffic.</li>
+</ul>
+</li>
+<li>Canton
+<ul>
+<li>Canton node upgrade to version 0.6.5.</li>
+</ul>
+</li>
+<li>Arc - support for running validators and nodes on the Arc public network in Kaleido platform
+<ul>
+<li>Arc version 0.7.1.</li>
+</ul>
+</li>
+<li>Blockchain indexer
+<ul>
+<li>Support indexing events for contracts deployed with proxy pattern.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido Web3 Middleware</strong>
+<ul>
+<li>Canton connector
+<ul>
+<li>enables applications to interact with Canton networks, including the Canton Network backed by the Global Synchronizer, through HTTP APIs with JSON payloads and event streams. Applications can use it to submit transactions, query ledger state, and stream contract events.</li>
+</ul>
+</li>
+<li>Bitcoin connector
+<ul>
+<li>Enhancments in support of btc indexing</li>
+</ul>
+</li>
+<li>Kaleido platform hosted custom providers
+<ul>
+<li>Run custom workflow engine handlers in the kaleido platform.</li>
+<li>Call custom handlers from your kaledio workflows.</li>
+</ul>
+</li>
+<li>Enhancements to transaction filtering and labelling.</li>
+<li>Advanced tuning of retry on internal service bindings for firely, transaction manager, evm connector</li>
+</ul>
+</li>
+<li><strong>Kaleido Custody:</strong>
+<ul>
+<li>Wallet manager - enhancements to api and multi-key (btc) support
+<ul>
+<li>A single wallet can have many keys.</li>
+<li>Keys can have multiple identifiers.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Software</strong>
+<ul>
+<li>Support for Traefik / NGINX mode managed ingress</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Kaleido Chain Infrastructure</strong>
+<ul>
+<li>Besu Node <em>Critical fix</em>
+<ul>
+<li>Do not regenerate Besu node key on PUT without nodekey credential reference</li>
+<li>It is advised that software users upgrade to pick up this fix</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido platform:</strong>
+<ul>
+<li>Artifact Registry
+<ul>
+<li>Fixes in support of multi arch docker artifacts.</li>
+<li>Propagate errors to end user cli.</li>
+</ul>
+</li>
+<li>UI
+<ul>
+<li>Performance enhancments to UI, more optimal API usage.</li>
+</ul>
+</li>
+<li>Access Management
+<ul>
+<li>API/UX will now prevent deletion of seed accounts.</li>
+<li>Automatic normalization of user emails - to prevent case mismtach errors.</li>
+</ul>
+</li>
+<li>API Gateway
+<ul>
+<li>Distinguish Context Cancelled / Client Disconnect as 499.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido key management</strong>
+<ul>
+<li>On updates, if an error is encountered processing one async request, don't let it fail / stop processing.</li>
+<li>Better tracking of when a request is retrieved.</li>
+<li>Deletion of a pending key will delete the async requests associated with it.</li>
+<li>Explicity control when a read was made on GET of single or list of async requests, by needing to pass in a setRetrieved query param set to true.</li>
+<li>Kaleido Keystore - Key handle format for the direct keystore to use UUID.</li>
+</ul>
+</li>
+<li><strong>Kaleido Digital Assets</strong>
+<ul>
+<li>Perform background deletes in Asset Manager, including bulk query based deletes.</li>
+</ul>
+</li>
+<li><strong>Software</strong>
+<ul>
+<li>Fix for Besu P2P when running with Istio service mesh in your software enviroment.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Removals and changes:
+<ul>
+<li><strong>Kaleido Chain Infrastructure</strong>
+<ul>
+<li>Besu Networks
+<ul>
+<li>Default EVM fork will be <code>osaka</code> for new besu netorks.</li>
+<li>Earlier forks can still be optionally configured .</li>
+<li>Existng networks / nodes will not be impacted.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42043" target="_blank" rel="noopener noreferrer">CVE-2026-42043</a>  ( CRITICAL / 10.0 ) axios: Axios: NO_PROXY bypass via crafted URL</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-35579" target="_blank" rel="noopener noreferrer">CVE-2026-35579</a>  ( CRITICAL / 9.8 ) github.com/coredns/coredns: CoreDNS: Authentication bypass allows unauthorize...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42010" target="_blank" rel="noopener noreferrer">CVE-2026-42010</a>  ( CRITICAL / 9.8 ) gnutls: gnutls: Authentication Bypass via NUL Character in Username</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41889" target="_blank" rel="noopener noreferrer">CVE-2026-41889</a>  ( CRITICAL / 9.8 ) github.com/jackc/pgx: golang: pgx: SQL injection via specific SQL query condi...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42581" target="_blank" rel="noopener noreferrer">CVE-2026-42581</a>  ( CRITICAL / 9.8 ) netty: io.netty/netty-codec-http: Netty: HTTP Request Smuggling due to improp...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33845" target="_blank" rel="noopener noreferrer">CVE-2026-33845</a>  ( CRITICAL / 9.1 ) gnutls: GnuTLS: Denial of Service via DTLS zero-length fragment</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42044" target="_blank" rel="noopener noreferrer">CVE-2026-42044</a>  ( CRITICAL / 9.1 ) axios: Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42264" target="_blank" rel="noopener noreferrer">CVE-2026-42264</a>  ( CRITICAL / 9.1 ) Axios is a promise based HTTP client for the browser and Node.js. From ...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42579" target="_blank" rel="noopener noreferrer">CVE-2026-42579</a>  ( CRITICAL / 9.1 ) netty: Netty: High integrity impact due to improper DNS domain name constrain...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42584" target="_blank" rel="noopener noreferrer">CVE-2026-42584</a>  ( CRITICAL / 9.1 ) netty: io.netty/netty-codec-http: Netty: Incorrect HTTP response parsing lead...</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.6.0 (e5076) <strong>new</strong></li>
+<li>26.4.2 (e4534)</li>
+<li>26.4.1 (e4163)</li>
+<li>26.4.0 (e3731)</li>
+<li>26.3.0 (e3518)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-patch-v2642-p12626">Kaleido Platform Patch v26.4.2 (p12626)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-patch-v2642-p12626" class="hash-link" aria-label="Direct link to Kaleido Platform Patch v26.4.2 (p12626)" title="Direct link to Kaleido Platform Patch v26.4.2 (p12626)">​</a></h3>
+<ul>
+<li>Release date: May 2026</li>
+<li>Release type: Software patch release (delta on p12452)</li>
+<li>Fixes:
+<ul>
+<li>Resolves a bug where calling eth_estimateGas with a null <code>to:</code> address is rejected with the following error <code>{ "error": { "code": -32600, "message": "'to' must be a string" }, "id": 1, "jsonrpc": "2.0" }</code></li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>unchanged</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-patch-v2642-p12452">Kaleido Platform Patch v26.4.2 (p12452)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-patch-v2642-p12452" class="hash-link" aria-label="Direct link to Kaleido Platform Patch v26.4.2 (p12452)" title="Direct link to Kaleido Platform Patch v26.4.2 (p12452)">​</a></h3>
+<ul>
+<li>Release date: May 2026</li>
+<li>Release type: Software patch release (delta on p12244)</li>
+<li>New:
+<ul>
+<li><strong>Software</strong>
+<ul>
+<li>Operator Helm values support for controller
+<ul>
+<li>podAnnotations</li>
+<li>podLabels</li>
+<li>podSecurityContext (including empty context for OpenShift)</li>
+<li>serviceAccount</li>
+</ul>
+</li>
+<li>Bootstrap Seed Application
+<ul>
+<li>Create a account-admin OAuth application in the seed account, enabling IaC automation (e.g. via the Terraform provider).</li>
+<li>The platform verifies the application's identity by validating JWTs against a configured issuer and JWKS endpoint.</li>
+<li>Use the cluster's built-in OIDC issuer so that a Kubernetes ServiceAccount token can authenticate to the platform directly.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>unchanged</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2642-p12244">Kaleido Platform v26.4.2 (p12244)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2642-p12244" class="hash-link" aria-label="Direct link to Kaleido Platform v26.4.2 (p12244)" title="Direct link to Kaleido Platform v26.4.2 (p12244)">​</a></h3>
+<ul>
+<li>Release date: April 2026</li>
+<li>Release type: Kaleido-hosted and Software release</li>
+<li>New:
+<ul>
+<li><strong>Chain Infrastructure</strong>
+<ul>
+<li>Canton
+<ul>
+<li>canton node upgrade to version 0.5.18</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido web3 middleware</strong>
+<ul>
+<li>Bitcoin support available in workflow engine backed blockchain transactions: Legacy (P2PK, P2PKH, P2MS, P2SH), SegWit (P2WPKH, P2WSH), Taproot (P2TR) inc multisig, fee rate management, event streams (indexing) and fee management</li>
+<li>Transaction Manager lightweight blockchain tracking mode</li>
+</ul>
+</li>
+<li><strong>Kaleido digital assets management</strong>
+<ul>
+<li>Add deterministic hashing via RFC-8785 to info of all data uploaded</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Chain Infrastructure</strong>
+<ul>
+<li>EVMGateway
+<ul>
+<li>decodeRawTransactions option will now be correctly ignored unless fineGrainedPermissions is enabled.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Removals and changes:
+<ul>
+<li><strong>Kaleido key management</strong>
+<ul>
+<li>Migration of canton public identifier from type address_canton_fingerprint to canton_fingerprint</li>
+<li>Deprecation of public identifier types of raw_compressed and raw_uncompressed. Create no longer supported, existing public identifiers of these types can continue to be used to identify keys.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.4.2 (e4290) <strong>new</strong></li>
+<li>26.4.1 (e4163)</li>
+<li>26.4.0 (e3731)</li>
+<li>26.3.0 (e3518)</li>
+<li>26.2.1 (e2970)</li>
+<li>26.2.0 (e2788)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2641-p12076">Kaleido Platform v26.4.1 (p12076)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2641-p12076" class="hash-link" aria-label="Direct link to Kaleido Platform v26.4.1 (p12076)" title="Direct link to Kaleido Platform v26.4.1 (p12076)">​</a></h3>
+<ul>
+<li>Release date: April 2026</li>
+<li>Release type: Software release only</li>
+<li>Environments</li>
+<li>New:
+<ul>
+<li><strong>Chain Infrastructure</strong>
+<ul>
+<li>Besu v26.2.0 upgrade
+<ul>
+<li>Support for the Prague fork (set with <code>pragueTime</code> in the genesis file or EIP block config when creating a new chain in the Kaleido Platform)</li>
+<li>This fork introduces support for new EIP 7702 "Type 4" transactions</li>
+<li>Support for the Fusaka fork (set with <code>osakaTime</code> in the genesis file or EIP block config when creating a new chain in the Kaleido Platform)</li>
+<li>EVM performance enhancements for multiple EVM op-codes</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Chain Infrastructure:</strong>
+<ul>
+<li>Besu
+<ul>
+<li>Fix to BFT block period transitions when running on Shanghai fork or later</li>
+<li>Fix for IBFT2 -&gt; QBFT migration in certain scenarios</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Removals and changes:
+<ul>
+<li><strong>Chain Infrastructure</strong>
+<ul>
+<li>Besu
+<ul>
+<li>Removal of <code>--sync-mode=FAST</code> -- nodes configured with FAST sync must switch to FULL before upgrading. Valid sync modes are now: FULL, SNAP.</li>
+<li>Nodes attempting to start with <code>--sync-mode=FAST</code> will fail with an error</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.4.1 (e4163) <strong>new</strong></li>
+<li>26.4.0 (e3731)</li>
+<li>26.3.0 (e3518)</li>
+<li>26.2.1 (e2970)</li>
+<li>26.2.0 (e2788)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2640-p11490">Kaleido Platform v26.4.0 (p11490)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2640-p11490" class="hash-link" aria-label="Direct link to Kaleido Platform v26.4.0 (p11490)" title="Direct link to Kaleido Platform v26.4.0 (p11490)">​</a></h3>
+<ul>
+<li>Release date: April 2026</li>
+<li>Release type: Kaleido-hosted and software release</li>
+<li>New:
+<ul>
+<li><strong>Kaleido platform</strong>
+<ul>
+<li>Hostname helper text is now service-type-aware</li>
+<li>Maximize option for code values rendered within a height constraint</li>
+</ul>
+</li>
+<li><strong>Kaleido web3 middleware</strong>
+<ul>
+<li>FireFly V2 workflow engine</li>
+<li>Indexer and stream OpenMetrics for observability and alerting</li>
+<li>Evaluation loop improvements for error handling and reducer evaluation, including xxhash-based change detection</li>
+<li>Workflow version management UI: create, delete, and manage versions with schema-bound code editor type-ahead</li>
+<li>Workflow binding editing via UI modals</li>
+<li>Policy manager</li>
+<li>Fireblocks signing notes passthrough for opaque metadata in the signing flow</li>
+<li>Connector manager</li>
+</ul>
+</li>
+<li><strong>Kaleido digital assets management</strong>
+<ul>
+<li>Balance change filters: expose Name field for filtering over protocol ID</li>
+</ul>
+</li>
+<li><strong>Software</strong>
+<ul>
+<li>Database name selection in service creation UI with deployment properties section and prerequisite banners</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Kaleido web3 middleware</strong>
+<ul>
+<li>Provider proxy reconnect lifecycle to prevent race conditions and missed re-registrations</li>
+<li>Policy flow UI paper-cut fixes</li>
+<li>EVM connector: reduced verbose debug logging</li>
+<li>Fix for stream factory generation to preserve stream properties</li>
+</ul>
+</li>
+<li><strong>Software:</strong>
+<ul>
+<li>Operator: runtime resource override (RRO) log level support</li>
+<li>Operator: UI toggle visibility tied to option enablement</li>
+<li>Operator: metrics endpoint exposure for connectors via ServiceMonitor</li>
+<li>CVE es: Go version update across all images, Docker 29 + Go 1.25 in operator, NPM audit fixes for DXE and token libraries (path-to-regexp, picomatch, class-validator)</li>
+<li>Service manager validation: error when database name provided for a service that does not use a database</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.4.0 (e3731) <strong>new</strong></li>
+<li>26.3.0 (e3518)</li>
+<li>26.2.1 (e2970)</li>
+<li>26.2.0 (e2788)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2630-p11219">Kaleido Platform v26.3.0 (p11219)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2630-p11219" class="hash-link" aria-label="Direct link to Kaleido Platform v26.3.0 (p11219)" title="Direct link to Kaleido Platform v26.3.0 (p11219)">​</a></h3>
+<ul>
+<li>Release date: March 2026</li>
+<li>Release type: Kaleido-hosted and software pre-release</li>
+<li>New:
+<ul>
+<li><strong>Kaleido web3 middleware</strong>
+<ul>
+<li>FireFly v2 workflow engine
+<ul>
+<li>Streams and stream factories API is generally available</li>
+<li>Support external providers via <a href="https://github.com/kaleido-io/kaleido-sdk-typescript" target="_blank" rel="noopener noreferrer">https://github.com/kaleido-io/kaleido-sdk-typescript</a></li>
+<li>Exec pools are renamed to executors with complimentary REST API</li>
+<li>Executor management improvements, including runtime visibility, and DB efficiency</li>
+<li>Async operation output returned on <code>/wait</code> endpoints</li>
+<li>Built-in <code>txn.nsubmitted</code> and <code>txn.finalized</code> informational transaction events</li>
+<li>New <code>allInFlight</code> option added to workflows</li>
+</ul>
+</li>
+<li>EVM connector enhancements including
+<ul>
+<li>New <code>evmBlocks</code> event source to replace <code>newLatestBlockEvents</code>, with <code>evm.&lt;chain_id&gt;.block</code> topic</li>
+<li>New <code>evmTransactions</code> event source for robust, batch transactions event indexing
+<ul>
+<li>Provides <code>logFilters</code> and <code>traceFilters</code> configurations for contract ABI event and native ETH indexint</li>
+<li>Tunable <code>pollTimeout</code>, <code>batchSize</code>, <code>batchTimeout</code> and <code>catchupPageSize</code> options for optimizing indexing on large chains and with highly frequent transactions</li>
+</ul>
+</li>
+<li>Native ETH transfer capabilities paired with indexing</li>
+</ul>
+</li>
+<li>New Kafka connector service providing OSS and Confluent Kafka compatibility, including:
+<ul>
+<li>Built-in event processor for workflow engine streams</li>
+<li>Capable of producing to one or more remote Kafka topics within a configured Kafka cluster</li>
+<li>Provides event processor handlers per topic for routing different streams to different topics</li>
+<li>TLS security + SASL authentication supported</li>
+<li>Fine-grained configuration of batching, compression, and partitioning for advanced users</li>
+</ul>
+</li>
+<li>Policy manager
+<ul>
+<li>Full transaction provided as input for custom policy evaluation</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido platform</strong>
+<ul>
+<li>CoreDNS v1.14.2</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Kaleido platform:</strong>
+<ul>
+<li>APIGW returns 504s and 503s to distinguish between timeouts and network errors, from 502 service errors</li>
+<li>Access manager internal auth token cache scoped with additional API key name validation</li>
+<li>DNS registrations delete fixes to ensure full runtime and environment cleanup</li>
+</ul>
+</li>
+<li><strong>Software:</strong>
+<ul>
+<li>Operator retries error status every 30s</li>
+<li>Skip database creation when database management disabled for contract-manager</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.3.0 (e3518) <strong>new</strong></li>
+<li>26.2.1 (e2970)</li>
+<li>26.2.0 (e2788)</li>
+<li>25.12.0 (e2212)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2621-p10422">Kaleido Platform v26.2.1 (p10422)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2621-p10422" class="hash-link" aria-label="Direct link to Kaleido Platform v26.2.1 (p10422)" title="Direct link to Kaleido Platform v26.2.1 (p10422)">​</a></h3>
+<ul>
+<li>Release date: February 2026</li>
+<li>Release type: Kaleido-hosted and software release</li>
+<li>New:
+<ul>
+<li><strong>Kaleido key management</strong>
+<ul>
+<li>Added support for Canton key stores in the UX</li>
+<li>Key Manager API now returns public identifiers that were created as part of a key creation request</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Kaleido platform</strong>
+<ul>
+<li>Stack access fixed to permit read-only access to associated network configurations</li>
+<li>Account creation fixed to not leave account if it fails due to hostname conflict</li>
+</ul>
+</li>
+<li><strong>Kaleido web3 middleware</strong>
+<ul>
+<li>UI fixes in support of multiple key-manager or contract-manager services in an environment</li>
+<li>Pagination fixed for workflow engine providers</li>
+</ul>
+</li>
+<li><strong>Kaleido digital assets management</strong>
+<ul>
+<li>Added column in UI to show created-time for addresses</li>
+<li>Addressed UI issues with task engine incorrectly clearing fields when subsequent fields are populated</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.2.1 (e2970) <strong>new</strong></li>
+<li>26.2.0 (e2788)</li>
+<li>25.12.0 (e2212)</li>
+<li>25.11.0 (e1905)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2620-p10178">Kaleido Platform v26.2.0 (p10178)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2620-p10178" class="hash-link" aria-label="Direct link to Kaleido Platform v26.2.0 (p10178)" title="Direct link to Kaleido Platform v26.2.0 (p10178)">​</a></h3>
+<ul>
+<li>Release date: February 2026</li>
+<li>Release type: Kaleido-hosted and software pre-release</li>
+<li>New:
+<ul>
+<li><strong>Kaleido custody</strong>
+<ul>
+<li>Custom Rego policies supported by policy manager for automating workflow transaction approvals versus denials</li>
+<li>Removing WalletConnect in favor of EIP-6963 support for multi-wallet discovery and interactions during approval and off-chain signing flows</li>
+</ul>
+</li>
+<li><strong>Kaleido platform</strong>
+<ul>
+<li>OpenMetrics endpoint for environments and services, allowing for remote Prometheus-like scraping</li>
+<li>Allow for disabling basic authentication on service hostnames, in favor of applications using bearer authentication only</li>
+<li>Storage size editable from the UI for stateful runtimes</li>
+<li>Upgrades CoreDNS to v1.14.1 (from v1.13.2)</li>
+<li>Upgrades NATS to v2.12.4 (from v2.12.3)</li>
+</ul>
+</li>
+<li><strong>Kaleido key management</strong>
+<ul>
+<li>Introducing the Kaleido keystore, allowing for generation or import of key materials for direct 1:1 management of signing keys</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Kaleido platform</strong>
+<ul>
+<li>Removes npm from final image for Typescript migrations to minimize security exposure for running containers, excluding contract compiler</li>
+<li>Nameservers for network connectivity DNS registrations and resolutions are scheduled within configured deployment zones</li>
+<li>Improvements to service-manager's reconciliation of environments and resource relationships</li>
+<li>Various UI enhancements and bug fixes</li>
+</ul>
+</li>
+<li><strong>Kaleido operator</strong>
+<ul>
+<li>Block indexer migrations work with mTLS enabled for Postgres connections</li>
+<li>Platform services can connect to NATS when Istio is enabled, allowing for multi-replica installations</li>
+<li>Allow for configuring the platform's two-part encryption <code>trigger</code> size, providing support for 2048 bit RSA keys in Azure KeyVault and other cloud provider encryption keys</li>
+<li>Increased resource limits for different sizes of platform services, FireFly, and transaction manager</li>
+</ul>
+</li>
+<li><strong>Kaleido digital asset management</strong>
+<ul>
+<li>Fixes concurrent map write issues during parallel invocations</li>
+<li>Restores database index for events activity name, allowing for better database performance under higher invocation load</li>
+</ul>
+</li>
+<li><strong>Kaleido key management</strong>
+<ul>
+<li>Google Cloud KMS keystore supports disabling list permissions for least privileged access, requiring individual keys to be resolved in order to be added to the keystore</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>26.2.0 (e2788) <strong>new</strong></li>
+<li>25.12.0 (e2212)</li>
+<li>25.11.0 (e1905)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v25120-p9325">Kaleido Platform v25.12.0 (p9325)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v25120-p9325" class="hash-link" aria-label="Direct link to Kaleido Platform v25.12.0 (p9325)" title="Direct link to Kaleido Platform v25.12.0 (p9325)">​</a></h3>
+<ul>
+<li>Release date: December 2025</li>
+<li>Release type: Kaleido-hosted</li>
+<li>New:
+<ul>
+<li><strong>Kaleido custody:</strong>
+<ul>
+<li>Additional pre-built policy flows</li>
+<li>Enhancements to omnibus/hierarchical wallet management</li>
+</ul>
+</li>
+<li><strong>Kaleido key management system:</strong>
+<ul>
+<li>Management interface for latched delivery cold wallet operational modes (IBM OSO)</li>
+<li>Enhanced integration for Fortanix HSM</li>
+<li>Enhanced support for management of cold signing flows</li>
+</ul>
+</li>
+<li><strong>Kaleido chain infrastructure:</strong>
+<ul>
+<li>Upgrades to IPFS 0.38.2</li>
+</ul>
+</li>
+<li><strong>Kaleido platform:</strong>
+<ul>
+<li>Account-level platform access policies
+<ul>
+<li>Advanced RBAC policies (via Rego) additional to service and stack access policies</li>
+<li>Fine-grained access management of environments, logs, metrics, and other resources for users and applications</li>
+</ul>
+</li>
+<li>Tasks in Asset Manager now support customer TLS config</li>
+<li>Logs API improvements
+<ul>
+<li><code>contains</code> and <code>notContains</code> parameters for filtering logs</li>
+<li>maximum fetch window for logs being downloaded has been extended to 3 days</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Kaleido operator</strong>
+<ul>
+<li>Enhanced UX on <code>Instance</code> reconciliation, status conditions, and readiness for software users</li>
+<li>Optional validation webhook (admission controller) for <code>Instance</code> to ensure correct configurations during installation</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><strong>Kaleido operator:</strong>
+<ul>
+<li>Security enhancement, eliminating the need for any Linux capabilities for DNS nameservers</li>
+<li>Leverages headless services for node runtimes to avoid DNS resolution errors on clusters using KubeDNS</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>25.12.0 (e2212) <strong>new</strong></li>
+<li>25.11.0 (e1905)</li>
+<li>25.10.0 (e1628)</li>
+<li>25.8.0 (e1251)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v25110-p8850">Kaleido Platform v25.11.0 (p8850)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v25110-p8850" class="hash-link" aria-label="Direct link to Kaleido Platform v25.11.0 (p8850)" title="Direct link to Kaleido Platform v25.11.0 (p8850)">​</a></h3>
+<ul>
+<li>Release date: November 2025</li>
+<li>Release type: Kaleido-hosted and software release</li>
+<li>New:
+<ul>
+<li>Upgrades to Besu 25.8.0</li>
+<li>Upgrades to IPFS0.36.0</li>
+<li>Upgrades to CoreDNS 1.13.1 for DNS resolvers</li>
+<li>Upgrades to Ubuntu 24.04 LTS for base images</li>
+<li>Added support for Stellar Horizon and RPC endpoints</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Enhancements to DNS registration and network connector reconciliation and deletion</li>
+<li>Fix to the existing delay on Paladin service reconciliation</li>
+<li>NATS and Besu now allow for mTLS to be disabled for software installations</li>
+<li>Security context configurations are supported for NATS</li>
+<li>Ethereum client regression in rpc methods including eth filters and logs</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>25.11.0 (e1905) <strong>new</strong></li>
+<li>25.10.0 (e1628)</li>
+<li>25.8.0 (e1251)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v25100-p8423">Kaleido Platform v25.10.0 (p8423)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v25100-p8423" class="hash-link" aria-label="Direct link to Kaleido Platform v25.10.0 (p8423)" title="Direct link to Kaleido Platform v25.10.0 (p8423)">​</a></h3>
+<ul>
+<li>
+<p>Release date: October 2025</p>
+</li>
+<li>
+<p>Release type: Kaleido-hosted Release</p>
+</li>
+<li>
+<p>New:</p>
+<ul>
+<li>DNS registrations and multi-region peering capabilities for chain infrastructure stacks. Contact support for details and to enable in your account(s)</li>
+<li>Ability to disable multi-party publishing of FireFly APIs when created via the contract-manager service</li>
+<li>Dynamic library linking support during smart contract compilation for smart contracts requiring links to deployed libraries on-chain</li>
+</ul>
+</li>
+<li>
+<p>Fixes:</p>
+<ul>
+<li>Sign out button is now available when attempting to access unauthorized accounts, allowing for logging out and logging back in to change users as needed</li>
+</ul>
+</li>
+<li>
+<p>Supported environment versions:</p>
+<ul>
+<li>25.10.0 (e1628) <strong>new</strong></li>
+<li>25.8.0 (e1251)</li>
+</ul>
+</li>
+<li>
+<p>Known Issues:</p>
+<ul>
+<li>For customers not using cert-manager to manage mTLS configurations, there is a known defect preventing Besu nodes from being able to start. This is a non-default configuration option. Affected customers are advised not to upgrade to this version, please contact support for more information.</li>
+</ul>
+</li>
+<li>
+<p>High and Critical CVE fixes:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-58754" target="_blank" rel="noopener noreferrer">CVE-2025-58754</a>  ( HIGH / 7.5 ) Axios is a promise based HTTP client for the browser and Node.js. When Axios prior to versions 0.30...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-59343" target="_blank" rel="noopener noreferrer">CVE-2025-59343</a> ( HIGH / 8.7 ) tar-fs provides filesystem bindings for tar-stream. Versions prior to 3.1.1, 2.1.3, and 1.16.5 are vulnerable to symlink validation bypass...</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2580-p8373">Kaleido Platform v25.8.0 (p8373)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2580-p8373" class="hash-link" aria-label="Direct link to Kaleido Platform v25.8.0 (p8373)" title="Direct link to Kaleido Platform v25.8.0 (p8373)">​</a></h3>
+<ul>
+<li>Release date: October 2025</li>
+<li>Release type: Software Release</li>
+<li>New:
+<ul>
+<li>This is a software release of the Kaleido-hosted v25.8.0 (see below)</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Minor software-specific documentation updates</li>
+</ul>
+</li>
+<li>Known Issues:
+<ul>
+<li>For customers not using cert-manager to manage mTLS configurations, there is a known defect preventing Besu nodes from being able to start. This is a non-default configuration option. Affected customers are advised not to upgrade to this version, please contact support for more information.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2580-p7862">Kaleido Platform v25.8.0 (p7862)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2580-p7862" class="hash-link" aria-label="Direct link to Kaleido Platform v25.8.0 (p7862)" title="Direct link to Kaleido Platform v25.8.0 (p7862)">​</a></h3>
+<ul>
+<li>Release date: August 2025</li>
+<li>Release type: Kaleido-hosted Release</li>
+<li>New:
+<ul>
+<li>Key Manager V2 api available supported in new environment version 25.8.0</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Various CVE es and bug fixes</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>25.6.0 (build 25.6.0-e687)</li>
+<li>25.7.0 (build 25.7.0-e893)</li>
+<li>25.8.0 (build 25.8.0-e1251)</li>
+</ul>
+</li>
+<li>High and Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-22868" target="_blank" rel="noopener noreferrer">CVE-2025-22868</a> ( HIGH / 7.5 ) An attacker can pass a malicious malformed token which causes unexpected memory to be consumed durin...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-47907" target="_blank" rel="noopener noreferrer">CVE-2025-47907</a> ( HIGH / 7.0 ) Cancelling a query (e.g. by cancelling the context passed to one of the query methods) during a call...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-47935" target="_blank" rel="noopener noreferrer">CVE-2025-47935</a> ( HIGH / 7.5 ) Multer is a node.js middleware for handling <code>multipart/form-data</code>. Versions prior to 2.0.0 are vulne...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-47944" target="_blank" rel="noopener noreferrer">CVE-2025-47944</a> ( HIGH / 7.5 ) Multer is a node.js middleware for handling <code>multipart/form-data</code>. A vulnerability that is present s...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-55163" target="_blank" rel="noopener noreferrer">CVE-2025-55163</a> ( HIGH / 7.5 ) Netty is an asynchronous, event-driven network application framework. Prior to versions 4.1.124.Fina...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-7338" target="_blank" rel="noopener noreferrer">CVE-2025-7338</a> ( HIGH / 7.5 ) Multer is a node.js middleware for handling <code>multipart/form-data</code>. A vulnerability that is present s...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-9288" target="_blank" rel="noopener noreferrer">CVE-2025-9288</a> ( CRITICAL / 9.1 ) Improper Input Validation vulnerability in sha.js allows Input Data Manipulation.This issue affects ...</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2570-p7224">Kaleido Platform v25.7.0 (p7224)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2570-p7224" class="hash-link" aria-label="Direct link to Kaleido Platform v25.7.0 (p7224)" title="Direct link to Kaleido Platform v25.7.0 (p7224)">​</a></h3>
+<ul>
+<li>Release date: July 2025</li>
+<li>Release type: Kaleido-hosted Release</li>
+<li>New:
+<ul>
+<li>Per-runtime rate limiting is now enabled across the platform</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>High and Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-53547" target="_blank" rel="noopener noreferrer">CVE-2025-53547</a> ( HIGH / 8.6 )Helm is a package manager for Charts for Kubernetes. Prior to 3.18.4, a specially crafted Chart.yaml...</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>25.6.0 (build 25.6.0-e687)</li>
+<li>25.7.0 (build 25.7.0-e893)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2560-p6929">Kaleido Platform v25.6.0 (p6929)<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2560-p6929" class="hash-link" aria-label="Direct link to Kaleido Platform v25.6.0 (p6929)" title="Direct link to Kaleido Platform v25.6.0 (p6929)">​</a></h3>
+<ul>
+<li>Release date: June 2025</li>
+<li>Release type: Software Release</li>
+<li>Migrations required: software users must see Upgrading &gt; Migrations of the included software installation for details.</li>
+<li>New:
+<ul>
+<li>Environments are now versioned separately and upgradeable, allowing for finer grained user control over upgrade windows and available features</li>
+<li>Enhancements to rotation of encryption keys, for encrypted configuration data in the platform protected by CloudHSM-backed KMS features (cloud credentials, node keys, HD wallet seeds)</li>
+<li>Public OIDC client support for authenticating to IDPs via PKCE and S256 code challenge method</li>
+<li>Besu v25.4.0</li>
+<li>Besu metrics for identifying validators vs non-validator nodes</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>High and Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-22874" target="_blank" rel="noopener noreferrer">CVE-2025-22874</a> ( HIGH /  7.5 )  Calling Verify with a VerifyOptions.KeyUsages that contains ExtKeyUsageAny unintentionally disabledp...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-49140" target="_blank" rel="noopener noreferrer">CVE-2025-49140</a> ( HIGH /  7.5 )  Pion Interceptor is a framework for building RTP/RTCP communication software. Versions v0.1.36 throu...</li>
+</ul>
+</li>
+<li>IDPs authenticate via ID tokens exclusively, cross-referencing with the user info endpoint and inspected access token JWTs where applicable. Allowing for proper integration with a variety of OIDC providers. See docs for tested providers and their capabilities.</li>
+<li>Identity validation policies for accounts include a richer login context object containing information from ID token claims, user info, and (conditionally) access token JWT claims.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2551">Kaleido Platform v25.5.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2551" class="hash-link" aria-label="Direct link to Kaleido Platform v25.5.1" title="Direct link to Kaleido Platform v25.5.1">​</a></h3>
+<ul>
+<li>Release date: May 2025</li>
+<li>Release type: Software Release</li>
+<li>New:
+<ul>
+<li>Based on the Kaleido-hosted v25.5.0 package, containing all of the features and fixes described below</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Single Asset Manager fix for a bug that could cause some Asset Manager services to report 'pending' erroneously</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2550">Kaleido Platform v25.5.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2550" class="hash-link" aria-label="Direct link to Kaleido Platform v25.5.0" title="Direct link to Kaleido Platform v25.5.0">​</a></h3>
+<ul>
+<li>Release date: May 2025</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>New:
+<ul>
+<li>Environments are now versioned separately and upgradeable, allowing for finer grained user control over upgrade windows and available features</li>
+<li>Added support for environment version 25.5.0</li>
+<li>External mTLS support for service hostnames via account-registered CAs</li>
+<li>IdP integration tested with Okta and Azure Entra ID</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>High and Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-42319" target="_blank" rel="noopener noreferrer">CVE-2023-42319</a> ( HIGH /  7.5 )   Geth (aka go-ethereum) through 1.13.4, when --http --graphql is used, allows remote attackers to cau...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-44487" target="_blank" rel="noopener noreferrer">CVE-2023-44487</a> ( HIGH /  7.5 )   The HTTP/2 protocol allows a denial of service (server resource consumption) because request cancell...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-32972" target="_blank" rel="noopener noreferrer">CVE-2024-32972</a> ( HIGH /  7.5 )   go-ethereum (geth) is a golang execution layer implementation of the Ethereum protocol. Prior to 1.1...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-22869" target="_blank" rel="noopener noreferrer">CVE-2025-22869</a> ( HIGH /  7.5 )   SSH servers which implement file transfer protocols are vulnerable to a denial of service attack fro...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-30153" target="_blank" rel="noopener noreferrer">CVE-2025-30153</a> ( HIGH /  7.5 )   kin-openapi is a Go project for handling OpenAPI files. Prior to 0.131.0, when validating a request ...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-30215" target="_blank" rel="noopener noreferrer">CVE-2025-30215</a> ( CRITICAL /  9.6 )   NATS-Server is a High-Performance server for NATS.io, the cloud and edge native messaging system. In...</li>
+</ul>
+</li>
+<li>Manual initialized networks are editable via the API and properly parse custom block periods for Besu genesis files</li>
+<li>Security improvements to Asset Manager tasks</li>
+<li>Node runtimes only detect source public IP addresses for peering when enabled via network connectors</li>
+<li>Various minor bug fixes</li>
+</ul>
+</li>
+<li>Supported environment versions:
+<ul>
+<li>25.5.0 (build 25.5.0-e473)</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2540">Kaleido Platform v25.4.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2540" class="hash-link" aria-label="Direct link to Kaleido Platform v25.4.0" title="Direct link to Kaleido Platform v25.4.0">​</a></h3>
+<ul>
+<li>Release date: April 2025</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>New:
+<ul>
+<li>Redis configuration removed in this release</li>
+<li>Enable SNAP as a sync option for Besu nodes</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>High and Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-12905" target="_blank" rel="noopener noreferrer">CVE-2024-12905</a> ( HIGH /  7.5 )   An Improper Link Resolution Before File Access ("Link Following") and Improper Limitation of a Pathn...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-55549" target="_blank" rel="noopener noreferrer">CVE-2024-55549</a> ( HIGH /  7.8 )   xsltGetInheritedNsList in libxslt before 1.1.43 has a use-after-free issue related to exclusion of r...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-8176" target="_blank" rel="noopener noreferrer">CVE-2024-8176</a> ( HIGH /  7.5 )   A stack overflow vulnerability exists in the libexpat library due to the way it handles recursive en...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-22228" target="_blank" rel="noopener noreferrer">CVE-2025-22228</a> ( HIGH /  7.4 )   BCryptPasswordEncoder.matches(CharSequence,String) will incorrectly return true for passwords larger...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-24855" target="_blank" rel="noopener noreferrer">CVE-2025-24855</a> ( HIGH /  7.8 )   numbers.c in libxslt before 1.1.43 has a use-after-free because, in nested XPath evaluations, an XPa...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29786" target="_blank" rel="noopener noreferrer">CVE-2025-29786</a> ( HIGH /  7.5 )   Expr is an expression language and expression evaluation for Go. Prior to version 1.17.0, if the Exp...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-30204" target="_blank" rel="noopener noreferrer">CVE-2025-30204</a> ( HIGH /  7.5 )   golang-jwt is a Go implementation of JSON Web Tokens. Starting in version 3.2.0 and prior to version...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32414" target="_blank" rel="noopener noreferrer">CVE-2025-32414</a> ( HIGH /  7.5 )   In libxml2 before 2.13.8 and 2.14.x before 2.14.2, out-of-bounds memory access can occur in the Pyth...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32415" target="_blank" rel="noopener noreferrer">CVE-2025-32415</a> ( HIGH /  7.5 )   In libxml2 before 2.13.8 and 2.14.x before 2.14.2, xmlSchemaIDCFillNodeTables in xmlschemas.c has a ...</li>
+</ul>
+</li>
+<li>Various minor bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2531">Kaleido Platform v25.3.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2531" class="hash-link" aria-label="Direct link to Kaleido Platform v25.3.1" title="Direct link to Kaleido Platform v25.3.1">​</a></h3>
+<ul>
+<li>Release date: 14th March 2025</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>Deprecation of Redis dependency for platform installation</li>
+<li>Removal of deprecated NFT manager</li>
+<li>Redis configuration is no longer used if provided and will be eventually removed in a future release</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>High and Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-56171" target="_blank" rel="noopener noreferrer">CVE-2024-56171</a> ( HIGH /  7.8 )  libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a use-after-free in xmlSchemaIDCFillNodeTables...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-24928" target="_blank" rel="noopener noreferrer">CVE-2025-24928</a> ( HIGH /  7.8 ) libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a stack-based buffer overflow in xmlSnprintfElement...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-27113" target="_blank" rel="noopener noreferrer">CVE-2025-27113</a> ( HIGH / 7.5 ) libxml2 before 2.12.10 and 2.13.x before 2.13.6 has a NULL pointer dereference in xmlPatMatch...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-27152" target="_blank" rel="noopener noreferrer">CVE-2025-27152</a> ( HIGH / 7.7 ) axios is a promise based HTTP client for the browser and node.js. The issue occurs when passing ...</li>
+</ul>
+</li>
+<li>Various minor bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2530">Kaleido Platform v25.3.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2530" class="hash-link" aria-label="Direct link to Kaleido Platform v25.3.0" title="Direct link to Kaleido Platform v25.3.0">​</a></h3>
+<ul>
+<li>Release date: 10th March 2025</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>New:
+<ul>
+<li>Ability to brand the native gas token on Block Indexers</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>High and Critical CVE fixes:
+<ul>
+<li>None</li>
+</ul>
+</li>
+<li>Ported upstream fixes and enhancements in Hyperledger FireFly related to private messaging retries and data exchange certificate monitoring</li>
+<li>Various UI/UX enhancements and fixes to the new stacks layout</li>
+<li>Various minor bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2522">Kaleido Platform v25.2.2<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2522" class="hash-link" aria-label="Direct link to Kaleido Platform v25.2.2" title="Direct link to Kaleido Platform v25.2.2">​</a></h3>
+<ul>
+<li>Release date: 21st February 2025</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>UI experience centered around Chain Infrastructure, Web3 Middleware and Digital Assets
+<ul>
+<li>Manage whole stacks for Chain Infrastructure, Web3 Middleware and Digital Assets</li>
+<li>Account resources contain all account information, such as users and applications</li>
+<li>Environment resources contain all environment information such as network configurations, services and runtimes</li>
+</ul>
+</li>
+<li>Level access control for stacks</li>
+<li>Runtime Metric charts added for CPU, Memory, and Storage Utilization</li>
+<li>Runtime Logs available inline in the UI</li>
+<li>Besu Upgrade to version 25.1.0
+<ul>
+<li>Support for IBFT2 with Bonsai DB storage format</li>
+<li>Fix for new QBFT and IBFT2 validator nodes syncing with a large existing chain</li>
+<li>mTLS support for web sockets</li>
+<li>Metrics ending <code>_total</code> have been renamed to remove the <code>_total</code> suffix</li>
+</ul>
+</li>
+<li>Lots more detail available in the enhanced platform documentation</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>High and Critical CVE fixes:
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-24970" target="_blank" rel="noopener noreferrer">CVE-2025-24970</a> ( HIGH / 7.5 ) Netty, an asynchronous, event-driven network application framework, has a vulnerability starting in ...</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-25200" target="_blank" rel="noopener noreferrer">CVE-2025-25200</a> ( CRITICAL / 9.2 ) Koa is expressive middleware for Node.js using ES2017 async functions. Prior to versions 0.21.2, 1.7...</li>
+</ul>
+</li>
+<li>Various minor bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2521">Kaleido Platform v25.2.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2521" class="hash-link" aria-label="Direct link to Kaleido Platform v25.2.1" title="Direct link to Kaleido Platform v25.2.1">​</a></h3>
+<ul>
+<li>Release date: 13th February 2025</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>Support for Google Identity as a platform OIDC Client</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Various CVE es and bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v24121">Kaleido Platform v24.12.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v24121" class="hash-link" aria-label="Direct link to Kaleido Platform v24.12.1" title="Direct link to Kaleido Platform v24.12.1">​</a></h3>
+<ul>
+<li>Release date: 26th December 2024</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>Enhanced service and runtime metrics</li>
+<li>Updated documentation for three products</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Various CVE es</li>
+<li>Regression in EVM gateway sticky sessions</li>
+<li>Transaction manager efficiently fetches logs from existing filters</li>
+<li>FireFly dashboard enhancements</li>
+<li>Several other minor bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v24120">Kaleido Platform v24.12.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v24120" class="hash-link" aria-label="Direct link to Kaleido Platform v24.12.0" title="Direct link to Kaleido Platform v24.12.0">​</a></h3>
+<ul>
+<li>Release date: 19th December 2024</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>Fixes:
+<ul>
+<li>Various UI enhancements</li>
+<li>Update a number of libraries for better compatibility with later Kubernetes versions</li>
+<li>Various CVE es</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v24111">Kaleido Platform v24.11.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v24111" class="hash-link" aria-label="Direct link to Kaleido Platform v24.11.1" title="Direct link to Kaleido Platform v24.11.1">​</a></h3>
+<ul>
+<li>Release date: 25th November 2024</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>Fixes:
+<ul>
+<li>Various UI enhancements</li>
+<li>Update a number of libraries for better compatibility with later Kubernetes versions</li>
+<li>Various CVE es</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v24110">Kaleido Platform v24.11.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v24110" class="hash-link" aria-label="Direct link to Kaleido Platform v24.11.0" title="Direct link to Kaleido Platform v24.11.0">​</a></h3>
+<ul>
+<li>Release date: 12th November 2024</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li><strong>Key management features:</strong>
+<ul>
+<li>Hierarchical folders in wallets for managing keys</li>
+<li>Remote signing capability with new remote module wallet type</li>
+<li>Enhanced key creation support with key constructors</li>
+</ul>
+</li>
+<li>Firefly version 1.3.2</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform UI bug fixes and improvements</li>
+<li>Network security and isolation enhancements</li>
+<li>Various CVE  updates</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v24100">Kaleido Platform v24.10.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v24100" class="hash-link" aria-label="Direct link to Kaleido Platform v24.10.0" title="Direct link to Kaleido Platform v24.10.0">​</a></h3>
+<ul>
+<li>Release date: 10th October 2024</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu™️ v24.9.1</li>
+<li>Bonsai state storage for Hyperledger Besu™️</li>
+<li>New UI layout, styling, and nav</li>
+<li>Dynamic peering enhancements for Hyperledger Besu™️</li>
+<li>Auth0 support for IDPs</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Improved logging for QBFT recovery progress after an outage</li>
+<li>Null pointer exceptions within FireFly during contract invocation</li>
+<li>WEB3 API methods enabled by default for all Hyperledger Besu™️ services</li>
+<li>Various bug fixes and CVE patches</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2490">Kaleido Platform v24.9.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2490" class="hash-link" aria-label="Direct link to Kaleido Platform v24.9.0" title="Direct link to Kaleido Platform v24.9.0">​</a></h3>
+<ul>
+<li>Release date: 16th September 2024</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>Enhancements for creating Besu Network with external genesis and node keys</li>
+<li>UI enhancements to view Service and Runtime status</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Bug fixes in the experience for creating CloudHSM signers</li>
+<li>Platform UI bug fixes and improvements</li>
+<li>Various CVE Patch updates</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2481">Kaleido Platform v24.8.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2481" class="hash-link" aria-label="Direct link to Kaleido Platform v24.8.1" title="Direct link to Kaleido Platform v24.8.1">​</a></h3>
+<ul>
+<li>Release date: 28th August 2024</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>Enhancements for creating a Besu Network with an external genesis file</li>
+<li>EVM Gateway performance and reliability improvements</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform UI bug fixes and performance upgrades</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2480">Kaleido Platform v24.8.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2480" class="hash-link" aria-label="Direct link to Kaleido Platform v24.8.0" title="Direct link to Kaleido Platform v24.8.0">​</a></h3>
+<ul>
+<li>Release date: 8th August 2024</li>
+<li>Release type: Kaleido-hosted release and software release</li>
+<li>New:
+<ul>
+<li>FireFly v1.3.1</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Various UI enhancements</li>
+<li>Various CVE patches</li>
+<li>EVM Gateway backend sync improvements</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2470">Kaleido Platform v24.7.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2470" class="hash-link" aria-label="Direct link to Kaleido Platform v24.7.0" title="Direct link to Kaleido Platform v24.7.0">​</a></h3>
+<ul>
+<li>Release date: 25th July 2024</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>New:
+<ul>
+<li>UI dashboard enhancements to show connected peers for Besu nodes</li>
+<li>Option to enable block rewards on a private QBFT network configuration</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2463">Kaleido Platform v24.6.3<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2463" class="hash-link" aria-label="Direct link to Kaleido Platform v24.6.3" title="Direct link to Kaleido Platform v24.6.3">​</a></h3>
+<ul>
+<li>Release date: 28th June 2024</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>New:
+<ul>
+<li>UI Dashboards for Hyperledger Besu™, IPFS, and private data manager</li>
+<li>OpenZeppelin 5 support for smart contracts with build optimization options</li>
+<li>Hyperledger Besu™ v24.5.2</li>
+<li>Provide your own node key for Hyperledger Besu™</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Block indexer support ERC-1967 proxy contracts</li>
+<li>Various UI enhancements</li>
+<li>Various CVE patches</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2462">Kaleido Platform v24.6.2<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2462" class="hash-link" aria-label="Direct link to Kaleido Platform v24.6.2" title="Direct link to Kaleido Platform v24.6.2">​</a></h3>
+<ul>
+<li>Release date: 14th June 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Support for EIP-712 typed structured data signing in Google Cloud Key Management wallet</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2461">Kaleido Platform v24.6.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2461" class="hash-link" aria-label="Direct link to Kaleido Platform v24.6.1" title="Direct link to Kaleido Platform v24.6.1">​</a></h3>
+<ul>
+<li>Release date: 5th June 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Proxy configuration options for Contract Manager</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2460">Kaleido Platform v24.6.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2460" class="hash-link" aria-label="Direct link to Kaleido Platform v24.6.0" title="Direct link to Kaleido Platform v24.6.0">​</a></h3>
+<ul>
+<li>Release date: 4th June 2024</li>
+<li>Release type: Kaleido-hosted release and Software release</li>
+<li>New:
+<ul>
+<li>Adjustments to the asset manager data model to allow for more modular and efficient logic. Click here for full release notes.</li>
+<li>Enhancements to the asset manager UI</li>
+<li>Support for mTLS connections to PostgreSQL databases</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Various minor bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2453">Kaleido Platform v24.5.3<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2453" class="hash-link" aria-label="Direct link to Kaleido Platform v24.5.3" title="Direct link to Kaleido Platform v24.5.3">​</a></h3>
+<ul>
+<li>Release date: 28th May 2024</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>New:
+<ul>
+<li>Enhancements for connecting to Fabric networks</li>
+<li>Detailed status updates for Services and Runtimes</li>
+<li>Environment field added to UI when viewing User Groups</li>
+<li>Block Indexer and Besu performance enhancements</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Private Data Manager Swagger additions</li>
+<li>Prevent Hyperledger Firefly Service renaming</li>
+<li>Various UI Bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2452">Kaleido Platform v24.5.2<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2452" class="hash-link" aria-label="Direct link to Kaleido Platform v24.5.2" title="Direct link to Kaleido Platform v24.5.2">​</a></h3>
+<ul>
+<li>Release date: 22nd May 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Support for encryption using Google Cloud Key Management</li>
+<li>Enhancements for connecting to Fabric networks</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Various documentation enhancements</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2451">Kaleido Platform v24.5.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2451" class="hash-link" aria-label="Direct link to Kaleido Platform v24.5.1" title="Direct link to Kaleido Platform v24.5.1">​</a></h3>
+<ul>
+<li>Release date: 16th May 2024</li>
+<li>Release type: Kaleido-hosted release</li>
+<li>New:
+<ul>
+<li>Blockchain application firewall (BAF): fine-grained control of authentication and authorization to blockchain via EVM gateway permissions</li>
+<li>Storage types support for customizing underlying runtime storage</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Block indexer UI displays event origins and avoids duplicate information</li>
+<li>Private data manager shows correct OpenAPI endpoints based on type</li>
+<li>Reconciliation enhancements for faster and more reliable service orchestration</li>
+<li>Minor UI / UX improvements</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2450">Kaleido Platform v24.5.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2450" class="hash-link" aria-label="Direct link to Kaleido Platform v24.5.0" title="Direct link to Kaleido Platform v24.5.0">​</a></h3>
+<ul>
+<li>Release date: 8th May 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Support for GCP Blob Storage for storing platform artifacts</li>
+<li>New GCP KMS wallet type</li>
+<li>New EVM Gateway customizable policies</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Resolve issue with access management tables sometimes containing incorrect rows in the UI</li>
+<li>Fix last-use timestamp for API keys in the UI</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2443">Kaleido Platform v24.4.3<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2443" class="hash-link" aria-label="Direct link to Kaleido Platform v24.4.3" title="Direct link to Kaleido Platform v24.4.3">​</a></h3>
+<ul>
+<li>Release date: 1st May 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>N/A</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Fixes to custom labelling of service runtime pods</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2442">Kaleido Platform v24.4.2<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2442" class="hash-link" aria-label="Direct link to Kaleido Platform v24.4.2" title="Direct link to Kaleido Platform v24.4.2">​</a></h3>
+<ul>
+<li>Release date: 25th April 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>TLS passthrough support on ingress to the cluster when installing on OpenShift</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Update a number of libraries to address security CVEs</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2441">Kaleido Platform v24.4.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2441" class="hash-link" aria-label="Direct link to Kaleido Platform v24.4.1" title="Direct link to Kaleido Platform v24.4.1">​</a></h3>
+<ul>
+<li>Release date: 19th April 2024</li>
+<li>Release type: Software release</li>
+<li>Fixes:
+<ul>
+<li>Update a number of libraries to address security CVEs</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2440">Kaleido Platform v24.4.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2440" class="hash-link" aria-label="Direct link to Kaleido Platform v24.4.0" title="Direct link to Kaleido Platform v24.4.0">​</a></h3>
+<ul>
+<li>Release date: 12th April 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Support for Custom CAs in Access Manager</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Fix an issue with requests and limits set on the contract manager compiler pod</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2431">Kaleido Platform v24.3.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2431" class="hash-link" aria-label="Direct link to Kaleido Platform v24.3.1" title="Direct link to Kaleido Platform v24.3.1">​</a></h3>
+<ul>
+<li>Release date: 3rd April, 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Proxy support for IPFS connections in Hyperledger FireFly services, contract compilations, and private messaging</li>
+<li>GCP™ GKE™ installation instructions</li>
+</ul>
+</li>
+<li><strong>New features that require manually enabling in the platform:</strong>
+<ul>
+<li>Deployment zone support for defining UI / API options for stateful runtime Kubernetes node affinity</li>
+<li>Downloading logs from log-manager via the UI</li>
+<li>Variables and secrets support for tasks within Asset indexing</li>
+<li>Self-managed certificates UI option for private data manager when cert-manager integration is disabled</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Adds exponential backoff retries to failed transaction submissions in transaction manager</li>
+<li>Ensures probes are querying microservices when mTLS is enabled</li>
+<li>Removes wildcard Kubernetes RBAC requirement for <code>assetplatform.kaleido.io</code> and <code>net.kaleido.io</code> custom resources</li>
+<li>Ensures <code>podLabels</code>, <code>tolerations</code>, <code>securityContext</code>, and <code>serviceAccount</code> are provided to all pods (and containers) managed by the platform, including job pods and the operator itself</li>
+<li>Fixes Azure™ encryption for large file secrets such as TLS certificates</li>
+<li>Fixes PostgreSQL URL encoding</li>
+<li>Adds CRD protections via <code>helm.sh/resource-policy</code></li>
+<li>Adds requests and limits to contract compiler</li>
+<li>Various UI enhancements</li>
+<li>Various operator reconciliation enhancements</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2430">Kaleido Platform v24.3.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2430" class="hash-link" aria-label="Direct link to Kaleido Platform v24.3.0" title="Direct link to Kaleido Platform v24.3.0">​</a></h3>
+<ul>
+<li>Release date: 9th March, 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Documentation provided for Red Hat® OpenShift® installations</li>
+<li>Option for self-managed x509 certificates for mTLS and private data manager</li>
+<li>Option for disabling cert-manager integration within the operator config</li>
+<li>Option for specifying cluster domain within an instance for service FQDNs</li>
+</ul>
+</li>
+<li><strong>New features that require manually enabling in the platform:</strong>
+<ul>
+<li>Optional log manager service to provide API and UI access to logs from various backend aggregation technologies</li>
+<li>Option to specify anti-affinity rules for Hyperledger Besu™ nodes in the same network</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2424">Kaleido Platform v24.2.4<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2424" class="hash-link" aria-label="Direct link to Kaleido Platform v24.2.4" title="Direct link to Kaleido Platform v24.2.4">​</a></h3>
+<ul>
+<li>Release date: 29th February, 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu™ version upgraded from Besu 23.4.2 to Besu 24.3.0</li>
+<li>Runtimes used to host Kaleido services now visible in the platform UI, and able to be resized based on requirements.</li>
+<li>Ability to start and stop environments to reduce resource usage when services are not in use</li>
+</ul>
+</li>
+<li><strong>Miscellaneous changes:</strong>
+<ul>
+<li>The platform instance CR now specifies a custom <code>fsGroup</code> for mounted volumes to be owned by</li>
+</ul>
+</li>
+<li><strong>Upgrade notes:</strong>
+<ul>
+<li>If you are running a version of the Kaleido Platform earlier than v24.2.4 and followed the non-advanced installation guide, you will be using an instance CR specification that does not include the podSecurityContext setting. This will prevent some services, including Besu node services, from starting once the upgrade has taken place. Before doing the upgrade, you must apply the new instance CR included in this version of the documentation (see Creating Platform Instances section of the documentation for more details), or manually add the podSecurityContext section with fsGroup: 1001 to your existing instance CR. This applies to all cloud service providers. Due to limitations with KinD clusters, the podSecurityContext section is not honored correctly for existing PVCs. For development environments using KinD you must create new Besu node services in your existing Besu network.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2423">Kaleido Platform v24.2.3<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2423" class="hash-link" aria-label="Direct link to Kaleido Platform v24.2.3" title="Direct link to Kaleido Platform v24.2.3">​</a></h3>
+<ul>
+<li>Release date: 15th February, 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>UI enhancements to provide Identity Provider management for accounts and for editing Asset Manager services</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2422">Kaleido Platform v24.2.2<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2422" class="hash-link" aria-label="Direct link to Kaleido Platform v24.2.2" title="Direct link to Kaleido Platform v24.2.2">​</a></h3>
+<ul>
+<li>Release date: 6th February, 2024</li>
+<li>Release type: Software release</li>
+<li>Fixes:
+<ul>
+<li>Fixes for platform certificate and key management features</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2421">Kaleido Platform v24.2.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2421" class="hash-link" aria-label="Direct link to Kaleido Platform v24.2.1" title="Direct link to Kaleido Platform v24.2.1">​</a></h3>
+<ul>
+<li>Release date: 2nd February, 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Improvements to the platform's integration with Fireblocks wallets</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v2410">Kaleido Platform v24.1.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v2410" class="hash-link" aria-label="Direct link to Kaleido Platform v24.1.0" title="Direct link to Kaleido Platform v24.1.0">​</a></h3>
+<ul>
+<li>Release date: 26th January, 2024</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Various enhancements to the Asset Manager service</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23120">Kaleido Platform v23.12.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23120" class="hash-link" aria-label="Direct link to Kaleido Platform v23.12.0" title="Direct link to Kaleido Platform v23.12.0">​</a></h3>
+<ul>
+<li>Release date: 21st December, 2023</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu™ nodes now default to best-practice recommended settings for stable &amp; performant permission chains</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23113">Kaleido Platform v23.11.3<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23113" class="hash-link" aria-label="Direct link to Kaleido Platform v23.11.3" title="Direct link to Kaleido Platform v23.11.3">​</a></h3>
+<ul>
+<li>Release date: 24th November, 2023</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Hyperledger Besu™ networks use a default chain ID if no chain ID is provided</li>
+<li>IPFS nodes use a default swarm ID if no swarm ID is provided</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23112">Kaleido Platform v23.11.2<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23112" class="hash-link" aria-label="Direct link to Kaleido Platform v23.11.2" title="Direct link to Kaleido Platform v23.11.2">​</a></h3>
+<ul>
+<li>Release date: 20th November, 2023</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>New Asset Manager service available in the platform provides asset modelling and indexing capabilities with task automation</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23111">Kaleido Platform v23.11.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23111" class="hash-link" aria-label="Direct link to Kaleido Platform v23.11.1" title="Direct link to Kaleido Platform v23.11.1">​</a></h3>
+<ul>
+<li>Release date: 9th November, 2023</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>PostgreSQL TLS enabled by default</li>
+<li>New environments feature in the platform provides separation between different groups of platform services</li>
+<li>Support for IPFS networks and nodes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23103">Kaleido Platform v23.10.3<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23103" class="hash-link" aria-label="Direct link to Kaleido Platform v23.10.3" title="Direct link to Kaleido Platform v23.10.3">​</a></h3>
+<ul>
+<li>Release date: 25th October, 2023</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Enhancements to the UI console for access control management and managing services</li>
+<li>New documentation section provides detailed explanation of the platform's architecture and resource model</li>
+</ul>
+</li>
+<li><strong>Bug fixes:</strong>
+<ul>
+<li>EVM gateway JSON/RPC endpoints can be accessed with a non-admin API key</li>
+<li>Block indexer service support for contract indexing</li>
+<li>Kubernetes RBAC to allow non-cluster-admin roles to install the platform operator and create an instance of the platform</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23102">Kaleido Platform v23.10.2<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23102" class="hash-link" aria-label="Direct link to Kaleido Platform v23.10.2" title="Direct link to Kaleido Platform v23.10.2">​</a></h3>
+<ul>
+<li>Release date: 19th October, 2023</li>
+<li>Release type: Software release</li>
+<li>Fixes:
+<ul>
+<li>Various bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23101">Kaleido Platform v23.10.1<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23101" class="hash-link" aria-label="Direct link to Kaleido Platform v23.10.1" title="Direct link to Kaleido Platform v23.10.1">​</a></h3>
+<ul>
+<li>Release date: 18th October, 2023</li>
+<li>Release type: Software release</li>
+<li>Fixes:
+<ul>
+<li>Various bug fixes</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-v23100">Kaleido Platform v23.10.0<a href="https://docs.kaleido.io/platform/kaleido-platform/maintenance/release-notes#kaleido-platform-v23100" class="hash-link" aria-label="Direct link to Kaleido Platform v23.10.0" title="Direct link to Kaleido Platform v23.10.0">​</a></h3>
+<ul>
+<li>Release date: 13th October, 2023</li>
+<li>Release type: Software release</li>
+<li>New:
+<ul>
+<li>Initial release of the platform</li>
+</ul>
+</li>
+</ul></div>
+</body>
+</html>

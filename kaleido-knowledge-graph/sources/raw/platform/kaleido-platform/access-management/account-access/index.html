@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account permissions</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/access-management/account-access">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/account-access">https://docs.kaleido.io/platform/kaleido-platform/access-management/account-access</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Account permissions</h1></header><p>The account platform API contains access management control points for platform resources and each action that can be performed on a resource. Applications and users with account administrator access have full access to all resources and actions within the platform API of an account, whilst others can receive some limited access to platform API resources through service and stack use access.</p>
+<p>Account access policies enable precise control of user and application access to platform API resources, allowing for:</p>
+<ul>
+<li>More granular control of access to platform API resources.
+<ul>
+<li>Resource specific context can be used to scope access by account, environment, stack or specific sub resources.</li>
+<li>Control access to perform specific platform API actions including logs and metrics, as well as read, list, create, delete and update actions.</li>
+</ul>
+</li>
+<li>The ability for OAuth applications to control behaviour dynamically per end user based on values available in that <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/">application’s identity context</a>.</li>
+</ul>
+<p>The permissions derived from account access policy are combined with access derived from service and stack use access permissions.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="creating-and-editing-account-access-policies">Creating and editing account access policies<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/account-access#creating-and-editing-account-access-policies" class="hash-link" aria-label="Direct link to Creating and editing account access policies" title="Direct link to Creating and editing account access policies">​</a></h2>
+<p>Account access permissions apply to a single application or user group and are defined using <a href="https://www.openpolicyagent.org/docs/latest/policy-language/" target="_blank" rel="noopener noreferrer">Rego policies</a>. For more information on policy authoring see <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/policy-authoring/">Policy Authoring</a>. Policies must return a boolean <code>allow</code> value. If <code>allow</code> is set to <code>true</code> the action will be permitted, otherwise an unauthorized error is returned.</p>
+<p>The possible inputs that are available to account permission policies are grouped into the following properties:</p>
+<ul>
+<li><code>action</code> - the action (<code>input.action</code>) being performed on the resource, one of:
+<ul>
+<li><code>read</code>, <code>list</code> - Enforced when:
+<ul>
+<li>Reading or listing resources through the platform GET APIs.</li>
+</ul>
+</li>
+<li><code>create</code> - Enforced when:
+<ul>
+<li>Creating a resource through the platform POST/PUT APIs.</li>
+</ul>
+</li>
+<li><code>create</code>, <code>update</code> - Enforced when:
+<ul>
+<li>Updating a resource through the platform PUT APIs.</li>
+<li>Renaming a resource through the platform PUT APIs.</li>
+<li>Stopping or starting a <code>runtime</code> or <code>environment</code> through the specific platform APIs.</li>
+<li>Adding / Removing sub-resources of the resource through the platform APIs.</li>
+</ul>
+</li>
+<li><code>delete</code> - Enforced when:
+<ul>
+<li>Deleting a resource through the platform DELETE API.</li>
+</ul>
+</li>
+<li><code>logs</code> - Enforced when:
+<ul>
+<li>Getting <code>runtime</code> logs.</li>
+</ul>
+</li>
+<li><code>metrics</code> - Enforced when:
+<ul>
+<li>Getting <code>runtime</code> metrics.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><code>class</code> - the resource class of the resource on which the action is being performed.
+<ul>
+<li><code>environment</code></li>
+<li><code>stack</code></li>
+<li><code>network</code></li>
+<li><code>service</code></li>
+<li><code>runtime</code></li>
+</ul>
+</li>
+<li><em>resource section</em> - named for the class (above).
+<ul>
+<li><code>name</code> - the name for the resource (if applicable).</li>
+<li><code>id</code> - the id for the resource (if already created).</li>
+<li><code>type</code> - the specific type of the resource (if applicable).
+<ul>
+<li>For example the type of <code>service</code> such as <code>KeyManager</code>.</li>
+</ul>
+</li>
+<li><code>uri</code> - the <code>kld</code> uri string for the resource.</li>
+</ul>
+</li>
+<li><code>environment</code> - context about the environment in which the resource is contained (if applicable).
+<ul>
+<li><code>name</code> - the name for the environment.</li>
+<li><code>id</code> - the id of the environment.</li>
+</ul>
+</li>
+<li><code>stack</code> - context about the stack in which the resource is contained (if applicable).
+<ul>
+<li><code>name</code> - the name for the stack.</li>
+<li><code>id</code> - the id of stack.</li>
+<li><code>type</code> - the type of the stack.</li>
+<li><code>product</code> - the product line of the stack.</li>
+</ul>
+</li>
+<li><code>identity_context</code> - for applications of type OAuth only, the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/">identity context</a> of the application this account permission applies to.</li>
+</ul>
+<p>e.g.</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"action"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"logs"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"runtime"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"name"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"key-manager"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"id"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"r:lcurf1o573"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"type"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"KeyManager"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"uri"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"kld:///runtimes/r:lcurf1o573"</span><span class="token plain">  </span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"environment"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"name"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"env1"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"id"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"e:v3h9yf357m"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"identity_context"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="samples">Samples<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/account-access#samples" class="hash-link" aria-label="Direct link to Samples" title="Direct link to Samples">​</a></h2>
+<ol>
+<li>Grant an application or user all actions on runtimes, services and network configurations inside one environment and read only access to the environment resource</li>
+</ol>
+<div class="language-opa codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-opa codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">package account_permission</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">import rego.v1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">default allow := false</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">allow if {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.class in ["service","runtime","network", "stack"]</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.environment.name == "env1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">}</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">allow if {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.class in ["environment"]</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.action in ["read","list","logs","metrics"]</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.environment.name == "env1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<ol>
+<li>Grant an application or user access to get logs for all runtimes inside two environments</li>
+</ol>
+<div class="language-opa codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-opa codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">package account_permission</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">import rego.v1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">default allow := false</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">allow if {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.action in ["logs"]</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.environment.name in ["env1","env2"]</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<ol start="3">
+<li>Grant an application or user access for specific read-only actions across the whole account.</li>
+</ol>
+<div class="language-opa codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-opa codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">package account_permission</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">import rego.v1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">default allow := false</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">allow if {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  input.action in ["read","list","logs","metrics"]</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div></div>
+</body>
+</html>

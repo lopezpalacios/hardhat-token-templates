@@ -1,0 +1,28 @@
+controllerManager:
+  manager:
+    args:
+    - --health-probe-bind-address=:8081
+    - --metrics-bind-address=0.0.0.0:8080
+    - --operator-config=/etc/kaleido/config.yaml
+    - --release-manifest=/etc/kaleido/manifest.yaml
+    - --environment-manifests=/etc/kaleido/environment-manifests.yaml
+    - --leader-elect
+    image:
+      repository: localhost:6000/platform/kaleido-platform-operator
+operator:
+  configYaml: |
+    # NOTE: this tells the operator where to pull runtime images. If you have mirrored
+    #       the software images into your own OCI registry, be sure to set this accordingly.
+    defaultRegistry: localhost:6000/platform
+    defaultPullPolicy: IfNotPresent
+    enabledOptions:
+      - assetplatform
+      - nodebank
+      # Uncommented for running on KinD with MacOS and an M series architecture
+      - rosetta
+      # Comment if you wish to disable fine-grained NetworkPolicy management
+      - networkpolicies
+      # Uncomment if you wish to integrate with the Prometheus operator
+      # - prometheus
+      # Uncomment if you wish to disable the cert-manager integration and automatic internal certificate management
+      # - disable-cert-manager

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonce management</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Nonce management</h1></header><p>In EVM-based networks, each transaction originating from a given Externally Owned Account (EOA) must include a nonce, defined as a strictly increasing sequence number. For a given EOA:</p>
+<ul>
+<li>Nonces must be unique</li>
+<li>Nonces must be sequential</li>
+<li>Execution is strictly ordered by nonce</li>
+</ul>
+<p>Failure to satisfy these constraints results in transaction rejection, indefinite pending state, or pipeline blockage.</p>
+<p>The EVM connector provides a deterministic nonce allocation mechanism using workflow engine <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/subflows/#sequenced-subflows">sequence</a>, ensuring correctness under concurrent transaction submission.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="definitions">Definitions<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#definitions" class="hash-link" aria-label="Direct link to Definitions" title="Direct link to Definitions">​</a></h2>
+<table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody><tr><td>Sequence</td><td>A unique (chainId, fromAddress) pair</td></tr><tr><td>Nonce</td><td>Sequentially increasing integer assigned per sequence</td></tr><tr><td>Allocated nonce</td><td>A nonce assigned by the connector but not yet confirmed on-chain</td></tr><tr><td>Next on-chain nonce</td><td>The next expected nonce as observed from the blockchain (<code>eth_getTransactionCount</code> )</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sequence-model">Sequence model<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#sequence-model" class="hash-link" aria-label="Direct link to Sequence model" title="Direct link to Sequence model">​</a></h2>
+<p>Transactions are grouped into sequences based on their <code>sequenceMap</code> value. For EVM transactions, this is:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">chainId:fromAddress</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>For example: <code>1:0xABC123...</code> groups all transactions from address <code>0xABC123...</code> on Ethereum mainnet (chain ID 1).</p>
+<p>All transactions in the same sequence are processed in order, ensuring correct nonce assignment.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="initialization">Initialization<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#initialization" class="hash-link" aria-label="Direct link to Initialization" title="Direct link to Initialization">​</a></h3>
+<p>On startup, the connector initializes each sequence using <code>eth_getTransactionCount(address, "pending")</code>.</p>
+<p>This value defines the next available nonce, inclusive of pending transactions in the mempool.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="allocation">Allocation<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#allocation" class="hash-link" aria-label="Direct link to Allocation" title="Direct link to Allocation">​</a></h3>
+<p>The submission flow's <code>assign-nonce</code> stage uses a reduced sequence queue to:</p>
+<ol>
+<li><strong>Track allocated nonces</strong> — Maintains the last allocated nonce for each sequence</li>
+<li><strong>Allocate the next nonce</strong> — Assigns a nonce equal to the highest previously allocated nonce + 1</li>
+<li><strong>Handle concurrency</strong> — Ensures each in-flight transaction gets a unique nonce</li>
+</ol>
+<p>Once the system assigns a nonce to a transaction, it becomes <strong>immutable</strong> and cannot be changed.</p>
+<p>Nonce allocation represents a forward commitment. Once assigned, a nonce must eventually be consumed on-chain.</p>
+<p>Allocation timing is controlled by <code>previousTxnsCondition</code> in the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/reference/assignnonceconfig/">Nonce Assignment</a> configuration profile.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="conditions">Conditions<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#conditions" class="hash-link" aria-label="Direct link to Conditions" title="Direct link to Conditions">​</a></h4>
+<p><strong><code>requireNonce</code></strong> (default) — Allocate as soon as previous transactions have nonces assigned.</p>
+<ul>
+<li>Highest throughput — signing happens in parallel</li>
+<li>Higher gap risk — if signing fails, you have a gap to fill</li>
+<li>Best for: High-volume systems with reliable signing infrastructure</li>
+</ul>
+<p><strong><code>requireSigned</code></strong> — Allocate only after previous transactions are signed.</p>
+<ul>
+<li>Good throughput — multiple transactions can be in flight</li>
+<li>Reduced gap risk — signing failures won't create gaps</li>
+<li>Best for: Most production use cases</li>
+</ul>
+<p><strong><code>requireSubmitted</code></strong> — Allocate only after previous transactions are submitted to the node.</p>
+<ul>
+<li>Reduced mempool gaps — previous transactions are sent before the next gets a nonce</li>
+<li>Lower throughput — must wait for submission</li>
+<li>Submission doesn't guarantee acceptance — node may still reject</li>
+<li>Best for: Systems preferring sequential submission order</li>
+</ul>
+<p><strong><code>requireCompleted</code></strong> — Allocate only after previous transactions are confirmed on-chain.</p>
+<ul>
+<li>Zero gap risk — fully sequential processing</li>
+<li>Lowest throughput — one transaction at a time per address</li>
+<li>Best for: Critical transactions where gaps are unacceptable</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-failures">Transaction failures<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#transaction-failures" class="hash-link" aria-label="Direct link to Transaction failures" title="Direct link to Transaction failures">​</a></h2>
+<ul>
+<li>
+<p><strong>Pre-allocation failure</strong></p>
+<p>If a transaction fails during validation or any stage <strong>before</strong> <code>assign-nonce</code>, no nonce is allocated. The transaction simply fails without affecting the nonce sequence.</p>
+</li>
+<li>
+<p><strong>Post-allocation, pre-submission failure</strong></p>
+<p>Once a nonce is allocated in the <code>assign-nonce</code> stage, it is <strong>committed</strong> to that transaction. If the transaction subsequently fails (during signing, gas estimation, or any stage before submission), it can create a nonce gap. See <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#nonce-gaps" target="_self">Nonce gaps</a> for the details.</p>
+</li>
+<li>
+<p><strong>Pending transaction stalling</strong></p>
+<p>If a transaction is submitted but not mined (e.g., gas price too low, network issue), the connector's resubmission logic runs:</p>
+<ol>
+<li>Confirmation tracking detects that the transaction is not progressing.</li>
+<li>The flow recalculates gas price (potentially higher via auto-increment).</li>
+<li>A replacement transaction is submitted with the <strong>same nonce</strong> but a higher gas price.</li>
+</ol>
+<blockquote>
+<p><strong>External interference</strong></p>
+</blockquote>
+<blockquote>
+<p>This condition is unsupported and must be avoided.
+The transaction can remain stuck in this loop if the nonce has already been spent on-chain. For example, when the same signing key is used for blockchain transactions outside the workflow engine. In that case, the pending transaction loses its ordering relative to subsequent transactions. Manual intervention (e.g., deletion and resubmission) is required to resolve the situation.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>On-chain failure</strong></p>
+<p>If a transaction is submitted but fails on-chain (e.g., reverts, out of gas), the nonce is consumed. This is normal blockchain behavior—the next transaction uses the next sequential nonce as expected. No gap occurs.</p>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="nonce-gaps">Nonce gaps<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#nonce-gaps" class="hash-link" aria-label="Direct link to Nonce gaps" title="Direct link to Nonce gaps">​</a></h2>
+<p>Nonce gaps occur when none of the allocated nonces of existing transactions matches the next on-chain nonce (as reflected in the mempool). This usually happens after unsuccessful submission following nonce allocation:</p>
+<ul>
+<li>A transaction is allocated a nonce, then fails during signing, gas estimation, or any stage before on-chain submission.</li>
+<li>Subsequent transactions have already been allocated higher nonces and have been submitted to the chain.</li>
+</ul>
+<p>Therefore, the failed transaction's nonce was never seen on-chain, creating a gap. Transactions with higher nonces remain pending. The network will not process out-of-order transactions</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="gap-resolution">Gap resolution<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#gap-resolution" class="hash-link" aria-label="Direct link to Gap resolution" title="Direct link to Gap resolution">​</a></h3>
+<p>To resolve a gap of size <code>N</code>, submit <code>N</code> transactions with the missing nonces.</p>
+<p>The recommended method to consume a nonce is a zero-value native currency transfer to the same address (<code>to</code> equals <code>from</code>). This method uses minimal gas (21,000 for a simple transfer) and has no side effects beyond advancing the nonce.</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Query the blockchain for the next on-chain nonce (<code>eth_getTransactionCount</code>).</li>
+<li>Identify allocated nonce range of the managed transactions.</li>
+<li>Determine missing nonces.</li>
+<li>Submit zero-value transfers using the missing nonces.</li>
+</ol>
+<p>Example payload:</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"input"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"gas"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0x5208"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"key"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0xYourAddress"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"to"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0xYourAddress"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"value"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0x0"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"nonce"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0xMissingNonce"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="best-practices">Best practices<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management#best-practices" class="hash-link" aria-label="Direct link to Best practices" title="Direct link to Best practices">​</a></h2>
+<ul>
+<li>
+<p><strong>Enforce single nonce authority</strong></p>
+<p>Only one system should manage nonce allocation per EOA on the same chain. Do not share signing keys across independent systems, as this can lead to inconsistent nonce state and transaction conflicts.</p>
+</li>
+<li>
+<p><strong>Treat allocation as irreversible</strong></p>
+<p>After a nonce is assigned, it must be either submitted, or explicitly replaced or filled.</p>
+</li>
+<li>
+<p><strong>Avoid nonce reassignment</strong></p>
+<p>Do not attempt to:</p>
+<ul>
+<li>Reorder transactions after allocation</li>
+<li>Reuse or shift previously assigned nonces</li>
+</ul>
+<p>Such practices lead to undefined behavior and may introduce racing condition or double-spend conditions.</p>
+</li>
+<li>
+<p><strong>Use managed nonce assignments</strong></p>
+<p>Rely on the connector’s automatic nonce management and use idempotency keys to ensure idempotent submission.
+Manually specifying a nonce should be reserved for failure recovery scenarios only.</p>
+</li>
+</ul></div>
+</body>
+</html>

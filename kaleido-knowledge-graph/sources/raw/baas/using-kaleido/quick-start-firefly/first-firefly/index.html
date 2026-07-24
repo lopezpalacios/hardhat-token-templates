@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Your New Firefly System</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly">https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Create Your New Firefly System</h1></header><p>Now that you've created an account and established your business organization, let's go ahead and build out your first business network and underlying blockchain. Kaleido supports Enterprise Ethereum, Corda and Hyperledger Fabric as standard blockchain protocol providers, as well as a multi-party orchestration framework called FireFly. Regardless of your environment/protocol choice, the first step is to establish a business network that will serve as the parental resource for blockchain environments and the various runtimes within.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-business-network">Create a Business Network<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#create-a-business-network" class="hash-link" aria-label="Direct link to Create a Business Network" title="Direct link to Create a Business Network">​</a></h3>
+<ul>
+<li>Visit <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer"><a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">https://console.kaleido.io</a></a> and enter your organizational email + password to login.</li>
+<li>Click the <strong>Create Network</strong> button in the middle of the page.</li>
+<li>Provide a name for your business network and optionally include some legalese or rhetoric describing your network mission. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Business Network" width="2368" height="1340" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/business_network-14b3a153dc688fe05513ddaf835dbef4.png"></p>
+<ul>
+<li>Select a cloud provider and underlying region to serve as the home region for your network. This will, in turn, whitelist the selected cloud provider and underlying region, and is where your resources will be hosted on the Starter Plan. The choices are AWS US East, AWS EU Central, AWS APAC Southeast, AWS APAC Northeast, Microsoft Azure US West, and Microsoft Azure France. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Home Region" width="2482" height="1562" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/home_region-192e85470834a29a5477f85f41138208.png"></p>
+<ul>
+<li>Note that multi-region consortia are not available on the Starter Plan. If you wish to enable multi-region capabilities, refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/#managing-your-plan">Manage Plan</a> section for instructions on upgrading your subscription. Click <strong>Finish</strong> to finalize your consortium.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Enable Multi Region" width="2470" height="1718" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/enable_multi_region-d2082c138a704a7fd6d3b1efc9d67687.png"></p>
+<ul>
+<li>At this point, your business network is simply a namespace with an underlying home region, a name, and your Kaleido organization existing as the sole membership.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Empty Consortium" width="2480" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/empty_network-12a67c0fc821fd5f6ca1790881ba8908.png"></p>
+<ul>
+<li>
+<p>In the lefthand navigation menu, click the <strong>Governance</strong> tab and then <strong>Memberships</strong> to see the existing memberships in your business network. As the founder, your organization is automatically attributed to the first membership in the network. You can add additional memberships by clicking the <strong>ADD MEMBERSHIP</strong> button under your current memberships. Any subsequent memberships will be bound to your organization.</p>
+</li>
+<li>
+<p>Memberships are bound to nodes, services, and security credentials. Adding additional memberships is a useful technique for networks where resources need to be proxy operated, or in scenarios where an operator wishes to mock out the future participation of a decentralized network.</p>
+</li>
+</ul>
+<blockquote>
+<p>We will proceed with a single membership for now but instructions on how to add a new membership can be found at the bottom of this page for those who wish to mock out a multi-party network.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Example Memberships" width="2486" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/example_memberships-ce232e474e05ca93f90bd725ecc02451.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-an-environment">Creating an Environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#creating-an-environment" class="hash-link" aria-label="Direct link to Creating an Environment" title="Direct link to Creating an Environment">​</a></h3>
+<ul>
+<li>Switch back to your business network home page by clicking the <strong>Dashboard</strong> tab in the lefthand navigation menu.</li>
+<li>Next, click the <strong>Create Environment</strong> button to generate your first blockchain namespace. An environment in Kaleido is an isolated domain with nodes, services, and security credentials confined solely to it. Each environment is its own unique blockchain.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Environment" width="2480" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/empty_network-12a67c0fc821fd5f6ca1790881ba8908.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="choosing-an-environment-type">Choosing an Environment Type<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#choosing-an-environment-type" class="hash-link" aria-label="Direct link to Choosing an Environment Type" title="Direct link to Choosing an Environment Type">​</a></h3>
+<ul>
+<li>Kaleido offers two top-level environment types: Standard Blockchain Service and FireFly Private Network Sandbox.</li>
+<li>Choose the <strong>FireFly Private Network Sandbox</strong> tile and then click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Environment Type" width="3026" height="2252" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/environment_firefly-66054089390b9d334303f299d7777fc6.png"></p>
+<ul>
+<li>Ethereum and Hyperledger Fabric are currently the only supported blockchain protocols for FireFly environments.</li>
+<li>For the purpose of this walk-through, select the Ethereum tile and click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Protocol Select" width="3428" height="1672" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_creation_ethereum_new-a674241469011782177db7902893f683.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-firefly-environment">Creating a FireFly Environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#creating-a-firefly-environment" class="hash-link" aria-label="Direct link to Creating a FireFly Environment" title="Direct link to Creating a FireFly Environment">​</a></h3>
+<ul>
+<li>Provide a name for your environment (e.g., <code>Development</code>) and click <strong>NEXT</strong>.</li>
+</ul>
+<blockquote>
+<p>Note that the Deployment Region is automatically inherited from your business network configuration.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="FireFly Environment Name" width="1920" height="876" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_environment_name-18f9a4511fc9773c8321ff95604149ca.png"></p>
+<ul>
+<li>Next, choose your underlying Ethereum blockchain client and an associated algorithm.</li>
+<li>The choices are Geth/PoA, Quorum/IBFT, Quorum/Raft, Besu/PoA and Besu/IBFT. We recommend a simple Geth/PoA configuration.</li>
+<li>Choose your desired Ethereum configuration and click <strong>FINISH</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Environment Protocol" width="2966" height="1780" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_environment_protocol-3d2e8596ad88ef329ad55380b6770b87.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="deploy-your-firefly-resources">Deploy your FireFly Resources<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#deploy-your-firefly-resources" class="hash-link" aria-label="Direct link to Deploy your FireFly Resources" title="Direct link to Deploy your FireFly Resources">​</a></h3>
+<ul>
+<li>At this point your FireFly environment is simply an empty namespace containing your Ethereum configuration.</li>
+<li>Click the <strong>CREATE SUPERNODE</strong> button to begin setting up your first FireFly Supernode.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Get Started" width="3414" height="1448" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_get_started-fb8cc898cbd14b52c8cb8065d46d2f0f.png"></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configure-your-first-node">Configure your First Node<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#configure-your-first-node" class="hash-link" aria-label="Direct link to Configure your First Node" title="Direct link to Configure your First Node">​</a></h4>
+<ul>
+<li>First, choose a name and membership for your node.</li>
+<li>Your default membership is available for usage at this stage.</li>
+<li>In the below example <code>n1</code> is bound to <code>Sample Organization</code> membership (default).</li>
+<li>Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Create Nodes" width="2862" height="1318" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_create_node-71a5094dc80f854733babce76c17435a.png"></p>
+<ul>
+<li>Next, you will map your FireFly Node to a new or existing blockchain node and a new or existing ipfs runtime.</li>
+<li>Given the context of this quick start, we will create a new element for each.</li>
+<li>Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Create Runtimes" width="2852" height="1412" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_create_runtimes-9ac152636b1ac2e73aa33b9c658b1489.png"></p>
+<ul>
+<li>Currently only small sized FireFly nodes are available.</li>
+<li>Remain on the small tile and click <strong>FINISH</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Node Size" width="1509" height="677" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_node_size-f26814a9e47f7aca39f707f4b5778e1d.png"></p>
+<ul>
+<li>Be patient here. The various runtimes need time to initialize and properly start, so this may take upwards of a minute.</li>
+<li>In total you are spinning up a member-owned blockchain node, a member-owned IPFS node and a system monitor node during this step.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="deploy-your-firefly-contract">Deploy your FireFly Contract<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#deploy-your-firefly-contract" class="hash-link" aria-label="Direct link to Deploy your FireFly Contract" title="Direct link to Deploy your FireFly Contract">​</a></h4>
+<ul>
+<li>When all three runtimes transition to a <code>Started</code> state and the Initialize button appears next to the FireFly Node you have created, click <strong>INITIALIZE</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Initialize" width="3414" height="1566" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_initialize_environment-95d428e92a2f2d9c706ef87b3145fa7b.png"></p>
+<ul>
+<li>Now you will need to select the signing identity for the Firefly Node you have created.</li>
+<li>For this quick start, keep the default value which defaults to your own signing account.
+<blockquote>
+<p>Behind the scenes Kaleido is generating you an application namespace, compiling the core FireFly smart contract (since FireFly requires a deployed Smart Contract to sync activity to the chain) and promoting the source to your newly created FireFly environment.</p>
+</blockquote>
+</li>
+<li>Click <strong>INITIALIZE</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Initialize Node" width="2855" height="1383" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_initialize_node-dbd2e26e96d3493a9a3b77d57f9c5185.png"></p>
+<ul>
+<li>This process may take upwards of a minute.</li>
+<li>If the FireFly node is successfully initialized, you'll see an environment overview screen with all runtimes in a Started state.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Environment Initialized" width="3402" height="1576" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_initialized_environment-4fbaa853f7e6470ecb5e3d65ed6107d8.png"></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-multi-party-network">Creating a Multi-Party Network<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/first-firefly#creating-a-multi-party-network" class="hash-link" aria-label="Direct link to Creating a Multi-Party Network" title="Direct link to Creating a Multi-Party Network">​</a></h4>
+<ul>
+<li>For those interested in creating a multi-party network, you can do so by adding a new membership and deploying a second FireFly Node.</li>
+<li>Navigate to <strong>GOVERNANCE</strong> then click <strong>MEMBERSHIPS</strong>.</li>
+<li>Click <strong>ADD MEMBERSHIP</strong> in the top right and enter the name of your second membership.</li>
+<li>Click <strong>ADD</strong> and you should see your new membership appear as a block.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Membership Add" width="3424" height="1588" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_new_membership-94814ec79b8bb9dddf252224ab89f3f7.png"></p>
+<ul>
+<li>In the <strong>ENVIRONMENT</strong> tab, navigate to <strong>DASHBOARD</strong> and select <strong>CREATE NEW</strong> under FireFly Nodes.</li>
+<li>In the first prompt, select the name of the new membership.</li>
+<li>In the second prompt, create a name for a new FireFly node.
+<blockquote>
+<p>In the below example, 'n2' is tied to the 'Sample Organization 2' membership.</p>
+</blockquote>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Membership Name" width="3414" height="1666" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_membership_name-6169c377e2fb1bb89b83d3be5ac3ec49.png"></p>
+<ul>
+<li>In the resulting prompts, create names for a new blockchain node and a new ipfs runtime.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly New Membership Runtimes" width="3042" height="1424" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/new_member_runtimes-24149d5df9c28b361ce0f6bc09df1482.png"></p>
+<ul>
+<li>Remain on the small tile and click <strong>FINISH</strong>.</li>
+<li>Wait for the Initialize button to appear next to the FireFly Node you have created, then click <strong>INITIALIZE</strong>.</li>
+<li>Follow the previous listed steps to <strong>INITIALIZE</strong> your second FireFly node.</li>
+<li>Once completed, your environment is now ready for use as a standard blockchain environment or as a FireFly multiparty system.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Multi-Party" width="3410" height="1676" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_multiparty_setup-55a7e5375a49df2cc169b356b77e7739.png"></p></div>
+</body>
+</html>

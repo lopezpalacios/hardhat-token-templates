@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed Wallet Introduction</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/wallet/introduction">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/wallet/introduction">https://docs.kaleido.io/baas/kaleido-services/wallet/introduction</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Managed Wallet Introduction</h1></header><p><img decoding="async" loading="lazy" alt="Managed Wallet" width="5100" height="3300" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/infographic_wallet-b6221fcb402980d711052cd4ddfeee2f.png"></p>
+<p>The managed wallet allows the generation and management of individual ethereum accounts that can be used for signing transactions by other linked Kaleido services. Such as to generate and transfer tokens, or to submit transactions via
+the REST API Gateway.</p>
+<p>Wallets can be integrated with cloud Hardware Security Modules (HSMs) / Key Management Services (KMS). When an external cloud KMS is linked to the managed wallet, then the keys never leave that KMS. The managed wallet calls out to the KMS to sign each payload individually.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/UJVd9V0FPKg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<blockquote>
+<p>Also see the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/hdwallet/introduction/">HD Wallet</a> for managing a billion accounts efficiently, for anonymity or high scale management of unique addresses generated from a single secure seed phrase.</p>
+</blockquote>
+<p><strong>Core capabilities:</strong></p>
+<ul>
+<li>
+<p>Key Ownership: Extends key ownership to members of an organization, allowing each member to sign transactions with their own private keys. This provides greater audit-ability, especially for the networks making use of proxy memberships.</p>
+</li>
+<li>
+<p>Ethereum JSON-RPC Endpoint: EthWallet not only gives you the ability to create your own keys, but also provides JSON-RPC endpoints to send transactions to, which the service will use the designated signing key to sign and submit to the Ethereum blockchain.</p>
+</li>
+<li>
+<p>Integration with Signing Services: Seamlessly integrates with HSM-based signing services. Prevent key leakage by providing an additional layer of security that protects the secret keys.</p>
+</li>
+</ul></div>
+</body>
+</html>

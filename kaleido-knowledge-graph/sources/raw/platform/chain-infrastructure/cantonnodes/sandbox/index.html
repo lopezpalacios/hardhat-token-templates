@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a Canton Sandbox</title>
+<meta name="source" content="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox">https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Create a Canton Sandbox</h1></header><h3 class="anchor anchorWithStickyNavbar_JmGV" id="introduction">Introduction<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#introduction" class="hash-link" aria-label="Direct link to Introduction" title="Direct link to Introduction">​</a></h3>
+<p>The Canton Sandbox is a simulation environment that mimics The Global Synchronizer network, providing users with a testing environment before engaging with production networks. This sandbox environment is enabled with Canton Coins and allows users to test their applications, validate DAML contracts, and understand the network behavior in a controlled setting.</p>
+<p>The sandbox can be configured in two ways:</p>
+<ul>
+<li>
+<p><strong>Local Sandbox</strong>: With a local sandbox, users can run their own super validators and participant nodes connected to those super validators within an environment. Super validator nodes perform governance operations on the network and act as authorizing entities. Super validator nodes are responsible for minting and managing the supply of Canton coins on that network.</p>
+</li>
+<li>
+<p><strong>Remote Sandbox</strong>: With a remote sandbox, users can connect participant nodes to externally managed sandbox networks or configure their super validators to join those networks.</p>
+</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="sandbox-network-features">Sandbox Network Features<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#sandbox-network-features" class="hash-link" aria-label="Direct link to Sandbox Network Features" title="Direct link to Sandbox Network Features">​</a></h4>
+<p>The Canton Sandbox provides several features that make it ideal for testing and development:</p>
+<ul>
+<li><strong>Canton Coin Simulation</strong>: The sandbox includes a simulated Canton Coin system that mimics the economic model of The Global Synchronizer network.</li>
+<li><strong>Full Network Simulation</strong>: Complete simulation of the network governance, consensus mechanisms, and transaction processing.</li>
+<li><strong>Migration Support</strong>: Support for testing network upgrades and migrations in a safe environment.</li>
+<li><strong>Isolated Testing</strong>: Complete isolation from production networks, allowing for safe experimentation.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="use-cases">Use Cases<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#use-cases" class="hash-link" aria-label="Direct link to Use Cases" title="Direct link to Use Cases">​</a></h4>
+<p>The Canton Sandbox is particularly useful for:</p>
+<ul>
+<li><strong>Application Development</strong>: Test DAML smart contracts and applications before deploying to production networks.</li>
+<li><strong>Network Upgrades</strong>: Validate migration procedures and network upgrades in a controlled environment.</li>
+<li><strong>Integration Testing</strong>: Test integration with Canton networks without affecting production systems.</li>
+<li><strong>Training and Education</strong>: Learn about Canton network operations in a safe, isolated environment.</li>
+<li><strong>Proof of Concept</strong>: Demonstrate Canton network capabilities to stakeholders without production costs.</li>
+</ul>
+<p>The following steps provide instructions to create and configure a Canton Local Sandbox using the Kaleido Platform.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="canton-validator-network---sandbox">Canton Validator Network - Sandbox<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#canton-validator-network---sandbox" class="hash-link" aria-label="Direct link to Canton Validator Network - Sandbox" title="Direct link to Canton Validator Network - Sandbox">​</a></h3>
+<p>The first step to create a sandbox environment is to create a Canton Validator network of type <code>Sandbox</code>. This represents the sandbox network configuration and selects the first super validator node in this network as the founding node to initialize the network. All other super validator nodes onboard themselves to the network through the founding member.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/canton-sandbox-network-config-40a8fde6b23556cac8817d1aa17af398.png/" target="_blank"><img decoding="async" loading="lazy" alt="Configure validator network" width="1726" height="959" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/canton-sandbox-network-config-40a8fde6b23556cac8817d1aa17af398.png"></a></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-options">Configuration Options<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#configuration-options" class="hash-link" aria-label="Direct link to Configuration Options" title="Direct link to Configuration Options">​</a></h4>
+<p>It has the following configuration:</p>
+<ul>
+<li><strong>Sandbox Configuration</strong>: Choose between:
+<ul>
+<li><strong>Local</strong>: Run a simulation super validator within your environment</li>
+<li><strong>Remote</strong>: Connect to a remote simulation super validator</li>
+</ul>
+</li>
+<li><strong>Migration IDs</strong>: This is an optional field to set a migration schedule for the network at a given timestamp. When no config is provided, a default migration ID <code>0</code> is set at the time of creation. Adding migration IDs at future timestamps results in a voting process among the super validators to start the migration at the specified timestamp.</li>
+<li><strong>Remote Super Validator Endpoint</strong>: (Only for Remote type) Specify the endpoint of the remote simulation super validator</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="canton-super-validator-node">Canton Super Validator Node<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#canton-super-validator-node" class="hash-link" aria-label="Direct link to Canton Super Validator Node" title="Direct link to Canton Super Validator Node">​</a></h3>
+<p>A Canton Super Validator node is an essential component of the sandbox network that performs governance operations and acts as an authorizing entity for all DAML contracts. In the sandbox environment, super validator nodes are responsible for:</p>
+<ul>
+<li><strong>Network Governance</strong>: Managing network consensus, migration schedules, and validator onboarding</li>
+<li><strong>Canton Coin Management</strong>: Minting and managing the supply of Canton coins on the network</li>
+<li><strong>Transaction Authorization</strong>: Managing topology transactions for the network</li>
+</ul>
+<p>The first super validator node created in a sandbox network becomes the <strong>founding node</strong>, which initializes the network. All subsequent super validator nodes onboard themselves to the network through the founding member.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-options-1">Configuration Options<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#configuration-options-1" class="hash-link" aria-label="Direct link to Configuration Options" title="Direct link to Configuration Options">​</a></h4>
+<p>The image below shows various configuration options for a super validator node in the sandbox environment.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/canton-super-validator-node-config-744f30a90ff4c285a0ff4bc20225586c.png/" target="_blank"><img decoding="async" loading="lazy" alt="Configure canton super validator node" width="1726" height="959" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/canton-super-validator-node-config-744f30a90ff4c285a0ff4bc20225586c.png"></a></p>
+<ul>
+<li><strong>Validator network</strong>: Select the previously created sandbox validator network. This configures the super validator to join and participate in that sandbox network.</li>
+<li><strong>Party hint</strong>: A unique identifier for the super validator node within the sandbox network.</li>
+<li><strong>KMS service</strong>: Super validator nodes also hold signing keys for network governance operations. These keys can be stored in the Kaleido Key Management Service for secure, structured storage.</li>
+<li><strong>Connectivity</strong>: For local sandboxes, the super validator can use internal connectivity. For remote sandboxes or external connections, select a public connectivity zone to attach a static public IP.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="endpoints">Endpoints<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#endpoints" class="hash-link" aria-label="Direct link to Endpoints" title="Direct link to Endpoints">​</a></h4>
+<p>Canton Super Validator nodes expose multiple endpoints to interact with the network governance system:</p>
+<ul>
+<li><strong>Super validator</strong>: HTTP-based endpoint used to onboard other super validators and participant members, and network governance functions.</li>
+<li><strong>Validator</strong>: HTTP-based endpoint for managing the validator application state, Canton coin operations, and network governance functions.</li>
+<li><strong>Scan</strong>: HTTP-based endpoint to provide network-level information about Canton coins, ongoing votes, and rounds.</li>
+<li><strong>Admin</strong>: A gRPC-based endpoint for administrative operations including network governance, participant management, and system configuration.</li>
+<li><strong>Ledger</strong>: A gRPC-based endpoint that is used to submit transactions to the Canton network and interact with the state of the ledger in order to create or archive contract instances.</li>
+<li><strong>HTTP-Ledger</strong>: HTTP-based proxy for the Ledger endpoint to perform similar ledger operations over HTTP.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="canton-participant-node">Canton Participant Node<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#canton-participant-node" class="hash-link" aria-label="Direct link to Canton Participant Node" title="Direct link to Canton Participant Node">​</a></h3>
+<p>A Canton participant node (also known as a validator node) represents an entity on the sandbox network and is responsible for deploying DAML contracts and managing the state of these contract instances, signing and submitting transactions on behalf of a party hosted on the participant.</p>
+<p>In the sandbox environment, participant nodes can interact with the simulation network just like they would with The Global Synchronizer, allowing you to test your applications and smart contracts before deploying to production networks.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-options-2">Configuration Options<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#configuration-options-2" class="hash-link" aria-label="Direct link to Configuration Options" title="Direct link to Configuration Options">​</a></h4>
+<p>The image below shows various configuration options for a participant node in the sandbox environment.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/canton-validator-node-config-5632833796d24941d0cfe3edcc470e9d.png/" target="_blank"><img decoding="async" loading="lazy" alt="Configure canton participant node" width="3430" height="1912" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/canton-validator-node-config-5632833796d24941d0cfe3edcc470e9d.png"></a></p>
+<ul>
+<li><strong>Validator network</strong>: Select the previously created sandbox validator network. This configures the node to join that sandbox network.</li>
+<li><strong>Party hint</strong>: Party hint is a human-readable string that is used as an identifier for the party hosted on this node. A new party will be bootstrapped at the time of node creation with a format of <code>&lt;party-hint&gt;::&lt;node-identifier&gt;</code>. Party hints are useful to identify an entity during various workflows.</li>
+<li><strong>KMS service</strong>: Participant nodes hold the signing keys for all the parties hosted on the node. These signing keys can be stored in the Kaleido Key Management Service. This allows all the keys for this node to be stored in a structured format inside a keystore.</li>
+<li><strong>Connectivity</strong>: For local sandboxes, the node can use internal connectivity. For remote sandboxes, select a public connectivity zone to attach a static public IP to the node or select from a pre-existing IP reservation.</li>
+<li><strong>Onboarding Secret</strong>: (Optional) A unique string provided for initial onboarding to the sandbox network.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="endpoints-1">Endpoints<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/sandbox#endpoints-1" class="hash-link" aria-label="Direct link to Endpoints" title="Direct link to Endpoints">​</a></h4>
+<p>Canton Participant nodes in the sandbox environment expose multiple gRPC and HTTPS endpoints to interact with the Canton node. This section covers information about those endpoints and some examples.</p>
+<ul>
+<li><strong>Ledger</strong>: A gRPC-based endpoint that is used to submit transactions to the sandbox network and interact with the state of the ledger in order to create or archive contract instances.</li>
+<li><strong>Admin</strong>: A gRPC-based endpoint that is useful to perform administrative operations including registering and connecting to synchronizers, uploading DAR files, and inspecting and managing uploaded packages.</li>
+<li><strong>HTTP-Ledger</strong>: HTTP-based proxy for the Ledger endpoint to perform similar ledger operations over HTTP.</li>
+<li><strong>Validator</strong>: HTTP-based endpoint useful to manage the state of the validator application and Canton coin transactions and management.</li>
+</ul></div>
+</body>
+</html>

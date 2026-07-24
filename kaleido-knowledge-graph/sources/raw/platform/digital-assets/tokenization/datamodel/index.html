@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data model</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel">https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Data model</h1></header><p>The data model of the asset management service provides a high performance, customizable data store
+for runtime and reporting data on all your assets, across all your chains.</p>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/asset_manager_data_model.png/"><img decoding="async" loading="lazy" alt="Asset Data Model" width="2300" height="1010" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/asset_manager_data_model-0e7343765cdb999282724b913b5f0934.png"></a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="base-objects">Base objects<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel#base-objects" class="hash-link" aria-label="Direct link to Base objects" title="Direct link to Base objects">​</a></h3>
+<p>A deliberately high level set of objects are provided, which have been refined by application to many industry use cases and on-chain token standards. The model provides objects that are flexible enough to map to an unlimited range of uses cases, but opinionated enough to provide standardization and optimization of common pain points.</p>
+<p>Detailed descriptions of each object type are provided in <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/datamodel/asset/">the Reference section</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="modularity-and-extensibility">Modularity and Extensibility<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel#modularity-and-extensibility" class="hash-link" aria-label="Direct link to Modularity and Extensibility" title="Direct link to Modularity and Extensibility">​</a></h3>
+<p>Because the platform is not opinionated on the use of any one set of smart contracts or blockchains,
+the core design principals of the architecture are:</p>
+<ul>
+<li>Extensibility: All use cases should be able to be built upon these basic structures</li>
+<li>Modularity: Templates and samples are provided as starters for individual token standards, and policies and privacy patterns can mixed, matched and extended as your own on-chain smart contract design evolves</li>
+</ul>
+<p>This leads each object type to have some very important common points of extensibility.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="info">Info<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel#info" class="hash-link" aria-label="Direct link to Info" title="Direct link to Info">​</a></h3>
+<p>Each object type has an <code>info</code> property where you can store any structured <code>JSON</code> data, with any level of nesting.</p>
+<p>So while there are a number of built-in fields intended for common usage, you are not limited to these.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="labels">Labels<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/datamodel#labels" class="hash-link" aria-label="Direct link to Labels" title="Direct link to Labels">​</a></h3>
+<p>It is very important to be able to perform fast index-optimized queries against a data model, and to be able to express relationships and organization that is beyond the simple relationships modelled by default.</p>
+<p>For this the <code>labels</code> property is provided on every object, to provide <code>key=value</code> pairs that can be queried with high efficiency, using all of the same string filter semantics available on the API for first-class object fields.</p></div>
+</body>
+</html>

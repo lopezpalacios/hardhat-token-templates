@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectors overview</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Connectors overview</h1></header><p>A connector connects your business systems to a blockchain or DLT ecosystem. It handles how your transactions reach the chain and how chain events reach you. Think of it as the gateway through which your applications speak to the chain and the chain speaks back.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/connector_overview.drawio-1701f6af4b89bc0db6acec9a365e8d12.svg/" target="_blank"><img decoding="async" loading="lazy" alt="Connector Overview" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/connector_overview.drawio-1701f6af4b89bc0db6acec9a365e8d12.svg"></a></p>
+<p>At its core, a connector handles two fundamental responsibilities:</p>
+<ul>
+<li>
+<p><strong>Getting data onto the chain</strong> — Expose APIs for your applications to call and orchestrate transactions through a reliable pipeline that handles preparation, ordering, signing, submission, and finality.</p>
+</li>
+<li>
+<p><strong>Getting data off the chain</strong> — Configure listeners to filter blockchain activity by smart contracts, accounts, or assets, and stream matching events to your application in real-time.</p>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="getting-data-onto-the-chain">Getting data onto the chain<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#getting-data-onto-the-chain" class="hash-link" aria-label="Direct link to Getting data onto the chain" title="Direct link to Getting data onto the chain">​</a></h3>
+<p>When your application needs to execute a blockchain transaction whether that's transferring a token, updating a smart contract, or recording an asset, the connector provides the interfaces to initiate that work and the pipeline to reliably deliver it to the chain.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="apis-how-your-application-talks-to-the-connector">APIs: How your application talks to the connector<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#apis-how-your-application-talks-to-the-connector" class="hash-link" aria-label="Direct link to APIs: How your application talks to the connector" title="Direct link to APIs: How your application talks to the connector">​</a></h4>
+<p>Connectors expose two types of APIs that let your applications interact with the blockchain:</p>
+<ul>
+<li>
+<p><strong>Standard APIs</strong> provide ready-to-use interfaces for common blockchain operations. These include raw transaction submission, invoking smart contract methods, transferring native tokens and currencies, and other ecosystem-specific operations. Standard APIs give your applications immediate access to the chain without custom integration work.</p>
+</li>
+<li>
+<p><strong>Custom APIs</strong> are generated from your own smart contracts or built to your specifications. Upload a smart contract and the platform automatically generates a typed API against it, letting your business logic speak to your Web3 contracts in a familiar Web2 style. You can also build fully custom APIs to expose exactly the operations your application needs.</p>
+</li>
+</ul>
+<p>Every API call supports <strong>idempotency keys</strong>, which are critical for reliable blockchain integration. When your application submits a transaction with an idempotency key, the connector guarantees that the same key will never result in duplicate transactions even if your application retries due to network timeouts, crashes, or uncertainty about whether the original request succeeded. This is essential for blockchain operations where a duplicate transaction could mean transferring funds twice or executing a contract method multiple times. Idempotency keys let you build robust, retry-safe integrations without the risk of unintended side effects on the chain.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-pipeline-how-data-reaches-the-chain">Transaction pipeline: How data reaches the chain<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#transaction-pipeline-how-data-reaches-the-chain" class="hash-link" aria-label="Direct link to Transaction pipeline: How data reaches the chain" title="Direct link to Transaction pipeline: How data reaches the chain">​</a></h4>
+<p>Once your application calls an API, the connector takes over and moves the transaction through a reliable pipeline:</p>
+<ol>
+<li>
+<p><strong>Prepare</strong> — The connector translates your intent into the native constructs of the target ecosystem, assembling the transaction with the correct format, parameters, and gas estimates for the specific chain. This includes validating and throwing any errors as early as possible.</p>
+</li>
+<li>
+<p><strong>Order</strong> — The connector assigns the correct sequencing for the transaction. Different ecosystems use different mechanisms: nonces for EVM chains, sequence numbers for others, to ensure transactions are processed in the intended order and to prevent replay attacks.</p>
+</li>
+<li>
+<p><strong>Sign</strong> — The transaction is routed to the appropriate signing path, whether that's a Kaleido Key Management system that is backed by a cloud key management system, or a hardware security module.</p>
+</li>
+<li>
+<p><strong>Submit and orchestrate</strong> — The signed transaction is submitted to the chain. The connector handles retry logic and gas price adjustments to ensure the transaction is accepted by the network.</p>
+</li>
+<li>
+<p><strong>Transaction finality</strong> — The connector monitors the transaction until it reaches finality according to the rules of the specific ecosystem, whether that's a number of block confirmations, consensus acknowledgment, or other chain-specific criteria. All of this is configurable per connector and explained in more detail later.</p>
+</li>
+</ol>
+<p>This pipeline is critical in production environments where dropped or stuck transactions are unacceptable. The connector abstracts away the complexity of each ecosystem while giving you visibility and control over every stage.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="getting-data-off-the-chain">Getting data off the chain<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#getting-data-off-the-chain" class="hash-link" aria-label="Direct link to Getting data off the chain" title="Direct link to Getting data off the chain">​</a></h3>
+<p>Blockchain ecosystems are event-driven. Smart contracts emit events, state changes occur, and new blocks are mined. A connector gives you the tools to listen for exactly the data you care about and deliver it to your application.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="listeners-filtering-blockchain-activity">Listeners: Filtering blockchain activity<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#listeners-filtering-blockchain-activity" class="hash-link" aria-label="Direct link to Listeners: Filtering blockchain activity" title="Direct link to Listeners: Filtering blockchain activity">​</a></h4>
+<p>Rather than consuming a firehose of all blockchain activity, connectors let you configure listeners that filter down to the events that matter to your application:</p>
+<ul>
+<li><strong>Smart contract events</strong> — Subscribe to specific events emitted by particular contracts, such as token transfers, approval changes, or custom business events defined in your contracts.</li>
+<li><strong>Account activity</strong> — Monitor transactions involving specific addresses, whether tracking wallet activity, watching for incoming payments, or auditing account behavior.</li>
+<li><strong>Asset movements</strong> — Track transfers and state changes for specific tokens or asset types across the ecosystem.</li>
+</ul>
+<p>All of these filters are fully customizable, allowing you to combine criteria and tune the filtering to match your specific business logic. Listeners are configured declaratively: you define what you want to observe and the connector handles the mechanics of monitoring the chain. This includes how to decode events from custom smart contracts.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="event-streams-delivering-data-to-your-application">Event streams: Delivering data to your application<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#event-streams-delivering-data-to-your-application" class="hash-link" aria-label="Direct link to Event streams: Delivering data to your application" title="Direct link to Event streams: Delivering data to your application">​</a></h4>
+<p>Once a listener captures matching events, the connector streams that data to your application through event streams:</p>
+<ul>
+<li><strong>Durable delivery</strong> — Event streams are durable, meaning events are persisted and will not be lost if your application is temporarily unavailable. Your application must acknowledge receipt of events before the stream advances, ensuring no data is missed.</li>
+<li><strong>Reliable ordering</strong> — Events are delivered in the correct sequence, so your application can trust the data it receives and process events in the order they occurred on chain.</li>
+<li><strong>Flexible destinations</strong> — Stream events to webhooks, message queues, or other integration points that fit your architecture.</li>
+<li><strong>Indexed history</strong> — Query historical events efficiently without re-scanning the blockchain, giving you both real-time and retrospective access to chain data.</li>
+</ul>
+<p>Together, listeners and event streams form the inbound half of the integration pattern: transactions flow in through APIs, confirmations and events flow out through streams, and your business logic stays cleanly separated from the underlying blockchain mechanics.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="configurable-at-every-layer">Configurable at every layer<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#configurable-at-every-layer" class="hash-link" aria-label="Direct link to Configurable at every layer" title="Direct link to Configurable at every layer">​</a></h3>
+<p>Each blockchain ecosystem has its own characteristics: different transaction models, confirmation semantics, gas mechanisms, and event structures. A connector is not a one-size-fits-all abstraction. Instead, it provides configuration at every layer of the stack:</p>
+<ul>
+<li><strong>Ecosystem-specific behavior</strong> can be tuned to match the nuances of each chain, from gas estimation strategies to confirmation thresholds</li>
+<li><strong>Transaction flows</strong> are fully programmable, allowing you to inject custom stages or compose subflows from multiple connectors.</li>
+<li><strong>Event processing logic</strong> can be tailored to filter, transform, and route blockchain events based on your business requirements</li>
+</ul>
+<p>This programmability is what makes the platform powerful. Rather than forcing your application to conform to a rigid integration pattern, connectors adapt to the specific demands of each ecosystem and each use case.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="extensibility-composing-across-connectors">Extensibility: Composing across connectors<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview#extensibility-composing-across-connectors" class="hash-link" aria-label="Direct link to Extensibility: Composing across connectors" title="Direct link to Extensibility: Composing across connectors">​</a></h3>
+<p>While each connector provides deep integration with a single blockchain ecosystem, the workflow engine enables you to compose workflows that span multiple connectors. This opens up powerful multi-chain patterns:</p>
+<ul>
+<li><strong>Cross-chain workflows</strong> — Coordinate across multiple blockchains by listening for events on one chain and triggering actions on another, enabling bridge patterns, cross-chain settlements, and multi-ecosystem orchestration.</li>
+<li><strong>Aggregated views</strong> — Query balances, asset holdings, or state across multiple chains and present a unified view to your application or end users.</li>
+<li><strong>Multi-chain business processes</strong> — Orchestrate complex operations that span multiple ecosystems as part of a single business flow.</li>
+</ul>
+<p>Because connectors share a common workflow foundation, composing them is straightforward. You define workflows that invoke connector flows from different ecosystems as subflows, and the workflow engine handles the coordination, state management, and error handling across all of them.</p>
+<p><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/getting-started-with-connectors/">Next</a>, learn how to get started with FireFly v2 connectors – creating your first connector stack, deploying a set of ready-made connector resources, and submitting a transaction to the chain via an API.</p></div>
+</body>
+</html>

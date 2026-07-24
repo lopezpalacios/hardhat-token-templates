@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Custom Resource Definitions</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/installation/crds">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/installation/crds">https://docs.kaleido.io/software/administration/installation/crds</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Install Custom Resource Definitions</h1></header>
+<p>Install the Kaleido Platform Custom Resource Definitions (CRDs) to extend your Kubernetes API with platform-specific resources.</p>
+<p align="center"><img alt="Kubernetes API Installation" width="90%" src="https://docs.kaleido.io/software/images/crd-install.png"></p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisites">Prerequisites<a href="https://docs.kaleido.io/software/administration/installation/crds#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites">​</a></h2>
+<p>Before installing CRDs, ensure you have:</p>
+<ul>
+<li>Kubernetes cluster access with cluster-admin privileges</li>
+<li><code>helm</code> CLI installed and configured</li>
+<li>JFrog Artifactory credentials for accessing the Kaleido Helm repository</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="login-to-helm-registry">Login to Helm registry<a href="https://docs.kaleido.io/software/administration/installation/crds#login-to-helm-registry" class="hash-link" aria-label="Direct link to Login to Helm registry" title="Direct link to Login to Helm registry">​</a></h2>
+<p>Authenticate Helm with the Kaleido JFrog Artifactory:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm registry login kaleidoio.jfrog.io</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Enter your JFrog username and password when prompted.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="install-crds-using-helm">Install CRDs using Helm<a href="https://docs.kaleido.io/software/administration/installation/crds#install-crds-using-helm" class="hash-link" aria-label="Direct link to Install CRDs using Helm" title="Direct link to Install CRDs using Helm">​</a></h2>
+<p>Set your Kaleido platform version:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export KALEIDO_VERSION=26.7.0-p14832</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Install the CRDs using the Helm chart:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm upgrade --install kaleido-platform-crds \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  oci://kaleidoio.jfrog.io/platform/platform-operator-crds-helm \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --version $KALEIDO_VERSION \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --wait</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="verify-crd-installation">Verify CRD installation<a href="https://docs.kaleido.io/software/administration/installation/crds#verify-crd-installation" class="hash-link" aria-label="Direct link to Verify CRD installation" title="Direct link to Verify CRD installation">​</a></h2>
+<p>Check that Kaleido CRDs are registered in your Kubernetes cluster:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get crds | grep kaleido</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Expected output:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">environments.platform.kaleido.io           &lt;date&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">instances.platform.kaleido.io              &lt;date&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">runtimes.platform.kaleido.io               &lt;date&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">services.platform.kaleido.io               &lt;date&gt;</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>You should see multiple CRDs with the <code>platform.kaleido.io</code> domain.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="list-all-kaleido-crds">List all Kaleido CRDs<a href="https://docs.kaleido.io/software/administration/installation/crds#list-all-kaleido-crds" class="hash-link" aria-label="Direct link to List all Kaleido CRDs" title="Direct link to List all Kaleido CRDs">​</a></h2>
+<p>To see detailed information about all installed Kaleido CRDs:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get crds -o custom-columns=NAME:.metadata.name | grep platform.kaleido.io</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="enable-the-validation-webhook-recommended">Enable the validation webhook (recommended)<a href="https://docs.kaleido.io/software/administration/installation/crds#enable-the-validation-webhook-recommended" class="hash-link" aria-label="Direct link to Enable the validation webhook (recommended)" title="Direct link to Enable the validation webhook (recommended)">​</a></h2>
+<p>The CRDs chart can also deploy a validation webhook server alongside the CRDs. It registers a ValidatingWebhookConfiguration that checks Instance resources at admission time, so misconfigured instances are rejected by the Kubernetes API with a clear error instead of failing later during reconciliation.</p>
+<p>Like the CRDs themselves, the webhook configuration is cluster-scoped: a single installation validates Instance resources in every namespace, across all platform instances in the cluster, so it is installed by the cluster administrator together with the CRDs.</p>
+<p>Enable it on the same Helm release:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export REGISTRY=&lt;YOUR-REGISTRY&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm upgrade --install kaleido-platform-crds \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  oci://kaleidoio.jfrog.io/platform/platform-operator-crds-helm \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --version $KALEIDO_VERSION \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --set webhook.enabled=true \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --set webhook.server.image.repository=${REGISTRY}/kaleido-platform-operator \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --wait</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>By default the webhook serving certificate is issued by <a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager/">cert-manager</a> using a self-signed Issuer created in the release namespace. If cert-manager is not available in the cluster, set <code>webhook.certManager.enabled=false</code> and <code>webhook.certgen.enabled=true</code> to generate the certificate with one-time Jobs instead.</p>
+<p>Verify the webhook server is running:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get pods -l control-plane=webhook-server</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get validatingwebhookconfigurations | grep kaleido</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<blockquote>
+<p>The webhook server runs two replicas with a <code>Fail</code> policy: if no replica is reachable, creates and updates of Instance resources are rejected until it recovers. Other platform resources and running workloads are unaffected.</p>
+</blockquote>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="troubleshooting">Troubleshooting<a href="https://docs.kaleido.io/software/administration/installation/crds#troubleshooting" class="hash-link" aria-label="Direct link to Troubleshooting" title="Direct link to Troubleshooting">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="crds-not-showing-up">CRDs not showing up<a href="https://docs.kaleido.io/software/administration/installation/crds#crds-not-showing-up" class="hash-link" aria-label="Direct link to CRDs not showing up" title="Direct link to CRDs not showing up">​</a></h3>
+<p>If CRDs don't appear after installation:</p>
+<ol>
+<li>Check Helm installation status:</li>
+</ol>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm list -A | grep crds</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<ol start="2">
+<li>
+<p>Check for errors in Helm output during installation</p>
+</li>
+<li>
+<p>Verify you have cluster-admin privileges:</p>
+</li>
+</ol>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl auth can-i create customresourcedefinitions</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Expected output: <code>yes</code></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="upgrading-crds">Upgrading CRDs<a href="https://docs.kaleido.io/software/administration/installation/crds#upgrading-crds" class="hash-link" aria-label="Direct link to Upgrading CRDs" title="Direct link to Upgrading CRDs">​</a></h3>
+<p>If you need to upgrade CRDs to a new version:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export NEW_KALEIDO_VERSION=&lt;new-version&gt;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain" style="display: inline-block;"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">helm upgrade kaleido-platform-crds \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  oci://kaleidoio.jfrog.io/platform/platform-operator-crds-helm \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --version $NEW_KALEIDO_VERSION \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --wait</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/installation/crds#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Review <a target="_self" href="https://docs.kaleido.io/software/administration/installation/rbac/">RBAC permissions</a> for the operator installation.</li>
+<li>Proceed to <a target="_self" href="https://docs.kaleido.io/software/administration/installation/operator/">Install the platform operator</a>.</li>
+</ul></div>
+</body>
+</html>

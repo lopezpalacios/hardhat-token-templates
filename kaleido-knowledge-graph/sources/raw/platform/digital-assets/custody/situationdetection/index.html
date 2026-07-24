@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Situation detection</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/custody/situationdetection">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/custody/situationdetection">https://docs.kaleido.io/platform/digital-assets/custody/situationdetection</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Situation detection</h1></header><p>The Asset Management Service provides the orchestration engine required to detect complex scenarios, beyond simple
+indexing.</p>
+<p>There are cases where multiple on-chain and off-chain events and actions, are required across multiple parties
+in a decentralized system, to complete a business transaction.</p>
+<p>A few illustrative examples are are follows:</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="bridging-and-interoperability">Bridging and Interoperability<a href="https://docs.kaleido.io/platform/digital-assets/custody/situationdetection#bridging-and-interoperability" class="hash-link" aria-label="Direct link to Bridging and Interoperability" title="Direct link to Bridging and Interoperability">​</a></h3>
+<p>Running a <em>trusted bridge</em> between two blockchains where it is critical to:</p>
+<ul>
+<li>Reliably detect events from each blockchain, using different rules on finality and confirmations</li>
+<li>Reliably coordinate off-chain policy decisions, checks and balances, and business logic</li>
+<li>Execute off-chain actions exactly once</li>
+<li>Trigger blockchain transactions reliably to progress bridging data flows according to a protocol</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="multi-party-workflow">Multi-party workflow<a href="https://docs.kaleido.io/platform/digital-assets/custody/situationdetection#multi-party-workflow" class="hash-link" aria-label="Direct link to Multi-party workflow" title="Direct link to Multi-party workflow">​</a></h3>
+<p>Many decentralized solutions require multiple actors to perform multiple blockchain transactions in the correct sequence, in order to achieve immediate digital settlement of a blockchain backed transaction.</p>
+<ul>
+<li>The processing involved in each of these steps might include data and confirmation that is outside of the blockchain.</li>
+<li>Steps might need to be performed within certain time windows, with different transaction keys</li>
+<li>Multiple signatures might need to be collected off-chain, or on-chain, to complete individual steps</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="on-chain--off-chain-data-coordination-and-privacy">On-chain / off-chain data coordination and privacy<a href="https://docs.kaleido.io/platform/digital-assets/custody/situationdetection#on-chain--off-chain-data-coordination-and-privacy" class="hash-link" aria-label="Direct link to On-chain / off-chain data coordination and privacy" title="Direct link to On-chain / off-chain data coordination and privacy">​</a></h3>
+<p>The reality in most enterprise decentralized solutions is that much of the data required to perform a business transaction exists off of the immutable shared ledger of the blockchain.</p>
+<p>It is common to use a <code>hash</code> or <code>content reference</code> to refer to these data from blockchain transactions, and within signatures, without writing the data to the blockchain directly.</p>
+<ul>
+<li>Much of this data will never leave the core systems of individual enterprises established as the cores systems of record over many decades</li>
+<li>There are technologies such as Hyperledger FireFly Messages that help coordinate the transfer and hash pinning of these data</li>
+<li>There are privacy patterns such as Confidential UTXO, and Zero-Knowledge Proofs (ZKP) that allow the masking of almost all data from the blockchain, while retaining the blockchain as the source of truth for enforcement of complex logic</li>
+</ul>
+<p>In these cases the storage, management, and multi-party flow of confidential data off-chain is as critical to the operation of the decentralized system. As much so as the on-chain execution of logic and state machine within the smart contract, as business transactions cannot complete without both on-chain and off-chain data being processed.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="workflow-engine">Workflow Engine<a href="https://docs.kaleido.io/platform/digital-assets/custody/situationdetection#workflow-engine" class="hash-link" aria-label="Direct link to Workflow Engine" title="Direct link to Workflow Engine">​</a></h2>
+<p>The Asset Manager Service provides constructs to allow multiple different sources of events to be coordinated together within an orchestration engine.</p>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/situation_detection.jpg/"><img decoding="async" loading="lazy" alt="Situation detection using activities" width="1271" height="786" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/situation_detection-61e94911221c7b36e3fd40deb078e4fa.jpg"></a></p>
+<blockquote>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/events-activities/activity/">Activities</a> for more information</p>
+</blockquote></div>
+</body>
+</html>

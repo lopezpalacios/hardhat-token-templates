@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/document-store/architecture">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/document-store/architecture">https://docs.kaleido.io/baas/kaleido-services/document-store/architecture</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Architecture</h1></header><p>This article walks through the underlying messaging and cryptographic mechanics as a document flows over the Kaleido network’s Kafka backbone into a recipient’s configured storage utility.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="send">Send<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/architecture#send" class="hash-link" aria-label="Direct link to Send" title="Direct link to Send">​</a></h3>
+<ul>
+<li>Verify information:
+<ul>
+<li>Sender destination is ready and owned by the service</li>
+<li>Recipient destination is ready</li>
+<li>Document to be transferred exists</li>
+</ul>
+</li>
+<li>Generate transfer ID (UUID v4)</li>
+<li>Calculate document hash (SHA256)</li>
+<li>Calculate transfer hash (SHA256) by concatenating sender destination, recipient destination, document hash and transfer timestamp.</li>
+<li>Sign transfer hash using sender destination private key (RSA-SHA256)</li>
+<li>Compress document (GZip)</li>
+<li>Generate random symmetric key</li>
+<li>Encrypt compressed document using symmetric key</li>
+<li>Split (compressed+encrypted) document into shards (256KB)</li>
+<li>Dispatch shards via Kafka as they become available:
+<ul>
+<li>Message header (messageType): shard-&lt; transfer ID &gt;-&lt; shard number (0 index) &gt;</li>
+<li>Message body: (binary) shard content</li>
+</ul>
+</li>
+<li>Build transfer metadata containing:
+<ul>
+<li>Sender destination</li>
+<li>Recipient destination</li>
+<li>Document Hash</li>
+<li>Document name</li>
+<li>Transfer hash signature</li>
+<li>Shard count</li>
+<li>Transfer timestamp</li>
+</ul>
+</li>
+<li>Encrypt metadata using symmetric key</li>
+<li>Obtain recipient destination x509 certificate from ID Registry</li>
+<li>Obtain recipient public key from destination x509 certificate</li>
+<li>Encrypt symmetric key with recipient public key</li>
+<li>Dispatch message with encrypted key + encrypted metadata via Kafka:
+<ul>
+<li>Message key: data-&lt; transfer ID &gt;</li>
+<li>Message body:</li>
+<li>bytes 0 to cert key length (default 2k) / 8: encrypted symmetric key</li>
+<li>Remaining bytes: encrypted transfer metadata</li>
+</ul>
+</li>
+<li>Log transfer with status "sent"</li>
+<li>Send out push notification</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="receive">Receive<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/architecture#receive" class="hash-link" aria-label="Direct link to Receive" title="Direct link to Receive">​</a></h3>
+<ul>
+<li>Save shards to temporary storage as they arrive</li>
+<li>Load encrypted metadata message into memory when it arrives</li>
+<li>Obtain symmetric key:
+<ul>
+<li>decrypt bytes 0 to cert key length (default: 2k) / 8 of in-memory metadata using recipient destination private key</li>
+</ul>
+</li>
+<li>Decrypt remaining metadata bytes using symmetric key</li>
+<li>Verify metadata information:
+<ul>
+<li>Recipient destination is valid and owned by the service</li>
+</ul>
+</li>
+<li>Reassemble document:
+<ul>
+<li>Read shards from temporary storage</li>
+<li>Decrypt using symmetric key</li>
+<li>Uncompress</li>
+<li>Append to single file in temporary storage</li>
+<li>Calculate hash (SHA256)</li>
+</ul>
+</li>
+<li>Verify reassembled document hash matches hash in metadata</li>
+<li>Retrieve sender destination X509 certificate from ID Registry</li>
+<li>Calculate transfer hash (SHA256) by concatenating sender destination, recipient destination, document hash and transfer timestamp.</li>
+<li>Verify transfer signature in metadata against sender certificate and transfer hash</li>
+<li>Move assembled document to permanent storage</li>
+<li>Clean all shards and assembled file from temporary storage</li>
+<li>Determine transfer status: "received" if successful or "failed" if errors were encountered</li>
+<li>Sign transfer hash using recipient destination private key</li>
+<li>Build acknowledgement metadata containing:
+<ul>
+<li>Transfer timestamp (from metadata)</li>
+<li>Transfer hash signature</li>
+<li>Transfer status</li>
+</ul>
+</li>
+<li>Generate new random symmetric key</li>
+<li>Encrypt acknowledgement using new symmetric key</li>
+<li>Encrypt new symmetric key using sender destination certificate (obtained in step 8)</li>
+<li>Dispatch acknowledgement via Kafka:
+<ul>
+<li>Message header (messageType): ack-&lt; transfer ID &gt;</li>
+<li>Message body::</li>
+<li>bytes 0 to cert key length (default 2k) / 8: encrypted new symmetric key</li>
+<li>Remaining bytes: encrypted acknowledgement metadata</li>
+</ul>
+</li>
+<li>Log transfer with status determined in step 12</li>
+<li>Send out push notification</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="acknowledgement">Acknowledgement<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/architecture#acknowledgement" class="hash-link" aria-label="Direct link to Acknowledgement" title="Direct link to Acknowledgement">​</a></h3>
+<ul>
+<li>Obtain symmetric key:
+<ul>
+<li>decrypt bytes 0 to cert key length (default: 2k) / 8 of in-memory metadata using sender destination private key</li>
+</ul>
+</li>
+<li>Decrypt remaining bytes using symmetric key</li>
+<li>Update transfer log with status from acknowledgement metadata</li>
+<li>Send out push notifications</li>
+</ul></div>
+</body>
+</html>

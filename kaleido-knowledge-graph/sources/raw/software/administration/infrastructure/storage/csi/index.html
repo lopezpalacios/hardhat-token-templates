@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistent storage</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/storage/csi">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/storage/csi">https://docs.kaleido.io/software/administration/infrastructure/storage/csi</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Persistent storage</h1></header>
+<p>Stateful runtimes store their data on Kubernetes persistent volumes. The platform works with any <a href="https://kubernetes-csi.github.io/docs/" target="_blank" rel="noopener noreferrer">Container Storage Interface (CSI)</a> driver; provide a StorageClass for the platform to use.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="persistent-volumes">Persistent volumes<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/csi#persistent-volumes" class="hash-link" aria-label="Direct link to Persistent volumes" title="Direct link to Persistent volumes">​</a></h2>
+<p>Blockchain nodes, IPFS, and, without object storage, the asset, contract, and private data managers require persistent volumes. Both block storage and networked filesystems are supported:</p>
+<ul>
+<li><strong>Block storage</strong> (cloud block volumes, SAN): preferred for the high-throughput, low-latency I/O of blockchain nodes. Use an SSD-backed StorageClass.</li>
+<li><strong>Networked filesystems</strong> (NFS and similar): supported where shared or elastically sized capacity is preferred.</li>
+</ul>
+<p>Enable volume expansion on the StorageClass; storage requirements grow as chain and IPFS data accumulate. Runtimes that run with a read-only root filesystem also need writable scratch storage, served by ephemeral volumes (<code>emptyDir</code> or generic ephemeral volumes) for workspaces and on-disk caches.</p>
+<p>The size and quality of storage for each runtime is selected with <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/storage/">storage types</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="volume-snapshotting">Volume snapshotting<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/csi#volume-snapshotting" class="hash-link" aria-label="Direct link to Volume snapshotting" title="Direct link to Volume snapshotting">​</a></h2>
+<p>For block storage, schedule regular Kubernetes <a href="https://kubernetes.io/docs/concepts/storage/volume-snapshots/" target="_blank" rel="noopener noreferrer">volume snapshots</a> of runtime volumes so an instance can be recovered. This requires a CSI driver with snapshot support.</p>
+<p>Networked filesystems are usually protected by their own provider backup mechanism rather than CSI volume snapshots; use that mechanism for those volumes.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/software/administration/operations/hadr/backups/">Backups</a> for how snapshots fit into backup and disaster recovery.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/csi#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Choose <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/storage/">storage types</a> for runtimes.</li>
+<li>Continue to <a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a>.</li>
+</ul></div>
+</body>
+</html>

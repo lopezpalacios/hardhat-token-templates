@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Your New Corda Blockchain</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain">https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Create Your New Corda Blockchain</h1></header><p>Now that you've created an account and established your business organization, let's go ahead and build out your first business network and underlying blockchain. Kaleido supports Enterprise Ethereum, Corda and Hyperledger Fabric as standard blockchain protocol providers, as well as a multi-party orchestration framework called FireFly. Regardless of your environment/protocol choice, the first step is to establish a business network that will serve as the parental resource for blockchain environments and the various runtimes within.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-business-network">Create a Business Network<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain#create-a-business-network" class="hash-link" aria-label="Direct link to Create a Business Network" title="Direct link to Create a Business Network">​</a></h3>
+<ul>
+<li>Visit <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer"><a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">https://console.kaleido.io</a></a> and enter your organizational email + password to login.</li>
+<li>Click the <strong>Create Network</strong> button in the middle of the page.</li>
+<li>Provide a name for your business network and optionally include some legalese or rhetoric describing your network mission. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Business Network" width="2368" height="1340" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/business_network-14b3a153dc688fe05513ddaf835dbef4.png"></p>
+<ul>
+<li>Select a cloud provider and underlying region to serve as the home region for your network. This will, in turn, whitelist the selected cloud provider and underlying region, and is where your resources will be hosted on the Starter Plan. The choices are AWS US East, AWS EU Central, AWS APAC Southeast, AWS APAC Northeast, Microsoft Azure US West, and Microsoft Azure France. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Home Region" width="2482" height="1562" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/home_region-192e85470834a29a5477f85f41138208.png"></p>
+<ul>
+<li>Note that multi-region consortia are not available on the Starter Plan. If you wish to enable multi-region capabilities, refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/#managing-your-plan">Manage Plan</a> section for instructions on upgrading your subscription. Click <strong>Finish</strong> to finalize your consortium.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Enable Multi Region" width="2470" height="1718" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/enable_multi_region-d2082c138a704a7fd6d3b1efc9d67687.png"></p>
+<ul>
+<li>At this point, your business network is simply a namespace with an underlying home region, a name, and your Kaleido organization existing as the sole membership.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Empty Consortium" width="2480" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/empty_network-12a67c0fc821fd5f6ca1790881ba8908.png"></p>
+<ul>
+<li>
+<p>In the lefthand navigation menu, click the <strong>Governance</strong> tab and then <strong>Memberships</strong> to see the existing memberships in your business network. As the founder, your organization is automatically attributed to the first membership in the network. You can add additional memberships by clicking the <strong>ADD MEMBERSHIP</strong> button under your current memberships. Any subsequent memberships will be bound to your organization.</p>
+</li>
+<li>
+<p>Memberships are the Kaleido resource that is bound to nodes, services, and security credentials. Adding additional memberships is a useful technique for networks where resources need to be proxy operated, or in scenarios where an operator wishes to mock out the future participation of a decentralized network. For this quick start, we will proceed with a single membership.</p>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Example Memberships" width="2486" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/example_memberships-ce232e474e05ca93f90bd725ecc02451.png"></p>
+<ul>
+<li>Switch back to your business network home page by clicking the <strong>Dashboard</strong> tab in the lefthand navigation menu.</li>
+<li>Next, click the <strong>Create Environment</strong> button to generate your first blockchain namespace. An environment in Kaleido is an isolated domain with nodes, services, and security credentials confined solely to it. Each environment is its own unique blockchain.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Environment" width="2482" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_environment-ae5f6bc7ab3c6dd9260dba13a1881200.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="choosing-an-environment-type">Choosing an Environment Type<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain#choosing-an-environment-type" class="hash-link" aria-label="Direct link to Choosing an Environment Type" title="Direct link to Choosing an Environment Type">​</a></h3>
+<ul>
+<li>Kaleido offers two top-level environment types: Standard Blockchain Service and FireFly Private Network Sandbox.</li>
+<li>Choose the <strong>Standard Blockchain Service</strong> tile and then click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Select Environment Type" width="3410" height="1636" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/corda_select_environment-f27e73e8b9a67c74a8c962108693ac4b.png"></p>
+<ul>
+<li>The Standard Blockchain Service orchestration supports three protocol choices: Enterprise Ethereum variants (Geth, Quorum and Besu), Corda and Hyperledger Fabric.</li>
+<li>Choose the Corda tile and click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Select Protocol" width="3392" height="1604" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/corda_protocol-c83bba3b6f36c5e21092a1c2b6b68809.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-corda-environment">Creating a Corda Environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain#creating-a-corda-environment" class="hash-link" aria-label="Direct link to Creating a Corda Environment" title="Direct link to Creating a Corda Environment">​</a></h3>
+<p>Environment creation for Corda follows a nearly identical flow as that of an Ethereum environment.</p>
+<ul>
+<li>Provide a name for your environment (e.g., <code>Development</code>) and click <strong>NEXT</strong>. Note that the Deployment Region is automatically inherited from your business network configuration.</li>
+<li>Leave the default settings of Corda OS and Managed Notary, and click <strong>FINISH</strong> to provision your environmental namespace.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Corda Config" width="2332" height="1282" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/provider_notary_config-7aacd17c7d1f0c36197285dcdfc05c44.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="add-a-node-to-your-corda-environment">Add a Node to your Corda Environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-blockchain#add-a-node-to-your-corda-environment" class="hash-link" aria-label="Direct link to Add a Node to your Corda Environment" title="Direct link to Add a Node to your Corda Environment">​</a></h3>
+<ul>
+<li>Now that the environment has been created, let's go ahead and add a couple of nodes. Corda nodes receive incoming network transactions and are responsible for the execution of on-chain business logic.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Empty Environment" width="1326" height="861" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethereum_add_a_node-b9cf47334833f9da58a50895fb33f1ca.png"></p>
+<ul>
+<li>Click the <strong>CREATE NODE</strong> button in the middle of the screen.</li>
+<li>Use the dropdown menu and choose the available membership that you wish to bind the node to.</li>
+<li>Supply a name for the node (e.g. <code>Node 1</code>) and click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Node Name" width="2336" height="1330" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_name_membership-b9d8732f71eea5f442bae3c6730f2827.png"></p>
+<ul>
+<li>Click <strong>NEXT</strong> to skip the cloud integrations panel. These are unavailable on the Starter Plan. Refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/#managing-your-plan">Manage Plan</a> section of the docs if you wish to upgrade your subscription and subsequently apply cloud integrations.</li>
+<li>Leave the default configuration of "Small" on the final panel. Click <strong>FINISH</strong> to deploy the node.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Small Node" width="3422" height="1480" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/corda_small_node-be53967d3cc1a5faa81651d38a332157.png"></p>
+<ul>
+<li>Click on the breadcrumb for your newly created node and click <strong>Add Node</strong> to provision a second node. Our sample Corda application involves a bilateral transaction, so we want two nodes to execute the flow fully. Feel free to give the node a name such as <code>Node 2</code> and follow the same steps as above.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Add Second Node" width="2460" height="1544" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_second_corda_node-79bb13403fe3808fc4ef7ba065646361.png"></p>
+<ul>
+<li>Click on the <strong>Dashboard</strong> tab for your environment to see the deployment status of your nodes. When the resources are green and have a state of <code>Started</code>, they are ready for use.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Live Corda Environment" width="2460" height="1548" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/live_corda_environment-10d166541f3597a42b2a5676f9cea968.png"></p></div>
+</body>
+</html>

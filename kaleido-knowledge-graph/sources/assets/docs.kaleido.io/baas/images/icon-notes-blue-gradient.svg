@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon-notes-blue-gradient</title>
+    <defs>
+        <linearGradient x1="0%" y1="15.7833766%" x2="100%" y2="84.2166234%" id="linearGradient-1">
+            <stop stop-color="#FF396A" offset="0%"></stop>
+            <stop stop-color="#462DE0" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Initial-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Home-Page" transform="translate(-630.000000, -1112.000000)">
+            <g id="icon-notes-blue-gradient" transform="translate(630.000000, 1112.000000)">
+                <rect id="Rectangle" x="0" y="0" width="48" height="48"></rect>
+                <path d="M6,20 L28,20 L28,24 L6,24 L6,20 Z M6,16 L28,16 L28,12 L6,12 L6,16 Z M6,32 L20,32 L20,28 L6,28 L6,32 Z M36.02,25.74 L37.44,24.32 C38.22,23.54 39.48,23.54 40.26,24.32 L41.68,25.74 C42.46,26.52 42.46,27.78 41.68,28.56 L40.26,29.98 L36.02,25.74 Z M34.6,27.16 L24,37.76 L24,42 L28.24,42 L38.84,31.4 L34.6,27.16 Z" id="Shape" fill="url(#linearGradient-1)" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

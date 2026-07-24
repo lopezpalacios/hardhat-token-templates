@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform installation</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/installation/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/installation/overview">https://docs.kaleido.io/software/administration/installation/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Platform installation</h1></header>
+<p>After setting up your <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/overview/">infrastructure</a> and <a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">security</a> dependencies, install the Kaleido Platform operator and create your platform instance.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="installation-overview">Installation overview<a href="https://docs.kaleido.io/software/administration/installation/overview#installation-overview" class="hash-link" aria-label="Direct link to Installation overview" title="Direct link to Installation overview">​</a></h2>
+<p>The Kaleido Platform installation consists of three main components:</p>
+<ol>
+<li><strong>Custom Resource Definitions (CRDs)</strong> - Extend Kubernetes with Kaleido-specific resources</li>
+<li><strong>Operator</strong> - Manages the lifecycle of platform components. It watches for the Instance CR, amongst other CRD's, to deploy the Kaleido Platform services</li>
+<li><strong>Instance</strong> - CR responsible for defining the Kaleido Platform configuration</li>
+</ol>
+<p align="center"><img alt="Platform Instance Architecture" width="90%" src="https://docs.kaleido.io/software/images/instance.png"></p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="installation-steps">Installation steps<a href="https://docs.kaleido.io/software/administration/installation/overview#installation-steps" class="hash-link" aria-label="Direct link to Installation steps" title="Direct link to Installation steps">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="1-verify-and-mirror-images-required-for-production">1. Verify and mirror images (required for production)<a href="https://docs.kaleido.io/software/administration/installation/overview#1-verify-and-mirror-images-required-for-production" class="hash-link" aria-label="Direct link to 1. Verify and mirror images (required for production)" title="Direct link to 1. Verify and mirror images (required for production)">​</a></h3>
+<p>Before installing the platform, verify container image signatures using Cosign and mirror images to your private registry.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/accessing-software/">Access the software →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="2-install-custom-resource-definitions">2. Install Custom Resource Definitions<a href="https://docs.kaleido.io/software/administration/installation/overview#2-install-custom-resource-definitions" class="hash-link" aria-label="Direct link to 2. Install Custom Resource Definitions" title="Direct link to 2. Install Custom Resource Definitions">​</a></h3>
+<p>A cluster administrator installs the Kaleido Platform CRDs, and optionally the validation webhook, to extend your Kubernetes API.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/installation/crds/">Install CRDs →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="3-review-rbac-permissions">3. Review RBAC permissions<a href="https://docs.kaleido.io/software/administration/installation/overview#3-review-rbac-permissions" class="hash-link" aria-label="Direct link to 3. Review RBAC permissions" title="Direct link to 3. Review RBAC permissions">​</a></h3>
+<p>Discover the permissions the operator needs for the release you are installing, and grant them to the installing user.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/installation/rbac/">RBAC permissions →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="4-install-the-operator">4. Install the operator<a href="https://docs.kaleido.io/software/administration/installation/overview#4-install-the-operator" class="hash-link" aria-label="Direct link to 4. Install the operator" title="Direct link to 4. Install the operator">​</a></h3>
+<p>Install the options RBAC and deploy the Kaleido Platform operator using Helm.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/installation/operator/">Install operator →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="5-create-platform-instance">5. Create platform instance<a href="https://docs.kaleido.io/software/administration/installation/overview#5-create-platform-instance" class="hash-link" aria-label="Direct link to 5. Create platform instance" title="Direct link to 5. Create platform instance">​</a></h3>
+<p>Create and configure your Kaleido Platform instance, then verify it is running.</p>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/installation/instance/">Create instance →</a></p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisites">Prerequisites<a href="https://docs.kaleido.io/software/administration/installation/overview#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites">​</a></h2>
+<p>Before proceeding with installation, ensure you have completed:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/overview/">Infrastructure</a> - Kubernetes cluster, networking, DNS, database, storage</li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a> - network security, encryption, TLS certificates, identity provider</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="required-credentials">Required credentials<a href="https://docs.kaleido.io/software/administration/installation/overview#required-credentials" class="hash-link" aria-label="Direct link to Required credentials" title="Direct link to Required credentials">​</a></h2>
+<p>You will need:</p>
+<ul>
+<li>JFrog Artifactory credentials (for pulling Helm charts and container images)</li>
+<li>Kubernetes cluster access with appropriate permissions</li>
+<li>Private container registry credentials (if mirroring images)</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/installation/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/installation/crds/">Install CRDs →</a></li>
+</ul></div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Assets</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create_digital_assets">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create_digital_assets">https://docs.kaleido.io/platform/using-the-platform/platform-setup/create_digital_assets</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Digital Assets</h1></header><p>Now that we have Chain Infrastructure and Web3 Middleware, the final step is to create the Digital Assets stacks that will model, track, and manage digital assets on the blockchain network.</p>
+<p>Digital Assets includes two product offerings:</p>
+<ul>
+<li>
+<p><a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/overview/">Tokenization</a> — to model, track and manage the full lifecycle of digital assets, providing a structured off-chain data model, automated blockchain event indexing, policy enforcement, and custom reporting.</p>
+</li>
+<li>
+<p><a target="_self" href="https://docs.kaleido.io/platform/digital-assets/custody/overview/">Custody</a> — to manage digital asset holdings through a curated API covering asset definitions, wallet identities, accounts, operations, and transfers, including omnibus wallet structures for managing pooled assets at scale.</p>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-tokenization-stack">Create a Tokenization stack<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create_digital_assets#create-a-tokenization-stack" class="hash-link" aria-label="Direct link to Create a Tokenization stack" title="Direct link to Create a Tokenization stack">​</a></h2>
+<p>Select <strong>Create Digital Assets</strong> then <strong>Tokenization</strong> to start the guided experience. The stack creation guide prompts you for all information needed to provision the services and resources for your Tokenization stack.</p>
+<p>For the benefit of this guide you can provide the following configuration for each step:</p>
+<ol>
+<li>Name - <strong>tokenization</strong></li>
+<li>Asset manager name - <strong>tokenization-asset-manager</strong></li>
+</ol>
+<p>On the summary step it should detail that creating the Tokenization stack will create the following resources:</p>
+<ul>
+<li>an Asset manager</li>
+</ul>
+<p>Click <strong>Create</strong> and the platform will co-ordinate the creation of those resources to completion.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-custody-stack">Create a Custody stack<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create_digital_assets#create-a-custody-stack" class="hash-link" aria-label="Direct link to Create a Custody stack" title="Direct link to Create a Custody stack">​</a></h2>
+<p>Select <strong>Create Digital Assets</strong> then <strong>Custody</strong> to start the guided experience. The stack creation guide prompts you for all information needed to provision the services and resources for your Custody stack. The Custody stack leverages the data model of a Tokenization stack to onboard assets, track balances, detect operations - so you will be prompted to select the Tokenization stack within this flow to define that linkage.</p>
+<p>For the benefit of this guide you can provide the following configuration for each step:</p>
+<ol>
+<li>Name - <strong>custody</strong></li>
+<li>Wallet manager name - <strong>custody-wallet-manager</strong></li>
+<li>Select a tokenization stack - <strong>tokenization</strong> (select previously created Tokenization stack)</li>
+</ol>
+<p>On the summary step it should detail that creating the Custody stack will create the following resources:</p>
+<ul>
+<li>a Wallet manager</li>
+</ul>
+<p>Click <strong>Create</strong> and the platform will co-ordinate the creation of those resources to completion.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-the-contract-manager">Create the contract manager<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create_digital_assets#create-the-contract-manager" class="hash-link" aria-label="Direct link to Create the contract manager" title="Direct link to Create the contract manager">​</a></h2>
+<p>A contract manager is needed to build, compile, and deploy smart contracts to the blockchain network.</p>
+<p>To create a contract manager, navigate to <strong>Environment resources</strong>, then <strong>Services</strong> and <strong>Create service</strong>, select the <strong>Contract manager</strong> service type, provide a name, for example <strong>contracts</strong>, and click <strong>Create</strong>.</p>
+<p>We now have the full stack of Chain Infrastructure, Web3 Middleware, Digital Assets, and platform tool services needed for building a Web 3.0 solution. Explore the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/intro/">Getting started guide</a> to start building such a solution using the Kaleido platform.</p></div>
+</body>
+</html>

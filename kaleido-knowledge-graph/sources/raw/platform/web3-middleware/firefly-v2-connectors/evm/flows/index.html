@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flows</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Flows</h1></header><p>The EVM connector provides connector flows that orchestrate the complete transaction lifecycle for EVM chains. These flows implement the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/connector-flows/">connector flow</a> concepts with EVM-specific stages and operations.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="submission-flow">Submission flow<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows#submission-flow" class="hash-link" aria-label="Direct link to Submission flow" title="Direct link to Submission flow">​</a></h2>
+<p>The submission flow handles transactions that modify blockchain state. It orchestrates the complete lifecycle from validation to confirmation:</p>
+<ol>
+<li><strong>validate-input</strong> — Validates ABI, builds transaction data (<code>eth_call</code> dry-run)</li>
+<li><strong>resolve-signing-key</strong> — Resolves the key lookup to a signing identity</li>
+<li><strong>simulate-transaction</strong> — Estimates gas, captures chain ID, detects early failures</li>
+<li><strong>assign-nonce</strong> — Allocates nonce using queue reduction for correct ordering</li>
+<li><strong>calculate-gas-price</strong> — Retrieves gas price from configured sources</li>
+<li><strong>calculate-txn-digest</strong> — Builds the signing payload (EIP-1559 or legacy format)</li>
+<li><strong>create-txn-signature</strong> — Signs via the Key Management System</li>
+<li><strong>build-txn-payload</strong> — Assembles the final signed transaction</li>
+<li><strong>submit-and-wait</strong> — Submits to the network and monitors for confirmation</li>
+</ol>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="subflow-operations">Subflow operations<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows#subflow-operations" class="hash-link" aria-label="Direct link to Subflow operations" title="Direct link to Subflow operations">​</a></h3>
+<p>The submission flow exposes two subflow operations:</p>
+<table><thead><tr><th>Operation</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><strong>resolve</strong></td><td>Synchronous</td><td>Admission operation that validates input and resolves the signing key. Allows APIs to validate requests before committing.</td></tr><tr><td><strong>submit</strong></td><td>Asynchronous</td><td>Full submission operation that assigns nonce, signs, submits, and waits for confirmation.</td></tr></tbody></table>
+<p>This two-operation design allows APIs to validate requests synchronously before committing to the transaction. If validation fails, the request is rejected immediately—before any state is committed or nonce is allocated.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="query-flow">Query flow<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows#query-flow" class="hash-link" aria-label="Direct link to Query flow" title="Direct link to Query flow">​</a></h2>
+<p>The query flow handles read-only smart contract calls that don't modify blockchain state:</p>
+<ol>
+<li><strong>call</strong> — Builds call data from ABI, executes <code>eth_call</code>, decodes output</li>
+</ol>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="subflow-operations-1">Subflow operations<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows#subflow-operations-1" class="hash-link" aria-label="Direct link to Subflow operations" title="Direct link to Subflow operations">​</a></h3>
+<table><thead><tr><th>Operation</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><strong>query</strong></td><td>Synchronous</td><td>Executes an <code>eth_call</code> and returns the decoded result</td></tr></tbody></table>
+<p>Query operations don't require signing or nonce management. They execute inline and return results immediately.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-bindings">Configuration bindings<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows#configuration-bindings" class="hash-link" aria-label="Direct link to Configuration bindings" title="Direct link to Configuration bindings">​</a></h2>
+<p>Both flows accept <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/configuration/">configuration profiles</a> that control their behavior:</p>
+<table><thead><tr><th>Config type</th><th>Applies to</th><th>Purpose</th></tr></thead><tbody><tr><td><code>evm.gasPricing</code></td><td>Submission</td><td>Gas price calculation strategy</td></tr><tr><td><code>evm.gasEstimation</code></td><td>Submission</td><td>Gas limit estimation settings</td></tr><tr><td><code>evm.confirmations</code></td><td>Submission</td><td>Finality tracking and resubmission</td></tr><tr><td><code>evm.submission</code></td><td>Submission</td><td>Error classification and retry behavior</td></tr></tbody></table>
+<p>When deploying a flow instance, you bind profiles to configure its behavior. Different instances of the same flow definition can have different configurations—one for high-value transactions with conservative settings, another for high-throughput with aggressive gas pricing.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sequence-map">Sequence map<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows#sequence-map" class="hash-link" aria-label="Direct link to Sequence map" title="Direct link to Sequence map">​</a></h2>
+<p>The submission flow uses a <code>sequenceMap</code> of <code>public_address:network</code> to ensure correct transaction ordering. All transactions from the same address on the same network are serialized, preventing nonce collisions while allowing parallel processing across different addresses.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management/">nonce management</a> for details on how nonce allocation works within the flow.</p></div>
+</body>
+</html>

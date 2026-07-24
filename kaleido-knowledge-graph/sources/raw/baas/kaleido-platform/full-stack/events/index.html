@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event &amp; Data Streaming</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/full-stack/events">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/events">https://docs.kaleido.io/baas/kaleido-platform/full-stack/events</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Event &amp; Data Streaming</h1></header><p>In a distributed transactional system built on Blockchain, detection of and reaction to events is an inevitable requirement. No single participant or application is in control of the state changes, and it is impossible for Smart Contract logic on-chain to communicate directly with off-chain systems - or the determinism of the logic would be compromised.</p>
+<p>But that's alright, because Ethereum is built for event-driven applications.</p>
+<p>Events (delivered via transaction 'logs') are a core part of the programming model, and are simple to emit with a rich type system.</p>
+<p>These events can be used not only to trigger logic, but also as a feed of data to stream off of the chain.</p>
+<ul>
+<li>Data caches for efficient rich query in Mobile and Web experiences</li>
+<li>Real-time analytics engines and data-lakes</li>
+<li>Server-less or traditional compute triggering applications &amp; business process</li>
+</ul>
+<p>Kaleido provides two built-in capabilities for handling these events, without needing to work directly with the complex raw JSON/RPC interfaces, handle checkpoint restart/recovery, or RLP decoding and type mapping.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="event-streams">Event streams<a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/events#event-streams" class="hash-link" aria-label="Direct link to Event streams" title="Direct link to Event streams">​</a></h2>
+<p>Out of the box reliable streaming of events.</p>
+<p>Use REST APIs integrated with the REST API Gateway to subscribe, and deliver events over a simple Webhook to any HTTP interface, or via the encrypted App 2 App Messaging tier backed by Apache Kafka.</p>
+<p><img decoding="async" loading="lazy" alt="Event Streams" width="5100" height="3300" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/kaleido_event_streams-3dbf2527480f4cb7e567a311b982cb45.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="chainlink">Chainlink<a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/events#chainlink" class="hash-link" aria-label="Direct link to Chainlink" title="Direct link to Chainlink">​</a></h2>
+<p>A rules driven decentralized Oracle service, with a Smart Contract API to request data and processing off chain, then trigger follow-on transactions with the results. This deterministic approach to integrating off-chain data sources in private or public networks, with on-chain logic, allows rich decision making to happen on-chain.</p></div>
+</body>
+</html>

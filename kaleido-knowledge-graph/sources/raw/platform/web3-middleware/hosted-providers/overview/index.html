@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosted providers</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/overview">https://docs.kaleido.io/platform/web3-middleware/hosted-providers/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Hosted providers</h1></header><div class="flashcard-tagline">Build, deploy, and manage custom event handler microservices on the Kaleido platform.</div>
+<p>Hosted providers allow you to run your own custom microservices directly on the Kaleido platform. These services are deployed as container images and can be wired into event streams as custom event processors, enabling you to define exactly how blockchain events are handled and routed.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="architecture">Architecture<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/overview#architecture" class="hash-link" aria-label="Direct link to Architecture" title="Direct link to Architecture">​</a></h3>
+<p>The hosted providers feature is built on three interconnected services that work together:</p>
+<ul>
+<li>
+<p><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/artifact-registry/">Artifact registry</a></strong> — An OCI-compatible container registry for storing and managing your custom handler images. You push container images here, and they become available for deployment as provider services.</p>
+</li>
+<li>
+<p><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-proxy/">Provider proxy service</a></strong> — An aggregator and gateway that automatically discovers and routes to all of your individual provider services. It provides a single point of monitoring for all providers in your environment.</p>
+</li>
+<li>
+<p><strong><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/provider-service/">Provider service</a></strong> — An individual custom microservice deployed from a container image stored in the artifact registry. Each provider service runs your custom handler logic and can be referenced as an event processor in event streams.</p>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="how-it-works">How it works<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/overview#how-it-works" class="hash-link" aria-label="Direct link to How it works" title="Direct link to How it works">​</a></h3>
+<p>The typical lifecycle for deploying a custom handler follows these steps:</p>
+<ol>
+<li><strong>Build</strong> your custom handler as a container image (e.g., a Docker image that processes ERC-20 transfer events).</li>
+<li><strong>Push</strong> the image to the artifact registry, either from your terminal using <code>docker push</code> or by uploading a <code>.tar</code> file through the browser.</li>
+<li><strong>Create</strong> a provider service by selecting the image from the registry and uploading a JSON configuration file that tells your handler how to connect to other services (asset manager, EVM connector, etc.).</li>
+<li><strong>Wire</strong> the provider into an event stream by referencing it as a <code>handler</code>-type event processor when creating a stream via the stream factory API.</li>
+</ol>
+<p>Once deployed, the provider proxy automatically discovers your provider service and begins routing events to it. You can monitor health and status from the provider proxy dashboard.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisites">Prerequisites<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/overview#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites">​</a></h3>
+<p>Before using hosted providers, ensure the following:</p>
+<ul>
+<li>You have an environment with the necessary infrastructure (Chain Infrastructure stack, Web3 Middleware stack) if you plan to process blockchain events</li>
+<li>You have a container image for your custom handler ready to deploy</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="getting-started">Getting started<a href="https://docs.kaleido.io/platform/web3-middleware/hosted-providers/overview#getting-started" class="hash-link" aria-label="Direct link to Getting started" title="Direct link to Getting started">​</a></h3>
+<p>If you want to jump straight into a hands-on walkthrough, see the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/hosted-provider-erc20-indexer/">Hosted providers - ERC-20 indexer recipe</a>. Otherwise, read the individual service pages linked above to understand each component in detail.</p></div>
+</body>
+</html>

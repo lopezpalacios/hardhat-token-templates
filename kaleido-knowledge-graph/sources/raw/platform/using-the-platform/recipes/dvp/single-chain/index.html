@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single chain</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain">https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Single chain</h1></header><p>All assets are digital and reside on a single ledger</p>
+<p><img decoding="async" loading="lazy" alt="single chain" width="1920" height="1080" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/single-chain-fb030abe0d9b10f52d372fc78873d1fe.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h2>
+<p>This is the purest form of DvP in the world of digital assets, and can commonly be handled via "atomic swap".</p>
+<p>Because both assets are on the same ledger, a single ledger transaction completes the settlement of both legs of the business transaction.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="representative-flow">Representative flow<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain#representative-flow" class="hash-link" aria-label="Direct link to Representative flow" title="Direct link to Representative flow">​</a></h2>
+<ul>
+<li>A smart contract is deployed to the ledger where the assets reside, with the ability to describe a desired trade of some set of assets (commonly tokens such as <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc20-indexing/">ERC-20</a> or <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/erc721-indexing/">ERC-721</a>).</li>
+<li>One of the transacting parties initializes a trade on the smart contract, specifying up-front which tokens must be provided, and which parties will receive them upon execution of the trade.</li>
+<li>Each involved party allocates the necessary tokens to the contract.
+<ul>
+<li>This may temporarily transfer ownership of the tokens to the contract (commonly referred to as "escrow").</li>
+<li>Alternately it may lock the tokens in place, or designate the contract as having an ability to move the tokens at a later point.</li>
+</ul>
+</li>
+<li>After all parties have committed their portion of the trade, the contract will transfer all tokens to the proper recipients.
+<ul>
+<li>Because of the atomic nature of blockchain smart contracts, a failure of any portion of the trade ensures that the entire trade fails, and none of the assets will change ownership as a result.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="example">Example<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain#example" class="hash-link" aria-label="Direct link to Example" title="Direct link to Example">​</a></h2>
+<p>Kaleido samples include multiple types of atomic settlement contracts for exchanging a variety of ERC-20, ERC-721, and ERC-1400 tokens. One simple form is a "purchase settlement" contract that demonstrates ERC-721 tokens exchanged for ERC-20.</p>
+<p>One party can initialize the parameters of the trade. The two parties then deposit the necessary ERC-721 or ERC-20 tokens, which are held in escrow in the contract. Finally, both parties must accept the trade to make it complete. If either party rejects the trade, any deposited tokens are refunded. If both parties accept, tokens are released to their new owners.</p>
+<p>This is just one example of a set of choices around an atomic DvP. Some of the items that could be done differently include:</p>
+<ul>
+<li>Instead of escrowing assets with the contract, they could be pre-approved and transferred only at the point that the trade is executed.</li>
+<li>Instead of allowing parties to reject the trade at any time, an expiration (or "timelock") could be added, so that the trade can only be canceled after a specified amount of time has elapsed.</li>
+<li>Instead of only exchanging ERC-20 and ERC-721, any number of assets or parties could be involved in a trade, with all portions of the trade settled atomically.</li>
+<li>Instead of requiring a separate approval step to occur on the ERC-20 and ERC-721 contracts, <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/eip-712-signing/">EIP-712 signing</a> could be incorporated with those contracts to allow the DvP contract to pull in assets when provided with the correct signatures.</li>
+</ul></div>
+</body>
+</html>

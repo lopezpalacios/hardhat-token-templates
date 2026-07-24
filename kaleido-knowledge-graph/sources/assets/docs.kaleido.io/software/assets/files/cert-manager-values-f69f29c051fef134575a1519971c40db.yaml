@@ -1,0 +1,14 @@
+# © Copyright Kaleido, Inc. 2023.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+installCRDs: true
+securityContext:
+  fsGroup: 2000
+prometheus:
+  enabled: false
+fullnameOverride: "cert-manager"
+serviceAccount:
+  annotations:
+    iam.gke.io/gcp-service-account: "@CERT_MANAGER_SA_EMAIL@"
+

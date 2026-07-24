@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Exchange Usage</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/document-store/usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage">https://docs.kaleido.io/baas/kaleido-services/document-store/usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Document Exchange Usage</h1></header><p>If you have integrated your Document Store service with an S3 Bucket or Azure Blob container, any pre-existing files in those services will be displayed within the <strong>DOCUMENTS</strong> section of the service.&nbsp; Kaleido neither persists nor automatically hashes any of these files.&nbsp; There is simply a one-to-one mapping of your current storage state, along with the inheritance of any nested directory structures in your bucket or container.&nbsp; In addition to mirroring your cloud storage utility, Kaleido also uploads a lightweight permissions test file - <code>kaleido-permissions-test</code> - to verify the Document Store integration with your cloud storage.&nbsp; You can delete this file at any time with no impact to the service.&nbsp; If you are using Kaleido-hosted storage, your <strong>DOCUMENTS</strong> section will initialize in an empty state.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sending-files-via-the-console">Sending Files via the console<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage#sending-files-via-the-console" class="hash-link" aria-label="Direct link to Sending Files via the console" title="Direct link to Sending Files via the console">​</a></h2>
+<p>In order to send a document using the service, another member in your environment needs:</p>
+<ul>
+<li>A deployed instance of the Document Exchange service</li>
+<li>A fully-completed destination&nbsp;within their Document Exchange service</li>
+</ul>
+<p>Kaleido will query the On-Chain Registry for available destinations and surface these, along with the owning member, under the <strong>DIRECTORY</strong> tab.&nbsp; Think of your counterpart's destination as an inbox or email address for the secure transfer of data.</p>
+<p>From your&nbsp;<strong>DOCUMENTS</strong> tab navigate to the relevant file you wish to send.&nbsp; Click on the send icon beneath the&nbsp;<strong>ACTIONS</strong> column.</p>
+<p><img decoding="async" loading="lazy" alt="Docstore Send Action" width="1667" height="993" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/docstore_action_send-513a80c0a9514cc17333fd158f049341.png"></p>
+<p>This will open a new panel for you to configure:</p>
+<ul>
+<li><strong>Receiver Membership</strong> - The member you wish to send the document to</li>
+<li><strong>Receiver Destination</strong> - The specific destination you wish to send the document to</li>
+<li><strong>Sender Destination</strong> - Your destination you wish to send the document from</li>
+</ul>
+<p>Once you have configured the transfer, click the&nbsp;<strong>TRANSFER</strong> button at the bottom of the modal</p>
+<p><img decoding="async" loading="lazy" alt="Docstore Send Modal" width="1684" height="852" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/docstore_send_modal-de7a06e81b239bddf907ac4939155a19.png"></p>
+<p>The file is encrypted in transit with the receiving member's destination certificate and signed with the private key of the sending member's destination certificate.&nbsp; More details on asymmetric encryption and transfer mechanics are explained in the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/document-store/architecture/">Transfer and Receipt Architecture</a>.</p>
+<p>After clicking&nbsp;<strong>SEND DOCUMENT</strong> you will be automatically redirected to the **TRANSFERS&nbsp;**tab to the see the status of the transfer.&nbsp; The three states are:</p>
+<ul>
+<li>transfer sent</li>
+<li>transfer received</li>
+<li>transfer failed</li>
+</ul>
+<p>Transfers usually take a few seconds to fully complete.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sending-files-via-api">Sending files via API<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage#sending-files-via-api" class="hash-link" aria-label="Direct link to Sending files via API" title="Direct link to Sending files via API">​</a></h2>
+<p>Data can also be sent, received and managed programmatically using Kaleido's simple RESTful APIs, with socket.io connections available for reliable event notifications. Detailed documentation for the Document Exchange APIs can be found <a href="https://api.kaleido.io/documentstore.html#tag/Documents" target="_blank" rel="noopener noreferrer">HERE</a> and code snippet samples can be found in the <a href="https://github.com/kaleido-io/documentstore-snippets" target="_blank" rel="noopener noreferrer">documentstore-snippets repository</a>.</p>
+<p>The service provides two primary RESTful endpoints:</p>
+<ul>
+<li><code>/documents</code> for upload, download, query, overwrite, hash calculation and deletion of documents in the service</li>
+<li><code>/transfers</code>&nbsp; for the transfer of documents to destinations in your environment</li>
+</ul>
+<p>The following additional endpoints are also available:</p>
+<ul>
+<li><code>/config</code> - to see the configuration of your service</li>
+<li><code>/search</code> - to search for files by name or hash</li>
+<li><code>/sync_hashes</code> - resets all hashes; useful for cleaning the internal database when deleting documents outside the Document Store API</li>
+</ul>
+<p>The socket.io connection allows you to listen for three event notifications:</p>
+<ul>
+<li><code>document_sent</code> - returns metadata for a transfer initiated by you, as well as a status of sent</li>
+<li><code>document_received</code> - a document has been sent to one of your destinations</li>
+<li><code>transfer_acknowledgement</code> - acknowledgement from the recipient that the document was received</li>
+</ul>
+<p>As a simple example, use a standard REST client like Postman and:</p>
+<ul>
+<li><code>POST</code> to the <code>/transfers</code> endpoint</li>
+<li>set Authorization to basic auth with the displayed app credentials and set the body to raw with "Content-Type: Application/json"</li>
+<li>provide the following JSON object as the body</li>
+</ul>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"from"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"your_destination"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"to"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"recipient_destination"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"document"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"filename_or_pathTofile"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="receiving-files">Receiving Files<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage#receiving-files" class="hash-link" aria-label="Direct link to Receiving Files" title="Direct link to Receiving Files">​</a></h2>
+<p>Any files sent to you will appear in a "received" folder at the root of your&nbsp;<strong>DOCUMENTS</strong> tab.&nbsp; They are then further scoped by the destination they have been sent to.&nbsp; For example, you may have multiple destinations for contracts, insurance claims, provider data, etc...&nbsp; The structure is as follows:&nbsp; <strong>DOCUMENTS -&gt; Received -&gt; destination(s)</strong></p>
+<p>The received document will then be available for you to download, send or delete.</p>
+<p><img decoding="async" loading="lazy" alt="Docstore Received Files" width="1672" height="649" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/docstore_received_file-34a32571de326dc535f036c5f9fb2712.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="receiving-files-via-api">Receiving Files via API<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage#receiving-files-via-api" class="hash-link" aria-label="Direct link to Receiving Files via API" title="Direct link to Receiving Files via API">​</a></h2>
+<p>Use the socket.io connection and listen for the <code>document_received</code> event.&nbsp; As the name indicates, this notification will be fired every time your Document Store service receives a file.&nbsp; &nbsp;The event will emit metadata around the document, including the sender, transfer ID and most importantly the hash.</p>
+<p>Use <code>GET</code> and the <code>/search</code> endpoint to query the hash and retrieve the document name.</p>
+<p>Use <code>GET</code> and the <code>/documents</code> endpoint (specifying the full path to the file) to download the file.&nbsp; If you specify a directory, the call will return a listing of files in the directory.&nbsp; If a query parameter of <code>details_only</code> is passed as true, the metadata for the document will be returned.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="searching-for-files-in-the-console">Searching for files in the console<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage#searching-for-files-in-the-console" class="hash-link" aria-label="Direct link to Searching for files in the console" title="Direct link to Searching for files in the console">​</a></h2>
+<p>Click on the&nbsp;**SEARCH&nbsp;**tab within the service.&nbsp; You have the option to search for files by name or by hash.</p>
+<p>If you have files in your document store that are missing hashes, you will have the option to calculate all missing hashes.&nbsp; This scenario occurs when you have files that have not been uploaded or received via the Document Store API.&nbsp; In other words, the file is present in your external cloud storage but has not been hashed in Kaleido.&nbsp; All received files will, by default, have their hash calculated.</p>
+<p><img decoding="async" loading="lazy" alt="Docstore Search Panel" width="3434" height="1334" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/docstore_search_panel-5d78e39d56ab0db19f64e8f437593701.png"></p>
+<p>The typical convention is to reference files by hash on the blockchain.&nbsp; Therefore, if you're interested in the contents of a referenced file you can easily search by hash and subsequently calculate any missing hashes to determine if you are in possession of the file.&nbsp; If you are missing the file, you can follow your network's business conventions to purchase the file or request transfer from a member in possession.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="searching-for-files-via-api">Searching for files via API<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage#searching-for-files-via-api" class="hash-link" aria-label="Direct link to Searching for files via API" title="Direct link to Searching for files via API">​</a></h2>
+<p>Use <code>GET</code> and the <code>/search</code> endpoint to search for files.</p>
+<p>To search for files by name, pass the file name as a string.</p>
+<p>To search for files by hash, set the query parameter <code>by_hash</code> to true and pass the full hash or a portion of the hash as a string.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="logs-and-settings">Logs and Settings<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/usage#logs-and-settings" class="hash-link" aria-label="Direct link to Logs and Settings" title="Direct link to Logs and Settings">​</a></h2>
+<p>The&nbsp;<strong>LOGS</strong> tab will display current and historical logs for the service.&nbsp; Use the logs for devops and troubleshooting purposes.</p>
+<p>The&nbsp;<strong>SETTINGS</strong> tab enables you to:</p>
+<ul>
+<li>Change the name</li>
+<li>Change runtime size</li>
+<li>Name of the 'receive' folder</li>
+<li>Restart the runtime</li>
+<li>Delete the runtime</li>
+</ul></div>
+</body>
+</html>

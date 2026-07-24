@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding users</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/access-management/adding-users">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/adding-users">https://docs.kaleido.io/platform/kaleido-platform/access-management/adding-users</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Adding users</h1></header><p>Kaleido has two distinct layers for user access, and a new user may need to be added to one or both depending on what they need to do.</p>
+<p><strong>Kaleido ID</strong> is the identity layer for the Kaleido console at <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">console.kaleido.io</a>. It controls who can log into the console to view entitlements, access documentation, raise support tickets, and manage their organization's membership. This is where you start when onboarding any new user.</p>
+<p><strong>The Kaleido platform</strong> has its own separate access control model, managed independently of Kaleido ID. The platform can be configured to use Kaleido ID as its identity provider, or integrated with your organization's own IdP. Platform access is covered in the <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/introduction/">access management</a> documentation.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="adding-a-user-to-kaleido-id">Adding a user to Kaleido ID<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/adding-users#adding-a-user-to-kaleido-id" class="hash-link" aria-label="Direct link to Adding a user to Kaleido ID" title="Direct link to Adding a user to Kaleido ID">​</a></h2>
+<p>Users with the <strong>Owner</strong> or <strong>Admin</strong> role in your organization can add new members.</p>
+<ol>
+<li>Log in to <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">console.kaleido.io</a>.</li>
+<li>On the right-hand navigation, select <strong>Organization Management</strong> under your organization</li>
+<li>Select "Manage Users" in the left hand menu of the subsequent page</li>
+<li>Click <strong>ADD USER</strong> in the top-right corner.</li>
+<li>Enter the new user's email address and assign them a role — <strong>Admin</strong> grants the ability to add and manage users, while <strong>User</strong> provides standard access.</li>
+<li>Click <strong>Save</strong> to send the invitation.</li>
+</ol>
+<p>The new user will receive an email to complete their registration. Once they have logged in, they will have access to the console and any applications associated with your organization's entitlements.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="adding-a-user-to-the-kaleido-platform">Adding a user to the Kaleido platform<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/adding-users#adding-a-user-to-the-kaleido-platform" class="hash-link" aria-label="Direct link to Adding a user to the Kaleido platform" title="Direct link to Adding a user to the Kaleido platform">​</a></h2>
+<p>If the user also needs access to the Kaleido platform — for example, to manage environments, deploy services, or interact with platform APIs — a platform administrator must add them separately.</p>
+<p>Platform user management is handled through the <strong>Access Management</strong> section of the platform UI. Refer to <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/access-management/users/">Users and groups</a> for step-by-step instructions, including how to assign roles, create user groups, and scope access to specific services.</p>
+<blockquote>
+<p>A user must have a Kaleido ID account before they can be authenticated against the platform if Kaleido ID is configured as the platform's identity provider.</p>
+</blockquote></div>
+</body>
+</html>
