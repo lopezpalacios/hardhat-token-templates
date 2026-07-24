@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizations and Users</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/orgs-and-users">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/orgs-and-users">https://docs.kaleido.io/baas/using-kaleido/orgs-and-users</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Organizations and Users</h1></header><p>Every user of Kaleido gets their own Kaleido Organization and can add other users/administrators to that organization.</p>
+<blockquote>
+<p>You named your Kaleido Organization when you signed up for Kaleido, but you can change it. If you don't remember applying an arbitrary name, your org will default to "My Company Organization."</p>
+</blockquote>
+<p>As your organization's owner, you are the sole administrator who can add/remove users, manage billing details, or upgrade to a different plan level.</p>
+<p>You also have the ability to create "sub-orgs" beneath your parental/root organization. Sub-orgs are unilaterally owned and controlled by the parent organization and offer a unified administrative domain over multiple separate sets of resources. By default, the billing for the sub-org will initially be rolled up into the root organization. If necessary, the ownership CAN be transferred after the fact, and the sub-org can be detached from its association for separate management and billing administration. See below for more information on organization management and sub-orgs.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-your-organization">Managing your organization<a href="https://docs.kaleido.io/baas/using-kaleido/orgs-and-users#managing-your-organization" class="hash-link" aria-label="Direct link to Managing your organization" title="Direct link to Managing your organization">​</a></h2>
+<ul>
+<li>Click the user icon in the lower lefthand corner of the console</li>
+<li>Select "Manage Orgs"</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Manage Orgs" width="2380" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/manage_orgs-d2a1711b2de6c0cc685106276cf7da29.png"></p>
+<ul>
+<li>Beneath your org name, click "Manage Organization"</li>
+<li>This will take you to the management dashboard</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Click Manage" width="2380" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/click_manage_organization-21f3d92a9ddc51c10c83684812aa21fd.png"></p>
+<blockquote>
+<p>If you have been invited to other organizations, you will see them listed here too. In the below screenshot, the user is the Example Network org owner and has been invited as a co-administrator to the Test org.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Multiple Orgs" width="2238" height="1514" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/multiple_orgs-b7e0d558be816310f0451cdd164a8444.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="adding-users-to-your-organization">Adding users to your organization<a href="https://docs.kaleido.io/baas/using-kaleido/orgs-and-users#adding-users-to-your-organization" class="hash-link" aria-label="Direct link to Adding users to your organization" title="Direct link to Adding users to your organization">​</a></h2>
+<p>You can add additional users to your organization, so that when they log in with their <em>own email</em>, they will be able to access the Kaleido resources (consortia, environments, nodes, and services) owned by your organization. This is a useful approach for scenarios where an organization benefits from a shared workspace for collaboration and iteration.</p>
+<ul>
+<li>Click the "Manage Users" tab in the lefthand navigation</li>
+<li>Click the "ADD USER" button in the upper righthand portion of the screen</li>
+<li>Use the email address bound with the user's Kaleido account.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Add User" width="2380" height="1542" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_user-7353b00b276f843b7198fcc36f58f28a.png"></p>
+<ul>
+<li>You can remove users at any time from your organization. Simply click the dropdown ellipsis next to their email address and select "Delete User"</li>
+<li>Only the organization owner can invite and remove users.</li>
+<li>Only the organization owner can initiate subscription upgrades/downgrades.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sub-orgs">Sub Orgs<a href="https://docs.kaleido.io/baas/using-kaleido/orgs-and-users#sub-orgs" class="hash-link" aria-label="Direct link to Sub Orgs" title="Direct link to Sub Orgs">​</a></h2>
+<ul>
+<li>Click "Dashboard" in the lefthand navigation to access your organization management portal</li>
+<li>Click "Create Sub Org" within the "Relationships" modal</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Sub Org" width="2356" height="1546" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_sub_org-d550dc64207e210e4abd9cd5b32cb2ef.png"></p>
+<ul>
+<li>Input a name for the new organization</li>
+<li>If you are the owner of multiple root organizations, use the dropdown to select the desired org. (Ownership of organizations can be transferred in certain circumstances, and sub-orgs can also be detached after the fact. As a result, there is potential to be the owner of multiple root organizations.)</li>
+<li>Optionally use the Advanced Settings dropdown to modify the sub-org's Home region and/or the contact email associated with it.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Sub Org Details" width="2384" height="1544" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_sub_org_details-d684b33636fba5762fe0bff5e0b5ef60.png"></p>
+<ul>
+<li>Click CREATE to provision the new sub-org</li>
+<li>Upon success, you will see a notification screen with the option to change the current plan or deploy resources</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Sub Org Created" width="2346" height="1432" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/new_sub_org_created-042c8b0c2e537218133bdfa5e47bb08d.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="managing-a-sub-org">Managing a Sub Org<a href="https://docs.kaleido.io/baas/using-kaleido/orgs-and-users#managing-a-sub-org" class="hash-link" aria-label="Direct link to Managing a Sub Org" title="Direct link to Managing a Sub Org">​</a></h3>
+<ul>
+<li>Use the org switcher dropdown in the upper right-hand portion of the screen to switch to a sub-org</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Switch Org Dropdown" width="2344" height="1428" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/switch_org_dropdown-5220998a09c0b097305dde1613993fe1.png"></p>
+<ul>
+<li>You can also use the lefthand navigation within your organizational management portal</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Switch Org" width="2344" height="1430" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/switch_org-1f0b6159dde65490ad45dabf8728f3ef.png"></p>
+<ul>
+<li>Subscription and Billing - use this to alter plans or see current and forecasted billing</li>
+<li>Manage Users - use this to add or remove users</li>
+<li>Security - optionally enforce or remove multi-factor authentication on the sub-org</li>
+<li>Settings - use this to change the name, transfer ownership or alter the associated email</li>
+</ul>
+<p>Once you are operating under the context of the sub-org, you can proceed to deploy and manage resources in the same fashion as you would for your root organization(s).</p></div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST API Gateway Usage</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage">https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>REST API Gateway Usage</h1></header><p>Once you have an active environment with a running node, it’s a straightforward process to leverage the REST gateway to deploy smart contracts and issue transactions and queries. The Kaleido console will automatically generate the necessary interfaces and payloads for Ethereum-compatible transaction objects and inject them with application credentials for secure connection to a Kaleido node. No custom programming is required for the end user.</p>
+<blockquote>
+<p>Also check out this <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum/">quick start tutorial</a> for step-by-step guidance with the REST API Gateway.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="uploading-contracts">Uploading Contracts<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#uploading-contracts" class="hash-link" aria-label="Direct link to Uploading Contracts" title="Direct link to Uploading Contracts">​</a></h2>
+<p>Access your REST API Gateway by selecting <strong>Connect</strong> in the node dropdown panel or by clicking a node and selecting <strong>+ CONNECT</strong> on the node details screen.</p>
+<p><img decoding="async" loading="lazy" alt="Connect to your Node" width="2980" height="896" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethconnect_connectnode-8cf46911c07382cf9da112af2b724adc.png"></p>
+<p>Then select the <strong>REST API Gateway</strong>.</p>
+<p><img decoding="async" loading="lazy" alt="REST API Gateway" width="2640" height="1626" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/gateway_view_details-42d867ba0bc7e38a27e3ddab9a1adf7f.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="smart-contracts-tab">Smart Contracts tab<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#smart-contracts-tab" class="hash-link" aria-label="Direct link to Smart Contracts tab" title="Direct link to Smart Contracts tab">​</a></h3>
+<p>Switch to the Smart Contracts tab in the lefthand navigation</p>
+<p>Click the <strong>CHOOSE FILES</strong> button to upload a single or multi-part smart contract. The service accepts .sol, .zip and .tgz extensions. As such, you can upload an entire smart contract directory if you wish. For example, Open-Zeppelin token directories.</p>
+<p><img decoding="async" loading="lazy" alt="Smart Contract Upload" width="2986" height="1686" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethconnect_smartcontracts_upload-438e07b352d4e25c15c0533974700e8f.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="example-smart-contract">Example Smart Contract<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#example-smart-contract" class="hash-link" aria-label="Direct link to Example Smart Contract" title="Direct link to Example Smart Contract">​</a></h3>
+<p>You can use <a href="https://docs.kaleido.io/baas/downloads/simplestorage.sol" download="" target="_self">simplestorage.sol</a> to try out the functionality if you do not have a contract handy.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="file-types--dependencies">File types &amp; dependencies<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#file-types--dependencies" class="hash-link" aria-label="Direct link to File types &amp; dependencies" title="Direct link to File types &amp; dependencies">​</a></h3>
+<p>If you have a simple single file solidity contract with no dependencies, you can upload the <code>.sol</code> file directly.</p>
+<p>For more complex contracts the upload requires all Solidity source code to be packaged up into a single <code>.zip</code>, or <code>.tgz</code> and uploaded.</p>
+<p>The console will search the zip for Solidity files, and the contracts within them, giving you a drop-down menu to choose which one you want to compile.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="set-options-and-compile-your-contract">Set options and compile your contract<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#set-options-and-compile-your-contract" class="hash-link" aria-label="Direct link to Set options and compile your contract" title="Direct link to Set options and compile your contract">​</a></h3>
+<ul>
+<li>If the pragma for your contract is below 0.5, select the Solidity 0.4 <strong>compatibility mode</strong> checkbox</li>
+<li>Otherwise, click the <strong>UPLOAD</strong> button to build the ABI and generate the Swagger interface</li>
+<li>The contract will appear underneath the <strong>Deployed REST Gateway APIs</strong> section at the bottom of the page</li>
+<li>Click <strong>VIEW</strong> to open up the exerciser for the REST API</li>
+</ul>
+<blockquote>
+<p>Note this has <strong>not yet deployed</strong> an instance of the contract to the blockchain. You have simply generated a Gateway API that can be used to deploy instances, or talk to existing instances.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Open REST API Exerciser" width="1024" height="540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethconnect_viewabi-c47edc5208087dc652a1d95a6907b0a9.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="built-in-ui-exerciser-for-your-gateway-api">Built-in UI Exerciser for your Gateway API<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#built-in-ui-exerciser-for-your-gateway-api" class="hash-link" aria-label="Direct link to Built-in UI Exerciser for your Gateway API" title="Direct link to Built-in UI Exerciser for your Gateway API">​</a></h2>
+<p>This will open a new page with an OpenAPI (Swagger) UI exerciser, and a <code>Download</code> option for the OpenAPI spec itself.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="call-the-constructor-to-deploy-an-instance">Call the constructor to deploy an instance<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#call-the-constructor-to-deploy-an-instance" class="hash-link" aria-label="Direct link to Call the constructor to deploy an instance" title="Direct link to Call the constructor to deploy an instance">​</a></h3>
+<p><img decoding="async" loading="lazy" alt="OpenAPI Exerciser" width="1024" height="500" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethconnect_restapiexerciser-e785efb5f25dfbcc171b1a835e3215c4.png"></p>
+<ul>
+<li>You can use this API to deploy your smart contract programmatically or directly through the console</li>
+<li>Alternatively, you can leverage the API to interact with existing on-chain smart contracts by passing the contract address as a parameter in the call</li>
+<li>To deploy, call the <code>POST</code> method and supply any required arguments to your constructor.</li>
+<li>The contract address will be returned in the response payload
+<ul>
+<li><code>"contractAddress": "0x6d83ce121c91a7d7959245fe6c3a4a10a9196d04"</code> for example</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>Capture the <code>contractAddress</code> to interact with the deployed contract, query its data, and invoke its methods</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="invoking-a-method-on-any-deployed-contract-address">Invoking a method on any deployed contract address<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#invoking-a-method-on-any-deployed-contract-address" class="hash-link" aria-label="Direct link to Invoking a method on any deployed contract address" title="Direct link to Invoking a method on any deployed contract address">​</a></h3>
+<p>This Gateway API has all the methods of the contract available, with an <code>address</code> parameter in the path.</p>
+<p><img decoding="async" loading="lazy" alt="Gateway API - any address" width="1024" height="539" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethconnect_gateway_byaddress-425427c333c77b9b216b1c18e5cdf1d6.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="getting-a-scoped-api-for-one-contract-instance">Getting a scoped API for one contract instance<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#getting-a-scoped-api-for-one-contract-instance" class="hash-link" aria-label="Direct link to Getting a scoped API for one contract instance" title="Direct link to Getting a scoped API for one contract instance">​</a></h2>
+<p>Once the contract has been deployed through the API Gateway, there will also be a separate Swagger instance available that targets the specific address.</p>
+<ul>
+<li>Return to your <strong>Smart Contract</strong> tab in the REST Gateway and click <strong>Refresh</strong> next to your contract.</li>
+<li>You should see the Deployments field change from 0 to 1</li>
+<li>You will also notice the contract specific address displayed</li>
+<li>Click the <strong>View</strong> button next to the address to access the swagger interface for that particular contract address</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Instance API list" width="1024" height="540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethconnect_instanceapi-6028bd2ab3e5a585eb46695483916a49.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="open-ui-exerciser--swagger-for-an-individual-contract">Open UI Exerciser / Swagger for an individual contract<a href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage#open-ui-exerciser--swagger-for-an-individual-contract" class="hash-link" aria-label="Direct link to Open UI Exerciser / Swagger for an individual contract" title="Direct link to Open UI Exerciser / Swagger for an individual contract">​</a></h3>
+<p>Notice that <code>/abis</code> has been removed from the path and replaced by <code>/contracts/{contract_address}</code></p>
+<p><img decoding="async" loading="lazy" alt="Single address in path" width="1024" height="538" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethconnect_singleaddress-22897e73aced65450e210eed854f53bc.png"></p>
+<p>You can use the interactive swagger interface for the specific contract instance to invoke any of the available methods. For this example you have a <code>set</code> and a <code>get</code> that can be called.</p></div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# © Copyright Kaleido, Inc. 2023.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+provider:
+  name: azure
+domainFilters:
+  - "@CLUSTER_DOMAIN@"
+fullnameOverride: "external-dns"
+# required to create CNAME records
+txtPrefix: "_external-dns"
+extraVolumeMounts:
+  - name: azure-config-file
+    mountPath: /etc/kubernetes
+    readOnly: true
+extraVolumes:
+  - name: azure-config-file
+    secret:
+      secretName: azure-config-file

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data orchestration</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Data orchestration</h1></header><p>The Kaleido platform provides features for the storage and management of private data.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="data-storage">Data Storage<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#data-storage" class="hash-link" aria-label="Direct link to Data Storage" title="Direct link to Data Storage">​</a></h2>
+<p>The platform is configured with a cloud storage account for file and blob data, as well as a relational database management system (RDBMS) for storage of structured/relational data.</p>
+<p>A secure and isolated partition of this storage is allocated to each service instance.</p>
+<p>All data uploaded to the platform via the Hyperledger FireFly Data API is private by default.</p>
+<p>Data is only shared outside of the instance, if an explicit action is taken to <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#publishing-data-to-ipfs" target="_self">publish</a> or <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#private-data-exchange" target="_self">exchange</a> that data.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="hyperledger-firefly-data-api">Hyperledger FireFly Data API<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#hyperledger-firefly-data-api" class="hash-link" aria-label="Direct link to Hyperledger FireFly Data API" title="Direct link to Hyperledger FireFly Data API">​</a></h2>
+<p>The primary way to upload, navigate and download private data is through the Hyperledger FireFly API.</p>
+<p>UI panels are provided in the FireFly service for query and navigation of this data.</p>
+<p>Read more about the two key API resources for data here:</p>
+<ul>
+<li><a href="https://hyperledger.github.io/firefly/latest/reference/types/data/" target="_blank" rel="noopener noreferrer">Data</a> resource
+<ul>
+<li>A unique reference to a set of business data stored on the platform</li>
+<li>Can reference structured JSON and/or unstructured blob/file data</li>
+<li>Provides access to download the original data</li>
+<li>Automatically generates hashes of the uploaded data</li>
+<li>Provides a path-separated <code>name</code> for navigation, similar to a file-system</li>
+</ul>
+</li>
+<li><a href="https://hyperledger.github.io/firefly/latest/reference/types/datatype/" target="_blank" rel="noopener noreferrer">Datatype</a> resource
+<ul>
+<li>A schema for validation of structured data</li>
+<li>Currently JSON Schema is supported for validation</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="structured-data-json">Structured Data (JSON)<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#structured-data-json" class="hash-link" aria-label="Direct link to Structured Data (JSON)" title="Direct link to Structured Data (JSON)">​</a></h3>
+<p>JSON formatted data of up to 1MB in size can be stored directly in the relational database associated with the Hyperledger FireFly instance.
+This is set in the <code>value</code> field of the <code>data</code> resource.</p>
+<p>JSON structured data can be validated against a JSON Schema, using a <a href="https://hyperledger.github.io/firefly/latest/reference/types/datatype/" target="_blank" rel="noopener noreferrer">Datatype</a>.</p>
+<p>Data that does not conform to the datatype is not accepted into the system locally, or from other members of a multi-party system.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="unstructured-data-blobs--files">Unstructured Data (Blobs / Files)<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#unstructured-data-blobs--files" class="hash-link" aria-label="Direct link to Unstructured Data (Blobs / Files)" title="Direct link to Unstructured Data (Blobs / Files)">​</a></h3>
+<p>Large binary data payloads are stored separately in cloud blob storage.</p>
+<p>The data is managed by a <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/privatedata/">Private data manager</a> service, which manages the connection to the cloud storage and optionally provides facilities for data exchange.</p>
+<p>Unstructured data is uploaded using a <code>multipart/form-data</code> payload to the <code>/data</code> resource.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="metadata-and-filenames">Metadata and Filenames<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#metadata-and-filenames" class="hash-link" aria-label="Direct link to Metadata and Filenames" title="Direct link to Metadata and Filenames">​</a></h4>
+<p>Each binary <code>blob</code> uploaded in a <code>data</code> resource can also have structured JSON <code>metadata</code> associated with it.</p>
+<p>This data is stored in the <code>value</code> of the <code>data</code> element, identically to if only structured JSON data had been uploaded.</p>
+<p>In the <code>multipart/form-data</code> payload to the <code>/data</code> resource, you can specify the <code>autometa</code> field to automatically generate a <code>filename</code> and <code>size</code> for each file you upload.</p>
+<p>You can also specify <code>metadata</code> and include in-line JSON formatted data to be stored alongside the file.</p>
+<blockquote>
+<p>Make sure you add all form fields to your <code>FormData</code> before the binary file.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="publishing-data-to-ipfs">Publishing data to IPFS<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#publishing-data-to-ipfs" class="hash-link" aria-label="Direct link to Publishing data to IPFS" title="Direct link to Publishing data to IPFS">​</a></h2>
+<p>The Kaleido platform allows you to connect an Interplanetary File System (IPFS) network to each Hyperledger FireFly service.</p>
+<p>This can be either:</p>
+<p><strong>Private IPFS network</strong></p>
+<ul>
+<li>Data is distributed using a private encryption key only known to the nodes in the network</li>
+<li>Allow permissioned distribution of data between members of a multi-party system / data-sharing network</li>
+<li>Kaleido provides offerings for resilient, scalable, hosted private IPFS networks</li>
+</ul>
+<p><strong>Public IPFS network</strong></p>
+<ul>
+<li>Data is published to a set of nodes that make that data available to any other node in the public IPFS ecosystem</li>
+<li>Data is only distributed to remote nodes on download</li>
+<li>As the originator of data, you are responsible for maintaining enough copies of that data on IPFS nodes to ensure data availability</li>
+<li>Kaleido provides offerings for resilient, scalable clusters of IPFS nodes, connected to the public IPFS network</li>
+</ul>
+<p>Read more about utilizing IPFS nodes on Kaleido <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview/">here</a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="pinning-data-to-smart-contract-operations">Pinning data to Smart Contract operations<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#pinning-data-to-smart-contract-operations" class="hash-link" aria-label="Direct link to Pinning data to Smart Contract operations" title="Direct link to Pinning data to Smart Contract operations">​</a></h2>
+<p>An extremely common activity with Enterprise Blockchain applications, is to associate data to a blockchain by <em>content</em>.</p>
+<p>This involves generating a <code>hash</code> of the data, which is a fixed-length summary of the data, that can be reliably reproduced by anybody with a copy of the data using the same algorithm.</p>
+<p>Hyperledger FireFly automatically provides you a SHA-256 Hash of each <code>data</code> item you upload.</p>
+<p>If you publish the data to IPFS, you also get an IPFS content reference as mentioned above (a slightly more sophisticated construct than a hash, that includes details of how the data was broken down into chunks as well as the hashing algorithm used).</p>
+<p>This hash/content-reference can be passed to any smart contract function via the Hyperleger FireFly REST APIs that are generated for each Smart Contract.</p>
+<p>Other organizations / applications connected to other nodes on the same blockchain might also submit transactions referring to off-chain data by <code>hash</code>.
+These applications might or might not be using Hyperledger FireFly, or other direct connectivity to the blockchain via other nodes in the network.</p>
+<p>Regardless of how the transactions are submitted, the hashes of the data should be emitted in events emitted by the Smart Contract, and you can configured Event Stream Listeners in Hyperledger FireFly to listen to the events.</p>
+<p>Then you can build a <em>deterministically ordered</em> set of blockchain events that are correlated between on-chain logic, and off-chain data.</p>
+<p>The data itself can be shared between the parties involved in the business transaction at appropriate stages, with appropriate levels of privacy.</p>
+<p>Some data might be shared via IPFS, other data might be shared out-of-band via private data exchange.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="private-data-exchange">Private Data Exchange<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#private-data-exchange" class="hash-link" aria-label="Direct link to Private Data Exchange" title="Direct link to Private Data Exchange">​</a></h2>
+<p>When exchanging pinned data privately there are additional considerations that need to be factored in:</p>
+<ol>
+<li>Knowing the identity of who you are sharing data with</li>
+<li>Transporting the data securely to those other parties</li>
+<li>Handling the arrival of the private data out-of-order from the blockchain transaction</li>
+</ol>
+<p>These three challenges are all solved with the <em>optional</em> <a href="https://hyperledger.github.io/firefly/latest/overview/multiparty/" target="_blank" rel="noopener noreferrer">Multi-party System</a>
+features of Hyperledger FireFly.</p>
+<p>By joining multiple FireFly services together, on one or more FireFly runtime nodes (which can be multi-tenant or single tenant), you can build
+complex multi-party business workflows with a mixture of on-chain smart contract backed logic, and off-chain private data backed logic.</p>
+<p>The use of robust and standardized open source middleware for this task greatly minimizes the amount of complex data orchestration logic that needs
+to be written as part of your enterprise decentralized application (DApp).</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="privacy-groups">Privacy groups<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#privacy-groups" class="hash-link" aria-label="Direct link to Privacy groups" title="Direct link to Privacy groups">​</a></h3>
+<p>Secure data exchange and message ordering without leakage of confidentiality, are handled by Hyperledger FireFly with an open implementation of
+a well proven blockchain construct - <a href="https://hyperledger.github.io/firefly/latest/reference/types/group/" target="_blank" rel="noopener noreferrer">Privacy Groups</a>.</p>
+<p>A privacy group provides a scope for an ordered set of communications that include both an on-chain and off-chain part, within a single
+group of parties involved in the business transaction.</p>
+<p>Very importantly, every member of the group knows that they have received every on-chain and off-chain data exchange within that group, in exactly
+the same order backed by the blockchain.</p>
+<p>This powerful construct in isolation allows very powerful multi-party business workflows to operate in a decentralized way, with a
+proven (or "deterministic") outcome that is irrefutable by any individual party in the workflow.</p>
+<p>This allows a much faster time to settlement of business transactions than traditional API-to-API approaches to business workflow
+in pre-blockchain business networks.</p>
+<p>It also significantly reduces the need for complex compensation logic to handle error scenarios occurring from missed/duplicated/concurrent
+message exchanges between enterprises. Without a single source of truth of ordering these have an ambiguous outcome.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="learn-more">Learn more<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/dataorchestration#learn-more" class="hash-link" aria-label="Direct link to Learn more" title="Direct link to Learn more">​</a></h2>
+<p>The <a href="https://hyperledger.github.io/firefly/latest/reference/events/" target="_blank" rel="noopener noreferrer">Event Bus</a> reference section of the Hyperledger FireFly
+documentation is a great starting point to learn how to build an event-driven application that uses
+blockchain events, alongside off-chain data.</p></div>
+</body>
+</html>

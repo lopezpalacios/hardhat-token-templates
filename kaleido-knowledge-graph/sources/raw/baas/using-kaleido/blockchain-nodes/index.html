@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockchain Nodes</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes">https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Blockchain Nodes</h1></header><h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-node">Create a node<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#create-a-node" class="hash-link" aria-label="Direct link to Create a node" title="Direct link to Create a node">​</a></h3>
+<p>Environments are simply empty namespaces until they are populated with nodes. To create a node:</p>
+<ul>
+<li>Navigate to your environment home page and click the <strong>CREATE NODE</strong> button in the middle of the screen.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Node Creation Home" width="2244" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_create-fa071d68e2ee69e61cdcf32afbc88ac3.png"></p>
+<p>A node requires three pieces of configuration for the initial setup:</p>
+<ul>
+<li>
+<p><strong>Owning Member</strong> - if you have multiple memberships under your organization's control, you can use this dropdown to bind the node to a membership of your choice. This is particularly useful for scenarios where a proxy operator manages the network on behalf of other organizations or where an organization has multiple departments and wants to logically partition resources.</p>
+</li>
+<li>
+<p><strong>Name</strong> - a string identifying the node in the environment. This does not need to contain the name or membership of the owning organization, as this information will be displayed in the environment dashboard</p>
+</li>
+<li>
+<p><strong>Deployment Region</strong> - the cloud and underlying region where the node will be deployed. If the environment is deployed as a single region, then the region is inherited from the environment configuration. If the environment is deployed as a hybrid multi-region, then any whitelisted regions will be available for choice.</p>
+</li>
+<li>
+<p>Click <strong>Next</strong> to continue</p>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Node Creation Page 1" width="2246" height="1218" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_page1-3de9b5f85aaf530e68a48afad1cac867.png"></p>
+<p>Please refer to <a href="https://docs.kaleido.io/faqs/how-many-nodes/" target="_self" rel="noopener noreferrer">How Many Nodes</a> for the recommended minimum number of nodes to ensure your environment operates without any issues.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="cloud-configurations">Cloud Configurations<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#cloud-configurations" class="hash-link" aria-label="Direct link to Cloud Configurations" title="Direct link to Cloud Configurations">​</a></h2>
+<p>The second layer of node configuration is the optional integration with native cloud services. These include KMS for additional encryption of the file system, CloudWatch Log Streams for analytics/troubleshooting, S3 Backups for data persistence, and PrivateLink connections for non-public traffic.</p>
+<p><img decoding="async" loading="lazy" alt="Node Creation Page 2" width="2160" height="1280" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_page2-2e5a5b918ea5c688ffa02ecbe6f09acc.png"></p>
+<p>Refer to <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/your-aws-azure-account/">AWS/Azure Cloud Integrations</a> for more information on configuring integrations.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="size-and-role">Size and Role<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#size-and-role" class="hash-link" aria-label="Direct link to Size and Role" title="Direct link to Size and Role">​</a></h2>
+<p>The last piece of configuration is to choose a size and role for the node. Each size has a direct correlation to ingress rate limiting and underlying memory CPU. Refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/resource-limits/">Rate Limiting and Resource Limitations</a> article to learn more about the specific limitations. The role of "signer" refers to the node's responsibility in the environment's consensus algorithm. Any signing node will append its digital signature to the proposed block's header during IBFT and clique PoA voting rounds.</p>
+<p><img decoding="async" loading="lazy" alt="Node Creation Page 3" width="2158" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_page3-cb9a5b02643ad6211b0a3bf4687669d6.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="node-details">Node details<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#node-details" class="hash-link" aria-label="Direct link to Node details" title="Direct link to Node details">​</a></h2>
+<p>To view details about a node, click on the node name from within an environment dashboard. The details are split into seven tabs, which are explained below.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h3>
+<p>This tab contains high-level metadata, endpoints, and other pertinent information.</p>
+<ul>
+<li><strong>Connection Endpoints</strong>: Use these endpoints and valid application credentials to connect to your node securely and submit transactions or access the administrative Javascript console. Click the <strong>CONNECT APP</strong> button to generate security credentials and surface the fully qualified endpoints and authorization schemas for programmatic connection.</li>
+<li><strong>User Accounts</strong>: Ethereum account addresses that are stored in the node. The accompanying private keys for those accounts are stored in the node as well.</li>
+<li><strong>Private Tx Participant</strong>: The transaction manager address to target for private transactions. Only for Quorum and Hyperledger Besu clients.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Node Overview" width="2160" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_overview-b311c1c751472281b716be13b8dd38a5.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="metrics--monitoring">Metrics &amp; Monitoring<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#metrics--monitoring" class="hash-link" aria-label="Direct link to Metrics &amp; Monitoring" title="Direct link to Metrics &amp; Monitoring">​</a></h3>
+<p>The metrics tab allows you to keep an eye on the health of your node. If you notice any failed transactions in your network, you can check here as part of your troubleshooting efforts to see if there are any clues. For example, if your node's <code>CPU Utilization</code> is approaching 100%, you may not have a large enough node to handle your transaction size and rate. In that case, upgrading to a larger node size may solve your problem. This tab will also display the memory and disk consumption.</p>
+<p><img decoding="async" loading="lazy" alt="Node Metrics" width="2164" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_metrics-50a9efa84b25a48dff65e82e0be6cd45.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="wallet">Wallet<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#wallet" class="hash-link" aria-label="Direct link to Wallet" title="Direct link to Wallet">​</a></h3>
+<p>The wallet tab has a table with all of the Ethereum accounts stored in your node. All nodes automatically come with one account, stored in the Geth accounts array as <code>accounts[0]</code>. You can create additional accounts using the <a href="https://api.kaleido.io/platform.html#tag/Nodes/paths/~1consortia~1{consortia_id}~1environments~1{environment_id}~1nodes~1{node_id}~1eth~1accounts/post" target="_blank" rel="noopener noreferrer">nodes API</a> or by clicking the <code>+ New Account</code> button. After creation, new accounts will show up in the table.</p>
+<p><img decoding="async" loading="lazy" alt="Node Wallet" width="2162" height="888" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_wallet-d52914af0ffd2b517dffb4f4587d747e.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="event-streams">Event Streams<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#event-streams" class="hash-link" aria-label="Direct link to Event Streams" title="Direct link to Event Streams">​</a></h3>
+<p>Events provide particular value in a decentralized blockchain orchestration where your existing business processes benefit from real-time notification of pertinent on-chain state changes. The event payload can be consumed by a client-side app or streaming service that is subscribed to the contract. Specify your own custom event destinations - currently, we support the following types of event streams:</p>
+<ul>
+<li>
+<p><strong>Webhook</strong>: Events are delivered to an API endpoint of your choosing via an HTTP/HTTPS connection configured with your own headers and security.</p>
+</li>
+<li>
+<p><strong>WebSocket</strong>: Events are pushed in real-time to your application over a long-lived WebSocket connection established from within your private network.</p>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Node Event Streams" width="1734" height="902" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_event-70288c73b9723d2763d73a58f5745fa1.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="protocol-configurations">Protocol Configurations<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#protocol-configurations" class="hash-link" aria-label="Direct link to Protocol Configurations" title="Direct link to Protocol Configurations">​</a></h3>
+<p>The configurations tab exposes the optional native cloud integrations and access control policies available on your node. These can be applied pre or post node creation. If a configuration is created after the node has initialized on the network, it will need to be reset to apply the new definition(s). See the <strong>Managing your Node</strong> section below for more details.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="public-ethereum-tether">Public Ethereum Tether<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#public-ethereum-tether" class="hash-link" aria-label="Direct link to Public Ethereum Tether" title="Direct link to Public Ethereum Tether">​</a></h3>
+<p>The Public Ethereum Tether is a service provided at the environment level that allows for synchronized views of the chain, designated via a block hash, to be signed by each node and periodically (based on a specified configuration) relayed to a public Ethereum network. This subsequently creates an irrefutable state proof of the private network at that point in time. For those looking to verify transactions posted to the mainnet, the <strong>Verify Report</strong> functionality can be utlized to search for specific transactions.</p>
+<p><img decoding="async" loading="lazy" alt="Public Tether" width="1434" height="792" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/public_ethereum_tether_tab-0945724d41b93ad8128c1c2beca8cc5f.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="settings">Settings<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#settings" class="hash-link" aria-label="Direct link to Settings" title="Direct link to Settings">​</a></h3>
+<p>Use the settings tab to administer your node. See the <strong>Managing your Node</strong> section below for more details.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="logs">Logs<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#logs" class="hash-link" aria-label="Direct link to Logs" title="Direct link to Logs">​</a></h3>
+<p>Displays a live stream of the node's logs. Logs are pruned (compressed and stored elsewhere) once every 24 hours so that this tab will display up to the last 24 hours' worth of logs. This is another tool to use for troubleshooting or as a way to peel back the curtain of how the node operates.</p>
+<p><img decoding="async" loading="lazy" alt="Node Logs" width="2160" height="1322" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_logs-29a822227e10dd92e046403a73663a26.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-your-node">Managing your Node<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#managing-your-node" class="hash-link" aria-label="Direct link to Managing your Node" title="Direct link to Managing your Node">​</a></h2>
+<p>Click on the <strong>Settings</strong> tab within your node's lefthand navigation:</p>
+<ul>
+<li>Change Node Name - update the arbitrary name for your node runtime.
+Change Node Size - update your node's resource capacity; requires a node reset to apply the new configuration.</li>
+<li>Restart Node - restart the node and maintain the current configuration (size and integrations)</li>
+<li>Reset Node - reset the node to apply any new configurations (e.g. <code>maxCodeSize</code>, <code>targetGasLimit</code>, cloud configurations, access policies or size).</li>
+<li>Change to Non-Signer/Signer - Transition the node to a signing or non-signing role in the consensus algorithm. The total number of signing nodes in the environment must conform with the implemented consensus algorithm. Kaleido will display an error message if the attempted removal of a signing node brings the total number of signing nodes below a safe threshold for the algorithm. Refer to the <a href="https://docs.kaleido.io/faqs/how-many-nodes/" target="_self" rel="noopener noreferrer">How Many Nodes</a> FAQ for details on the lower bound signing limits per algorithm.</li>
+<li>Stop/Suspend Node - stop the node process and the underlying billing meter; if the node is configured as a signer, it will be automatically voted out of the active signing pool. This action will be restricted if a node stoppage compromises the environment's consensus algorithm and leaves it with too few nodes.</li>
+<li>Start Node - Resume the stopped node process and resume billing; if the node is configured as a signer, it will be automatically voted back into the active signer pool or placed in the rotation loop if the rotating signers service is enabled (IBFT environments only).</li>
+<li>Delete Node - delete the node process and remove it from the active signing pool.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Manage Nodes" width="2128" height="1440" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/manage_node-2df5a590c4148fc0ee7c28995071638f.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="javascript-console">Javascript Console<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#javascript-console" class="hash-link" aria-label="Direct link to Javascript Console" title="Direct link to Javascript Console">​</a></h3>
+<p>You can directly attach to your node and use the Ethereum Javascript Console for programmatic interaction. This can be done with a <code class="lang-sh">geth attach</code> command. For example:</p>
+<code class="lang-sh">geth attach <a href="https://username:password@rpcurl/" target="_blank" rel="noopener noreferrer">https://username:password@rpcURL</a></code>
+<p>From here, you have access to the full library of web3.js APIs, including the <code>personal</code> class. Use this module to create and unlock accounts. For example:</p>
+<code class="lang-sh">personal.newAccount()</code>
+<p>Refer to the formal <a href="https://web3js.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Web3.js API Documentation</a> for more information on the available APIs and required parameters.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-administrative-apis">Kaleido Administrative APIs<a href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes#kaleido-administrative-apis" class="hash-link" aria-label="Direct link to Kaleido Administrative APIs" title="Direct link to Kaleido Administrative APIs">​</a></h3>
+<p>Everything available to you in the Kaleido console is also exposed via an administrative API. Refer to the formal <a href="https://api.kaleido.io/platform.html" target="_blank" rel="noopener noreferrer">Kaleido API Reference Documentation</a> for more details. Specifically, you can leverage the <code>/nodes</code> endpoint to perform the actions described above.</p></div>
+</body>
+</html>

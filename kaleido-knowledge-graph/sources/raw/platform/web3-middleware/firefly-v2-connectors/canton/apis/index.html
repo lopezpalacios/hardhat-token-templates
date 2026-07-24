@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIs</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>APIs</h1></header><p>The Canton Connector exposes both chain standard APIs for generic blockchain interaction and the ability to generate custom APIs from contract templates.</p>
+<ol>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/#standard-apis">Chain Standard API</a> — Generic operations for transaction submission and queries, DAR lifecycle management, including upload, vetting, and metadata extraction.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/#generated-apis">Custom APIs</a> — Template-specific endpoints generated from DAR files for type-safe contract operations.</li>
+</ol>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connector-architecture/apis/#how-apis-work">how APIs work</a> for the general connector API model. The standard API handles generic submissions, queries, and package management. The custom APIs provide streamlined, type-safe endpoints for specific contract templates.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="standard-api-generic-protocol-level-operations">Standard API (generic protocol-level operations)<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis#standard-api-generic-protocol-level-operations" class="hash-link" aria-label="Direct link to Standard API (generic protocol-level operations)" title="Direct link to Standard API (generic protocol-level operations)">​</a></h2>
+<p>The standard API (<code>canton</code>) provides generic operations that work with any DAML contract:</p>
+<ul>
+<li>Transaction operations — Use generic <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-submit-tx/"><code>submitDirect</code></a> and <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-execute-tx/"><code>submitInteractive</code></a> operations for flexible contract interaction.</li>
+<li>Queries — Query active contracts across templates.</li>
+<li>Package management - Upload DAR files and vet the packages. Extract metadata from the contract templates included in a DAR file.</li>
+</ul>
+<p>Available operations:</p>
+<table><thead><tr><th>Operation</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-submit-tx/"><code>/contract/submitDirect</code></a></td><td>Asynchronous</td><td>Create contracts or exercise choices with direct signing. Requires metadata.</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-execute-tx/"><code>/contract/submitInteractive</code></a></td><td>Asynchronous</td><td>Create contracts or exercise choices with interactive signing. Requires metadata.</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-query-active-contracts/"><code>/contract/query</code></a></td><td>Synchronous</td><td>Query active contracts for a party, with optional template, interface, or point-in-time filters.</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-parse-dar-metadata/"><code>/dar/parseMetadata</code></a></td><td>Synchronous</td><td>Extract template metadata from a base64-encoded DAR file</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-get-dar-metadata/"><code>/dar/getMetadata</code></a></td><td>Synchronous</td><td>Fetch a DAR from the node by packageId and extract metadata</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-upload-dar/"><code>/dar/upload</code></a></td><td>Asynchronous</td><td>Upload DAR file to Canton participant</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/reference/handlers/canton-vet-dar/"><code>/dar/vet</code></a></td><td>Asynchronous</td><td>Vet (approve) a package on the ledger</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="custom-api-template-specific-contract-operations">Custom API (template-specific contract operations)<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis#custom-api-template-specific-contract-operations" class="hash-link" aria-label="Direct link to Custom API (template-specific contract operations)" title="Direct link to Custom API (template-specific contract operations)">​</a></h2>
+<p>Custom APIs are generated from DAR files and create dedicated, type-safe endpoints for each template and choice in your DAR file:</p>
+<ul>
+<li>No DAR metadata required in transaction payloads — Type conversion is built into the generated workflow.</li>
+<li>Type-safe schemas — Input validation is based on exact DAML template fields.</li>
+<li>Template-specific endpoints — Each template and choice gets a dedicated endpoint, such as <code>/create/TransferFactory</code>,  <code>/exercise/TransferFactory/TransferFactory_Transfer</code>.</li>
+<li>OpenAPI spec — Each custom API is accompanied by an OpenAPI specification for auto-completion and documentation.</li>
+</ul>
+<p>Generated custom APIs support three operation categories:</p>
+<table><thead><tr><th>Category</th><th>Endpoint pattern</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>create</code></td><td><code>/create/&lt;Template&gt;</code></td><td>Asynchronous</td><td>Create a new contract instance</td></tr><tr><td><code>exercise</code></td><td><code>/exercise/&lt;Template&gt;.&lt;Choice&gt;</code></td><td>Asynchronous</td><td>Exercise a choice on an existing contract, including interface choices</td></tr></tbody></table>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/flows/">Flows</a> for stage-by-stage flow diagrams and subflow operations.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="signing-modes-direct-vs-interactive">Signing modes: direct vs. interactive<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/apis#signing-modes-direct-vs-interactive" class="hash-link" aria-label="Direct link to Signing modes: direct vs. interactive" title="Direct link to Signing modes: direct vs. interactive">​</a></h2>
+<p>When generating a custom API from a DAR, the <code>signingMode</code> parameter controls which submission flow is used:</p>
+<ul>
+<li><code>direct</code> (default) — Binds to the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/flows/#direct-submission-flow">submissionDirect flow</a>. The participant node signs on behalf of the party. Input requires <code>actAs</code> and <code>arguments</code>.
+<ul>
+<li>Use the direct submission API when all <code>actAs</code> parties are locally hosted on the participant node.</li>
+</ul>
+</li>
+<li><code>interactive</code> — Binds to the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/flows/#interactive-submission-flow">submissionInteractive flow</a>. External signing is coordinated with the platform's Key Manager. Input requires a <code>keys[]</code> array with key URIs, in addition to <code>actAs</code> and <code>arguments</code>. See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/external-signing/">External signing</a> for onboarding and key requirements.
+<ul>
+<li>Use the interactive submission API when <code>actAs</code> includes externally managed parties whose keys live in Kaleido KMS.</li>
+<li>External signing is handled transparently by the interactive submission API, which orchestrates the underlying calls to prepare, sign and execute the transaction — no need to make separate calls for the prepare/sign/execute steps. See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/canton/external-signing/">External signing</a> for the full flow.</li>
+</ul>
+</li>
+</ul></div>
+</body>
+</html>

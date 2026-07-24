@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send/Receive Messages</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/app2app/send-receive">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/app2app/send-receive">https://docs.kaleido.io/baas/kaleido-services/app2app/send-receive</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Send/Receive Messages</h1></header><p>Use this content when building an application that will connect to the app2app service in order to send and receive messages.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="connecting-your-application-to-the-service">Connecting your application to the service<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/send-receive#connecting-your-application-to-the-service" class="hash-link" aria-label="Direct link to Connecting your application to the service" title="Direct link to Connecting your application to the service">​</a></h2>
+<p>Navigate to the App2app service dashboard and create a destination if you don't have one. A panel titled "My Destinations" will appear showing the service API endpoint.</p>
+<p><img decoding="async" loading="lazy" alt="Destination URI" width="1068" height="307" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/app2app_dest_uri-86c96dc103a048c37a1cb9893e6596ef.png"></p>
+<p>Connect your application to this endpoint using Socket IO&nbsp;(<a href="https://socket.io/" target="_blank" rel="noopener noreferrer"><a href="https://socket.io/" target="_blank" rel="noopener noreferrer">https://socket.io</a></a>). Include the following property in the “extraHeaders” connection options:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">Authorization: &lt;based64 encoding of app-cred-user:app-cred-password&gt;</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="tuning-parameters-in-socketio-connection-url">Tuning parameters in socket.io connection URL<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/send-receive#tuning-parameters-in-socketio-connection-url" class="hash-link" aria-label="Direct link to Tuning parameters in socket.io connection URL" title="Direct link to Tuning parameters in socket.io connection URL">​</a></h2>
+<p>The following parameters can be specified in the query on the connection URL, to tune the behavior of the app2app server for that connection.</p>
+<p>For example:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">wss://e1c6dx1vme-e1pciky0o5.eu1-azure-ws.kaleido.io/api/v1?auto_commit=false&amp;batch_size=100&amp;read_ahead=50</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<table><thead><tr><th>Name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><nobr><code>auto_commit</code></nobr></td><td><code>true</code></td><td>Consumer: When <code>false</code> the client must acknowledge each message by emitting a <code>commit</code> event. It is important the number of commit events matches the number of messages delivered, or delivery will stall.</td></tr><tr><td><nobr><code>read_ahead</code></nobr></td><td>1</td><td>Consumer: How many messages to stream to the app ahead of the latest commit. If processing of events is asynchronous, then processing of events might occur in parallel, while messages will always be committed in the order they are delivered. Use a simple in-memory processing queue in your app to allow ordered processing, with the performance benefit of read-ahead &gt; 1. Only applies with <code>auto_commit=false</code></td></tr><tr><td><nobr><code>batch_size</code></nobr></td><td>1</td><td>Producer: The maximum number of messages to include in each PKCS#7 encrypted envelope, providing a significant performance boost by reducing the overhead of the public/private key cryptography. Managed destinations only</td></tr><tr><td><nobr><code>batch_timeout</code></nobr></td><td>250</td><td>Producer: The time in milliseconds to wait for more <code>produce</code> events before sealing the batch. Managed destinations only</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sending-messages">Sending messages<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/send-receive#sending-messages" class="hash-link" aria-label="Direct link to Sending messages" title="Direct link to Sending messages">​</a></h2>
+<p>Emit a “produce” Socket IO event passing a message object parameter with the following properties:</p>
+<table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>from</td><td>string</td><td>Yes</td><td>Sender destination URI</td></tr><tr><td>to</td><td>string</td><td>Yes</td><td>Recipient destination URI</td></tr><tr><td>content</td><td>string or Buffer</td><td>Yes</td><td>Message content</td></tr><tr><td>signature</td><td>string or Buffer</td><td>Only when sending messages from an externally-managed destination</td><td>RSA-SHA256 signature of the message content</td></tr></tbody></table>
+<p>Optional parameters:</p>
+<ul>
+<li>message key: string used for coordination and delivery confirmation</li>
+<li>callback: function that takes two parameters:
+<ul>
+<li>error: diagnostic information in string format or null if no errors were detected</li>
+<li>result: constant “Message sent” if the message was generated</li>
+</ul>
+</li>
+</ul>
+<p>In order to receive delivery reports, add a Socket IO listener to the event “delivery-report”. Listeners will be invoked with these parameters:</p>
+<ul>
+<li>result: string containing a serialized JSON object with the following properties:</li>
+</ul>
+<table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>key</td><td>string</td><td>Optional message key parameter</td></tr><tr><td>timestamp</td><td>number</td><td>Message transmission timestamp</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="receiving-messages">Receiving messages<a href="https://docs.kaleido.io/baas/kaleido-services/app2app/send-receive#receiving-messages" class="hash-link" aria-label="Direct link to Receiving messages" title="Direct link to Receiving messages">​</a></h2>
+<p>Emit a “subscribe” Socket IO event passing an array of destination URIs.
+Optional parameters:</p>
+<ul>
+<li>callback: function that takes two parameters:
+<ul>
+<li>error: diagnostic information in string format or null if no errors were detected</li>
+<li>result: constant “Subscribed” if the subscription was successful</li>
+</ul>
+</li>
+</ul>
+<p>Add a Socket IO listener to the event “message”. Listeners will be invoked with these parameters:</p>
+<table><thead><tr><th><nobr>Parameter order</nobr></th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>1 (message)</td><td>string</td><td>When recipient is a Kaleido managed destination: Serialized JSON object containing the message<br>When recipient is an externally managed destination: PKCS7 PEM containing the encrypted message</td></tr><tr><td>2 (key)</td><td>string</td><td>Optional message key set by the sender</td></tr><tr><td>3 (timestamp)</td><td>number</td><td>Message transmission timestamp (number)</td></tr></tbody></table></div>
+</body>
+</html>

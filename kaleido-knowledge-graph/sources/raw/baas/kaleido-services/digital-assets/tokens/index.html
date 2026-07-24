@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating Tokens</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/digital-assets/tokens">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/digital-assets/tokens">https://docs.kaleido.io/baas/kaleido-services/digital-assets/tokens</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Creating Tokens</h1></header><p>You can create <strong>Token Contracts</strong> by clicking on <code>Digital Assets</code>-&gt;<code>Tokens</code> under <code>Manage Resources</code> in the lefthand navigation in your Environment dashboard. The process of creating &amp; deploying a token involves two steps:</p>
+<ul>
+<li>Create Token Contract</li>
+<li>Deploy an instance of the Contract Project</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-contract-project">Create Contract Project<a href="https://docs.kaleido.io/baas/kaleido-services/digital-assets/tokens#create-contract-project" class="hash-link" aria-label="Direct link to Create Contract Project" title="Direct link to Create Contract Project">​</a></h2>
+<p>In the Token dashboard, click on <code>Create Token</code>.</p>
+<p>The first step involves picking the Signing Account that will be used to deploy the token contract to the blockchain. Click on <code>Select Signing Account</code> button, this will load the Ethereum accounts available to the current user in various wallets within Kaleido. From the table of addresses displayed, pick the account you would like to deploy the contract with. You may also search for an address by clicking on the search icon. Click on <code>Create Token</code> in the dialog box.</p>
+<blockquote>
+<p><strong>NOTE</strong>: Because many actions you perform in the Tokens service require sending transactions to the blockchain in the environment, it’s critical to use the proper account of your choice and make sure it’s selected here.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Signing Account" width="1898" height="936" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/wallet_accounts-47637b033716901615e4c0494ac91620.png"></p>
+<p>The next step is to import the contract. Kaleido provides four methods for generating/importing token smart contracts:</p>
+<ul>
+<li>The <code>Token Factory</code> service which provides templated options for fungible and non-fungible standards (derived from OpenZeppelin)</li>
+<li>Local solidity source file</li>
+<li>Bytecode + ABI</li>
+<li>Github import</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Import Contract" width="642" height="484" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/import_contracts-0f665c6f8621ebaecfa09ebc590785a6.png"></p>
+<p><strong>Use our Token Factory</strong> - Kaleido offers a number of template contracts you can use for your own projects. Kaleido Template Contracts are stored in a public Github repo owned by Kaleido, so you can always check out the source code the template is using. Currently we are featuring the following templates to choose from:</p>
+<ul>
+<li>ERC20 Tokens - Create an ERC20 token contract. Be sure to specify if you want your contract to be mintable, burnable, or both. (Constantinople EVM only)</li>
+<li>ERC721 Tokens - Create an ERC721 token contract. Be sure to specify if you want your contract to be burnable. (Constantinople EVM only)</li>
+</ul>
+<p>Contract projects created with Kaleido Template Contracts are named <code>Kaleido Contract Templates</code>. For more info on these contracts, visit the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/digital-assets/token-factory/">Token Factory page</a></p>
+<p><img decoding="async" loading="lazy" alt="Kaleido Template Contracts" width="1920" height="988" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/kaleido_template_contracts-d9a75db26186b56605e554a00bbe8542.png"></p>
+<p><strong>Upload File with Source Code</strong> - Upload <code>solidity</code> source code as a single file or zip file with dependencies. Kaleido will automatically detect the contracts in your file and compile the one you choose. In addition, you can also provide the following:</p>
+<ul>
+<li>EVM and Compiler versions - Kaleido will attempt to auto detect the appropriate version, but you can specify an override here if desired.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Upload Source File" width="641" height="441" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/upload_source_contracts-64b91ddbd86e2f65e3a2fa8d6be57527.png"></p>
+<p><strong>Paste Compilation Metadata</strong> - If you have already compiled your contract and have the ABI and Bytecode handy, you may use this option to deploy to your Kaleido environment.</p>
+<p><img decoding="async" loading="lazy" alt="Upload Compilation Metadata" width="642" height="585" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/upload_compilation_metadata_contracts-67a42433bc8ff6f5a6145f085289db8f.png"></p>
+<p><strong>Import from Github</strong> - Import your solidity file(s) from Github (supports Truffle projects as well). The compiler runs directly against your Github repo; simply copy over the URL (URL must end with ".SOL". Gist's and raw formats are not currently supported) of the Solidity file you want to compile and we extract the source from the chosen branch/tag/commit, import the dependencies (including via NPM as is common in Truffle projects), auto-detect the right Solildity version to compile with, and perform the compilation. Optionally, you can provide the following:</p>
+<ul>
+<li>Name of the contract to be compiled - only required if your Solidity file declares more than one contract.</li>
+<li>Github personal access token - only required if your code is in a private repository.</li>
+<li>EVM and Compiler versions - we will attempt to auto detect the appropriate version, but you can specify an override here if desire</li>
+</ul>
+<p>Using the contract code that was selected above, Kaleido creates a Gateway API (A dynamic swagger console and downloadable specification for RESTful interaction with smart contract methods) and installs the API on every node in the environment.</p>
+<p>Once imported, Kaleido creates a <code>Contract Project</code> from your uploaded contract and provides an easy to use API gateway with auto-generated API, event streams (if applicable) and a transaction analyzer for transactions on your token contract. Multiple compiled versions are grouped together to support multi-party governance of the code.</p>
+<p><img decoding="async" loading="lazy" alt="Github Import" width="638" height="633" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/github_import_contracts-3d87d84424ec48201ae32f8afebb440a.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="deploy-contract-instance">Deploy Contract Instance<a href="https://docs.kaleido.io/baas/kaleido-services/digital-assets/tokens#deploy-contract-instance" class="hash-link" aria-label="Direct link to Deploy Contract Instance" title="Direct link to Deploy Contract Instance">​</a></h2>
+<p>Using the Gateway API created in the previous step, you can now deploy an instance of the smart contract.</p>
+<p>If you used <code>Kaleido Contract Templates</code> in the previous step, you will be presented with a dialog prompting information about the Token instance to be deployed using the contract. You have the choice to either:</p>
+<ul>
+<li>Enter a <strong>Token Name</strong>, <strong>Token Symbol</strong>, <strong>Token Supply</strong> and <strong>Decimal count</strong> then click <strong>Deploy Token Instance</strong> OR</li>
+<li>Deploy the contract instance via the Swagger interface by selecting <strong>View Factory API</strong> and executing an initial POST with the relevant parameters passed in the body</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Gateway API" width="664" height="680" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/gateway_api-46d930877e74aa304db1ba19cccad1ab.png"></p>
+<p>No matter which deployment option you chose for your instance, you will then be able to see the Gateway API along with the instances of the token contract that are deployed.</p>
+<p><img decoding="async" loading="lazy" alt="Token Instance" width="1354" height="799" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_instance-932a2b42af20ca0d7bfb3cb81ccb90c8.png"></p>
+<p>To interact with the deployed instance(s), click <strong>View instance API</strong> on the menu to the right of the instance in question. Each instance is also now programmatically available via its own endpoint.</p>
+<p><img decoding="async" loading="lazy" alt="Gateway API Details" width="1593" height="888" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/view_instance_token-b4cf353701c6e3e05a8ba745a151f2e4.png"></p></div>
+</body>
+</html>

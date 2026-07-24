@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/storage/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview">https://docs.kaleido.io/software/administration/infrastructure/storage/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Storage</h1></header>
+<p>The platform uses two kinds of storage:</p>
+<ul>
+<li><strong>Persistent storage</strong> (required): stateful runtimes, such as blockchain nodes and IPFS, store data on Kubernetes persistent volumes provisioned through a CSI driver. Without object storage, the asset, contract, and private data managers also use persistent storage. See <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/csi/">Persistent storage</a>.</li>
+<li><strong>Object storage</strong> (optional, recommended for production): the contract, asset, and private data managers prefer object storage for large files. It is more cost-effective than persistent storage and lets those runtimes run active/active.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="object-storage-providers">Object storage providers<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview#object-storage-providers" class="hash-link" aria-label="Direct link to Object storage providers" title="Direct link to Object storage providers">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/aws-s3/">AWS S3</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/azure-blob/">Azure Blob Storage</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage/">GCP Cloud Storage</a></li>
+</ul>
+<blockquote>
+<p>Migration between object storage and persistent storage is not currently supported.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Review <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/csi/">Persistent storage</a> requirements.</li>
+<li>Continue to <a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a>.</li>
+</ul></div>
+</body>
+</html>

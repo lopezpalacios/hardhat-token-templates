@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/full-stack/identity">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/identity">https://docs.kaleido.io/baas/kaleido-platform/full-stack/identity</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Identity</h1></header><p>Identity is the foundation of a private and permissioned Blockchain network.&nbsp; It encompasses the following:</p>
+<ul>
+<li>Who has permission to replicate the ledger</li>
+<li>Who has permission to propose and sign blocks</li>
+<li>Who has permission to sign and submit transactions</li>
+<li>Who has permission to interact with smart contracts</li>
+<li>Who has permission to connect into the system</li>
+<li>Who has the ability to extend invitations</li>
+</ul>
+<p>Kaleido builds in technical controls at each level allowing you to govern the participants of the business network, and pass on permissions from existing members of the network to new members as they join.</p>
+<p>This applies not just to the on-chain data and transaction, but also to the stack of services that sit alongside the chain to make up the B2B stack.</p>
+<p>However, none of this is relevant without confidence of the <strong>real business entity</strong> that is behind a public key based identity being used at runtime.</p>
+<p>This is where an infrastructure is critical for binding verifiable organizational identity to keys and other technical identities used in the system.</p>
+<p>In the Enterprise space, this usually means leveraging established PKI systems of trust that can be used to easily assert organizational identities, and then binding those identities to the root of a Blockchain backed registry controlled by the participants.</p>
+<p>The process for establishing this membership identity requires work from each participant to generate a signed X509 certificate with an appropriate PKI trust chain to be trusted by other participants in the network.</p>
+<p>As always, Kaleido provides an Easy Button to let you develop and experiment in early project phases, as well as the solution required for Enterprise production use. With the click of a button you can use identities self-signed on Kaleido <em>without a PKI trust chain attached</em>.</p></div>
+</body>
+</html>

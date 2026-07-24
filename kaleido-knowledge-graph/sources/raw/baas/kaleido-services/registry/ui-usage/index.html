@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage via Console</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/registry/ui-usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/registry/ui-usage">https://docs.kaleido.io/baas/kaleido-services/registry/ui-usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Usage via Console</h1></header><p>The On-Chain Registry service dashboard is split into a few different sections, which are each described below.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="dashboard-header">Dashboard Header<a href="https://docs.kaleido.io/baas/kaleido-services/registry/ui-usage#dashboard-header" class="hash-link" aria-label="Direct link to Dashboard Header" title="Direct link to Dashboard Header">​</a></h2>
+<ul>
+<li><strong>Memberships</strong> - total number of memberships in your consortium.</li>
+<li><strong>On-Chain Members</strong> - number of memberships within your consortium that have already been registered on-chain.</li>
+<li><strong>Members Owned</strong> number of memberships in this consortium owned by your organization</li>
+<li><strong>Contract Address</strong> address of the Directory smart contract deployed when this service was provisioned. This is the address to target when making transactions to register memberships on-chain.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="available-off-chain-memberships">Available Off-Chain Memberships<a href="https://docs.kaleido.io/baas/kaleido-services/registry/ui-usage#available-off-chain-memberships" class="hash-link" aria-label="Direct link to Available Off-Chain Memberships" title="Direct link to Available Off-Chain Memberships">​</a></h2>
+<p>This is a list of all memberships in your consortium that have not yet been added to the on-chain Directory. This section is divided into two sub-categories.</p>
+<ul>
+<li><strong>Owned Memberships</strong> - These memberships are owned by your organization, which means that you are able to take action and add them to the on-chain Directory. Each membership has a field indicating which type of identity proof (a valid x509 certificate) is attached to it. The three possible types are:
+<ul>
+<li><strong>Self-Signed</strong> - these certificates have been created by Kaleido, and Kaleido stores an encrypted version of the private key. Highlighting one of the memberships in this category will reveal a button labeled Establish Identity. Clicking that button will create an Ethereum account and store it inside the service pod. This account’s private key is managed by Kaleido and will then be used to make a transaction against the Directory contract to establish the membership’s identity on-chain.</li>
+<li><strong>Externally Signed</strong> - these certificates have been created outside of Kaleido, and the user maintains the private key without any help from Kaleido. Selecting a membership in this category reveals instructions about how to use the Kaleido CLI to establish an on-chain identity.</li>
+<li><strong>None</strong> - this means that the membership does not have an identity proof attached to it yet. Selecting the membership allows you to either attach a self-signed certificate by clicking on the Confirm Identity button, or attach an externally-signed certificate by clicking the link and following the instructions there.</li>
+</ul>
+</li>
+<li><strong>Other Memberships</strong> - These memberships are owned by other organizations, which means that you do not have the ability to add them to 0n-chain Directory. Members of the owning organization are the only ones that can take action.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="on-chain-memberships">On-Chain Memberships<a href="https://docs.kaleido.io/baas/kaleido-services/registry/ui-usage#on-chain-memberships" class="hash-link" aria-label="Direct link to On-Chain Memberships" title="Direct link to On-Chain Memberships">​</a></h2>
+<p>These memberships have already been added to the on-chain Directory. You can navigate through these memberships using the nested-tree view on the left side of the web-page to view details of the membership. Details include the identity proof used to register the membership and the Ethereum account address owned by that membership.</p>
+<p>If the on-chain membership used a self-signed x509 identity proof, thereby creating a Kaleido-managed Ethereum account, there is an option to store additional on-chain information using the Add Profile Key button. Clicking that button allows you to input a key-value pair to store on-chain information you would like to share with the other members of the consortium. The information is added to the Profile contract by creating a transaction signed by the Kaleido-managed Ethereum account.</p></div>
+</body>
+</html>

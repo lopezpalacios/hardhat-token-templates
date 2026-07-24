@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity provider</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/identity-provider">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/identity-provider">https://docs.kaleido.io/software/administration/infrastructure/identity-provider</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Identity provider</h1></header>
+<p>The platform authenticates administrative users against an <a href="https://openid.net/developers/how-connect-works/" target="_blank" rel="noopener noreferrer">OpenID Connect (OIDC)</a> identity provider. At least one provider must be available before installation: it authenticates the first administrative user into the seed account. Additional providers can be added later through the platform, per account or application.</p>
+<p>This page covers the identity provider as an infrastructure dependency — what must exist and be reachable. Wiring it into the platform (the OAuth client details, provider-specific guides) is covered in <a target="_self" href="https://docs.kaleido.io/software/administration/security/oidc/overview/">OIDC identity provider</a> under Security.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="what-you-need">What you need<a href="https://docs.kaleido.io/software/administration/infrastructure/identity-provider#what-you-need" class="hash-link" aria-label="Direct link to What you need" title="Direct link to What you need">​</a></h2>
+<p>Any standards-compliant OIDC provider works, for example:</p>
+<ul>
+<li>An existing enterprise identity provider such as Microsoft Entra ID, Okta, Google Identity, or a self-hosted Keycloak.</li>
+<li>An in-cluster provider. The sample tutorials deploy a Keycloak server for evaluation; for production, use your organization's managed provider rather than an in-cluster one.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="reachability">Reachability<a href="https://docs.kaleido.io/software/administration/infrastructure/identity-provider#reachability" class="hash-link" aria-label="Direct link to Reachability" title="Direct link to Reachability">​</a></h2>
+<p>The provider participates in browser-based sign-in and in server-side token exchange, so two network paths must work:</p>
+<ul>
+<li><strong>Users' browsers</strong> must reach the provider's authorization (login) endpoint.</li>
+<li><strong>The platform</strong>, from inside the cluster, must reach the provider's token and JWKS endpoints. If the provider runs in the cluster, this can use its <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview/#external-and-internal-dns">internal cluster DNS</a> name.</li>
+</ul>
+<p>The OAuth redirect (callback) URI lives on the platform host you set up under <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview/">DNS</a> and <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/overview/">Ingress</a>, for example <code>https://idp1.kaleidoplatform.&lt;CLUSTER_DOMAIN&gt;/oauth/callback</code>. If the provider's TLS certificate is signed by a private CA, the platform must be given that CA so it trusts the provider.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/identity-provider#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure the platform's OIDC integration in <a target="_self" href="https://docs.kaleido.io/software/administration/security/oidc/overview/">OIDC identity provider</a>.</li>
+</ul></div>
+</body>
+</html>

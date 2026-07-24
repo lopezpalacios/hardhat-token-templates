@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating a Private Canton Synchronizer Network</title>
+<meta name="source" content="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer">https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Creating a Private Canton Synchronizer Network</h1></header><h3 class="anchor anchorWithStickyNavbar_JmGV" id="introduction">Introduction<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#introduction" class="hash-link" aria-label="Direct link to Introduction" title="Direct link to Introduction">​</a></h3>
+<p>A Private Canton Synchronizer Network is a standalone, self-managed network that provides confidential business logic management among a trusted set of entities. Unlike the Global Synchronizer, private synchronizer networks are completely controlled by the participating organizations, offering enhanced privacy, custom governance rules, and tailored network policies.</p>
+<p>Private synchronizer networks consist of two main node types:</p>
+<ul>
+<li><strong>Synchronizer Nodes</strong>: Manage network governance, consensus, and participant onboarding</li>
+<li><strong>Participant Nodes</strong>: Deploy and interact with DAML contracts on the network</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="private-network-features">Private Network Features<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#private-network-features" class="hash-link" aria-label="Direct link to Private Network Features" title="Direct link to Private Network Features">​</a></h4>
+<p>Private Canton Synchronizer Networks provide several features that make them ideal for confidential business operations:</p>
+<ul>
+<li><strong>Enhanced Privacy</strong>: Complete control over data visibility and access controls</li>
+<li><strong>High throughput</strong>: Traffic on Synchronizer network is not limited by Canton coin / transaction fee</li>
+</ul>
+<p>The following steps provide instructions to create and configure a Private Canton Synchronizer Network using the Kaleido Platform.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="canton-synchronizer-network">Canton Synchronizer Network<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#canton-synchronizer-network" class="hash-link" aria-label="Direct link to Canton Synchronizer Network" title="Direct link to Canton Synchronizer Network">​</a></h3>
+<p>The first step to create a synchronizer network is to create a Canton Validator network of type <code>Synchronizer</code>. This represents the private network configuration and establishes the foundation for your confidential business network.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/canton-synchronizer-network-config-1fde260b750127f2e82ec1e3cb201a2e.png/" target="_blank"><img decoding="async" loading="lazy" alt="Configure validator network" width="1726" height="959" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/canton-synchronizer-network-config-1fde260b750127f2e82ec1e3cb201a2e.png"></a></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-options">Configuration Options<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#configuration-options" class="hash-link" aria-label="Direct link to Configuration Options" title="Direct link to Configuration Options">​</a></h4>
+<p>It has the following configuration:</p>
+<ul>
+<li><strong>Canton Synchronizer network type</strong>: Choose between:
+<ul>
+<li><strong>Local</strong>: Run local synchronizer and participant nodes for this network</li>
+<li><strong>Remote</strong>: Connect your participant node running in this environment to a remote synchronizer node</li>
+</ul>
+</li>
+<li><strong>Remote Synchronizer endpoint</strong>: Optionally connect the participant nodes in this network to a remote synchronizer using the provided endpoint.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="canton-synchronizer-node">Canton Synchronizer Node<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#canton-synchronizer-node" class="hash-link" aria-label="Direct link to Canton Synchronizer Node" title="Direct link to Canton Synchronizer Node">​</a></h3>
+<p>A Canton Synchronizer Node consists of sequencer and mediator components that are responsible for ordering transactions and routing them to the involved parties while preserving privacy. Synchronizer nodes collectively form a Synchronizer domain (sync domains) that the participant nodes can connect to interact with other connected parties and exercise DAML contracts.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-options-1">Configuration Options<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#configuration-options-1" class="hash-link" aria-label="Direct link to Configuration Options" title="Direct link to Configuration Options">​</a></h4>
+<p>The image below shows various configuration options for a synchronizer node in the private network.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/canton-synchronizer-node-config-f826186269c580aacd76d1028896a288.png/" target="_blank"><img decoding="async" loading="lazy" alt="Configure canton synchronizer node" width="1726" height="959" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/canton-synchronizer-node-config-f826186269c580aacd76d1028896a288.png"></a></p>
+<ul>
+<li><strong>Synchronizer network</strong>: Select the previously created synchronizer network. This configures the synchronizer to join and govern that network.</li>
+<li><strong>KMS service</strong>: Synchronizer nodes hold critical signing keys for network governance operations. These keys can be stored in the Kaleido Key Management Service for secure, structured storage.</li>
+<li><strong>Connectivity</strong>: Configure network connectivity based on your deployment model (internal, private, or public).</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="endpoints">Endpoints<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#endpoints" class="hash-link" aria-label="Direct link to Endpoints" title="Direct link to Endpoints">​</a></h4>
+<p>Canton Synchronizer nodes expose multiple endpoints to interact with the network governance system:</p>
+<ul>
+<li><strong>Admin</strong>: A gRPC-based endpoint for administrative operations on the sequencer service.</li>
+<li><strong>Sequencer</strong>: gRPC-based endpoint for transaction ordering and routing services.</li>
+<li><strong>Mediator</strong>: gRPC-based endpoint that provides confirmation service.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="canton-participant-node">Canton Participant Node<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#canton-participant-node" class="hash-link" aria-label="Direct link to Canton Participant Node" title="Direct link to Canton Participant Node">​</a></h3>
+<p>A Canton Participant Node represents a business entity on the private synchronizer network and is responsible for deploying DAML contracts and managing the state of these contract instances. Participant nodes can connect and interact with multiple synchronizer networks at once.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-options-2">Configuration Options<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#configuration-options-2" class="hash-link" aria-label="Direct link to Configuration Options" title="Direct link to Configuration Options">​</a></h4>
+<p>The image below shows various configuration options for a participant node in the private network.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/canton-participant-node-config-4f669e606c38ee5190c1e1aa9590b59a.png/" target="_blank"><img decoding="async" loading="lazy" alt="Configure canton participant node" width="1726" height="959" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/canton-participant-node-config-4f669e606c38ee5190c1e1aa9590b59a.png"></a></p>
+<ul>
+<li><strong>Synchronizer networks</strong>: Select one or more synchronizer networks. This configures the participant node to register and connect to those synchronizers.</li>
+<li><strong>Party hint</strong>: Party hint is a human-readable string that is used as an identifier for the party hosted on this node. A new party will be bootstrapped at the time of node creation with a format of <code>&lt;party-hint&gt;::&lt;node-identifier&gt;</code>. Party hints are useful to identify an entity during various workflows.</li>
+<li><strong>KMS service</strong>: Participant nodes hold the signing keys for all the parties hosted on the node. These signing keys can be stored in the Kaleido Key Management Service. This allows all the keys for this node to be stored in a structured format inside a keystore.</li>
+<li><strong>Connectivity</strong>: Configure network connectivity based on your deployment requirements and network topology.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="endpoints-1">Endpoints<a href="https://docs.kaleido.io/platform/chain-infrastructure/cantonnodes/private-synchronizer#endpoints-1" class="hash-link" aria-label="Direct link to Endpoints" title="Direct link to Endpoints">​</a></h4>
+<p>Canton Participant nodes in the private network expose multiple gRPC and HTTPS endpoints to interact with the Canton node:</p>
+<ul>
+<li><strong>Ledger</strong>: A gRPC-based endpoint that is used to submit transactions to the private network and interact with the state of the ledger in order to create or archive contract instances.</li>
+<li><strong>Admin</strong>: A gRPC-based endpoint that is useful to perform administrative operations including registering and connecting to synchronizers, uploading DAR files, and inspecting and managing uploaded packages.</li>
+<li><strong>HTTP-Ledger</strong>: HTTP-based proxy for the Ledger endpoint to perform similar ledger operations over HTTP.</li>
+</ul></div>
+</body>
+</html>

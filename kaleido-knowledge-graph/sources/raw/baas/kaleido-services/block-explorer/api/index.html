@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Sample</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/block-explorer/api">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/block-explorer/api">https://docs.kaleido.io/baas/kaleido-services/block-explorer/api</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>API Sample</h1></header><p>The explorer makes use of the&nbsp;<code>/ledger</code>&nbsp;API. The&nbsp;<code>/ledger</code> endpoint exposes several sub-routes (e.g. <code>/transactions</code>,&nbsp;<code>/blocks</code>&nbsp;and&nbsp;<code>/contracts</code> for refined queries against on-chain data.&nbsp; Note that these APIs do not return state information associated with deployed smart contracts.
+Instead, you should use an Ethereum-compatible client library (e.g. Web3.js) or the&nbsp;Enterprise App Gateway&nbsp;to properly interface with smart contract addresses.</p>
+<ul>
+<li>Refer to the&nbsp;<a href="https://api.kaleido.io/#tag/Ledger/paths/~1ledger~1{consortia_id}~1{environment_id}~1addresses~1{address}/get" target="_blank" rel="noopener noreferrer">API Reference</a>&nbsp;documentation for the full&nbsp;<code>/ledger</code>&nbsp;specification.</li>
+</ul>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X GET -H "$HDR_AUTH" -H "$HDR_CT" "$APIURL/ledger/{consortia_id}/{environment_id}/blocks/latest" | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div></div>
+</body>
+</html>

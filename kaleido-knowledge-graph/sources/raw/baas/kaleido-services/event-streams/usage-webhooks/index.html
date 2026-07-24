@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage - Webhooks</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks">https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Usage - Webhooks</h1></header><p>Make use of event streams within your environment's <strong>Apps and Integrations</strong> portal to consume event payloads emitted from your deployed smart contracts and send them to a target of your choice. In order to leverage the Kaleido Event Streams Service, your smart contract requires an event interface which is used to specify contract parameters for indexing. The indexed arguments of an event will be stored on-chain in the transaction’s log when a function with the applied event is invoked, and the event payload can then be consumed by a client side app or streaming service that is subscribed to the event signature. Kaleido simplifies events by allowing you to specify your own custom event destination URL along with additional headers and security parameters.</p>
+<p>Events provide particular value in a decentralized blockchain orchestration where your existing business processes benefit from real time notification of pertinent on-chain state changes. For example, a counterparty in your blockchain environment makes new private data or digital assets available for purchase. Event streams are applicable to all industry verticals and can be implemented in myriad use cases such as capital markets, supply chain, trade finance and beyond. And their value extends far beyond the reliable, guaranteed delivery provided by Kaleido; organizations can seamlessly integrate with their existing IT infrastructure to build bespoke off-chain databases for rich query functionality, and easily automate downstream business processes.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/IV1caLCcnac?start=1990" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-an-event-stream">Create an Event Stream<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#create-an-event-stream" class="hash-link" aria-label="Direct link to Create an Event Stream" title="Direct link to Create an Event Stream">​</a></h2>
+<blockquote>
+<p>NOTE: Events are delivered as message streams via Kaleido's REST API middleware tier. As such, for any contract to emit events via the Kaleido Event Streams service, there must be an accompanying Gateway API available for subscription.</p>
+</blockquote>
+<p>The following example configuration will extend on the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/get-running-in-minutes/">Ethereum Quick Start</a> tutorial and make use of the basic <a href="https://github.com/kaleido-io/kaleido-js/blob/master/deploy-transact/contracts/simplestorage_v5.sol" target="_blank" rel="noopener noreferrer">SimpleStorage</a> smart contract. The contract comes embedded with a basic event - <code>DataStored</code> - that emits when the <code>set</code> method is invoked. This is the event that we will subscribe to in the forthcoming steps.</p>
+<p>Note that you can still subscribe to events for contracts that were previously deployed with a web3 library. You simply need to create an accompanying API Gateway for the instantiated smart contract. Refer to the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/introduction/">Smart Contract Management</a> docs for more details on generating an API Gateway.</p>
+<ul>
+<li>From within your environmental dashboard, expand the <strong>Apps and Integrations</strong> section</li>
+<li>Make use of the "Gateway APIs" tab if you need to generate a new Gateway; if you already have a Gateway API, skip to the next bullet</li>
+<li>Click on the "Event Streams" tab</li>
+<li>Click the "Create Event Stream" button in the middle of the screen</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Event Stream" width="3360" height="1704" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_stream-0481346b38849c788751b8a244a5c892.png"></p>
+<ul>
+<li>Select a node to emit the event(s)</li>
+<li>Input an arbitrary name for your Event Stream (e.g. <code>MyEventStreamsEndpoint</code>)</li>
+<li>Leave the "Connection Type" as Webhook</li>
+<li>Click NEXT</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Configure Event Stream" width="3360" height="1704" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/stream_details-7e6caacf898431f6a1e205544bd3e40d.png"></p>
+<ul>
+<li>Finalize your event stream configuration by providing the URL endpoint where you want the payloads to be delivered. For quick testing purposes, you can utilize a free subdomain service like <a href="https://requestcatcher.com/" target="_blank" rel="noopener noreferrer">Request Catcher</a> to view events directly in your web browser. For actual application development, consider utilizing a server-less function such as AWS Lambda or Azure Functions. See the bottom of this document for an example snippet of AWS Lambda function code written in Node.js.</li>
+<li>Optionally configure the available batch size, timeout and blocked retry parameters.</li>
+<li>Optionally add headers for security or event customization. If your endpoint is protected with a security token, use the <code>x-api-key</code> parameter as the Header Name and pass the API Key or bearer token as the value.</li>
+<li>Click FINISH to finalize the event stream configuration.</li>
+<li>The event stream will be persisted as a configuration within the node that it is attached to. It is viewable by accessing the node and clicking the "Event Streams" tab in the lefthand navigation.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="View Event Stream" width="3360" height="1706" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/stream_details_node-955f90c7b85c50d2e5ccdcac45421cc4.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="subscribe-to-an-event">Subscribe to an Event<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#subscribe-to-an-event" class="hash-link" aria-label="Direct link to Subscribe to an Event" title="Direct link to Subscribe to an Event">​</a></h2>
+<ul>
+<li>Access your event stream instance and scroll down to the bottom of the page to the "Subscriptions" section</li>
+<li>Click on + ADD SUBSCRIPTION</li>
+<li>Provide a name for the subscription (e.g. <code>DataStored</code>)</li>
+<li>Select the Gateway API containing the event you wish to subscribe to. If you do not have any Gateway APIs, you will be prompted to create one at this step</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Add Subscription" width="3358" height="1704" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_subscription-aff24f0c69f9d6b37a238557993cb626.png"></p>
+<ul>
+<li>Next, select the event you want to subscribe to (e.g. <code>DataStored</code>). Kaleido will surface all available events within the Gateway API.</li>
+<li>Use the "From Block" section to configure which block you wish to receive events from. If you want all historical events, select block 0.</li>
+<li>Optionally select a specific contract instance within your Gateway API to receive events from. If a specific instance is not selected, Kaleido will deliver all events matching the signature to your endpoint.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Configure Subscription" width="3360" height="1704" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/configure_subscription-00d0f83343d3e6a5f90fd0c88f3f63e6.png"></p>
+<blockquote>
+<p>NOTE: You can use a single event stream instance to encapsulate multiple subscriptions. The available header parameters, as well as the event signature, smart contract address and msg.sender fields can be used to parse and index the received event payloads.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-streams-and-subscriptions">Managing Streams and Subscriptions<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#managing-streams-and-subscriptions" class="hash-link" aria-label="Direct link to Managing Streams and Subscriptions" title="Direct link to Managing Streams and Subscriptions">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="streams">Streams<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#streams" class="hash-link" aria-label="Direct link to Streams" title="Direct link to Streams">​</a></h3>
+<ul>
+<li>Access the node containing the event stream you want to manage</li>
+<li>Click the "Event Streams" tab in the lefthand navigation</li>
+<li>You have four administrative options for the stream: Delete, Suspend, Resume and View Logs</li>
+<li>"Delete" - remove the attachment and by extension any subscriptions within the stream</li>
+<li>"Suspend" - pause the stream; this will also pause the delivery of events to your endpoint</li>
+<li>"Resume" - resume the stream; this will reactivate the stream and, based on the subscription configuration, deliver any missed events</li>
+<li>"View Logs" - inspect the logs for your event stream</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Manage Stream" width="3360" height="1700" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/manage_stream-ad6621e3f0c8e2957f03e944599145f9.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="subscriptions">Subscriptions<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#subscriptions" class="hash-link" aria-label="Direct link to Subscriptions" title="Direct link to Subscriptions">​</a></h3>
+<ul>
+<li>From within your event stream details panel, scroll to the bottom of the screen and select the subscription you wish to manage</li>
+<li>You have two administrative options for the subscription: Delete and View Logs</li>
+<li>"Delete" - remove the subscription and by extension the events it is configured to emit; this is a permanent action and requires a new subscription to be applied to receive further events</li>
+<li>"View Logs" - inspect the logs for your subscription</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Manage Subscription" width="3360" height="1706" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/manage_subscription-8b8c3c49ce6e56e1b19b3e96661d95d5.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="walkthrough-with-server-less-functions">Walkthrough with Server-less Functions<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#walkthrough-with-server-less-functions" class="hash-link" aria-label="Direct link to Walkthrough with Server-less Functions" title="Direct link to Walkthrough with Server-less Functions">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-an-aws-lambda-function">Creating an AWS Lambda Function<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#creating-an-aws-lambda-function" class="hash-link" aria-label="Direct link to Creating an AWS Lambda Function" title="Direct link to Creating an AWS Lambda Function">​</a></h3>
+<p>We will use AWS Lambda to build a function and create a target URL, however alternative cloud compute services such as Azure Functions can be leveraged as well.</p>
+<ul>
+<li>Login to the AWS console and navigate to the <strong>Lambda</strong> service within the <strong>Compute</strong> category</li>
+<li>Click the <strong>Create a Function</strong> button at the top of the screen</li>
+<li>Remain on the Author from Scratch tab and supply a name for your function in the Function Name field. For example, <code>ethConnectSync</code></li>
+<li>You can alter the runtime language for your function if you wish. For this example, we will leave the default configuration of Node.js 12.x</li>
+<li>Set your permissions by leveraging an existing role within your IAM service or allowing Lambda to create a new role for this function. For this example, we will let Lambda create a new role and API key</li>
+<li>Click <strong>Create Function</strong> to finish. When complete, you will be redirected to a new page for your newly created function</li>
+<li>Scroll down to the <strong>Function Code</strong> section to see the code for your function.</li>
+<li>Alter the code and add a <code>console.log</code> statement to print out the returned event. For example:</li>
+</ul>
+<div class="language-js codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-js codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">exports</span><span class="token punctuation" style="color: rgb(199, 146, 234);">.</span><span class="token method-variable function-variable method function property-access" style="color: rgb(130, 170, 255);">handler</span><span class="token plain"> </span><span class="token operator" style="color: rgb(137, 221, 255);">=</span><span class="token plain"> </span><span class="token keyword" style="font-style: italic;">async</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">(</span><span class="token parameter">event</span><span class="token punctuation" style="color: rgb(199, 146, 234);">)</span><span class="token plain"> </span><span class="token arrow operator" style="color: rgb(137, 221, 255);">=&gt;</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token console class-name" style="color: rgb(255, 203, 107);">console</span><span class="token punctuation" style="color: rgb(199, 146, 234);">.</span><span class="token method function property-access" style="color: rgb(130, 170, 255);">log</span><span class="token punctuation" style="color: rgb(199, 146, 234);">(</span><span class="token known-class-name class-name" style="color: rgb(255, 203, 107);">JSON</span><span class="token punctuation" style="color: rgb(199, 146, 234);">.</span><span class="token method function property-access" style="color: rgb(130, 170, 255);">stringify</span><span class="token punctuation" style="color: rgb(199, 146, 234);">(</span><span class="token plain">event</span><span class="token punctuation" style="color: rgb(199, 146, 234);">.</span><span class="token property-access">body</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"> </span><span class="token keyword null nil" style="font-style: italic;">null</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"  "</span><span class="token punctuation" style="color: rgb(199, 146, 234);">)</span><span class="token punctuation" style="color: rgb(199, 146, 234);">)</span><span class="token punctuation" style="color: rgb(199, 146, 234);">;</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token keyword" style="font-style: italic;">const</span><span class="token plain"> response </span><span class="token operator" style="color: rgb(137, 221, 255);">=</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token literal-property property">statusCode</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token number" style="color: rgb(247, 140, 108);">200</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">;</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token keyword control-flow" style="font-style: italic;">return</span><span class="token plain"> response</span><span class="token punctuation" style="color: rgb(199, 146, 234);">;</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">;</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<ul>
+<li>Click Save in the top right of the screen to persist your new function</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="exposing-aws-lambda-function-via-a-rest-api">Exposing AWS Lambda function via a REST API<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-webhooks#exposing-aws-lambda-function-via-a-rest-api" class="hash-link" aria-label="Direct link to Exposing AWS Lambda function via a REST API" title="Direct link to Exposing AWS Lambda function via a REST API">​</a></h3>
+<ul>
+<li>Next, click the <strong>+ ADD TRIGGER</strong> button at the top of your function screen</li>
+<li>Choose the <strong>API Gateway</strong>; select <strong>Create API</strong></li>
+<li>Select the <strong>REST API</strong> configuration box</li>
+<li>Optionally add a security setting (e.g. API Key). It is recommended to secure your endpoint with some type of security mechanism.</li>
+<li>Optionally employ additional configuration settings.</li>
+<li>Click <strong>ADD</strong></li>
+</ul>
+<p>Once you have configured your API Gateway, you will have a URL endpoint to send requests to, along with an API key or bearer token if you have enabled security settings. For example:</p>
+<p><img decoding="async" loading="lazy" alt="Example Lambda" width="3360" height="1646" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/example_lambda2-07294a1bb9db54ebe99aad5212e8de41.png"></p>
+<ul>
+<li>Use the Gateway API as your Event Steam URL endpoint</li>
+<li>Use the API Key as the header value for <code>x-api-key</code></li>
+</ul></div>
+</body>
+</html>

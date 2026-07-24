@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional Endpoint URLs</title>
+<meta name="source" content="https://docs.kaleido.io/baas/developers/app/regional-endpoint-urls">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/developers/app/regional-endpoint-urls">https://docs.kaleido.io/baas/developers/app/regional-endpoint-urls</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Regional Endpoint URLs</h1></header><p>All runtime resources in Kaleido are assigned one or more hostnames in the following format:</p>
+<p><code>[ENVIRONMENT_ID]-[RESOURCE_ID]-[TYPE].[REGIONAL_DOMAIN_PREFIX].kaleido.io</code></p>
+<blockquote>
+<p>Blockchain nodes and some services have multiple URLs to access multiple endpoints exposed by that node/service, with different <code>-[TYPE]</code> qualifiers in the hostname.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="example-urls">Example URLs<a href="https://docs.kaleido.io/baas/developers/app/regional-endpoint-urls#example-urls" class="hash-link" aria-label="Direct link to Example URLs" title="Direct link to Example URLs">​</a></h2>
+<ul>
+<li>Blockchain node running in AWS US:
+<ul>
+<li>JSON/RPC HTTP endpoint<br><code>https://u0abc123xy-u0xyz999ab-rpc.us0-aws.kaleido.io</code></li>
+<li>JSON/RPC WebSockets endpoint<br><code>wss://u0abc123xy-u0xyz999ab-wss.us0-aws.kaleido.io</code></li>
+<li>REST API Gateway endpoint<br><code>https://u0abc123xy-u0xyz999ab-connect.us0-aws.kaleido.io</code></li>
+<li>Private Transaction Manager endpoint<br><code>https://u0abc123xy-u0xyz999ab-ptx.us0-aws.kaleido.io</code></li>
+</ul>
+</li>
+<li>HD Wallet instance running in Azure US:
+<ul>
+<li>REST API<br><code>https://u0abc123xy-u0xyz999ab-hdwallet.us1-azure.kaleido.io</code></li>
+</ul>
+</li>
+<li>App2App Messaging instance running in AWS Europe:
+<ul>
+<li>socket.io API<br><code>wss://u0abc123xy-u0xyz999ab.de0-aws-ws.kaleido.io</code></li>
+</ul>
+</li>
+</ul></div>
+</body>
+</html>

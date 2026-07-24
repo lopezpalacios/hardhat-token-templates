@@ -1,0 +1,130 @@
+# © Copyright Kaleido, Inc. 2025.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaleidoplatform
+---
+apiVersion: platform.kaleido.io/v1alpha1
+kind: Instance
+metadata:
+  name: kaleidoplatform
+spec:
+  accessControl:
+    enabled: true
+  encryption:
+    type: localAES
+    localAES:
+      secret:
+        name: kaleidoplatform-encryption
+        key: fieldEncryptionKey
+  serviceProviders:
+    - name: assetplatform
+      catalog:
+        secret:
+          secretName: assetplatform-catalog
+    - name: nodebank
+      catalog:
+        secret:
+          secretName: nodebank-catalog
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+        type: Platform
+    tls:
+      - secretName: wildcard-tls
+        hosts:
+          - '*.kaleidoplatform.@CLUSTER_DOMAIN@'
+  issuer:
+    kind: ClusterIssuer
+    name: selfsigned-ca
+  logLevel: debug
+  mtls:
+    enabled: true
+    issuer:
+      kind: ClusterIssuer
+      name: selfsigned-ca
+  oauth:
+    name: kaleidoplatform-oauth
+  postgres:
+    hostname: @POSTGRESQL_HOSTNAME@
+    port: 5432
+    dbname: platform
+    auth:
+      secretName: postgres-admin
+    sslmode: require
+  # needed for the CSI driver to make the storage volumes accessible to runtimes
+  podSecurityContext:
+    fsGroup: 1001
+  serviceAccount:
+    name: kaleidoplatform
+  platform:
+    size: Small
+    deploymentMode: ActiveActive
+  runtimes:
+    defaultSize: Small
+    defaultStorageType: default
+    defaultDeploymentZone: '@ALIBABA_REGION@'
+    deploymentZones:
+      - displayName: '@ALIBABA_REGION@'
+        name: '@ALIBABA_REGION@'
+        selector:
+          matchExpressions:
+            - key: topology.kubernetes.io/region
+              operator: In
+              values:
+                - '@ALIBABA_REGION@'
+        subZones:
+           - name: '@ALIBABA_REGION@a'
+             displayName: '@ALIBABA_REGION@a'
+             selector:
+               matchExpressions:
+                 - key: topology.kubernetes.io/zone
+                   operator: In
+                   values:
+                     - '@ALIBABA_REGION@a'
+           - name: '@ALIBABA_REGION@b'
+             displayName: '@ALIBABA_REGION@b'
+             selector:
+               matchExpressions:
+                 - key: topology.kubernetes.io/zone
+                   operator: In
+                   values:
+                     - '@ALIBABA_REGION@b'
+           - name: '@ALIBABA_REGION@c'
+             displayName: '@ALIBABA_REGION@c'
+             selector:
+               matchExpressions:
+                 - key: topology.kubernetes.io/zone
+                   operator: In
+                   values:
+                     - '@ALIBABA_REGION@c'
+    storageTypes:
+      - name: default
+        displayName: Default
+        className: '@CLUSTER_CSI@'
+        description: ""
+        # TODO edit accessModes and annotations as needed
+        accessModes:
+          - ReadWriteOnce
+        annotations: {}
+        # TODO uncomment or edit sizes and quota as needed
+        minSize: 1Gi
+        defaultSize: 5Gi
+        # quota: 1Ti
+        # maxSize: 250Gi
+    scratchStorage:
+      type: EmptyDir
+      # TODO remove EmptyDir above and uncomment below to use ephemeral storage for scratch space instead
+      # type: Ephemeral
+      # ephemeral:
+      #  accessModes:
+      #    - ReadWriteOnce
+      #  annotations: {}
+      #  className: '@CLUSTER_CSI@'
+  toggles: []

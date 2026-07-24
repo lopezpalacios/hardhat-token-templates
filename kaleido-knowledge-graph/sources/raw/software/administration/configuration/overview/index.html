@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration &amp; tuning</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/configuration/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/configuration/overview">https://docs.kaleido.io/software/administration/configuration/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Configuration &amp; tuning</h1></header>
+<p>After successfully installing the Kaleido Platform (Phase 3), configure advanced settings for production deployments including pod scheduling, resource management, security policies, and storage optimization.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-areas">Configuration areas<a href="https://docs.kaleido.io/software/administration/configuration/overview#configuration-areas" class="hash-link" aria-label="Direct link to Configuration areas" title="Direct link to Configuration areas">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="1-bootstrapping-the-seed-account">1. Bootstrapping the seed account<a href="https://docs.kaleido.io/software/administration/configuration/overview#1-bootstrapping-the-seed-account" class="hash-link" aria-label="Direct link to 1. Bootstrapping the seed account" title="Direct link to 1. Bootstrapping the seed account">​</a></h3>
+<p>Customize the initial platform account for first-time access
+and automated bootstrapping:</p>
+<ul>
+<li>Seed account customization</li>
+<li>Bootstrap application configuration</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/bootstrapping/">Bootstrap the seed account →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="2-rbac--permissions">2. RBAC &amp; permissions<a href="https://docs.kaleido.io/software/administration/configuration/overview#2-rbac--permissions" class="hash-link" aria-label="Direct link to 2. RBAC &amp; permissions" title="Direct link to 2. RBAC &amp; permissions">​</a></h3>
+<p>Configure Role-Based Access Control for platform operations:</p>
+<ul>
+<li>Kubernetes RBAC for operator</li>
+<li>Platform-level access controls</li>
+<li>Service account configuration</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/installation/rbac/">Configure RBAC →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="3-features">3. Features<a href="https://docs.kaleido.io/software/administration/configuration/overview#3-features" class="hash-link" aria-label="Direct link to 3. Features" title="Direct link to 3. Features">​</a></h3>
+<p>Enable optional platform capabilities:</p>
+<ul>
+<li>Web3 Middleware (FireFly V2 Workflow Engine)</li>
+<li>Digital Assets (Custody)</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/features/">Configure features →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="4-control-plane-settings">4. Control plane settings<a href="https://docs.kaleido.io/software/administration/configuration/overview#4-control-plane-settings" class="hash-link" aria-label="Direct link to 4. Control plane settings" title="Direct link to 4. Control plane settings">​</a></h3>
+<p>Tune the platform's stateless control plane workloads:</p>
+<ul>
+<li>Sizing and resource overrides</li>
+<li>Deployment mode (single-replica, active-active, autoscaling)</li>
+<li>Reconciler tuning</li>
+<li>Pod scheduling for control plane</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/control-plane/">Configure control plane →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="5-pod-scheduling--runtimes">5. Pod scheduling &amp; runtimes<a href="https://docs.kaleido.io/software/administration/configuration/overview#5-pod-scheduling--runtimes" class="hash-link" aria-label="Direct link to 5. Pod scheduling &amp; runtimes" title="Direct link to 5. Pod scheduling &amp; runtimes">​</a></h3>
+<p>Configure how platform pods are scheduled across your Kubernetes cluster, including:</p>
+<ul>
+<li>Node affinity and tolerations</li>
+<li>Deployment zones for runtime placement</li>
+<li>Pod labels and annotations</li>
+<li>Topology spread constraints</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/pod-scheduling/">Configure pod scheduling →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="6-resource-limits--requests">6. Resource limits &amp; requests<a href="https://docs.kaleido.io/software/administration/configuration/overview#6-resource-limits--requests" class="hash-link" aria-label="Direct link to 6. Resource limits &amp; requests" title="Direct link to 6. Resource limits &amp; requests">​</a></h3>
+<p>Define CPU and memory resource limits for platform components and runtimes:</p>
+<ul>
+<li>Platform microservices resource allocation</li>
+<li>Runtime size configurations</li>
+<li>Autoscaling policies</li>
+<li>Resource quotas</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/resource-limits/">Configure resource limits →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="7-storage-configuration">7. Storage configuration<a href="https://docs.kaleido.io/software/administration/configuration/overview#7-storage-configuration" class="hash-link" aria-label="Direct link to 7. Storage configuration" title="Direct link to 7. Storage configuration">​</a></h3>
+<p>Optimize persistent storage for runtimes:</p>
+<ul>
+<li>Storage classes and types</li>
+<li>Volume sizing and quotas</li>
+<li>Scratch storage configuration</li>
+<li>Backup and snapshot policies</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/storage/">Configure storage →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="8-network-policies">8. Network policies<a href="https://docs.kaleido.io/software/administration/configuration/overview#8-network-policies" class="hash-link" aria-label="Direct link to 8. Network policies" title="Direct link to 8. Network policies">​</a></h3>
+<p>Implement fine-grained network isolation and security:</p>
+<ul>
+<li>Ingress and egress rules for platform pods</li>
+<li>Runtime network isolation</li>
+<li>Service-to-service communication controls</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/network-policies/">Configure network policies →</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="9-metrics">9. Metrics<a href="https://docs.kaleido.io/software/administration/configuration/overview#9-metrics" class="hash-link" aria-label="Direct link to 9. Metrics" title="Direct link to 9. Metrics">​</a></h3>
+<ul>
+<li>Metrics Ingestion options</li>
+<li>Available metrics</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configure-metrics-"><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/metrics/">Configure metrics →</a><a href="https://docs.kaleido.io/software/administration/configuration/overview#configure-metrics-" class="hash-link" aria-label="Direct link to configure-metrics-" title="Direct link to configure-metrics-">​</a></h2>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisites">Prerequisites<a href="https://docs.kaleido.io/software/administration/configuration/overview#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites">​</a></h2>
+<p>Before proceeding with Phase 4, ensure:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/installation/overview/">Phase 3: Platform installation</a> is complete</li>
+<li>Platform instance is running and verified</li>
+<li>Access to modify instance configuration</li>
+</ul>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-workflow">Configuration workflow<a href="https://docs.kaleido.io/software/administration/configuration/overview#configuration-workflow" class="hash-link" aria-label="Direct link to Configuration workflow" title="Direct link to Configuration workflow">​</a></h2>
+<ol>
+<li><strong>Start with defaults</strong>: The platform includes sensible defaults for most configurations</li>
+<li><strong>Identify requirements</strong>: Review your production requirements (security, compliance, performance)</li>
+<li><strong>Apply configurations</strong>: Update the <code>Instance</code> resource with your customizations</li>
+<li><strong>Verify changes</strong>: Check that the platform operator applies changes correctly</li>
+<li><strong>Monitor impact</strong>: Observe resource usage, performance, and security posture</li>
+</ol>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="applying-configuration-changes">Applying configuration changes<a href="https://docs.kaleido.io/software/administration/configuration/overview#applying-configuration-changes" class="hash-link" aria-label="Direct link to Applying configuration changes" title="Direct link to Applying configuration changes">​</a></h2>
+<p>Most Phase 4 configurations are applied by updating your <code>Instance</code> resource:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl edit instance kaleidoplatform</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Or apply a modified YAML file:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl apply -f kaleidoplatform.yaml</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>The platform operator will automatically reconcile and apply changes.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/configuration/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Start with <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/bootstrapping/">Bootstrapping the seed account</a></li>
+<li>Proceed to <a target="_self" href="https://docs.kaleido.io/software/administration/operations/overview/">Operations</a> for upgrade and maintenance procedures</li>
+</ul></div>
+</body>
+</html>

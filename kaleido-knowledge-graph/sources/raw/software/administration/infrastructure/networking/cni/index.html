@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Container networking</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/networking/cni">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/networking/cni">https://docs.kaleido.io/software/administration/infrastructure/networking/cni</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Container networking</h1></header>
+<p>The platform runs on any <a href="https://www.cni.dev/" target="_blank" rel="noopener noreferrer">Container Network Interface (CNI)</a> plugin. It integrates with the cluster's existing pod networking rather than requiring a particular CNI.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="network-policies">Network policies<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/cni#network-policies" class="hash-link" aria-label="Direct link to Network policies" title="Direct link to Network policies">​</a></h2>
+<p>The platform can dynamically manage native Kubernetes <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/" target="_blank" rel="noopener noreferrer"><code>NetworkPolicy</code></a> resources to isolate the platform control plane and control traffic between runtime workloads. This requires a CNI that enforces <code>NetworkPolicy</code>.</p>
+<p>Enabling and tuning platform-managed network policies is covered in <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/network-policies/">network policies</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="kube-proxy">kube-proxy<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/cni#kube-proxy" class="hash-link" aria-label="Direct link to kube-proxy" title="Direct link to kube-proxy">​</a></h2>
+<p>If the cluster uses kube-proxy, run it in <code>ipvs</code> or <code>nftables</code> mode rather than the legacy <code>iptables</code> mode, for efficient service routing as the number of platform workloads and network policies grows.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="chain-infrastructure">Chain infrastructure<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/cni#chain-infrastructure" class="hash-link" aria-label="Direct link to Chain infrastructure" title="Direct link to Chain infrastructure">​</a></h2>
+<p>For chain infrastructure, prefer a CNI that assigns routable pod IP addresses from the cluster network, such as <a href="https://docs.aws.amazon.com/eks/latest/best-practices/vpc-cni.html" target="_blank" rel="noopener noreferrer">AWS VPC CNI</a> or <a href="https://learn.microsoft.com/en-us/azure/aks/concepts-network-azure-cni-pod-subnet" target="_blank" rel="noopener noreferrer">Azure CNI Pod Subnet</a>, rather than an overlay network such as <a href="https://learn.microsoft.com/en-us/azure/aks/concepts-network-azure-cni-overlay" target="_blank" rel="noopener noreferrer">Azure CNI Overlay</a> or the <a href="https://docs.openshift.com/container-platform/latest/networking/sdn/crd-overview.html" target="_blank" rel="noopener noreferrer">OpenShift SDN</a>. Routable pod addressing keeps multi-cluster peering between blockchain nodes straightforward.</p>
+<p>Overlay networks are still supported for chain infrastructure, but can make multi-cluster peering more complex.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/cni#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/overview/">Ingress</a> for external access to the platform.</li>
+</ul></div>
+</body>
+</html>

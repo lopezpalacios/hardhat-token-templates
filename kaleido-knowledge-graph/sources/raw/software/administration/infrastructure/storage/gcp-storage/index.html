@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCP Cloud Storage</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage">https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>GCP Cloud Storage</h1></header>
+<p>Configure GCP Cloud Storage for the Kaleido Platform.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisites">Prerequisites<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites">​</a></h2>
+<ul>
+<li>GCP Cloud Storage bucket created</li>
+<li>Service account with storage permissions</li>
+</ul>
+<p>See <a href="https://cloud.google.com/storage/docs/creating-buckets" target="_blank" rel="noopener noreferrer">Create buckets</a> for Cloud Storage setup.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="instance-configuration">Instance configuration<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage#instance-configuration" class="hash-link" aria-label="Direct link to Instance configuration" title="Direct link to Instance configuration">​</a></h2>
+<p>Enable Cloud Storage in the instance configuration. See <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/object-storage/">Object storage</a>.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="node-pool-scopes">Node pool scopes<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage#node-pool-scopes" class="hash-link" aria-label="Direct link to Node pool scopes" title="Direct link to Node pool scopes">​</a></h2>
+<p>If an <code>accountKey</code> is not specified, access to GCP Cloud Storage is determined by the service account of the Kubernetes node pool. The default role for a GCP node pool includes the scope <code>https://www.googleapis.com/auth/devstorage.read</code>, which is not sufficient for write operations.</p>
+<p>Create a node pool with read/write scope:</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">gcloud container node-pools create new-pool \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --cluster &lt;cluster-name&gt; \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --zone &lt;gcp-zone&gt; \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --num-nodes 3 \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --scopes https://www.googleapis.com/auth/devstorage.read_write,https://www.googleapis.com/auth/servicecontrol,https://www.googleapis.com/auth/service.management.readonly,https://www.googleapis.com/auth/trace.append \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --machine-type=e2-standard-4</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Enable it in the <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/object-storage/">object storage configuration</a>.</li>
+<li>Optionally configure <a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms/">GCP Cloud KMS encryption</a>.</li>
+</ul></div>
+</body>
+</html>

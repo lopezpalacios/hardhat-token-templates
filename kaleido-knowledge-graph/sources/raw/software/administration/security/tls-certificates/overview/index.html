@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLS certificates</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/tls-certificates/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/tls-certificates/overview">https://docs.kaleido.io/software/administration/security/tls-certificates/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>TLS certificates</h1></header>
+<p>The platform uses TLS in two places: a server certificate for the Ingress that terminates external HTTPS, and mutual TLS (mTLS) between platform services for zero-trust authentication, which complements <a target="_self" href="https://docs.kaleido.io/software/administration/security/network-security/">network security</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="what-the-platform-needs">What the platform needs<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/overview#what-the-platform-needs" class="hash-link" aria-label="Direct link to What the platform needs" title="Direct link to What the platform needs">​</a></h2>
+<ul>
+<li><strong>External Ingress certificate</strong>: a single server TLS certificate for the platform's domain. A wildcard certificate is preferred, matching the wildcard ingress host.</li>
+<li><strong>Internal mTLS</strong>: client and server certificates for service-to-service traffic. The platform provisions these per runtime from a private certificate authority you provide.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="options">Options<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/overview#options" class="hash-link" aria-label="Direct link to Options" title="Direct link to Options">​</a></h2>
+<ul>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager/">cert-manager</a></strong> (recommended): a private self-signed issuer for internal mTLS, and an ACME issuer such as Let's Encrypt or DigiCert for the external Ingress certificate.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed/">Self-managed</a></strong>: provide the Ingress and mTLS certificates yourself, for environments without cert-manager or with an external PKI.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/istio-service-mesh/">Istio service mesh</a></strong>: delegate internal mTLS to an Istio mesh instead of platform-managed certificates.</li>
+</ul>
+<blockquote>
+<p>The platform builds internal service names from the cluster domain (<code>&lt;service&gt;.&lt;namespace&gt;.svc.&lt;cluster-domain&gt;</code>). If your cluster does not use <code>cluster.local</code>, set the cluster domain on the instance so mTLS certificate names match.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Provision certificates with <a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager/">cert-manager</a>, or bring your own with <a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed/">self-managed certificates</a>.</li>
+</ul></div>
+</body>
+</html>

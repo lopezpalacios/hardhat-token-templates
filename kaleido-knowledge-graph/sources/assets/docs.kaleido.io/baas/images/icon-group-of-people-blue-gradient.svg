@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48px" height="48px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon-group-of-people-blue-gradient</title>
+    <defs>
+        <linearGradient x1="0%" y1="37.5%" x2="100%" y2="62.5%" id="linearGradient-1">
+            <stop stop-color="#FF396A" offset="0%"></stop>
+            <stop stop-color="#462DE0" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Initial-Designs" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Home-Page" transform="translate(-1101.000000, -552.000000)">
+            <g id="icon-group-of-people-blue-gradient" transform="translate(1101.000000, 552.000000)">
+                <rect id="Rectangle" x="0" y="0" width="48" height="48"></rect>
+                <path d="M8,26 C10.2,26 12,24.2 12,22 C12,19.8 10.2,18 8,18 C5.8,18 4,19.8 4,22 C4,24.2 5.8,26 8,26 Z M10.26,28.2 C9.52,28.08 8.78,28 8,28 C6.02,28 4.14,28.42 2.44,29.16 C0.96,29.8 0,31.24 0,32.86 L0,36 L9,36 L9,32.78 C9,31.12 9.46,29.56 10.26,28.2 Z M40,26 C42.2,26 44,24.2 44,22 C44,19.8 42.2,18 40,18 C37.8,18 36,19.8 36,22 C36,24.2 37.8,26 40,26 Z M48,32.86 C48,31.24 47.04,29.8 45.56,29.16 C43.86,28.42 41.98,28 40,28 C39.22,28 38.48,28.08 37.74,28.2 C38.54,29.56 39,31.12 39,32.78 L39,36 L48,36 L48,32.86 Z M32.48,27.3 C30.14,26.26 27.26,25.5 24,25.5 C20.74,25.5 17.86,26.28 15.52,27.3 C13.36,28.26 12,30.42 12,32.78 L12,36 L36,36 L36,32.78 C36,30.42 34.64,28.26 32.48,27.3 Z M16.14,32 C16.32,31.54 16.4,31.22 17.96,30.62 C19.9,29.86 21.94,29.5 24,29.5 C26.06,29.5 28.1,29.86 30.04,30.62 C31.58,31.22 31.66,31.54 31.86,32 L16.14,32 Z M24,16 C25.1,16 26,16.9 26,18 C26,19.1 25.1,20 24,20 C22.9,20 22,19.1 22,18 C22,16.9 22.9,16 24,16 M24,12 C20.68,12 18,14.68 18,18 C18,21.32 20.68,24 24,24 C27.32,24 30,21.32 30,18 C30,14.68 27.32,12 24,12 L24,12 Z" id="Shape" fill="url(#linearGradient-1)" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

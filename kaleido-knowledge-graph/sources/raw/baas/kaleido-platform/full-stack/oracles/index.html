@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracles</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/full-stack/oracles">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/oracles">https://docs.kaleido.io/baas/kaleido-platform/full-stack/oracles</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Oracles</h1></header><p>A core tenant of the design of a Blockchain, is that the Smart Contract logic is deterministic. That is, it can be executed multiple times, at any point in the future, and the result will be the same. In an Ethereum based Blockchain this requirement is <em>enforced</em> by having the guardrails of a purpose built execution environment, called the Ethereum Virtual Machine (EVM).</p>
+<p>Every node in the Blockchain network independently executes the transaction to confirm the outcome is the same.</p>
+<p>The execution can emit the events that we discussed in the previous section. But it cannot make requests to external systems, such as a Database, or an external REST / SOAP call to the internet or a private core system.</p>
+<p>This appears problematic when the on-chain business logic needs to act differently depending on the current state of another system. For example, if an on-chain Smart Contract needs to validate the state of an Order/Invoice in an external CRM system, the current price of a Commodity, or sensor readings from an IoT network.</p>
+<p>The solution is to <strong>bring the data on-chain</strong> using an Oracle.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="there-are-two-categories-of-oracle">There Are Two Categories of Oracle<a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/oracles#there-are-two-categories-of-oracle" class="hash-link" aria-label="Direct link to There Are Two Categories of Oracle" title="Direct link to There Are Two Categories of Oracle">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="push-model--curated-oracles">Push Model / Curated Oracles<a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/oracles#push-model--curated-oracles" class="hash-link" aria-label="Direct link to Push Model / Curated Oracles" title="Direct link to Push Model / Curated Oracles">​</a></h3>
+<p>A source of truth off-chain is specified/configured to push data on-chain at regular intervals. This allows on-chain logic to query the most recent copy of the state, and relies upon the reliability of the off-chain oracle service. The Oracle might be built bespoke to the private network, or use an established hosted Oracle solution like Rhombus.</p>
+<p>A <a href="https://www.kaleido.io/product/firefly-connectors" target="_blank" rel="noopener noreferrer">connector</a> could also listen for state changes in an external system, and stream those changes into the chain, providing a more targeted stream of data than a regular polling approach.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="pull-model--configurable-oracles">Pull Model / Configurable Oracles<a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/oracles#pull-model--configurable-oracles" class="hash-link" aria-label="Direct link to Pull Model / Configurable Oracles" title="Direct link to Pull Model / Configurable Oracles">​</a></h3>
+<p>The logic on-chain is broken down into multiple transactions. One transaction emits an event that requests an Oracle (or even multiple decentralized Oracles) to perform an action, such as make a REST call to a core system. The Oracle then submits the data back on-chain, and triggers the next transaction in the sequence that requires that data.</p>
+<p>This <strong>event-driven</strong> approach allows on-chain logic to integrate data from core systems, or the internet, on-demand. The request can be customized with parameters, to pull specific information on-chain. <a href="https://www.kaleido.io/blockchain-platform/chainlink" target="_blank" rel="noopener noreferrer">Chainlink</a> provides a well established set of Solidity code libraries, as well as a highly configurable job specification language, to orchestrate off-chain actions in response to on-chain logic.</p></div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenancy &amp; Isolation</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/tenancy-isolation">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/tenancy-isolation">https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/tenancy-isolation</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Tenancy &amp; Isolation</h1></header><p>Kaleido has robust processes implemented to ensure the proper protection of critical key materials, secure virtual networking, strong authentication schemes, highly available runtime components, firewalls and logical isolation, encrypted transport, cross-cloud tunneling and disaster recovery. The content in this section will explore these security and cloud architectural components, with an aim to address the core concerns of IT Ops professionals and organizational risk officers.</p>
+<p><img decoding="async" loading="lazy" alt="Tenancy Model" width="2810" height="1574" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/tenancy_model-fd971856e8ac37d4cc4c950fb32e574d.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="network-layer">Network Layer<a href="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/tenancy-isolation#network-layer" class="hash-link" aria-label="Direct link to Network Layer" title="Direct link to Network Layer">​</a></h2>
+<ul>
+<li>Cloud native load balancers - ELB (elastic load balancers) and NLB (network load balancers)</li>
+<li>Serves a CA-signed and validated certificate for identity and validation</li>
+<li>TLS secured allowing for connection over HTTPS</li>
+<li>Default DDoS protection via the cloud native infrastructure services</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="application-layer">Application Layer<a href="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/tenancy-isolation#application-layer" class="hash-link" aria-label="Direct link to Application Layer" title="Direct link to Application Layer">​</a></h2>
+<ul>
+<li>Connections are ultimately targeting the node ingress</li>
+<li>Nginx utilized for HTTPS calls</li>
+<li>HA Proxy utilized for WebSocket calls</li>
+<li>Application Credentials (strongly generated username password) combinations authenticate access to the ingress.</li>
+<li>Kaleido does not persist plaintext username secrets, rather a salted hash is kept and used for verification</li>
+<li>Verified calls are granted access to the isolated virtual network encapsulating the blockchain layer</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="environments-and-nodes">Environments and Nodes<a href="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/tenancy-isolation#environments-and-nodes" class="hash-link" aria-label="Direct link to Environments and Nodes" title="Direct link to Environments and Nodes">​</a></h2>
+<ul>
+<li>Logical isolation per Kaleido network (environment)</li>
+<li>Network policies are used to isolate multi-tenant virtual environments across a shared VM pool</li>
+<li>Support for fully-dedicated VMs is available upon request to Kaleido</li>
+<li>Nodes are able to peer and gossip securely within their isolated environment</li>
+<li>Firewalls ensure no data leakage across isolated environments</li>
+<li>Resources are confined solely to the environment in which they are created.&nbsp; For example, application credentials in Environment A are unusable in Environment B</li>
+<li>Option for secure integration with user-controlled native cloud services.&nbsp; File system and key encryption, log streaming, file system backups and private connections.</li>
+<li>REST API Gateway available for idempotent at-least once delivery transaction submission via Kafka</li>
+<li>Event streams on a per-method subscription within smart contracts can send customized event payloads via Kafka to enumerated URLs</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="storage">Storage<a href="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/tenancy-isolation#storage" class="hash-link" aria-label="Direct link to Storage" title="Direct link to Storage">​</a></h2>
+<ul>
+<li>Elastic File System instances are mounted on nodes to support on-demand scaling</li>
+<li>The cloud native file systems come with default High Availability and Disaster Recovery safeguards built in</li>
+<li>Dedicated directories of the elastic file systems are mounted and provisioned to each node ensuring data isolation in a shared virtual environment</li>
+<li>KMS integrations can be used to further encrypt anything written or mounted in the filesystem</li>
+</ul></div>
+</body>
+</html>

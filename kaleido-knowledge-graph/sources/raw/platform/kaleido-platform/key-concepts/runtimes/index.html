@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtimes</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes">https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Runtimes</h1></header><p>Runtimes are the highly available container instances that run the function
+of the services. They allow for controlling the performance, topology, and
+scalability of the underlying service(s).</p>
+<p>CPU and Memory are allocated to runtimes using a <strong>size</strong> configuration.
+Certain runtime types may require persistent storage. The amount of storage can be configured
+where applicable.</p>
+<p>Some runtimes might contain multiple individual containers, if required by the
+operation of the runtime. For example the Smart Contract Management runtime
+contains separate containers for the initiation/orchestration of builds, and
+the actual compilation of Smart Contracts.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="deployment-zones">Deployment zones<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes#deployment-zones" class="hash-link" aria-label="Direct link to Deployment zones" title="Direct link to Deployment zones">​</a></h3>
+<p>A runtime can be scheduled within various topologies - whether they define network, geographical, and/or computing
+boundaries. Deployment zones are configured by platform administrators for defining the boundaries of one more zones,
+allowing the platform users to choose from the different deployment zones when creating runtimes.</p>
+<p>Subzones may be defined and provide the ability to further scope a runtime within a particular set, or subset, of
+boundaries.</p>
+<blockquote>
+<p><strong>NOTE</strong>: Only certain runtime types, generally those which do not support <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes#high-availability" target="_self">active/active high availability</a> and require
+<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes#storage-types" target="_self">storage</a>, allow for specifying a subzone.</p>
+</blockquote>
+<p>Otherwise, runtimes are designed and orchestrated to spread
+and/or move as needed within their given deployment zone.</p>
+<p>For example, the hosted Kaleido platform instances come equipped with a single deployment zone, identified by the region
+of the underlying Cloud Service Provider (CSP) i.e. AWS us-east-2. If the region has a concept of Availability Zones (AZ)
+within it, it will also have subzones for each AZ i.e. us-east-2a, 2b, 2c, etc.</p>
+<p>Contact Kaleido support if you are interested in customized deployment zones for your runtimes on the hosted platform. If
+you are a software user, contact your platform administrator to define additional deployment zones and/or subzones for
+your runtimes.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="storage-types">Storage types<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes#storage-types" class="hash-link" aria-label="Direct link to Storage types" title="Direct link to Storage types">​</a></h3>
+<p>Runtimes requiring persistent storage can control the type of underlying storage, such as whether its block storage versus a networked filesystem, or the underlying throughput configurations, etc. Storage types are configured by platform administrators
+for defining presets of parameters for the underlying CSP cloud storage, and optional quota / limits for the runtimes.
+Platform users can then choose from the configured storage types when creating such stateful runtimes, and if
+the storage type allows for it, configure or increase the amount of storage it has allocated.</p>
+<p>For example, the hosted Kaleido platform instances are configured with a single default storage type which uses
+autoscaling block storage limited to 100GiB per runtime (autoscaling rate limits apply).</p>
+<blockquote>
+<p><strong>NOTE</strong>: Because block storage on CSPs generally has AZ affinity for where it
+was provisioned, it is recommended to specify <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes#deployment-zones" target="_self">subzones</a> on stateful runtimes requiring storage if you wish to control
+what AZ your storage may be bound within.</p>
+</blockquote>
+<p>Contact Kaleido support if you are interested in customized storage types for your runtimes on the hosted platform, or
+wish to modify your storage quota and rate limits. For software platform users, contact your platform administrators for
+configuring storage types to meet your performance and availability requirements.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="high-availability">High availability<a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/runtimes#high-availability" class="hash-link" aria-label="Direct link to High availability" title="Direct link to High availability">​</a></h3>
+<p>High availability (HA) is configured by default on all service runtimes.</p>
+<p>Where active/active HA is supported by a service runtime, that service is deployed
+across all availability zones (AZ) of the underlying cloud platform.</p>
+<p>Where active/passive HA is supported with a stateless runtime (using a remote
+database or cloud storage for state), that HA failover will automatically
+be configured across all AZs.</p>
+<p>Some Web3 Chain Infrastructure runtimes require high performance local
+(SSD based) volumes for efficient operation. For example Blockchain and
+IPFS nodes. In these cases active/passive HA failover of an individual service
+runtime will be limited to a single AZ. This means that multiple service runtime
+deployments will be required for production resilience of the overall
+network.</p>
+<p>Where active/active HA and horizontal scaling is performed across such runtimes,
+the Kaleido platform provides separate active/active gateway services to
+perform sticky-session aware load balancing of traffic across the runtime
+instances. Thus allowing you to achieve production grade multi-AZ resilience
+of data and transactions in Web3 networks.</p>
+<blockquote>
+<p>See documentation on each individual service type for details of the HA
+model of the underlying runtime and any considerations for resilience and
+scalability in production environments.</p>
+</blockquote></div>
+</body>
+</html>

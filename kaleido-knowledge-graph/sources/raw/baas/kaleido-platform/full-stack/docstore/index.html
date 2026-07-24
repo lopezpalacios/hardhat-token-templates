@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-Chain Document Store</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/full-stack/docstore">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/docstore">https://docs.kaleido.io/baas/kaleido-platform/full-stack/docstore</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Off-Chain Document Store</h1></header><p>Use the document store service to securely upload and transfer files within a Kaleido environment.&nbsp;With blockchains being poorly suited for large payloads and sensitive data such as PII, an ancillary file sharing utility that can exist next to the chain provides immense benefit at both a business and security level.&nbsp;Transactions simply need to reference a file's hash, rather than dealing with the file contents directly.</p>
+<p>Any uploaded or received file can be conveniently organized using intuitive folder structures, and persisted in either Kaleido hosted storage or cloud-delegated and user-controlled services such as AWS S3 Buckets or Azure Blob containers.&nbsp;All transferred data is deterministically hashed, signed, compressed and asymmetrically encrypted in flight using proven public key infrastructure techniques, offering provable guarantees that only the intended recipient can effectively decrypt the packet.&nbsp;The service leverages the On-Chain Registry service for address look up and certificate functionality, as well as the Kaleido network's Kafka backbone for high throughput, fault tolerant reliable delivery and transport.&nbsp; Interaction with service is flexible, with support for the in-console graphical user interface, Kaleido RESTful APIs and socket.io connections for reliable event notification.</p></div>
+</body>
+</html>

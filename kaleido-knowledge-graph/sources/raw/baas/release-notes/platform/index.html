@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Platform Updates</title>
+<meta name="source" content="https://docs.kaleido.io/baas/release-notes/platform">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/release-notes/platform">https://docs.kaleido.io/baas/release-notes/platform</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>SaaS Platform Updates</h1></header><h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-7th-2026">July 7th 2026<a href="https://docs.kaleido.io/baas/release-notes/platform#july-7th-2026" class="hash-link" aria-label="Direct link to July 7th 2026" title="Direct link to July 7th 2026">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where consecutive successful logins for users with MFA configured could incorrectly trigger brute-force login protections.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-10th-2026">June 10th 2026<a href="https://docs.kaleido.io/baas/release-notes/platform#june-10th-2026" class="hash-link" aria-label="Direct link to June 10th 2026" title="Direct link to June 10th 2026">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where some users were unable to complete their profile setup after initial signup under certain circumstances.</li>
+<li>Platform: Fixed an issue where some users would encounter a blank screen after signing in under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-5th-2026">June 5th 2026<a href="https://docs.kaleido.io/baas/release-notes/platform#june-5th-2026" class="hash-link" aria-label="Direct link to June 5th 2026" title="Direct link to June 5th 2026">​</a></h2>
+<ul>
+<li>Updates:
+<ul>
+<li>Platform: Optimized login processing to help alleviate extended login times for some users.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where login attempts could encounter "Request Header Or Cookie Too Large" errors under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-25th-2026">March 25th 2026<a href="https://docs.kaleido.io/baas/release-notes/platform#march-25th-2026" class="hash-link" aria-label="Direct link to March 25th 2026" title="Direct link to March 25th 2026">​</a></h2>
+<ul>
+<li>Release version 1.0.79 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-16th-2026">February 16th 2026<a href="https://docs.kaleido.io/baas/release-notes/platform#february-16th-2026" class="hash-link" aria-label="Direct link to February 16th 2026" title="Direct link to February 16th 2026">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where contracts and chaincode sourced via GitHub branches or tags could return an error due to reference ambiguity under certain circumstances.</li>
+<li>Platform: Fixed an issue where Hyperledger Fabric peer explorers running in an AWS-hosted deployment zone would reindex all channels on restart. This patch can be applied by resetting the runtime or upgrading the associated environment if other version updates are also available.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-27th-2026">January 27th 2026<a href="https://docs.kaleido.io/baas/release-notes/platform#january-27th-2026" class="hash-link" aria-label="Direct link to January 27th 2026" title="Direct link to January 27th 2026">​</a></h2>
+<ul>
+<li>Updates:
+<ul>
+<li>Platform: We have completed the migration of our backend to a new support system. All support ticket management across the console and email will now be leveraging the new system.</li>
+<li>Platform: We have completed the migration of the Kaleido documentation. All content that was previously available can now be found in their new subsection <a href="https://docs.kaleido.io/baas" target="_self" rel="noopener noreferrer">here</a>. <em>Note: You must be signed into Kaleido in order to view this documentation.</em></li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-12th-2025">December 12th 2025<a href="https://docs.kaleido.io/baas/release-notes/platform#december-12th-2025" class="hash-link" aria-label="Direct link to December 12th 2025" title="Direct link to December 12th 2025">​</a></h2>
+<ul>
+<li>Updates:
+<ul>
+<li>Console: Early access to the next generation of Kaleido documentation is now available via the Documentation link on the top nav of the console or directly <a href="https://docs-vnext.kaleido.io/" target="_blank" rel="noopener noreferrer">here</a>.  The current documentation will remain available at <a href="https://docs.kaleido.io/" target="_self" rel="noopener noreferrer">https://docs.kaleido.io</a> until we complete the transition. <em>NOTE: You must be signed into Kaleido in order to view the next generation of Kaleido documentation.</em></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where contracts were unable to sucessfully compile due to validation errors under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-3rd-2025">December 3rd 2025<a href="https://docs.kaleido.io/baas/release-notes/platform#december-3rd-2025" class="hash-link" aria-label="Direct link to December 3rd 2025" title="Direct link to December 3rd 2025">​</a></h2>
+<ul>
+<li>Updates:
+<ul>
+<li>Platform: Initial migration to a new backend for manaing support tickets. Support ticket management within the console will follow a new experience. Email support will remain available throughout the transition with no interruption.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where an application credential could regenerate into an invalid string in some situations.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-8th-2025">October 8th 2025<a href="https://docs.kaleido.io/baas/release-notes/platform#october-8th-2025" class="hash-link" aria-label="Direct link to October 8th 2025" title="Direct link to October 8th 2025">​</a></h2>
+<ul>
+<li>Updates:
+<ul>
+<li>Platform: Initial migration to a new backend for managing support tickets. Support ticket management within the console will follow a new experience. Email support will remain available throughout the transition with no interruption.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where removing users from an organization would result in an <code>Internal Error</code> under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-1st-2025">August 1st 2025<a href="https://docs.kaleido.io/baas/release-notes/platform#august-1st-2025" class="hash-link" aria-label="Direct link to August 1st 2025" title="Direct link to August 1st 2025">​</a></h2>
+<ul>
+<li>Updates:
+<ul>
+<li>Platform: Minimum password length requirements are increased from 8 characters to 12. These new requirements are enforced for all new users and for all password changes/resets for existing users.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where logging in via the Azure Marketplace would result in an <code>Internal Error</code> being returned.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-20th-2024">December 20th 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#december-20th-2024" class="hash-link" aria-label="Direct link to December 20th 2024" title="Direct link to December 20th 2024">​</a></h2>
+<ul>
+<li>Release version 1.0.78 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="november-21st-2024">November 21st 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#november-21st-2024" class="hash-link" aria-label="Direct link to November 21st 2024" title="Direct link to November 21st 2024">​</a></h2>
+<ul>
+<li>Release version 1.0.77 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-28th-2024">October 28th 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#october-28th-2024" class="hash-link" aria-label="Direct link to October 28th 2024" title="Direct link to October 28th 2024">​</a></h2>
+<ul>
+<li>Release version 1.0.76 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-15th-2024">October 15th 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#october-15th-2024" class="hash-link" aria-label="Direct link to October 15th 2024" title="Direct link to October 15th 2024">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where some compiled contracts would report a failure due to validation errors even when the compilation executed successfully.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-9th-2024">October 9th 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#october-9th-2024" class="hash-link" aria-label="Direct link to October 9th 2024" title="Direct link to October 9th 2024">​</a></h2>
+<ul>
+<li>Release version 1.0.75 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-6th-2024">May 6th 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#may-6th-2024" class="hash-link" aria-label="Direct link to May 6th 2024" title="Direct link to May 6th 2024">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where some compiled contracts would remain in the <code>compiling</code> state when encountering an error during validation.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="april-2nd-2024">April 2nd 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#april-2nd-2024" class="hash-link" aria-label="Direct link to April 2nd 2024" title="Direct link to April 2nd 2024">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where billing summaries were unable to be generated for certain configurations leveraging sub-organizations.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-21st-2024">March 21st 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#march-21st-2024" class="hash-link" aria-label="Direct link to March 21st 2024" title="Direct link to March 21st 2024">​</a></h2>
+<ul>
+<li>Release version 1.0.74 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-8th-2024">February 8th 2024<a href="https://docs.kaleido.io/baas/release-notes/platform#february-8th-2024" class="hash-link" aria-label="Direct link to February 8th 2024" title="Direct link to February 8th 2024">​</a></h2>
+<ul>
+<li>Release version 1.0.73 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-14th-2023">December 14th 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#december-14th-2023" class="hash-link" aria-label="Direct link to December 14th 2023" title="Direct link to December 14th 2023">​</a></h2>
+<ul>
+<li>Release version 1.0.72 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="november-6th-2023">November 6th 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#november-6th-2023" class="hash-link" aria-label="Direct link to November 6th 2023" title="Direct link to November 6th 2023">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue that would result in an <code>Internal Error</code> when attempting to complete the binding to an Azure subscription during login under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-23rd-2023">October 23rd 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#october-23rd-2023" class="hash-link" aria-label="Direct link to October 23rd 2023" title="Direct link to October 23rd 2023">​</a></h2>
+<ul>
+<li>Release version 1.0.71 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-19th-2023">September 19th 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#september-19th-2023" class="hash-link" aria-label="Direct link to September 19th 2023" title="Direct link to September 19th 2023">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where REST API Gateway interfaces could report an invalid URL error under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-14th-2023">September 14th 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#september-14th-2023" class="hash-link" aria-label="Direct link to September 14th 2023" title="Direct link to September 14th 2023">​</a></h2>
+<ul>
+<li>Release version 1.0.70 delivered</li>
+<li>New:
+<ul>
+<li>Platform: We've updated FireFly release to <a href="https://github.com/hyperledger/firefly/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer">v1.2.1</a></li>
+<li>Console: Significant updates to managing your FireFly sandbox for v1.2.1. You can read more about our sandbox updates <a href="https://www.kaleido.io/blockchain-blog/hyperledger-firefly-sandbox" target="_blank" rel="noopener noreferrer">here</a>.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-24th-2023">July 24th 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#july-24th-2023" class="hash-link" aria-label="Direct link to July 24th 2023" title="Direct link to July 24th 2023">​</a></h2>
+<ul>
+<li>Release version 1.0.69 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-10th-2023">May 10th 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#may-10th-2023" class="hash-link" aria-label="Direct link to May 10th 2023" title="Direct link to May 10th 2023">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Smart Contract Management: Istanbul EVM version support and additional Solidity compiler versions</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where users were unable to restart the System Monitor node in their environment under certain circumstances.</li>
+<li>Console: Fixed an issue where users were unable to view their Support Inbox under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-31st-2023">March 31st 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#march-31st-2023" class="hash-link" aria-label="Direct link to March 31st 2023" title="Direct link to March 31st 2023">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where Users were unable to be added to an Organization under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-14th-2023">March 14th 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#march-14th-2023" class="hash-link" aria-label="Direct link to March 14th 2023" title="Direct link to March 14th 2023">​</a></h2>
+<ul>
+<li>Release version 1.0.68 delivered</li>
+<li>Fixes:
+<ul>
+<li>Console: Updated the creation of Node Configurations to have the default RPC gas cap match the block gas limit.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-22nd-2023">February 22nd 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#february-22nd-2023" class="hash-link" aria-label="Direct link to February 22nd 2023" title="Direct link to February 22nd 2023">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where resetting a runtime could result in the runtime ending in an unexpected state under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-21st-2023">February 21st 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#february-21st-2023" class="hash-link" aria-label="Direct link to February 21st 2023" title="Direct link to February 21st 2023">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Console: Help &amp; Support updated to provide better issue tracking within an Organization.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue due to which certain node deletions of signers in a Geth/POA environment would complete before the voting to remove them was complete.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-31st-2023">January 31st 2023<a href="https://docs.kaleido.io/baas/release-notes/platform#january-31st-2023" class="hash-link" aria-label="Direct link to January 31st 2023" title="Direct link to January 31st 2023">​</a></h2>
+<ul>
+<li>Release version 1.0.67 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Environment status API now includes the IDs of nodes which are unavailable or stopped in <code>health.nodes_down_id</code> and <code>health.nodes_stopped_id</code> arrays, respectively.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Clarified some help text on the Blockchain Application Firewall.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-27th-2022">December 27th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#december-27th-2022" class="hash-link" aria-label="Direct link to December 27th 2022" title="Direct link to December 27th 2022">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where password reset could fail to complete under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-20th-2022">October 20th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#october-20th-2022" class="hash-link" aria-label="Direct link to October 20th 2022" title="Direct link to October 20th 2022">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where new users would be forced to reload or log out and back in after making an initial plan selection under certain circumstances.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-19th-2022">October 19th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#october-19th-2022" class="hash-link" aria-label="Direct link to October 19th 2022" title="Direct link to October 19th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.66 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-18th-2022">October 18th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#october-18th-2022" class="hash-link" aria-label="Direct link to October 18th 2022" title="Direct link to October 18th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.65 delivered</li>
+<li>New:
+<ul>
+<li>Console: Enhance Gateway APIs table with searching by endpoint (API also available)</li>
+<li>Console: Added a Feedback button to easily share product feedback with the Kaleido support team</li>
+<li>Hyperledger Fabric: Support for configuring CouchDB as the state database, as well as LevelDB (API + console)</li>
+<li>Hyperledger Fabric: Support for configuring Private Data Collections (API only)</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Hyperledger Fabric: Fixed an issue where Fabric channel name constraints in Kaleido were inconsistent consistent with the Fabric runtime</li>
+<li>Platform: Fixed an issue where upgrades on paused environments could fail</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-6th-2022">October 6th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#october-6th-2022" class="hash-link" aria-label="Direct link to October 6th 2022" title="Direct link to October 6th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.64 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-21st-2022">September 21st 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#september-21st-2022" class="hash-link" aria-label="Direct link to September 21st 2022" title="Direct link to September 21st 2022">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where some runtimes could get stuck in a non-started state after executing a reset to apply a configuration update.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-13th-2022">September 13th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#september-13th-2022" class="hash-link" aria-label="Direct link to September 13th 2022" title="Direct link to September 13th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.63 delivered</li>
+<li>New:
+<ul>
+<li>Platform: We've updated Firefly to release <a href="https://github.com/hyperledger/firefly/releases/tag/v1.1.1" target="_blank" rel="noopener noreferrer">v1.1.0-rc.3</a></li>
+<li>Console: When logging out, the console now redirects a user configured with Open ID connect to the Open ID configured logout URL.</li>
+<li>Platform: We've added the ability to configure state trie flush interval to disk for Geth and Quorum nodes (API only).</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue which was now allowing users to configure <code>*</code> as CORS origin host in a protocol configuration.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-26th-2022">August 26th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#august-26th-2022" class="hash-link" aria-label="Direct link to August 26th 2022" title="Direct link to August 26th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.62 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Added support for custom policies in Hyperledger Fabric environments</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Updated form validation during signup that could result in being unable to complete the process under certain circumstances.</li>
+<li>Console: Fixed an issue due to which certain Eventstream URLs with encoded characters were not accepted in the UI.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-12th-2022">August 12th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#august-12th-2022" class="hash-link" aria-label="Direct link to August 12th 2022" title="Direct link to August 12th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.61 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Users are now able to <code>reset</code> the monitor node within their environment to re-apply the latest environment configurations. This action is currently available only via the API.</li>
+<li>Platform: Automated chaindata backups for Geth, Quorum, and Besu environments are now available. Additional details can be found <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/env-backup/">here</a>.</li>
+<li>Platform: Polygon Edge environments now support usage of the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction/">Blockchain Application Firewall</a>. Existing environments must be updated to v1.0.61 or later to leverage this functionality.</li>
+<li>Platform: GitHub Tags are now supported when specifying a GitHub source for your App's project source code.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue in chaincode management for Hyperledger Fabric which was resulting in unnecessary blocking of all channels during chaincode installation.</li>
+<li>Platform: Fixed an issue where Hyperledger FireFly was unable to be re-initialized with the same identity.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-29th-2022">July 29th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#july-29th-2022" class="hash-link" aria-label="Direct link to July 29th 2022" title="Direct link to July 29th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.60 delivered</li>
+<li>New:
+<ul>
+<li>Console: Updated default block period for new Polygon Edge environments to 5 seconds.</li>
+<li>Console: Fixed the email address that is displayed in a help center error message.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue which was resulting in errors with configured Logstream verification when applied to multiple runtimes in an environment.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-18th-2022">July 18th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#july-18th-2022" class="hash-link" aria-label="Direct link to July 18th 2022" title="Direct link to July 18th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.59 delivered</li>
+<li>New:
+<ul>
+<li>Platform: We've introduced beta support for Polygon Edge.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-8th-2022">July 8th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#july-8th-2022" class="hash-link" aria-label="Direct link to July 8th 2022" title="Direct link to July 8th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.58 delivered</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where users with a read-only role may encounter unexpected errors.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-17th-2022">June 17th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#june-17th-2022" class="hash-link" aria-label="Direct link to June 17th 2022" title="Direct link to June 17th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.57 delivered</li>
+<li>New:
+<ul>
+<li>Platform: New organizations with OIDC integrations are now available. Additional details can be found <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/enterprise-sso/">here</a></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where HD Wallet address roles were incorrectly reflected in the Tokens interface</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-26th-2022">May 26th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#may-26th-2022" class="hash-link" aria-label="Direct link to May 26th 2022" title="Direct link to May 26th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.56 delivered</li>
+<li>New:
+<ul>
+<li>Platform: HD Wallet runtimes are now available in <code>medium</code> and <code>large</code> sizes. Pricing details for the new sizes can be found <a href="https://www.kaleido.io/pricing" target="_blank" rel="noopener noreferrer">here</a>.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue that required a signing node to be present for the provisioning of a FireFly</li>
+<li>Console: Fixed an issue that caused immediate redirect after a FireFly provisioning error was encountered</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-9th-2022">May 9th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#may-9th-2022" class="hash-link" aria-label="Direct link to May 9th 2022" title="Direct link to May 9th 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.55 delivered</li>
+<li>New:
+<ul>
+<li>Console: As part of FireFly 1.0.0, the FireFly Sandbox UI is now available as well. Accessible on the FireFly node details page, you can use the sandbox to exercise core FireFly features such as tokens, messaging and smart contracts</li>
+<li>Console: Added a selectable option when creating a FireFly SuperNode where you can select the token plugin to use. The options are ERC20-ERC721 or ERC-1155</li>
+<li>Console: New option within Fabric channel management to remove a member from a channel</li>
+<li>Platform: Fabric protocol configurations are now available. Various FabConnect settings and Fabric logging levels can be customized</li>
+<li>Platform: Added Fabric external CA support. Configure an external Certificate Authority server, or, supply your own certificate and key</li>
+<li>Platform: Added support for taking backups of Fabric CA runtimes</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Azure KMS configuration now requires Azure Tenant ID to be configured in KMS configuration. Please note that this is a breaking change and will require an update to your Azure-based KMS configurations, if any, before upgrading your environment</li>
+<li>Platform: When configured with Azure KeyVault, Cloud HSM Signer now attempts a retry of transaction signing request on an unsuccessful verification of signature returned from Azure KeyVault</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-28th-2022">March 28th, 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#march-28th-2022" class="hash-link" aria-label="Direct link to March 28th, 2022" title="Direct link to March 28th, 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.54 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Hyperledger Fabric backup and logstream cloud configurations</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Public Ethereum Tether: Support for relaying checkpoints in environments with PrivateStack nodes</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-15th-2022">March 15th, 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#march-15th-2022" class="hash-link" aria-label="Direct link to March 15th, 2022" title="Direct link to March 15th, 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.53 delivered</li>
+<li>New:
+<ul>
+<li>Console: Fabric chaincode logs are now visible on the peer node logs page</li>
+<li>Platform: Added Fabric chaincode status per node (<code>not-installed</code>, <code>installed</code>, <code>approved</code>, <code>committed</code>)</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Enhanced Fabric chaincode status indicators on the chaincode details page</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-23rd-2022">February 23rd, 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#february-23rd-2022" class="hash-link" aria-label="Direct link to February 23rd, 2022" title="Direct link to February 23rd, 2022">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue that prevented more than one hybrid deployemnt zone from being managed per environment</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-21st-2022">February 21st 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#february-21st-2022" class="hash-link" aria-label="Direct link to February 21st 2022" title="Direct link to February 21st 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.52 delivered</li>
+<li>New:
+<ul>
+<li>Console: UI banner for Hyperledger Besu environments announcing that the Orion private transaction manager runtime will be removed after upgrading</li>
+<li>Console: Added Hyperledger Besu configuration options for large sized nodes: enable_trace_api, enable_revert_reason, gc_mode</li>
+<li>Console: Added support for Hyperledger FireFly with Hyperledger Fabric. To try it out, create a new environment selecting FireFly as the environment type and select Hyperledger Fabric as the blockchain protocol</li>
+<li>Console: Added Fabric chaincode status indicators to the chaincode details page - displaying installed, approved, and committed statuses</li>
+<li>Console: Added a REST API (Swagger/OpenAPI) exerciser for Hyperledger Fabconnect</li>
+<li>Console: Role Based Access Control
+<ul>
+<li>User roles can now be updated</li>
+<li>Added a new User role. Migrated all existing users with the Admin role to the new User role, while retaining the permissions</li>
+<li>Going forward, users assigned the Admin role will be able to manage other users within the organization, and view the Manage Organization section within the console</li>
+<li>Added a new Read Only user role. Users with this role cannot make changes to any resource within the organization</li>
+</ul>
+</li>
+<li>Console: Switched the default block period to 5 seconds for new FireFly environments using the IBFT consensus algorithm</li>
+<li>Platform:
+<ul>
+<li>Added Fabric chaincode support for Node.js .tar formats</li>
+<li>Enhanced peer's admin identity to revoke enrollment certificates</li>
+</ul>
+</li>
+<li>Platform: Added customization of event stream settings for catchup mode restgw_catchup_mode_block_gap and restgw_catchup_mode_page_size within the REST API Gateway configuration</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: We've improved the performance and data accuracy of the Fabric Blockchain Explorer</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-20th-2022">January 20th 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#january-20th-2022" class="hash-link" aria-label="Direct link to January 20th 2022" title="Direct link to January 20th 2022">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Platform: Faster block period tuning options (plan contingent - requires support request to enable)</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed error creating FireFly nodes in Starter environments with a single validator limitation</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-3rd-2022">January 3rd 2022<a href="https://docs.kaleido.io/baas/release-notes/platform#january-3rd-2022" class="hash-link" aria-label="Direct link to January 3rd 2022" title="Direct link to January 3rd 2022">​</a></h2>
+<ul>
+<li>Release version 1.0.51 delivered</li>
+<li>New:
+<ul>
+<li>Console: UI banner announcing upcoming rollout of 1.0.49 baseline maintenance on week of 14th Feb 2022
+<ul>
+<li>Only applicable to customers who have not yet applied 1.0.49 or newer</li>
+</ul>
+</li>
+<li>Console: Enhanced experience for initialization of Hyperledger FireFly environments, including ERC-1155 token support</li>
+<li>Console: Retirement of original "classic." UI experience after 18 month deprecation window. Redirects to V2 experience</li>
+<li>Console: Team plan renamed to Developer plan, better reflecting its purpose for rapid early stage development of solutions</li>
+<li>Platform: Self-service availability of medium and large sizes for Hyperledger Fabric orderer and peer nodes</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed a caching issue where total supply and symbol were displayed with incorrect values in some cases after clicking on an individual token in the Digital Assets view.</li>
+<li>PrivateLink: Support larger IPFS payload sizes (up to 128MB) when connecting via PrivateLink</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-15th-2021">December 15th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#december-15th-2021" class="hash-link" aria-label="Direct link to December 15th 2021" title="Direct link to December 15th 2021">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Deployed mitigations for Apache Log4j2 CVE-2021-44228. Known runtimes that contain a vulnerable Log4j2 include: all Corda deployments, all Besu deployments.
+<ul>
+<li>For environments that are not at the latest release, an upgrade to the latest release of Corda/Besu will apply these mitigations.</li>
+<li>Alternatively, users are recommended to <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/blockchain-nodes/#managing-your-node">reset</a> runtimes in order to apply these mitigations.</li>
+<li>If you are unsure whether your runtimes are affected or have already had mitigations applied, please contact support with the Name and ID of the environment(s) in question.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-10th-2021">December 10th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#december-10th-2021" class="hash-link" aria-label="Direct link to December 10th 2021" title="Direct link to December 10th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.50 delivered</li>
+<li>New:
+<ul>
+<li>Console: We've added support for creating Firefly nodes in existing non-firefly environments.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue due to which hard fork upgrade in some environments would not complete successfully.</li>
+<li>Console: Fixed an issue due to which the UI was allowing environments to be created with invalid Chain IDs.</li>
+<li>Console: Fixed an error displaying Protocol configuration associated with a node.</li>
+<li>Console: Fixed the default Geth log verbosity when creating a Protocol configuration.</li>
+<li>Console: Fixed an issue that was resulting in a delay displaying contracts promoted to an environment.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-22th-2021">October 22th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#october-22th-2021" class="hash-link" aria-label="Direct link to October 22th 2021" title="Direct link to October 22th 2021">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Console: Enhancements to sign-up experience</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-12th-2021">October 12th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#october-12th-2021" class="hash-link" aria-label="Direct link to October 12th 2021" title="Direct link to October 12th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.49 delivered</li>
+<li>Fixes:
+<ul>
+<li>IPFS: Fixed and issue adding PrivateLink networking configuration to an existing IPFS node</li>
+<li>Hyperledger Fabric: Fixed incorrect rejection of Chaincode names containing numeric characters 1-9</li>
+<li>Hyperledger FireFly: Fixed issue due to repository move after FireFly promoted from Labs to full Hyperledger project</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-28th-2021">September 28th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#september-28th-2021" class="hash-link" aria-label="Direct link to September 28th 2021" title="Direct link to September 28th 2021">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue that could sometimes cause FireFly to be unable to initialize properly during setup.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-14th-2021">September 14th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#september-14th-2021" class="hash-link" aria-label="Direct link to September 14th 2021" title="Direct link to September 14th 2021">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue due to which some Environments with a Protocol configuration would encounter an error during Resume/Upgrade operations for the environment or Node create/reset operations.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-9th-2021">September 9th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#september-9th-2021" class="hash-link" aria-label="Direct link to September 9th 2021" title="Direct link to September 9th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.48 delivered</li>
+<li>New:
+<ul>
+<li>Console: We've added support for Firefly with Hyperledger Besu provider.</li>
+<li>Console: <code>node_config</code> now has expanded parameters to configure advanced Kafka parameters.</li>
+<li>Console: AWS cloud configuration now supports newer fields such as <code>role_arn</code>.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue due to which information would not be displayed correctly for some account sign up.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-27rd-2021">August 27rd 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#august-27rd-2021" class="hash-link" aria-label="Direct link to August 27rd 2021" title="Direct link to August 27rd 2021">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Platform: Update to new <a href="https://azuremarketplace.microsoft.com/en-us/marketplace/apps/kaleidoinc1626787540168.kaleido" target="_blank" rel="noopener noreferrer">Azure Marketplace entry</a></li>
+<li>Billing: Internal enhancements to add additional options, supporting customer engagements</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-23rd-2021">August 23rd 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#august-23rd-2021" class="hash-link" aria-label="Direct link to August 23rd 2021" title="Direct link to August 23rd 2021">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Console: You can now manage your organization's support tickets through the new Help Center on the console.</li>
+<li>Console: The <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/rotate-signers/introduction/">Rotating Signers</a> service now has a new dashboard that can be found under Quorum/IBFT environments.</li>
+<li>Console: Configuration of RPC Gas Cap and various Cache tuning parameters for Geth/Quorum runtimes is available in Protocol Configuration.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where some supported countries were missing from our payment provider options.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-27th-2021">July 27th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#july-27th-2021" class="hash-link" aria-label="Direct link to July 27th 2021" title="Direct link to July 27th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.47 delivered</li>
+<li>New:
+<ul>
+<li>Console: We've added support for <a href="https://hyperledger.github.io/firefly/latest/" target="_blank" rel="noopener noreferrer">FireFly, a new multi-party orchestration framework</a>! To try it out, create a new environment and follow the FireFly prompts in the <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">console</a>.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue due to which the option to change the Size of an IPFS runtime was not available in the UI.</li>
+<li>Console: Fixed an issue due to a Blockchain Application Firewall created via API by setting a membership_id was not displayed in the UI.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-8th-2021">July 8th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#july-8th-2021" class="hash-link" aria-label="Direct link to July 8th 2021" title="Direct link to July 8th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.46 delivered</li>
+<li>New:
+<ul>
+<li>Platform: The <code>node_config</code> now has expanded parameters available for environments on release version 1.0.46 or later: rpc_gas_cap, geth_cache_size, geth_cache_database_share, geth_cache_trie_share, geth_cache_gc_share, geth_cache_snapshot_share, geth_cache_trie_rejournal_interval</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-10th-2021">June 10th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#june-10th-2021" class="hash-link" aria-label="Direct link to June 10th 2021" title="Direct link to June 10th 2021">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Console: Panel for Fabric CA runtimes includes a hostname for the HTTP endpoint</li>
+<li>Platform: Fixed an issue where nodes entered failed state after reset in some existing environments</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-8th-2021">June 8th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#june-8th-2021" class="hash-link" aria-label="Direct link to June 8th 2021" title="Direct link to June 8th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.45 delivered</li>
+<li>New:
+<ul>
+<li>Console: <code>Apps</code> experience have been revamped to be consistent across supported providers</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where incorrect resource limits were displayed in App to App messaging and Kaleido Document Exchange</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-18th-2021">May 18th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#may-18th-2021" class="hash-link" aria-label="Direct link to May 18th 2021" title="Direct link to May 18th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.44 delivered</li>
+<li>New:
+<ul>
+<li>Console: <code>Public Ethereum Tether</code> is now available in the new console.</li>
+<li>Console: <code>Contract Projects</code> under <code>Shared Assets</code> in the Network view has been renamed to<code>Apps</code></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue due to which Gateway API creation using a solidity upload was resulting in an error.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="april-18th-2021">April 18th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#april-18th-2021" class="hash-link" aria-label="Direct link to April 18th 2021" title="Direct link to April 18th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.43 delivered</li>
+<li>Fixes:
+<ul>
+<li>Console: Uploads to Kaleido Document Exchange larger than 10MB were failing when performed via the UI console</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="april-15th-2021">April 15th 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#april-15th-2021" class="hash-link" aria-label="Direct link to April 15th 2021" title="Direct link to April 15th 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.42 delivered</li>
+<li>New:
+<ul>
+<li>Console: We’ve made updates to our payment processing management to increase resiliency and to reduce transaction-related issues</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Add <code>jwks_url</code> as a supported type of <code>jwt_key_type</code> in OAuth Resource Manager configuration</li>
+<li>Platform: Fixed an issue where some services would be stuck in initializing after a restart</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-29th-2021">March 29th, 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#march-29th-2021" class="hash-link" aria-label="Direct link to March 29th, 2021" title="Direct link to March 29th, 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.41 delivered</li>
+<li>New:
+<ul>
+<li>Console: We've introduced support for <code>Identity Registry</code> in the new Console.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Swagger - Fixed an issue due to which 401 errors were sometimes returned when using Swagger UI on a node configured with Blockchain Application firewall.</li>
+<li>Console: Fixed an issue which prevented Configurations from being applied during Node creation.</li>
+<li>Console: When confirming Organizational Identity, fixed an issue due to which <code>Kaleido Unique Identifier</code> in an Externally Signed identity is incorrect.</li>
+<li>Console: Fixed an issue due to which App to App messaging destinations could not be created in the UI for members with externally signed identity already registered on-chain.</li>
+<li>Console: On HD Wallet creation, fixed an issue due to which the UI panel was reporting an "Upgrade Needed" incorrectly.</li>
+<li>Console: Clarify error message displayed when an App to App messaging or Document Exchange destination consists of disallowed characters.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="feb-27th-2021">Feb 27th, 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#feb-27th-2021" class="hash-link" aria-label="Direct link to Feb 27th, 2021" title="Direct link to Feb 27th, 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.40 delivered</li>
+<li>New:
+<ul>
+<li>Console: We've introduced support for <code>Identity Registry</code> in the new Console.</li>
+<li>Console: Blockchain Application firewall - Enable <code>Receipts/Filter/Subscribe</code> Chain Operations by default when creating a blockchain application firewall policy.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="jan-2nd-2021">Jan 2nd, 2021<a href="https://docs.kaleido.io/baas/release-notes/platform#jan-2nd-2021" class="hash-link" aria-label="Direct link to Jan 2nd, 2021" title="Direct link to Jan 2nd, 2021">​</a></h2>
+<ul>
+<li>Release version 1.0.39 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Support for new <code>P256K</code> key type in Azure Key Vault for newly created keys</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-22nd-2020">December 22nd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#december-22nd-2020" class="hash-link" aria-label="Direct link to December 22nd, 2020" title="Direct link to December 22nd, 2020">​</a></h2>
+<ul>
+<li>Release version 1.0.38 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Cloud HSM Signer now supports AWS KMS. <em>Note: Environments must be on release v1.0.38+ to leverage this support.</em></li>
+<li>Platform: IPFS now supports <code>large</code> deployments for organizations on the <code>Business</code> plan or higher</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where an incomplete list of pending invitations could be returned.</li>
+<li>Platform: Fixed an issue where resetting a service runtime would sometimes result in the service being stuck in the <code>initializing</code> state</li>
+<li>Platform: Fixed an issue where rate limiting was not correctly applied to service runtimes. <em>Note: Service runtime connection and request limits is <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/resource-limits/">the same as nodes</a> based on the size of the service runtime.</em></li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-8th-2020">December 8th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#december-8th-2020" class="hash-link" aria-label="Direct link to December 8th, 2020" title="Direct link to December 8th, 2020">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Console: Delete action added to invitations on the Memberships panel, in Network Governance</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue accessing Address Book on-chain profile data from a remote region</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="november-12th-2020">November 12th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#november-12th-2020" class="hash-link" aria-label="Direct link to November 12th, 2020" title="Direct link to November 12th, 2020">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue affecting some users creating an account with a mixed-case e-mail address.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-22nd-2020">October 22nd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#october-22nd-2020" class="hash-link" aria-label="Direct link to October 22nd, 2020" title="Direct link to October 22nd, 2020">​</a></h2>
+<ul>
+<li>Release version 1.0.37 delivered</li>
+<li>New:
+<ul>
+<li>Corda provider is now generally available.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-20th-2020">October 20th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#october-20th-2020" class="hash-link" aria-label="Direct link to October 20th, 2020" title="Direct link to October 20th, 2020">​</a></h2>
+<ul>
+<li>Release version 1.0.36 delivered</li>
+<li>New:
+<ul>
+<li>Console: Event streams can now be updated after creation</li>
+<li>Platform: IPFS now supports <code>medium</code> deployments for organizations on the <code>Business</code> plan or higher</li>
+<li>Platform: IPFS can be provisioned with either <code>flatfs</code> or <code>badgerds</code> in environments on release v1.0.36+</li>
+<li>Platform: We've updated the Team plan. Learn more <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/">here</a></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: We've improved the clarity around password validation when signing up as a new user</li>
+<li>Console/Platform: Fixed an issue where sub-organization usage could be incorrectly reported to their parent organization</li>
+<li>Platform: Fixed an issue where resetting a runtime could retain previous <code>networking</code> configuration details</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-2nd-2020">October 2nd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#october-2nd-2020" class="hash-link" aria-label="Direct link to October 2nd, 2020" title="Direct link to October 2nd, 2020">​</a></h2>
+<ul>
+<li>Release version 1.0.35 delivered</li>
+<li>New:
+<ul>
+<li>Console: We've updated Environment Setting with a panel to display current Active Chain Configuration and any Available Chain Configuration that can be applied to the environment using a Hard Fork.</li>
+<li>Console/Platform: For Quorum Environments, we've introduced a new option in Environment Settings &amp; API to Hard Fork and Upgrade to Quorum 2.7, from earlier releases of Quorum.</li>
+<li>Platform: We've updated the Starter plan. Learn more <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/">here</a></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an intermittent error where users might encounter a 504 Gateway Timeout when compiling Contracts.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-10th-2020">September 10th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#september-10th-2020" class="hash-link" aria-label="Direct link to September 10th, 2020" title="Direct link to September 10th, 2020">​</a></h2>
+<ul>
+<li>Release version 1.0.34 delivered</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fix issue attaching Credit Card billing affecting some users</li>
+<li>Platform: Fix issue viewing historical invoices affecting some users</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-4th-2020">September 4th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#september-4th-2020" class="hash-link" aria-label="Direct link to September 4th, 2020" title="Direct link to September 4th, 2020">​</a></h2>
+<ul>
+<li>Release version 1.0.33 delivered</li>
+<li>New:
+<ul>
+<li>Console: We've updated the Environment Settings to include details such as the Chain ID which were previously only available via API</li>
+<li>Console: Enhance supported for upgradable contracts by allowing a new ABI and DevDocs to be attached to an existing compiled contract, and to re-promote that new interface to each environment.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where Advanced Protocol Configuration was not applied to the runtimes unless a Node Reset was performed as a separate action after applying the configuration</li>
+<li>Console: Blockchain Application Firewall/Kaleido Managed Wallet: Add Trace level logging for debugging purposes</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-19th-2020">August 19th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#august-19th-2020" class="hash-link" aria-label="Direct link to August 19th, 2020" title="Direct link to August 19th, 2020">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Console: Network Invitations can now be managed entirely from the new console</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where Document Exchange dashboards would occasionally display empty directories as populated, and vice versa</li>
+<li>Console: Fixed an issue where invalid memberships were sometimes included in membership selectors (for example, when adding a node)</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-14th-2020">August 14th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#august-14th-2020" class="hash-link" aria-label="Direct link to August 14th, 2020" title="Direct link to August 14th, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.32 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Allow starter/team organizations to decline organizations to join a Consortia</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed a UI issue registering new memberships in the on-chain registry in some older environments</li>
+<li>Console: Fixed default block period for newly created Enterprise IBFT environments to be 10s</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-10th-2020">August 10th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#august-10th-2020" class="hash-link" aria-label="Direct link to August 10th, 2020" title="Direct link to August 10th, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.31 delivered</li>
+<li>New:
+<ul>
+<li>B2B:
+<ul>
+<li>New dashboard experience for App2App and Document Exchange</li>
+<li>At-a-glance metrics and monthly usage reports</li>
+<li>Quickly and easily set up and test your messaging or browse your documents</li>
+<li>Medium and Large instances of App2App and Document Exchange now available</li>
+</ul>
+</li>
+<li>Console: New HD Wallet, IPFS, and Chainlink dashboards</li>
+<li>Console: Enhanced REST API (Swagger/OpenAPI) exerciser built into console - no longer opens a new window</li>
+<li>Console: Customize your environment during creation with details like Chain ID and block period</li>
+<li>Console: Improved node customization now available: tweak you gas limit, gateway setup, and more</li>
+<li>Console + Platform: Sub-organizations and new organization management options are now available -- <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/orgs-and-users/">find out more here</a></li>
+<li>Console + Platform: Separated <code>upload</code> type of contract project from <code>precompiled</code>
+<ul>
+<li>Adds npm / Truffle dependency support for uploaded Solidity source / zip projects</li>
+</ul>
+</li>
+<li>API Gateway (requires upgrading to v1.0.31+):
+<ul>
+<li>Event streams can now be updated after creation</li>
+<li>Event stream events now contain timestamps</li>
+<li>ABIEncoderV2 is now supported</li>
+<li>HD Wallet addresses now supported</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where UI-based application credentials could be reset by the user</li>
+<li>Console: Fixed an issue where uploading a Contract project could result in timeouts in some scenarios</li>
+<li>Platform: Fixed an issue where some runtimes were being provisioned with incorrect resource allocations</li>
+<li>Platform: Fixed an issue where runtime sizes could be modified to values invalid on the user's current plan level</li>
+<li>Platform: Fixed an issue where the Blockchain Application Firewall was not using the correct Chain ID for the associated environment</li>
+<li>Platform: Fixed an issue where an invalid Chain ID could be provided during environment creation resulting in an inoperable environment</li>
+<li>Platform: Fixed an issue where SSO did not always prompt the user for account selection</li>
+<li>Platform: Fixed an issue where being a member of many organizations could result in being unable to successfully sign in</li>
+<li>Platform: Fixed an issue where logs were failing to stream to CloudWatch when a log stream configuration was attached to a node</li>
+<li>App2App: Fixed an issue where externally manageddestinations could become unusable (requires upgrading to v1.0.31+)</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-21st-2020">July 21st, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#july-21st-2020" class="hash-link" aria-label="Direct link to July 21st, 2020" title="Direct link to July 21st, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.30 delivered</li>
+<li>Fixes:
+<ul>
+<li>Blockchain Application Firewall (BAF): Fixed error applying policy with JWT verification disabled</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-15th-2020">July 15th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#july-15th-2020" class="hash-link" aria-label="Direct link to July 15th, 2020" title="Direct link to July 15th, 2020">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Console: Google social login enabled</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-1st-2020">July 1st, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#july-1st-2020" class="hash-link" aria-label="Direct link to July 1st, 2020" title="Direct link to July 1st, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.29 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Private Stack self-managed nodes - GA release (requires entitlement)</li>
+<li>Console: Enhanced for Event Streams available in the new console - significant enhancements to functionality</li>
+<li>Console: Multi-factor authentication (MFA) support now available on all logins</li>
+<li>Console: Organization level enforcement of MFA on Business and Enterprise plan tiers</li>
+<li>Console: Enhanced experience for Ether pool available in the new console</li>
+<li>Console: Enhanced password change and reset experience</li>
+<li>Console: All new environments created are multi-region capable by default, where supported by the consensus algorithm (plan limits to region counts still apply)</li>
+<li>Console: Enhancements to Cloud HSM Signer UX, including refreshing the account list from the signing device</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Azure marketplace: Resolves an issue logging in via the new console</li>
+<li>Digital Assets: Transaction history API/UX improvements for individual tokens with many thousands of transfers</li>
+<li>Invoices: Resolves an issue where invoices were only available from specific console regions for each organization</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-17th-2020">June 17th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#june-17th-2020" class="hash-link" aria-label="Direct link to June 17th, 2020" title="Direct link to June 17th, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.28 delivered</li>
+<li>New:
+<ul>
+<li>Console: Improved "Manage Organization" experience, for visibility of billing, usage, and subscription level</li>
+<li>Platform: Ethereum chains hard fork operations are performed separately from release upgrades, environments stay at the same release after hard fork</li>
+<li>Console: Hard fork management in environment settings panel to detect applicable hard forks with one-click application</li>
+<li>Console: Ability to create AWS and HashiCorp configurations for CloudHSM signers</li>
+<li>Console: Enhanced Cloud HSM signer dashboard to add new accounts and obtain connection URLs</li>
+<li>Console: Ability to add or remove individual Nodes, including the System Monitor, as block signers in IBFT or POA environments</li>
+<li>Platform: We've updated the Starter plan. Learn more <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/resource-limits/">here</a></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed a display issue in the block explorer where Raft timestamps were interpreted as milliseconds instead of nanoseconds.</li>
+<li>Console: Display more informative error messages from login failures</li>
+<li>Platform: Fixed an issue where some services were not aware of other runtimes within the same environment.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-22nd-2020">May 22nd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#may-22nd-2020" class="hash-link" aria-label="Direct link to May 22nd, 2020" title="Direct link to May 22nd, 2020">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Console: Improved experience for changing your plan</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Added more information to Token Factory in cases where a hard fork upgrade of the chain is required</li>
+<li>Console: Fixed linking a new AWS Marketplace subscription to Kaleido account, when using the new console</li>
+<li>Console: Corrected wording on digital assets homepage to help users find the existing Atomic Swap and Zero Knowledge Proof functionality</li>
+<li>Console: Fixed typo in environment creation</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-11th-2020">May 11th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#may-11th-2020" class="hash-link" aria-label="Direct link to May 11th, 2020" title="Direct link to May 11th, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.27 delivered</li>
+<li>New:
+<ul>
+<li>Console: <strong>New</strong> Console experience with even more improvements! This is now the default view for the console (don't worry, you can still access the previous one from the header once you sign in if you need).</li>
+<li>API: Stop and Start a node in an environment</li>
+<li>API: Node configuration now provides additional tuning parameters for API Gateway</li>
+<li>API: Environments that do not support constantinople are now eligible for an optional hard fork during an upgrade.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Fixed an issue where contracts leveraging solc compiler v6 would fail to compile</li>
+<li>Platform: Fixed an issue which resulted in genesis config missing <code>constantinopleBlock</code> in new Multi Region environments</li>
+<li>Platform: Fixed an issue where nodes which were syncing were deleted before they were voted out of the chain's signer list</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="april-21st-2020">April 21st, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#april-21st-2020" class="hash-link" aria-label="Direct link to April 21st, 2020" title="Direct link to April 21st, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.26 delivered</li>
+<li>New:
+<ul>
+<li>Console: Preview our <strong>new</strong> Console experience -- access it by signing in and following the link at the top of the dashboard</li>
+<li>Platform: CloudHSM Signer service and configuration -- <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/cloudhsm/introduction/">learn more about the new service here</a></li>
+<li>Platform: App2App Messaging and Document Store services are now supported in multi-region deployments for environments &gt;=v1.0.26</li>
+<li>Platform: Managed contracts with no successful compilations can now be deleted</li>
+<li>API: Services can now be reset in the same way as Nodes</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an issue where refreshing could cause an error</li>
+<li>Console: Fixes an issue where transaction pool status was not displayed for Besu environments</li>
+<li>Platform: Fixed an issue where consortium invitations were embedding incorrect console URLs</li>
+<li>Platform: Fixed an issue where usage metrics of the monitor node was not being retrieved correctly for some deployment combinations</li>
+<li>Platform: Fixed an issue where multi-region deployments could take a long time to reconcile networking changes between nodes/services</li>
+<li>Platform: Fixed an issue where new user emails were being stored in a case-sensitive manner when being added to an organization</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-23rd-2020">March 23rd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#march-23rd-2020" class="hash-link" aria-label="Direct link to March 23rd, 2020" title="Direct link to March 23rd, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.25 delivered</li>
+<li>Fixes:
+<ul>
+<li>Console: Fixed an error generating an API key from a region that is not the home region of the organization</li>
+<li>API: Fixed a 401 error using an API key generated for a user who has a home region that is not he same home region
+as the organization</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-16th-2020">March 16th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#march-16th-2020" class="hash-link" aria-label="Direct link to March 16th, 2020" title="Direct link to March 16th, 2020">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Enhanced Azure Marketplace sign-up to to support Microsoft Azure Active Directory accounts without a
+primary email address attached. All new Microsoft Azure Marketplace users of Kaleido must verify their
+email through a separate Kaleido login/registration. This verification occurs after clicking
+"Configure Account" in the "Software as a Service (SaaS) section of the Microsoft Azure portal.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-3rd-2020">March 3rd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#march-3rd-2020" class="hash-link" aria-label="Direct link to March 3rd, 2020" title="Direct link to March 3rd, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.24 delivered</li>
+<li>New:
+<ul>
+<li>Smart Contract Management: Constantinople EVM version support and additional Solidity compiler versions</li>
+<li>API: Add new Blockchain Application Firewall (BAF) <code>"templated": true</code> option to <code>rulesets</code></li>
+<li>Platform: Enhanced runtime infrastructure for metrics</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Correct access to <code>storage</code> configuration type (requires Business or Enterprise plan level)</li>
+<li>Platform: Reset of a node only transitioned to <code>Initializing</code> for a brief period, and returned to <code>Started</code> before reset was complete</li>
+<li>Login: "Your verification code" showed error "Required" for some browsers after pre-filling the verification code from an email</li>
+<li>Login: Improved error messages when logging in via a region that is not the home region for your account</li>
+<li>Console: Fixed old documentation links within Kaleido Connect</li>
+<li>Platform: Fixed an issue where services created with invalid cloud configurations could fail to deploy</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-17th-2020">February 17th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#february-17th-2020" class="hash-link" aria-label="Direct link to February 17th, 2020" title="Direct link to February 17th, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.23 delivered</li>
+<li>New:
+<ul>
+<li>Platform: Blockchain Application Firewall service and configuration -- <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction/">learn more about the new service here</a></li>
+<li>Platform: Multi-tenant support for node runtimes -- <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/multi-tenancy/">learn more about our approach to multi-tenancy here</a></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Platform: Remove global txpool limits from all node sizes to address scenario where some transactions in a txpool with a large "pending" list may not be processed</li>
+<li>Platform: Fixed an issue where upgrading services in a paused environment would incorrectly set the service state to <code>failed</code></li>
+<li>Platform: Fixed an issue where sign-up verification emails were intermittently not being sent</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-3rd-2020">February 3rd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#february-3rd-2020" class="hash-link" aria-label="Direct link to February 3rd, 2020" title="Direct link to February 3rd, 2020">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Platform: Allow environments where all resources are owned by a single member to be paused, in a decentralized consortium</li>
+<li>Platform: Improved instructions in error message when moving an existing user to Microsoft Azure Marketplace login + billing</li>
+<li>Platform: Improvements to Azure Marketplace unsubscribe flow</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-28th-2020">January 28th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#january-28th-2020" class="hash-link" aria-label="Direct link to January 28th, 2020" title="Direct link to January 28th, 2020">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Infrastructure: Fixed an issue that could result in the first Chainlink service in an environment failing to start</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-23rd-2020">January 23rd, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#january-23rd-2020" class="hash-link" aria-label="Direct link to January 23rd, 2020" title="Direct link to January 23rd, 2020">​</a></h2>
+<ul>
+<li>Release Version 1.0.22 delivered</li>
+<li>New:
+<ul>
+<li>Console: Pre-compiled contracts upload limit increased to 1MB</li>
+<li>Console: Account billing now supports payments with Azure Marketplace subscription</li>
+<li>Console: Ether Pool UI updated to support dispensing LINK tokens deployed by Chainlink services</li>
+<li>API: New ledger API endpoints added to query token transfers by wallet</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Token explorer UI goes blank if some tokens do not have a supply value</li>
+<li>Console: Flow to invite an organization can not be completed</li>
+<li>Console: Error inviting a new member to a decentralized consortium on the Business plan</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-8th-2020">January 8th, 2020<a href="https://docs.kaleido.io/baas/release-notes/platform#january-8th-2020" class="hash-link" aria-label="Direct link to January 8th, 2020" title="Direct link to January 8th, 2020">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Platform: All newly created blockchains will have Constantinople enabled in the genesis block
+<ul>
+<li>Includes all providers - Hyperledger Besu (Poa/IBFT), Quorum (RAFT/IBFT) and Go-ethereum (PoA)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Invoicing: Improved readability of Stripe invoices with changes to ordering and descriptions of the line items</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-23rd-2019">December 23rd, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#december-23rd-2019" class="hash-link" aria-label="Direct link to December 23rd, 2019" title="Direct link to December 23rd, 2019">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Infrastructure: Fix an issue that could result in nodes created soon after the creation of a multi-region environment to transition to a "failed" state</li>
+<li>Console: Fix a translation error when copying an application credential</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-20th-2019">December 20th, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#december-20th-2019" class="hash-link" aria-label="Direct link to December 20th, 2019" title="Direct link to December 20th, 2019">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Infrastructure: Fix an issue that could result in environments on the Starter plan to be paused earlier than intended.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-19th-2019">December 19th, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#december-19th-2019" class="hash-link" aria-label="Direct link to December 19th, 2019" title="Direct link to December 19th, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.21 delivered</li>
+<li>New:
+<ul>
+<li>Allow creation of certain services in any zone in the environment for Multi-Region environments</li>
+<li>Console: Announcement banner for automatic upgrade of back-level environments, week of 20th January 2020
+<ul>
+<li>See the <a href="https://status.kaleido.io/" target="_blank" rel="noopener noreferrer">Kaleido Status Page</a> for more details</li>
+</ul>
+</li>
+<li>Console: Ability to select region using dropdown when creating a service</li>
+<li>Console: Ability to select membership using dropdown when creating a service (previously on catalog panel)</li>
+<li>Console: Login for Azure users and Enterprise Organizations automatically redirects after inputting email address</li>
+<li>Console: Support for Azure Marketplace billing (new Kaleido plan rolling out in the Azure Marketplace)</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Allow contracts with bytecode up to 1MB to be deployed using Gateway API</li>
+<li>Console: Fix an issue with paginated results of contract queries</li>
+<li>Infrastructure: Fix an issue that could result in environment deletion taking longer than expected</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="november-25th-2019">November 25th, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#november-25th-2019" class="hash-link" aria-label="Direct link to November 25th, 2019" title="Direct link to November 25th, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Tech Preview tag removed from Microsoft Azure</li>
+<li>Tech Preview tag removed from Hyperledger Besu</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Allow owning organization to be specified on Consortium creation for a user who is a member
+of multiple organizations</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-31st-2019">October 31st, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#october-31st-2019" class="hash-link" aria-label="Direct link to October 31st, 2019" title="Direct link to October 31st, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.20 delivered</li>
+<li>New: None</li>
+<li>Fixes:
+<ul>
+<li>Console: Fix an issue with re-sending verification codes for new accounts</li>
+<li>Console: Fix environment metrics to cope with nodes deleted in the past 24 hours</li>
+<li>Console: Fix zero knowledge tokens service dashboard to cope with deleted node accounts</li>
+<li>Console: Fix link to api docs for zero knowledge tokens service dashboard</li>
+<li>Infrastructure: Fix an issue that could result in environment deletion taking longer than expected</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="october-7th-2019">October 7th, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#october-7th-2019" class="hash-link" aria-label="Direct link to October 7th, 2019" title="Direct link to October 7th, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.19 delivered</li>
+<li>New:
+<ul>
+<li>Feature: <strong>Smart Contract Management</strong></li>
+<li>Console: Branding change from Pantheon to Hyperledger Besu</li>
+<li>Private Networking support for HDWallet service (API only)</li>
+<li>Backup a node using a pre-signed URL to a file in a S3 bucket (AWS only, API only)</li>
+<li>Tech Preview: create a chain with Constantinople block enabled (API only)</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Console: Fix Azure backup configuration creation</li>
+<li>Infrastructure: Fix to prevent the creation of invalid networking configurations during certain environment upgrades</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-23-2019">September 23, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#september-23-2019" class="hash-link" aria-label="Direct link to September 23, 2019" title="Direct link to September 23, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Additional preparation for targeted migration of environments to latest infrastructure.</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Infrastructure: Some Chainlink and Openlaw services had improperly defined networking configurations resulting in a failure to start the service.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-16-2019">September 16, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#september-16-2019" class="hash-link" aria-label="Direct link to September 16, 2019" title="Direct link to September 16, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.18 delivered</li>
+<li>New service: <strong>Zero Knowledge Tokens</strong> - for private token transfers using zero knowledge proof technology</li>
+<li>Supported on Quorum running Raft or IBFT consensus</li>
+<li>Integrated with any ERC20 token contract</li>
+<li>The first Kaleido Labs service offering leading edge technologies with easy buttons</li>
+<li>Fixes:
+<ul>
+<li>Quorum/Raft: automatically fill the first three pre-byzantium blocks of new RAFT environments with transactions that cancel out each other (by transferring ETH back and forth), so client DApps can always assume byzantium blocks</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-12-2019">September 12, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#september-12-2019" class="hash-link" aria-label="Direct link to September 12, 2019" title="Direct link to September 12, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Preparation for targeted migration of environments to latest infrastructure</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="september-4-2019">September 4, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#september-4-2019" class="hash-link" aria-label="Direct link to September 4, 2019" title="Direct link to September 4, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.17 delivered</li>
+<li>New service: Document Store - for managing and transferring large, private off-chain data payloads
+<ul>
+<li>Support for AWS/Azure cloud private cloud storage</li>
+<li>Reliable end-to-end encrypted transfer over the Kaleido kafka messaging backbone</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Rotating Block Signers: Set maximum signers to 16</li>
+<li>Runtime: Some multi-region environments saw incomplete peer-connectivity, after adding app credentials</li>
+<li>API: Return txpool summary as numbers, not hex</li>
+<li>Token explorer: Enhancements to display when more than 25 separate ERC20/ERC721 contracts deployed on chain</li>
+<li>Console UI: Enhanced package of security related headers aligned with latest browser security standards (CSP, HSTS etc.)</li>
+<li>Console UI / REST API Gateway: Error displayed when deleting event streams, or subscriptions</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-15-2019">August 15, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#august-15-2019" class="hash-link" aria-label="Direct link to August 15, 2019" title="Direct link to August 15, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.16 delivered</li>
+<li>New:
+<ul>
+<li>Service: Rotating Signers service</li>
+<li>Infrastructure: TLS 1.2 enforced on load balancer (downgrade to TLS 1.1 disabled)</li>
+<li>Console, Quroum/Tessera: Add private transaction manager endpoint for sending externally signed transactions</li>
+<li>Console: Download details of the node pending transactions pool contents as a JSON file</li>
+<li>Runtime: Additional check to prevent removal of the last signer, in the case all others have been voted outside of Kaleido, or via rotating signers service</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Runtime: Some Pantheon environments on the starter tier that should have been paused due to inactivity, were not being paused</li>
+<li>Runtime: Problem voting nodes as signers, for environments with nodes containing many of thousands of wallet accounts on nodes</li>
+<li>Runtime: Problem voting nodes as signers, for environments with nodes containing many of thousands of wallet accounts on nodes</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-7-2019">August 7, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#august-7-2019" class="hash-link" aria-label="Direct link to August 7, 2019" title="Direct link to August 7, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.15 delivered</li>
+<li>New:
+<ul>
+<li>Restart an individual node from the Kaleido console console, via new "Actions" tab on a node</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>App2App: Kafka destination unavailable after pause/resume</li>
+<li>Console: Timing condition caused an error to be displayed to some users when create an application credential</li>
+<li>Console: Error displayed when creating a new AWS S3 backup configuration</li>
+<li>Console: Error when clicking into a node with a null name, created via the API</li>
+<li>Console: Error adding a new administrator/user to an organization</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="august-1-2019">August 1, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#august-1-2019" class="hash-link" aria-label="Direct link to August 1, 2019" title="Direct link to August 1, 2019">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Auto-pause: Some starter environments that should be paused due to inactivity, were not correctly paused</li>
+<li>Metrics: Storage was incorrectly reported as zero MB in some environments</li>
+<li>Runtime: Upgrading a paused environment, followed closely by resuming that environment, could lose peers after upgrade</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="july-26-2019">July 26, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#july-26-2019" class="hash-link" aria-label="Direct link to July 26, 2019" title="Direct link to July 26, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.14 delivered</li>
+<li>New:
+<ul>
+<li>Azure Key Vault KMS integration generally available for nodes</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Block Explorer: Intermittent failures querying data for some customers accessing cross-region</li>
+<li>Node Details / Metrics: Intermittent failures querying data</li>
+<li>Environment Dashboard: Improved responsiveness of UI to live updates</li>
+<li>Token Factory: Minor UI bug fixes</li>
+<li>Token Swaps: Minor UI bug fixes</li>
+<li>Azure Key Vault KMS integration: Addressed errors starting some nodes with KMS enabled</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-24-2019">June 24, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#june-24-2019" class="hash-link" aria-label="Direct link to June 24, 2019" title="Direct link to June 24, 2019">​</a></h2>
+<ul>
+<li>Release Version 1.0.13 delivered</li>
+<li>New:
+<ul>
+<li>API/UI: REST Gateway support for friendly contract names</li>
+<li>API/UI: Billing invoices now downloadable as PDFs</li>
+<li>API: Garbage collection mode now configurable for Geth/Quorum nodes via node configurations</li>
+<li>API: Sync mode now configurable for Geth/Quorum nodes via node configurations</li>
+<li>API: Nodes and member services can now be restarted individually</li>
+<li>API: New nodes created while on the starter plan will be a new "starter" size rather than the previous "small" size</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>UI: Fixed an issue where the billing panel would not load on subsequent page loads</li>
+<li>UI: Fixed an issue where environment creation would not display the default region</li>
+<li>UI: Fixed an issue where consortium invitations would not display if not viewed in the appropriate regional dashboard</li>
+<li>UI: Improvements to live updates and general responsiveness of the dashboard</li>
+<li>Runtime: Fixed an issue where the Public Ethereum Tether was not receiving the full list of nodes in the environment</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-12-2019">June 12, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#june-12-2019" class="hash-link" aria-label="Direct link to June 12, 2019" title="Direct link to June 12, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Docs: New documentation site launched</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Runtime: Upgrading a multi-region environment could result in incomplete peer information</li>
+<li>Runtime: Login via multiple regions in an edge condition could result in multiple Kaleido account profiles in different regions, owned by a single email</li>
+<li>API/UI: Funding an account through the Ether pool fails with a Pantheon provider</li>
+<li>API/UI: Backend microservice socket reconnections could expose API errors to queries on <code>/logs</code> API resources (nodes &amp; services)</li>
+<li>Runtime: Intermittent issue cleaning up resources for members leaving consortium participating in a multi-region environment</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-7-2019">June 7, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#june-7-2019" class="hash-link" aria-label="Direct link to June 7, 2019" title="Direct link to June 7, 2019">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Runtime: Fix to upgrade of Quorum environments older than Feb 21st 2019 that have not had nodes added/removed</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="june-6-2019">June 6, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#june-6-2019" class="hash-link" aria-label="Direct link to June 6, 2019" title="Direct link to June 6, 2019">​</a></h2>
+<ul>
+<li>Release Version V1.0.12 delivered</li>
+<li>New:
+<ul>
+<li>API: Allow Azure Backup configuration to be attached to a node/service</li>
+<li>API: Ethwallet deployments return API URL</li>
+<li>API: When attempting a JSON/RPC (web3) call against a paused node, improve the error message</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-29-2019">May 29, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#may-29-2019" class="hash-link" aria-label="Direct link to May 29, 2019" title="Direct link to May 29, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>API: Create environment block_period tuning IBFT extended to 5-20secs for IBFT</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Runtime: Email notification styling changes</li>
+<li>UI: Token Swaps</li>
+<li>UI: Hide wallet tab on Node Details for old environments</li>
+<li>UI: Clause Integration - smart contract installation failure</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="may-15-2019">May 15, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#may-15-2019" class="hash-link" aria-label="Direct link to May 15, 2019" title="Direct link to May 15, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Tokens: Factory, Swaps, Explorer, Asset Registry</li>
+<li>Pantheon</li>
+<li>Login experience</li>
+<li>Eth Wallet</li>
+<li>Node health dashboard</li>
+<li>API Gateway</li>
+<li>Event Streams</li>
+<li>Addressbook</li>
+<li>App2App Messenger</li>
+<li>Trufflebox</li>
+<li>Rhombus</li>
+<li>Chainlink</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="april-1-2019">April 1, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#april-1-2019" class="hash-link" aria-label="Direct link to April 1, 2019" title="Direct link to April 1, 2019">​</a></h2>
+<ul>
+<li>Release Version v1.0.10 delivered</li>
+<li>Fixes:
+<ul>
+<li>Unable to re-enter corrected Credit Card details after inputting incorrect details</li>
+<li>Some linked AWS accounts were under-charged, due to a problem steaming hourly billing data to the AWS Marketplace billing service.
+<ul>
+<li>No retroactive billing for used services will occur.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-29-2019">March 29, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#march-29-2019" class="hash-link" aria-label="Direct link to March 29, 2019" title="Direct link to March 29, 2019">​</a></h2>
+<ul>
+<li>Fixes:
+<ul>
+<li>Error resuming environments with the Public Ethereum Tether service deployed</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-27-2019">March 27, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#march-27-2019" class="hash-link" aria-label="Direct link to March 27, 2019" title="Direct link to March 27, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>New billing provider: Credit Card, powered by Stripe</li>
+<li>New API route to query the genesis configuration of an environment:
+<ul>
+<li>New: GET /api/v1/c/:consortium_id/e/:env_id/genesis</li>
+</ul>
+</li>
+<li>New API options on environment creation, to add additional accounts to be funded at the gensis of the chain (the alloc section of the genesis block)
+<ul>
+<li>Updated: POST /api/v1/c/:consortium_id/e/:env_id</li>
+<li><code>"prefunded_accounts": { "d785b4783eaa32535781a5e07a864d13e4275714": { "balance": "1234567890000000" } }</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Incorrect pause of some inactive environments at Team plan or higher</li>
+<li>Timing related errors observed in some environments establishing PKI identities for memberships, and viewing services</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-21-2019">March 21, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#march-21-2019" class="hash-link" aria-label="Direct link to March 21, 2019" title="Direct link to March 21, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>UI banner announcing upcoming rollout of 1.0.8 baseline maintenance on 19th April (only applicable to customers who have not yet applied 1.0.8 or newer)</li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li>Environment upgrade failed in some multi-region environments</li>
+<li>On-chain Registry UI failed to load when accessed from a region other than the one hosting the metadata for the environment</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-19-2019">March 19, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#march-19-2019" class="hash-link" aria-label="Direct link to March 19, 2019" title="Direct link to March 19, 2019">​</a></h2>
+<ul>
+<li>New:
+<ul>
+<li>Enable Kaleido ops to apply a specific release to a customer environment</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-15-2019">March 15, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#march-15-2019" class="hash-link" aria-label="Direct link to March 15, 2019" title="Direct link to March 15, 2019">​</a></h2>
+<ul>
+<li>Release Version v1.0.9 delivered</li>
+<li>New: Multi-region environments</li>
+<li>New: Kaleido managed self-signed PKI identity for membership</li>
+<li>New: On-chain Registry</li>
+<li>New: UX resdesign</li>
+<li>New: Smart Contract versions</li>
+<li>New: 0.3.0 CLI and SDK updates
+<ul>
+<li>Note: Use 0.2.0 for users with on-chain registry prior to Mar 15</li>
+</ul>
+</li>
+<li>Fix: Mark Azure Portal/Marketplace registration as complete after first login</li>
+<li>Fix: Default membership on a new consortium matchs the org name</li>
+<li>Fix: marketplace.kaleido.io deployment of Rhombus and Unchain.io integration</li>
+<li>Fix: Display node after creation in Console</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-12-2019">March 12, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#march-12-2019" class="hash-link" aria-label="Direct link to March 12, 2019" title="Direct link to March 12, 2019">​</a></h2>
+<ul>
+<li>New: Azure Cloud Support</li>
+<li>Fix: Block explorer contract verification file upload</li>
+<li>Fix: Constellation logs</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="march-8-2019">March 8, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#march-8-2019" class="hash-link" aria-label="Direct link to March 8, 2019" title="Direct link to March 8, 2019">​</a></h2>
+<ul>
+<li>Release Version v1.0.8 delivered</li>
+<li>New: Multi-region Consortia</li>
+<li>New: Multi-region Environments (API only)</li>
+<li>New: API Consortia and Environment deployment zone configuration</li>
+<li>New: Marketplace Integration Rhombus</li>
+<li>New: Marketplace Openlaw version update</li>
+<li>Fix: Block Explorer transaction details</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-22-2019">February 22, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#february-22-2019" class="hash-link" aria-label="Direct link to February 22, 2019" title="Direct link to February 22, 2019">​</a></h2>
+<ul>
+<li>New: Marketplace Integration Unchain</li>
+<li>New: Marketplace Integration Clause</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-21-2019">February 21, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#february-21-2019" class="hash-link" aria-label="Direct link to February 21, 2019" title="Direct link to February 21, 2019">​</a></h2>
+<ul>
+<li>Release Version v1.0.7 delivered</li>
+<li>New: Regen secret of app credentials</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-7-2019">February 7, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#february-7-2019" class="hash-link" aria-label="Direct link to February 7, 2019" title="Direct link to February 7, 2019">​</a></h2>
+<ul>
+<li>Fix: Node size tooltip</li>
+<li>Fix: Node size tooltip</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="february-6-2019">February 6, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#february-6-2019" class="hash-link" aria-label="Direct link to February 6, 2019" title="Direct link to February 6, 2019">​</a></h2>
+<ul>
+<li>Release Version v1.0.6 delivered</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-31-2019">January 31, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#january-31-2019" class="hash-link" aria-label="Direct link to January 31, 2019" title="Direct link to January 31, 2019">​</a></h2>
+<ul>
+<li>Release Version v1.0.5 delivered</li>
+<li>New: Added Clause Integration</li>
+<li>New: Kaleido Connect interactive mode</li>
+<li>New: Public Ethereum Tether dashboard</li>
+<li>New: Block Explorer 2.0 : UX and performance enhancements, enhanced smart contract verification</li>
+<li>New: Node Logs available from the node info view and the service dashboard view</li>
+<li>Improve: Service Dashboards no longer open in a new tab</li>
+<li>Improve: Public Ethereum Tether promoted to full marketplace service</li>
+<li>Improve: Audit log of consortium level actions taken</li>
+<li>Improve: Application Credentials UX</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-21-2019">January 21, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#january-21-2019" class="hash-link" aria-label="Direct link to January 21, 2019" title="Direct link to January 21, 2019">​</a></h2>
+<ul>
+<li>Improve: Environment creation advice on minimum environment sizes</li>
+<li>Fix: Block Explorer stalled indexing for some old environments after upgrading environment</li>
+<li>Fix: Public Ethereum Tether dashboard cleanup</li>
+<li>Fix: “Introduce Yourself” after consortia creation</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-20-2019">January 20, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#january-20-2019" class="hash-link" aria-label="Direct link to January 20, 2019" title="Direct link to January 20, 2019">​</a></h2>
+<ul>
+<li>Release V1.0.4 delivered</li>
+<li>New: Public Ethereum Tether</li>
+<li>New: Prevent deletion of service with the private key of Main-net Ethereum account</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="january-13-2019">January 13, 2019<a href="https://docs.kaleido.io/baas/release-notes/platform#january-13-2019" class="hash-link" aria-label="Direct link to January 13, 2019" title="Direct link to January 13, 2019">​</a></h2>
+<ul>
+<li>Release V1.0.2 delivered</li>
+<li>New: Audit log includes API key events</li>
+<li>Fixed: Display console after accepting invitation</li>
+<li>Improved: Transaction activity detection for automatic environment pausing</li>
+<li>Improved: Contact form</li>
+<li>Improved: Remove whitespace on account addresses</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-12-2018">December 12, 2018<a href="https://docs.kaleido.io/baas/release-notes/platform#december-12-2018" class="hash-link" aria-label="Direct link to December 12, 2018" title="Direct link to December 12, 2018">​</a></h2>
+<ul>
+<li>New: Billing management updates for negotiated enterprise contracts</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="december-11-2018">December 11, 2018<a href="https://docs.kaleido.io/baas/release-notes/platform#december-11-2018" class="hash-link" aria-label="Direct link to December 11, 2018" title="Direct link to December 11, 2018">​</a></h2>
+<ul>
+<li>New: manual migration of configurations (S3 backup / KMS) on existing nodes</li>
+<li>Fix: license acceptance</li>
+<li>Fix: creation of non-signer nodes in environments with initial signer permissioning enabled</li>
+<li>Fix: Trim spaces on funding account entry</li>
+<li>Fix: UI to delete failed services</li>
+</ul></div>
+</body>
+</html>

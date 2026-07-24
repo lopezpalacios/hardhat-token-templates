@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-chain (supervised)</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-supervised">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-supervised">https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-supervised</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Off-chain (supervised)</h1></header><p>Some assets are not part of a digital ledger, and transacting parties rely on third parties to enable trust</p>
+<p><img decoding="async" loading="lazy" alt="off-chain-supervised" width="1920" height="1080" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/off-chain-supervised-2bda210b1f9beef34af8ecbf210fefff.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-supervised#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h2>
+<p>Similar to the "trusted" variant on the previous page, this DvP includes an off-chain or "real world" process as a part of the trade. However, the transacting parties either do not have a sufficient level of trust in each other, or are required (by policy or regulation) to delegate that trust via external parties.</p>
+<p>The third parties in this flow may vary, but are frequently some form of:</p>
+<ul>
+<li><strong>intermediaries</strong> - third parties that hold assets during the course of a trade</li>
+<li><strong>notaries</strong> - third parties that validate the statements of the transacting parties in the trade</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="representative-flow">Representative flow<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-supervised#representative-flow" class="hash-link" aria-label="Direct link to Representative flow" title="Direct link to Representative flow">​</a></h2>
+<p>This flow is identical to the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-trusted/">trusted</a> variant, with the exception of how the off-chain portion is handled. Some common examples:</p>
+<ul>
+<li>Instead of transferring the off-chain items directly between parties, they are transferred to an <strong>intermediary</strong>, such as a settlement bank. This provides a form of locking that is identical to that provided by escrow contracts for the on-chain assets.
+<ul>
+<li>Leveraging different methods of locking assets on both the on- and off-chain portions of the trade means that more flexible choices can be made about the order in which assets may move (subject to the same atomicity constraints described in the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/multi-chain/">multi-chain</a> flow).</li>
+</ul>
+</li>
+<li>Third parties may or may not interact directly with the ledger - <strong>notaries</strong> may sign transactions directly to validate actions in the system, or may provide more "traditional" attestations that can be incorporated into the trade by the transacting parties.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="example">Example<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/off-chain-supervised#example" class="hash-link" aria-label="Direct link to Example" title="Direct link to Example">​</a></h2>
+<p>Similar to the previous example, to achieve this variant of DvP, the on-chain handling from the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/single-chain/">single chain</a> or <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/multi-chain/">multi-chain</a> examples can be combined with <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/activity-handling/">activity handling</a> to track the off-chain portion.</p></div>
+</body>
+</html>

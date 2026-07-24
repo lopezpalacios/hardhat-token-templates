@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystores</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview">https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Keystores</h1></header><p>Keys that are used for signing must reside in a resource known as a keystore. Once a keystore is created within a key manager, keys must be exist within a keystore before they can be used for signing.</p>
+<p>The Kaleido platform supports multiple different types of keystore. For more details on these key management options please refer to their relevant documentation:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/awscloudhsm/">AWS CloudHSM</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/awskms/">AWS KMS</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/azurekeyvault/">Azure Key Vault</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks/">Fireblocks</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/gcpkms/">Google Cloud Key Management</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/hashicorp/">HashiCorp Vault</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/hdwallets/">HD wallet</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/kaleido-keystore/">Kaleido keystore</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule/">Remote module</a></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="keystores-in-the-key-manager-service">Keystores in the key manager service<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview#keystores-in-the-key-manager-service" class="hash-link" aria-label="Direct link to Keystores in the key manager service" title="Direct link to Keystores in the key manager service">​</a></h2>
+<p>The key manager service offers a finite set of different keystore types that are a technology specific implementation of the platform's signing interface. They are also known as a <strong>keystore provider</strong>. Typically each of these keystore types offer the ability to:</p>
+<ul>
+<li>Discover or list existing signing keys</li>
+<li>Create new signing keys</li>
+<li>Perform signing with a signing key</li>
+</ul>
+<p>There are two fundamentally different modes of operation depending on the type of the keystore.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="direct-mapping-11">Direct mapping (1:1)<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview#direct-mapping-11" class="hash-link" aria-label="Direct link to Direct mapping (1:1)" title="Direct link to Direct mapping (1:1)">​</a></h3>
+<p>Every signing key in the keystore represents exactly one piece of key material that exists somewhere in some keystore provider. A keystore that uses direct mapping is responsible for managing the relationship between a key in the key manager service and the associated external key material. Furthermore:</p>
+<ul>
+<li>this is the only mode of operation that supports <strong>in-key-store</strong> signing, where signing is performed outside the keystore provider (for example in the backing remote HSM where the private key material resides).</li>
+<li>this is the only mode of operation that supports discovery of existing keys.</li>
+<li>where applicable it is strongly encouraged to consider the keystore provider the source of truth for all attributes about a key.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="key-derivation-many1">Key derivation (Many:1)<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview#key-derivation-many1" class="hash-link" aria-label="Direct link to Key derivation (Many:1)" title="Direct link to Key derivation (Many:1)">​</a></h3>
+<p>Multiple keys in the keystore can be derived from a single piece of key material in the keystore provider. A keystore that uses key derivation is responsible for implementing a key derivation scheme in its layer such as <a href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" target="_blank" rel="noopener noreferrer">BIP32</a>. Furthermore:</p>
+<ul>
+<li>the keys in the keystore are the source of truth for the relationship between the keys (and potential key paths) used by an application to instruct the resolution of a key, and indexes that provide the ability to recreate that key material. If those mappings are lost, the navigation instructions to find those key materials are also lost.</li>
+<li>the <code>index</code> of folders and keys in the keystore are intended ONLY for use in key derivation scenarios.</li>
+<li>any attributes about a key provide a source of reference information, that is not limited by the capabilities of the associated keystore provider.</li>
+</ul>
+<blockquote>
+<p>Note: A keystore folder does not have attributes nor is there a resource known as a folder constructor.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="keystore-discovery">Keystore discovery<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview#keystore-discovery" class="hash-link" aria-label="Direct link to Keystore discovery" title="Direct link to Keystore discovery">​</a></h3>
+<p>When you create a keystore you can optionally provide key discovery configuration as a mapping of key specs to public identifier types that are supported by the keystore provider. This configuration functions as the set of key spec and public identifiers to attempt to discover and create as part of a keystore discover request.</p>
+<p>A keystore discover request can be performed for keystore types that support it by sending a <code>POST</code> request to the <code>/api/v2/keystores/{keystore}/discover</code> key manager service API. The request will instruct the keystore provider for the keystore to perform the following actions:</p>
+<ul>
+<li>For each key spec entry in the configuration:
+<ul>
+<li>query for all keys of that spec type</li>
+<li>create a new key in the keystore that is a mapping to the key that was discovered in the associated keystore provider</li>
+<li>then for each public identifier type listed for that key spec:
+<ul>
+<li>create a public identifier of that type associated with the just created key</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>When calling the discover API route you can optionally provide a mapping of key specs to public identifier types (in the same format as keystore key discovery configuration) in the request body. The precedence of which configuration will be used for a discover call is:</p>
+<ul>
+<li>if a public identifier map is provided in the request then that takes precedence over any discovery configuration for the keystore</li>
+<li>if no map is provided provided then fallback to use the discovery configuration for the keystore</li>
+<li>if neither exist then no keys will attempted to be discovered</li>
+</ul>
+<p>Example of a request body for to a keystore of type <code>gcpKms</code> (Google Cloud Key Management):</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"publicIdentifiersMap"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"secp256k1"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">[</span><span class="token string" style="color: rgb(195, 232, 141);">"address_ethereum"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"address_ethereum_checksum"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">]</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"secp256r1"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">[</span><span class="token punctuation" style="color: rgb(199, 146, 234);">]</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Would attempt to discover keys of spec:</p>
+<ul>
+<li><code>secp256k1</code> - then create public identifiers of types <code>address_ethereum</code> and <code>address_ethereum_checksum</code> for each discovered key</li>
+<li><code>secp256r1</code></li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="further-details-on-the-behaviour-of-the-keystore-discover-api">Further details on the behaviour of the keystore discover API<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview#further-details-on-the-behaviour-of-the-keystore-discover-api" class="hash-link" aria-label="Direct link to Further details on the behaviour of the keystore discover API" title="Direct link to Further details on the behaviour of the keystore discover API">​</a></h4>
+<ul>
+<li>the list of discovered keys will be in created in a natural order that is deterministic and defined by the keystore provider</li>
+<li>if the keystore is configured with a <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keycreation/#key-constructors">key constructor</a>, keys are created without the key constructor being evaluated</li>
+<li>for each discovered key, a new key will only be created if it does <strong>not</strong> yet already exist in the keystore</li>
+<li>for each public identifier that attempts to be created for a newly discovered key, it will only be created if the value and type of that public identifier does <strong>not</strong> yet already exist in the key manager service (not just the keystore)</li>
+<li>discovery only results in the creation of new keys, it does not delete existing keys even when that key is no longer in the list discovered by the keystore's associated keystore provider</li>
+<li>discovery will not go and create any missing public identifiers for keys that already exist</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="summary-of-keystore-type-behaviour">Summary of keystore type behaviour<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview#summary-of-keystore-type-behaviour" class="hash-link" aria-label="Direct link to Summary of keystore type behaviour" title="Direct link to Summary of keystore type behaviour">​</a></h3>
+<p>The table below summarises the capability of all keystore types in the platform followed by additional details for each type.</p>
+<table><thead><tr><th>Type</th><th>Mode</th><th>Supports key creation</th><th>Signing support</th><th>Can discover existing keys</th></tr></thead><tbody><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/awscloudhsm/#key-creation">AWS Cloud HSM</a></td><td>Direct mapping</td><td>No</td><td>Full</td><td>Yes</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/awskms/#key-creation">AWS Key Management Service</a></td><td>Direct mapping</td><td>No</td><td>Full</td><td>Yes</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/azurekeyvault/#key-creation">Azure Key Vault</a></td><td>Direct mapping</td><td>No</td><td>Full</td><td>Yes</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks/#key-creation">Fireblocks</a></td><td>Direct mapping</td><td>Yes</td><td>Full</td><td>Yes</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/gcpkms/#key-creation">Google Cloud Key Management</a></td><td>Direct mapping</td><td>No</td><td>Full</td><td>Yes</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/hashicorp/#key-creation">HashiCorp Vault</a></td><td>Direct mapping</td><td>Yes</td><td>Sign transaction only</td><td>Yes</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/hdwallets/#key-creation">HD wallet</a></td><td>Key-derivation</td><td>Yes</td><td>Full</td><td>No</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/kaleido-keystore/#key-creation">Kaleido keystore</a></td><td>Direct mapping</td><td>Yes</td><td>Full</td><td>No</td></tr><tr><td><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule/#key-creation">Remote module</a></td><td>Either</td><td>Yes</td><td>Full</td><td>Yes (when implemented)</td></tr></tbody></table>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="keystore-default-attributes">Keystore default attributes<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/overview#keystore-default-attributes" class="hash-link" aria-label="Direct link to Keystore default attributes" title="Direct link to Keystore default attributes">​</a></h3>
+<p>When you create a keystore you can optionally provide default attributes for the keystore as a list of name and value pairs (of type <code>string</code>). When creating a key <code>attributes</code> can be used to include useful metadata about the key. Furthermore the inclusion of <code>attributes</code> can influence how a key is created in a keystore.</p>
+<p>When creating a key in a keystore the keystore's default attributes are used in the following manner:</p>
+<ul>
+<li>when creating the key in the Kaleido platform UI the key's attributes will be pre-populated with the keystore default attributes. You can modify them before creating the key.</li>
+<li>when creating the key using the Kaleido platform key manager REST API, if you don't provide any <code>attibutes</code> then the key will be created with the keystore default attributes. If you are creating a key in a keystore that has default attributes specified, but you want the key to be created without any attributes, then set the <code>attributes</code> value to <code>{}</code> in the key create request payload.</li>
+</ul></div>
+</body>
+</html>

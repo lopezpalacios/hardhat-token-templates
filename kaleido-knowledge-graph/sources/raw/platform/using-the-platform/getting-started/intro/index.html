@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started guide</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/getting-started/intro">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/getting-started/intro">https://docs.kaleido.io/platform/using-the-platform/getting-started/intro</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Getting started guide</h1></header><p>This guide provides an introduction to the Kaleido platform by creating a simple Web 3.0 solution using <strong>FireFly v2 connectors</strong>, the current generation of Kaleido's Web3 Middleware.</p>
+<p>Here we will demonstrate how to deploy, transact and index an <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="noopener noreferrer">ERC-20</a> token.</p>
+<p>Kaleido's Web3 Middleware generates a custom API for the ERC-20 smart contract, exposing its operations for deployment and transaction invocation. It also provides event streams that capture activity emitted by the contract, and the indexing logic that routes those events to the Digital Assets layer for processing.</p>
+<p>Kaleido's Digital Assets collects these contract events and records them in a highly performant, asset-aware data model, building a structured, queryable view of on-chain activity. It will be responsible for:</p>
+<ul>
+<li>listening to events from a deployed smart contract</li>
+<li>invoking off-chain logic that will:
+<ul>
+<li>model the on-chain token as an asset</li>
+<li>update ownership of token value in the data model when certain contract events occur, such as mint and transfer</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Using FireFly v1.x?</strong> If your stack uses Hyperledger FireFly v1.x middleware, refer to the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/firefly-v1-getting-started/deploy-erc20-contract/">FireFly v1.x getting started guide</a> for the equivalent walkthrough.</p>
+</blockquote>
+<p>The guide has the following steps:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/create-and-deploy-contract/">Create and deploy the ERC-20 contract</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/invoke-connector/">Mint and invoke the connector</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/index-and-model-assets/">Index contract activity and model the asset</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/getting-started-canton/">Getting started with Canton</a></li>
+</ul>
+<p>Upon completing this guide you will have a solution modeling on-chain activity as assets in the platform.</p>
+<blockquote>
+<p><strong>Pre-requisites</strong></p>
+<p>For this guide you need to be a user of the Kaleido platform with sufficient access permissions to the services used. Consult your Kaleido platform administrator if you do not have this access.</p>
+<p><strong>Services</strong>: the following stacks and services must already be provisioned in your environment. If they are not, follow the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts/">Platform setup</a> guide first:</p>
+<ul>
+<li>A Web3 Middleware stack with a configured EVM connector</li>
+<li>A Digital Assets stack with an asset manager</li>
+<li>A workflow engine service</li>
+</ul>
+<p><strong>Resources</strong>: the following must exist within those services before starting. If you have not yet created them, the steps at the bottom of this page will walk you through it:</p>
+<ul>
+<li>A signing key in the key manager</li>
+<li>An ERC-20 smart contract build in the smart contract manager</li>
+</ul>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="setting-up-pre-requisites">Setting up pre-requisites<a href="https://docs.kaleido.io/platform/using-the-platform/getting-started/intro#setting-up-pre-requisites" class="hash-link" aria-label="Direct link to Setting up pre-requisites" title="Direct link to Setting up pre-requisites">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-signing-key">Create a signing key<a href="https://docs.kaleido.io/platform/using-the-platform/getting-started/intro#create-a-signing-key" class="hash-link" aria-label="Direct link to Create a signing key" title="Direct link to Create a signing key">​</a></h3>
+<ul>
+<li>From the environment dashboard click the <strong>Key management</strong> panel.</li>
+<li>If you have not yet created a key manager, click <strong>Create key manager</strong> and accept the default configuration by clicking <strong>Create</strong>.</li>
+<li>Once the key manager is ready, click <strong>Add keystore</strong>.</li>
+<li>Select <strong>Kaleido HD wallet</strong> from the keystore type options.</li>
+<li>Give the keystore a name and make a note of the recovery passphrase. You will need this if you ever need to regenerate your HD wallet.</li>
+<li>Select <strong>Ethereum</strong> as the protocol to support.</li>
+<li>Click <strong>Add key</strong>, give the key a name, and press <strong>Create</strong>.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-an-erc-20-smart-contract-build">Create an ERC-20 smart contract build<a href="https://docs.kaleido.io/platform/using-the-platform/getting-started/intro#create-an-erc-20-smart-contract-build" class="hash-link" aria-label="Direct link to Create an ERC-20 smart contract build" title="Direct link to Create an ERC-20 smart contract build">​</a></h3>
+<ul>
+<li>From the environment dashboard click the <strong>Smart contract management</strong> panel.</li>
+<li>If you have not yet created a contract manager, click <strong>Create contract manager</strong> and accept the default configuration.</li>
+<li>Once the smart contract manager is ready, select <strong>Builds</strong> from the left navigation.</li>
+<li>Click <strong>Create build</strong>.</li>
+<li>In the <strong>Contract type</strong> dropdown select <strong>Fungible: ERC-20</strong>.</li>
+<li>Leave <strong>Premint</strong> at <code>0</code>.</li>
+<li>Under <strong>Features</strong> select <strong>Mintable</strong> and <strong>Ownable</strong>.</li>
+<li>Leave all other values at their defaults and click <strong>Next</strong>.</li>
+<li>Optionally give the build a name and a path to group your contracts, then click <strong>Create</strong>.</li>
+</ul>
+<p>Your smart contract build is now stored in the smart contract manager. Do not deploy it yet, it will be deployed by the EVM connector in the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/create-and-deploy-contract/">first step</a> of this guide.</p></div>
+</body>
+</html>

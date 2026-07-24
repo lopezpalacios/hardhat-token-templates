@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endpoint mTLS (CA) certificates</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/endpoint-mtls-certificates">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/endpoint-mtls-certificates">https://docs.kaleido.io/platform/kaleido-platform/key-concepts/endpoint-mtls-certificates</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Endpoint mTLS (CA) certificates</h1></header><p>Endpoint mTLS certificates are used in combination with mTLS enabled service endpoint hostnames.</p>
+<p>Multiple endpoint mTLS certificates can be added to one account.
+They define the valid CA certificates for incoming requests to mTLS endpoints.
+A request will be valid if the SSL certificate it presents is signed by any of the endpoint mTLS (CA) certificates on the owning account.</p>
+<p>mTLS can be optionally configured when creating <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/services/">service</a> endpoint hostnames.</p></div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Exchange Introduction</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction">https://docs.kaleido.io/baas/kaleido-services/document-store/introduction</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Document Exchange Introduction</h1></header><p><img decoding="async" loading="lazy" alt="Kaleido Document Store" width="5100" height="3300" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/infographic_docstore-1d57e77d5bece36c036b7c531bde6c7e.png"></p>
+<p>Use the document exchange service to securely upload and transfer files within a Kaleido
+environment. With blockchains being poorly suited for large payloads and sensitive data such as PII,
+an ancillary file sharing utility that can exist next to the chain provides immense benefit at both
+a business and security level. Transactions simply need to reference a file’s hash, rather than
+dealing with the file contents directly.</p>
+<p>Any uploaded or received file can be conveniently organized using intuitive folder structures, and
+persisted in either Kaleido hosted storage or cloud-delegated and user-controlled services such as
+AWS S3 Buckets or Azure Blob containers. All transferred data is deterministically hashed, signed,
+compressed and asymmetrically encrypted in flight using proven public key infrastructure techniques,
+offering provable guarantees that only the intended recipient can effectively decrypt the packet.</p>
+<p>Document exchange leverages the On-Chain Registry service for address look up and certificate
+functionality, as well as the Kaleido network’s Kafka backbone for high throughput, fault tolerant
+reliable delivery and transport. Interaction with the service is flexible, with support for the
+in-console graphical user interface, Kaleido RESTful APIs and socket.io connections for reliable
+event notification.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuring-your-document-exchange-runtime">Configuring your Document Exchange Runtime<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#configuring-your-document-exchange-runtime" class="hash-link" aria-label="Direct link to Configuring your Document Exchange Runtime" title="Direct link to Configuring your Document Exchange Runtime">​</a></h2>
+<p>Document exchanges are member-specific services and are only accessible by the owning organization.&nbsp;
+Use the Kaleido console as the recommended happy path to configure and deploy an instance of the
+Document Exchange Service.&nbsp; If you wish to use the Kaleido API, skip to the bottom of the page for
+instructions on programmatically configuring and provisioning the service.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="via-the-console">Via the console<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#via-the-console" class="hash-link" aria-label="Direct link to Via the console" title="Direct link to Via the console">​</a></h2>
+<ul>
+<li>Navigate to the <strong>B2B Communications</strong> tab under <strong>Manage Resources</strong> in an existing environment</li>
+<li>Go to <strong>Documents</strong> and click <strong>Add Runtime</strong></li>
+<li>Give the Runtime a name and click <strong>Next</strong></li>
+<li>Choose whether you would like to leverage the Kaleido-hosted storage service or integrate with an
+External Storage solution - either an AWS S3 Bucket or Azure Blob.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-storage">Kaleido storage<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#kaleido-storage" class="hash-link" aria-label="Direct link to Kaleido storage" title="Direct link to Kaleido storage">​</a></h3>
+<p>If you wish to use Kaleido storage, leave the selector on <strong>Kaleido Storage</strong> and click <strong>Next</strong>.&nbsp;
+This will result in your files being stored on a Kaleido-hosted container.</p>
+<p><img decoding="async" loading="lazy" alt="Provision Document Store" width="3016" height="1418" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/docstore_provision-be9e9a06942a43179f823b926440d2d8.png"></p>
+<p>Click&nbsp;<strong>Finish</strong> to provision the service.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="external-storage">External storage<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#external-storage" class="hash-link" aria-label="Direct link to External storage" title="Direct link to External storage">​</a></h3>
+<p>If you wish to delegate your file storage to an external storage provider, select <strong>External
+Storage</strong> and you will be prompted to either select or <strong>Create</strong> a Storage Configuration.</p>
+<ul>
+<li>For the sake of this walkthrough, select <strong>Create</strong> to create a new Storage Configuration.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="AWS Backed storage" width="3050" height="1528" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/docstore_choose_aws-0ea6062abaa59c44a5aa8ebc001de00a.png"></p>
+<p>In order to deploy a document exchange instance, we need to ensure that Kaleido can interact
+appropriately with your external service provider. In the case of document exchange, this is done by
+setting up a Storage Configuration.</p>
+<ul>
+<li>Select <strong>Add Storage</strong> on the resulting screen to begin setting up the configuration object for
+your desired cloud storage instance.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="AWS Add storage" width="3384" height="1748" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_storage-39e8264b307b7c3b0c1fb07921153a65.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="aws-s3-storage">AWS S3 Storage<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#aws-s3-storage" class="hash-link" aria-label="Direct link to AWS S3 Storage" title="Direct link to AWS S3 Storage">​</a></h3>
+<p>If you are using AWS, you will need to name the storage instance and then select <strong>AWS</strong> under
+<strong>Configuration Provider</strong>. Next, you need to grant Kaleido access to your S3 Bucket by passing it
+the AWS region, Bucket name and Role ARN associated with the permissions in question. See the next
+section for guidance on generating the Role ARN.</p>
+<p><img decoding="async" loading="lazy" alt="AWS Config Info" width="3396" height="1720" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/cloud_config_info-c6be73143b8e7a507af07270829c11cc.png"></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuring-iam-role">Configuring IAM Role<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#configuring-iam-role" class="hash-link" aria-label="Direct link to Configuring IAM Role" title="Direct link to Configuring IAM Role">​</a></h4>
+<p>To generate the required Role ARN at this stage, you will need to follow these steps:</p>
+<ul>
+<li>Log into the AWS console and navigate to the <strong>IAM Service</strong>.</li>
+<li>Click the <strong>Roles</strong> tab in the IAM navigation panel and proceed to <strong>Create a New Role</strong>.</li>
+<li>Under <strong>Trusted entity type</strong>, select <strong>AWS Account</strong> then select <strong>Another AWS account</strong> and use
+Kaleido's account ID 271815176711 in the Account ID field.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="AWS IAM Config" width="1692" height="857" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/IAM_config-613c0a61e2e8e8d030c8be115d0f3b9a.png"></p>
+<ul>
+<li>Skip Permissions, Tags, and finish creating the role by specifying a Role Name.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="configuring-s3-policy">Configuring S3 Policy<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#configuring-s3-policy" class="hash-link" aria-label="Direct link to Configuring S3 Policy" title="Direct link to Configuring S3 Policy">​</a></h4>
+<p>You now need to generate an S3 Policy to grant necesssary access permissions to the role that was
+just created.</p>
+<blockquote>
+<p><strong>NOTE</strong>: Please note that the following steps can and should be customized as per the security
+requirements of your organization. The following instructions will highlight minimum steps for
+granting access to one sample S3 bucket for the sake of this walkthrough.</p>
+</blockquote>
+<ul>
+<li>In the lefthand navigation panel select <strong>Policies</strong> and click <strong>Create Policy</strong> at the top right
+of the screen</li>
+<li>Choose <strong>S3</strong> as the Service.
+<ul>
+<li>In the <strong>Actions</strong> tab, enable <strong>Read</strong> and <strong>Write</strong> access.</li>
+<li>In the <strong>Resources</strong> tab, select <strong>Specific</strong> and modify the object permissions to include the
+bucket(s) in question and <strong>Any</strong> objects within.</li>
+</ul>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="AWS Policy Config" width="1620" height="1064" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/policy_config-ec6a7e84a65c9f5e0e6cc840babed000.png"></p>
+<ul>
+<li>Create a name for the policy and review it, ensuring that you have provided full read and write
+access to the bucket(s) in question. Click <strong>Create policy</strong> to finish.</li>
+</ul>
+<p>Now that you have created the S3 Policy, you need to attach it to the Role you previously created.</p>
+<ul>
+<li>Navigate to <strong>Roles</strong> in the left nav and select your previously created role</li>
+<li>In the top right, select <strong>Add permissions</strong> and <strong>Attach policies</strong></li>
+<li>Select the policy you previously created and click <strong>Attach policies</strong> in the bottom right</li>
+</ul>
+<p>Now you can go to the <strong>Role</strong> you have created and copy the <strong>ARN</strong> into the <strong>Role ARN</strong> field in
+Kaleido and click <strong>Finish</strong> to deploy your Cloud Storage instance.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="editing-iam-roles-trust-policy">Editing IAM Role's Trust Policy<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#editing-iam-roles-trust-policy" class="hash-link" aria-label="Direct link to Editing IAM Role's Trust Policy" title="Direct link to Editing IAM Role's Trust Policy">​</a></h4>
+<p>Once you have created your Cloud Storage instance in Kaleido, the last step is to edit the <strong>Trust
+relationship</strong> of your AWS role to guarantee Kaleido's ability to perform actions with the role in
+question. To do this, you will need to add a string of id's generated by Kaleido into the <strong>Trusted
+entities</strong> object in the AWS console.</p>
+<ul>
+<li>First, you will need to assemble an <strong>external_id</strong> string with a syntax of
+<code>${configuration_id}-${external_id_seed}-external-id</code>, where <code>configuration_id</code> is the ID of the
+Cloud Storage object and <code>external_id_seed</code> is the External ID Seed of the Cloud Storage
+configuration object. Both values are highlighted in the image below:</li>
+</ul>
+<blockquote>
+<p>For example, if the "id" of the instance is <code>u0jj4apxhw</code> and "external_id_seed" is <code>u0f5drkxrb</code>,
+then the fully assembled <strong>external_id</strong> string would be <code>u0jj4apxhw-u0f5drkxrb-external-id</code>.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Cloud AWS Store Info" width="1401" height="776" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/cloud_storage_info-984223482548f4e88a3ba1aad2b86566.png"></p>
+<ul>
+<li>You will then navigate to your AWS role and select <strong>Trust relationships</strong> and click <strong>Edit trust
+policy</strong> in the top right.</li>
+<li>In the resulting JSON config, you will need to paste the following into the <strong>'Condition'</strong>
+parameter and click <strong>Update policy</strong>.</li>
+</ul>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">"Condition": {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "StringEquals": {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">		"sts:ExternalId": "&lt;external id string here&gt;"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">			}</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">		}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Finally you are ready to deploy your Document Exchange instance in Kaleido.</p>
+<ul>
+<li>Navigate to <strong>B2B Communications</strong> and click <strong>Add Runtime</strong> next to <strong>Documents</strong></li>
+<li>Name your Document Exchange instance, click <strong>External Storage</strong> and select the name of the
+<strong>Storage Configuration</strong> you just finished setting up.</li>
+<li>Select a size for the runtime and click <strong>Finish</strong> to deploy.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="azure-blob-storage">Azure Blob Storage<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#azure-blob-storage" class="hash-link" aria-label="Direct link to Azure Blob Storage" title="Direct link to Azure Blob Storage">​</a></h3>
+<p>If you wish to delegate your file storage to an Azure Blob container, select <strong>Azure</strong> under
+<strong>Configuration Provider</strong>.</p>
+<p>The configuration parameters are defined as follows:</p>
+<ul>
+<li>Application ID</li>
+<li>Application Secret</li>
+<li>Container</li>
+</ul>
+<p>Click <strong>Finish</strong> to deploy the Cloud Storage instance.</p>
+<p><img decoding="async" loading="lazy" alt="Azure Backed storage" width="1584" height="815" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/azure_config-868a53e6cf3419e829605ceb700ff5fb.png"></p>
+<p>Finally you are ready to deploy your Document Exchange instance in Kaleido.</p>
+<ul>
+<li>Navigate to <strong>B2B Communications</strong> and click <strong>Add Runtime</strong> next to <strong>Documents</strong></li>
+<li>Name your Document Exchange instance, click <strong>External Storage</strong> and select the name of the
+<strong>Storage Configuration</strong> you just finished setting up.</li>
+<li>Select a size for the runtime and click <strong>Finish</strong> to deploy.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="deployed-instances">Deployed Instances<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#deployed-instances" class="hash-link" aria-label="Direct link to Deployed Instances" title="Direct link to Deployed Instances">​</a></h3>
+<p>Instances of the Document Exchange Service can be accessed at any time underneath the <strong>B2B
+Communications</strong> tab by clicking on the runtime in question. From here, you will be directed towards
+an interface containing triggers for the upload and exchange of files. You can also track usage and
+contents from the dashboard.</p>
+<p><img decoding="async" loading="lazy" alt="Deployed Instance" width="1825" height="916" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/deployed_doc_store-91a1005a0b5fdf81ba02f1057cd1bace.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="via-the-api">Via the API<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#via-the-api" class="hash-link" aria-label="Direct link to Via the API" title="Direct link to Via the API">​</a></h2>
+<blockquote>
+<p>NOTE: The following deployment approach assumes a strong understanding of the Kaleido APIs. Please
+refer to the&nbsp;<a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/resource-model/">Kaleido Resource Model</a>&nbsp;for object relationships,
+the&nbsp;<a target="_self" href="https://docs.kaleido.io/baas/developers/automation/api-101/">API 101</a> topic for sample CRUD operations
+and&nbsp;<a href="https://api.kaleido.io/" target="_blank" rel="noopener noreferrer">api.kaleido.io</a> for detailed descriptions of the various endpoints
+and routes.</p>
+</blockquote>
+<p>The following examples make use of cURL and assume that the following environment variables have
+been properly set:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console.kaleido.io/api/v1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIKEY="YOUR_API_KEY"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export HDR_AUTH="Authorization: Bearer $APIKEY"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export HDR_CT="Content-Type: application/json"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>If you are targeting an environment outside of the US or on Azure, make sure to modify your URL
+accordingly. The&nbsp;<code>ap</code>&nbsp;qualifier resolves to Sydney, while&nbsp;<code>ko</code>&nbsp;resolves to Seoul. The <code>us1</code>
+qualifier designates an environment configured with Azure US West as the home region. For
+multi-region environments, the home region is determined by the location of the first deployed node:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console-eu.kaleido.io/api/v1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console-ap.kaleido.io/api/v1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console-ko.kaleido.io/api/v1"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">export APIURL="https://console-us1.kaleido.io/api/v1"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-hosted-storage">Kaleido-hosted storage<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#kaleido-hosted-storage" class="hash-link" aria-label="Direct link to Kaleido-hosted storage" title="Direct link to Kaleido-hosted storage">​</a></h3>
+<p>Use the <code>POST</code> method against the <code>/services</code> endpoint specifying the consortia and environment IDs
+in the path, and supplying the membership ID, a service type of "documentstore" and an arbitrary
+name for the service in the body of the call.&nbsp; For example:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># replace the placeholder values with your actual Kaleido resource IDs</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X POST -H "$HDR_AUTH" -H "$HDR_CT" "$APIURL/consortia/{consortia_id}/environments/{environment_id}/services" -d '{"membership_id":"{membership_id}", "service":"documentstore", "name":"Company ABC - documentstore"}' | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="cloud-delegated-storage">Cloud-delegated storage<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#cloud-delegated-storage" class="hash-link" aria-label="Direct link to Cloud-delegated storage" title="Direct link to Cloud-delegated storage">​</a></h3>
+<p>If electing for cloud-delegated storage, two separate calls are required to provision and configure
+the service.&nbsp; The first is a call to the <code>/configurations</code> endpoint.&nbsp; This call ingests the
+configuration parameters - outlined in the corresponding cloud sections above - for your desired
+cloud storage (AWS or Azure) and returns a configuration ID.&nbsp; The second call targets the
+<code>/services</code> endpoint and requires the previously generated configuration ID to be supplied within
+the body of the call.</p>
+<p>Use the&nbsp;<code>POST</code> method to generate the storage configuration object for the service and optionally
+format the output using <code>jq</code>.&nbsp; This example command uses Azure as the cloud provider.</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># replace the placeholders with the actual values for your Kaleido and Azure resources</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X POST -H "$HDR_AUTH" -H "$HDR_CT" "$APIURL/consortia/{consortia_id}/environments/{environment_id}/configurations" -d '{"name":"exampleconfig", "type":"storage", "membership_id":"{membership_id}", "details":{"provider":"azure", "bucket":"CONTAINER_NAME", "user_id":"STORAGE_ACCOUNT", "user_secret":"ACCOUNT_ACCESS_KEY"}}' | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>This will return you a JSON payload containing the service ID which will be used in the forthcoming
+call.</p>
+<p>Next, use the <code>POST</code> method once again to provision the Document Store Service.&nbsp; Note that the
+previously generated configuration ID is passed as a nested argument to the "details" parameter in
+the body of this call.</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># replace the placeholders with the actual values for your Kaleido resources</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X POST -H "$HDR_AUTH" -H "$HDR_CT" "$APIURL/consortia/{consortia_id}/environments/{environment_id}/services" -d '{"name":"Company ABC - documentstore", "service":"documentstore", "membership_id":"{membership_id}", "details":{"storage_id":"{configuration_id}"}}' | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>The provision call will return you the service details for your newly generated Document Store
+Service.&nbsp; Lastly, you can optionally call a <code>GET</code>&nbsp;on the&nbsp;<code>/services</code> endpoint and specify the
+service id in the route to view the status of your service.&nbsp; For example:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"># replace the placeholders with the actual values for your Kaleido resources</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -X GET -H "$HDR_AUTH" -H "$HDR_CT" "$APIURL/consortia/{consortia_id}/environments/{environment_id}/services/{service_id}" | jq</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="resource-sizing">Resource Sizing<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/introduction#resource-sizing" class="hash-link" aria-label="Direct link to Resource Sizing" title="Direct link to Resource Sizing">​</a></h3>
+<p>The following table serves to outline the available resource limitations based on the provisioned
+Document Storage service size.</p>
+<table><thead><tr><th style="text-align: center;"></th><th>Starter</th><th>Small</th><th>Medium</th><th>Large</th></tr></thead><tbody><tr><td align="center">vCPU</td><td align="center">0.3</td><td align="center">0.3</td><td align="center">0.5</td><td align="center">1</td></tr><tr><td align="center">Memory</td><td align="center">256 Mi</td><td align="center">512 Mi</td><td align="center">512 Mi</td><td align="center">1024 Mi</td></tr><tr><td align="center">Max Docs</td><td align="center">100</td><td align="center">Unlimited</td><td align="center">Unlimited</td><td align="center">Unlimited</td></tr><tr><td align="center">Max Document Size</td><td align="center">100 KB</td><td align="center">100 KB</td><td align="center">50 MB</td><td align="center">10 GB</td></tr><tr><td align="center">Replicas</td><td align="center">2</td><td align="center">2</td><td align="center">2</td><td align="center">2</td></tr><tr><td align="center">Chunk transfer per Month</td><td align="center">100</td><td align="center">100</td><td align="center">1000</td><td align="center">Unlimited</td></tr></tbody></table></div>
+</body>
+</html>

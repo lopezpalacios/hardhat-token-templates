@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/recipes/intro">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/recipes/intro">https://docs.kaleido.io/platform/using-the-platform/recipes/intro</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Recipes</h1></header><p>Recipes are practical guides for assembling Kaleido platform capabilities into common solution patterns. They focus on how services such as connectors, key manager, asset manager, workflow engine, and event streams work together to support digital asset and Web3 application workflows.</p>
+<p>Use these recipes after you have a working platform environment and want to apply the platform to a specific use case. If you are new to the platform, start with <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/intro-and-concepts/">Platform setup</a> and the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/getting-started/intro/">Getting started guide</a> before following a recipe that assumes deployed contracts, configured connectors, keys, or asset manager resources.</p>
+<p>Most recipes are organized to help you decide whether the pattern fits before you follow the implementation steps:</p>
+<ul>
+<li><strong>Good for</strong> highlights use cases where the pattern applies.</li>
+<li><strong>Works well with</strong> shows related platform capabilities and recipes.</li>
+<li><strong>Prerequisites &amp; corequisites</strong> lists the services, contracts, data, or configuration expected before you begin.</li>
+<li><strong>Consider alternatives if</strong> calls out cases where another approach may be simpler.</li>
+<li><strong>Implementation notes</strong>, <strong>Preparation</strong>, and <strong>Usage</strong> provide the design context and the steps to build the pattern.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="recipe-areas">Recipe areas<a href="https://docs.kaleido.io/platform/using-the-platform/recipes/intro#recipe-areas" class="hash-link" aria-label="Direct link to Recipe areas" title="Direct link to Recipe areas">​</a></h2>
+<p>The Recipes section includes patterns for:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/indexing/overview/">Asset indexing</a> to capture on-chain and off-chain data for balances, ownership, history, reporting, automation, and policy decisions.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/evm-streams/overview/">EVM event streaming</a> to subscribe to smart contract events, token transfers, and transaction outcomes using the EVM connector's event stream infrastructure.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/asset-modeling/">Asset modeling</a> to define how a token maps into asset manager records and wallet manager operations.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/dvp/overview/">Delivery vs. payment</a> to coordinate atomic or supervised settlement flows across one or more ledgers and off-chain systems.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/nft-creation/">NFT minting</a> and <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/non-transferable-tokens/">non-transferable tokens</a> to create tokenized assets with different ownership and transfer constraints.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/eip-712-signing/">EIP-712 signing</a>, <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/identity-mapping/">identity mapping</a>, and <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/policy-rules/">policy rules</a> to connect user identity, structured approvals, and policy enforcement.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/document-pinning/">Document pinning</a> and <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/activity-handling/">activity handling</a> to anchor records, correlate events, and trigger actions in longer-running business processes.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/upgradeable-smart-contracts/uups/">Upgradeable smart contracts</a> to plan contract lifecycle changes using proxy-based upgrade patterns.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/omnibus-wallets/">Omnibus wallets</a> for pooled custody models with off-chain customer accounting.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/hosted-provider-erc20-indexer/">Hosted provider event handling</a> when built-in workflow processing needs to be extended with custom provider services.</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/querying-historical-balances/">Querying historical balances</a> to retrieve point-in-time and range-based balance views from the asset manager data model.</li>
+</ul>
+<p>Some areas contain several related pages. Start with the overview pages for asset indexing, EVM event streaming, and delivery vs. payment, then choose the variation that matches your token standard, event type, settlement model, or ledger topology.</p></div>
+</body>
+</html>

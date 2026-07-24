@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockchain Application Firewall Introduction</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/baf/introduction">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction">https://docs.kaleido.io/baas/kaleido-services/baf/introduction</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Blockchain Application Firewall Introduction</h1></header><p><img decoding="async" loading="lazy" alt="Blockchain Application Firewall" width="1224" height="792" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/blockchain_application_firewall-8743e99f932387272044a2e9f6d27c5a.png"></p>
+<p>The Kaleido Blockchain Application Firewall (BAF) provides rich options for authentication and
+authorization of application connections to your Blockchain resources.</p>
+<p>Similar to how a Web Application Firewall (WAF) would operate for your web-based application
+tier, it sits between your blockchain applications and your node to provide a reverse proxy
+and gateway security tier.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/7LTtX-FoeiE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="example-use-cases">Example use cases<a href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction#example-use-cases" class="hash-link" aria-label="Direct link to Example use cases" title="Direct link to Example use cases">​</a></h2>
+<p>The blockchain application firewall has a range of uses.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="oauth-20--openid-connect-security-with-an-identity-and-access-management-iam-server">OAuth 2.0 / OpenID Connect Security with an Identity and Access Management (IAM) server<a href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction#oauth-20--openid-connect-security-with-an-identity-and-access-management-iam-server" class="hash-link" aria-label="Direct link to OAuth 2.0 / OpenID Connect Security with an Identity and Access Management (IAM) server" title="Direct link to OAuth 2.0 / OpenID Connect Security with an Identity and Access Management (IAM) server">​</a></h3>
+<p>The blockchain application firewall can be configured to trust your IAM server, such as
+a private instance of KeyCloak, Otka, Microsoft Azure Active Directory, or any other system that
+issues tokens as signed JSON Web Tokens (JWT).</p>
+<p>This allows standard OAuth based sign-in for your blockchain applications, with an experience
+your users are familiar with from non-blockchain enterprise applications. Such as username+password
+login and multi-factor authentication (MFA), as part of an OAuth <em>Authorization Code</em> flow.</p>
+<p>As a result of the OAuth flow the IAM server issues an <em>access token</em> in the form of a JWT containing
+details about the user. For example whether they are authorized to sign transactions on the blockchain,
+or which signing keys they are allowed to access. This user to role mapping is maintained in your
+IAM system, and the blockchain application firewall can apply it as a policy to the
+REST and JSON/RPC calls that user is allowed to make against the blockchain.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="restrictingmapping-access-to-signing-keys">Restricting/mapping access to signing keys<a href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction#restrictingmapping-access-to-signing-keys" class="hash-link" aria-label="Direct link to Restricting/mapping access to signing keys" title="Direct link to Restricting/mapping access to signing keys">​</a></h3>
+<p>It is popular to allow Kaleido to manage signing of your blockchain transactions.
+Maybe using on-platform wallets (protected by KMS), or via our hierarchically deterministic
+(HD) wallets, or even using off-platform Cloud HSM capabilities where the keys never leave
+your own cloud account.</p>
+<p>This signing is integrated with our <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/introduction/">REST API Gateway</a>
+that handles ordering of the transactions, and horizontal application scale - as well as
+simplifying your applications by providing REST APIs similar to any modern web-based system.</p>
+<p>In these scenarios you might have many signing keys being managed by Kaleido.
+Maybe keys for different teams within an organization, or keys for different types of operation,
+or maybe thousands of keys allocated to individual users of your application. You need to
+restrict access to signing with these keys, only to authorized connections.</p>
+<p>The blockchain application firewall analyzes each JSON/RPC request as it passes through, checking
+for attempts to sign transactions and authorizing them against a rule-set that specifies
+which keys are allowed to be used by that connection.</p>
+<p>This capability works in tandem with your application level security. You can configure
+static rules to configure access to keys, or dynamic rules based on issuing JWT tokens in your
+application tier or IAM system to restrict signing access.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="connecting-webmobile-wallets-to-your-node-with-limited-access">Connecting web/mobile wallets to your node with limited access<a href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction#connecting-webmobile-wallets-to-your-node-with-limited-access" class="hash-link" aria-label="Direct link to Connecting web/mobile wallets to your node with limited access" title="Direct link to Connecting web/mobile wallets to your node with limited access">​</a></h3>
+<p>In some applications the identity/key that signs the transactions is owned directly by the end user
+(rather than being first mapped to an organizational identity/key to sign the transaction).</p>
+<p>In these cases the signing key usually exists in a wallet on the client device or browser.</p>
+<ul>
+<li>A hardware backed wallet on the customer's smart phone</li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/developers/smart-contracts/metamask/">MetaMask</a> running in the user's web browser</li>
+</ul>
+<p>This requires the application to be able to submit pre-signed transactions to the blockchain
+node. So the JSON/RPC interface of the node needs to be exposed to the application for
+sending the transactions.</p>
+<p>The blockchain application firewall provides an additional layer of security for these connections,
+on top of the default boundary security built into the Kaleido platform.</p>
+<ul>
+<li>Restrict the operations that can be performed over the connection to the node</li>
+<li>Restrict to externally signed transactions only</li>
+<li>Restrict the contract addresses an application can submit transactions to</li>
+<li>Provide read-only access to the node, over REST API and JSON/RPC</li>
+<li>Limit access to historical block information, beyond receipt checking by hash</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="cors-configuration">CORS configuration<a href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction#cors-configuration" class="hash-link" aria-label="Direct link to CORS configuration" title="Direct link to CORS configuration">​</a></h4>
+<p>The blockchain application firewall also allows the Cross-Origin Resource Sharing (CORS) configuration
+for the node to be adjusted and restricted, to match the requirements of your web-based application tier.</p></div>
+</body>
+</html>

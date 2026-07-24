@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage - WebSockets</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets">https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Usage - WebSockets</h1></header><p>In addition to webhooks, Kaleido also supports sending events over WebSockets. This can be useful if your application does not have a publicly accessible HTTP server, or if you want to receive many events over a single long lived connection. This page will walk you through the process of setting up a WebSocket Event Stream and sending/receiving a test event.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-an-event-stream">Create an Event Stream<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#create-an-event-stream" class="hash-link" aria-label="Direct link to Create an Event Stream" title="Direct link to Create an Event Stream">​</a></h2>
+<blockquote>
+<p>NOTE: Events are delivered as message streams via Kaleido's REST API middleware tier. As such, for any contract to emit events via the Kaleido Event Streams service, there must be an accompanying Gateway API available for subscription.</p>
+</blockquote>
+<p>The following example configuration will extend on the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum/">Ethereum Quick Start</a> tutorial and make use of the basic <a href="https://github.com/kaleido-io/kaleido-js/blob/master/deploy-transact/contracts/simplestorage_v5.sol" target="_blank" rel="noopener noreferrer">SimpleStorage</a> smart contract. The contract comes embedded with a basic event - <code>DataStored</code> - that emits when the <code>set</code> method is invoked. This is the event that we will subscribe to in the forthcoming steps.</p>
+<p>Note that you can still subscribe to events for contracts that were previously deployed with a web3 library. You simply need to create an accompanying API Gateway for the instantiated smart contract. Refer to the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/introduction/">Smart Contract Management</a> docs for more details on generating an API Gateway.</p>
+<ul>
+<li>From within your environmental dashboard, expand the <strong>Apps and Integrations</strong> section</li>
+<li>Make use of the "Gateway APIs" tab if you need to generate a new Gateway; if you already have a Gateway API, skip to the next bullet</li>
+<li>Click on the "Event Streams" tab</li>
+<li>Click the "Create Event Stream" button in the middle of the screen</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Event Stream" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_create_stream-8d35ce1a55c9d259bbdb4a4446234c98.png"></p>
+<ul>
+<li>Select a node to emit the event(s)</li>
+<li>Input an arbitrary name for your Event Stream (e.g. <code>MyEventStream</code>)</li>
+<li>Set the "Connection Type" to "WebSocket"</li>
+<li>Click NEXT</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Configure Event Stream" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_stream_details-980cbd5a9ceb00af073860e997508d39.png"></p>
+<ul>
+<li>Next, set a topic for your Event Stream. WebSocket clients will need to subscribe to this topic to receive events on this Event Stream.</li>
+<li>Click FINISH</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Set Topic" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_stream_topic-1e0d1a7aa3c7e0be540001b034419846.png"></p>
+<ul>
+<li>The event stream will be persisted as a configuration within the node that it is attached to. It is viewable by accessing the node and clicking the "Event Streams" tab in the left-hand navigation.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="View Event Stream" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_stream_details_node-6e2f47115d9f11b75e91e89a579f3a61.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="subscribe-to-an-event">Subscribe to an Event<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#subscribe-to-an-event" class="hash-link" aria-label="Direct link to Subscribe to an Event" title="Direct link to Subscribe to an Event">​</a></h2>
+<ul>
+<li>Access your event stream instance and scroll down to the bottom of the page to the "Subscriptions" section</li>
+<li>Click on + ADD SUBSCRIPTION</li>
+<li>Provide a name for the subscription (e.g. <code>DataStored</code>)</li>
+<li>Select the Gateway API containing the event you wish to subscribe to. If you do not have any Gateway APIs, you will be prompted to create one at this step</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Add Subscription" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_add_subscription-73444637ff8196719cf5760668caae5e.png"></p>
+<ul>
+<li>Next, select the event you want to subscribe to (e.g. <code>DataStored</code>). Kaleido will surface all available events within the Gateway API.</li>
+<li>Use the "From Block" section to configure which block you wish to receive events from. If you want all historical events, select block 0.</li>
+<li>Optionally select a specific contract instance within your Gateway API to receive events from. If a specific instance is not selected, Kaleido will deliver all events matching the signature to your WebSocket client.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Configure Subscription" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_configure_subscription-50160bc7ba5099c9e5a41fd9424d1314.png"></p>
+<blockquote>
+<p>NOTE: You can use a single event stream instance to encapsulate multiple subscriptions. WebSocket messages will contain fields for the event signature, and smart contract address which can be used to parse and index the received event payloads.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-streams-and-subscriptions">Managing Streams and Subscriptions<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#managing-streams-and-subscriptions" class="hash-link" aria-label="Direct link to Managing Streams and Subscriptions" title="Direct link to Managing Streams and Subscriptions">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="streams">Streams<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#streams" class="hash-link" aria-label="Direct link to Streams" title="Direct link to Streams">​</a></h3>
+<ul>
+<li>Access the node containing the event stream you want to manage</li>
+<li>Click the "Event Streams" tab in the left-hand navigation</li>
+<li>You have four administrative options for the stream: Delete, Suspend, Resume and View Logs</li>
+<li>"Delete" - remove the attachment and by extension any subscriptions within the stream</li>
+<li>"Suspend" - pause the stream; this will also pause the delivery of events to your endpoint</li>
+<li>"Resume" - resume the stream; this will reactivate the stream and, based on the subscription configuration, deliver any missed events</li>
+<li>"View Logs" - inspect the logs for your event stream</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Manage Stream" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_manage_stream-a89399fda45a94ff76c7a060a43d8f22.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="subscriptions">Subscriptions<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#subscriptions" class="hash-link" aria-label="Direct link to Subscriptions" title="Direct link to Subscriptions">​</a></h3>
+<ul>
+<li>From within your event stream details panel, scroll to the bottom of the screen and select the subscription you wish to manage</li>
+<li>You have two administrative options for the subscription: Delete and View Logs</li>
+<li>"Delete" - remove the subscription and by extension the events it is configured to emit; this is a permanent action and requires a new subscription to be applied to receive further events</li>
+<li>"View Logs" - inspect the logs for your subscription</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Manage Subscription" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_manage_subscription-19d470c7b9b2b750b5566419d9f44e67.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="receiving-events">Receiving events<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#receiving-events" class="hash-link" aria-label="Direct link to Receiving events" title="Direct link to Receiving events">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="command-line-websocket-client">Command line WebSocket client<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#command-line-websocket-client" class="hash-link" aria-label="Direct link to Command line WebSocket client" title="Direct link to Command line WebSocket client">​</a></h3>
+<p>At this point you could go build an app that uses a WebSocket library to connect to your event stream. However, sometimes it's easier to perform some lightweight experimentation before you write a bunch of code.</p>
+<p>A quick and easy way to test your Event Stream is to connect a WebSocket client to it and call your smart contract to generate an event. For this example, we will be using a command line based WebSocket client called <a href="https://github.com/vi/websocat" target="_blank" rel="noopener noreferrer"><code>websocat</code></a>. For details on how to install <code>websocat</code>, check out its <a href="https://github.com/vi/websocat#installation" target="_blank" rel="noopener noreferrer">README.md</a>.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="connect-websocket-client">Connect WebSocket client<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#connect-websocket-client" class="hash-link" aria-label="Direct link to Connect WebSocket client" title="Direct link to Connect WebSocket client">​</a></h4>
+<p>To connect our WebSocket client, you'll need to get the URL for the REST API Gateway of your Node, from the node overview screen.</p>
+<p><img decoding="async" loading="lazy" alt="Node Overview" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_node_overview-f29bd2152569bd7ce98ccc441403f871.png"></p>
+<p>Copy this address, then change the following:</p>
+<ul>
+<li>Change <code>https://</code> to <code>wss://</code></li>
+<li>Insert your basic auth credentials before the domain name</li>
+<li>Append <code>ws</code> to the end of the URL</li>
+</ul>
+<p>For example, if your REST API Gateway URL was:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">https://zzvfjovg79-zzn7zt7kno-connect.dev2-ws.photic.io/</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Your WebSocket URL would be:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">wss://zzkl6as47b:rHdI4IznGYfhZPP4vSSX084FQJAZR-yV8fTUnIbCje4@zzvfjovg79-zzn7zt7kno-connect.dev2-ws.photic.io/ws</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Run the following command in your terminal:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">websocat wss://zzkl6as47b:rHdI4IznGYfhZPP4vSSX084FQJAZR-yV8fTUnIbCje4@zzvfjovg79-zzn7zt7kno-connect.dev2-ws.photic.io/ws</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>You should now be connected to your Node's WebSocket interface. Any messages you type at this prompt will be sent to the Node. Any events that your Node sends to your Event Stream will appear in this terminal as well. To start listening for events on the topic called <code>MyTopic</code> type the following and press Enter:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">{"type": "listen", "topic": "MyTopic"}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p><img decoding="async" loading="lazy" alt="Websocat" width="1644" height="1158" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/websocat-2c42bc65b1b3526c311108b53ae2c1fe.png"></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="emit-an-event">Emit an event<a href="https://docs.kaleido.io/baas/kaleido-services/event-streams/usage-websockets#emit-an-event" class="hash-link" aria-label="Direct link to Emit an event" title="Direct link to Emit an event">​</a></h4>
+<p>Now that we're listening for events, we need to actually emit an event. We can do this simply by calling our smart contract from the Kaleido dev console in our Gateway API.</p>
+<ul>
+<li>Go to the details page for your Gateway API, and copy the Contract Address for your deployed contract.</li>
+<li>Then click VIEW GATEWAY API</li>
+</ul>
+<blockquote>
+<p>NOTE: The below Swagger experience makes use of the <code>address</code> parameter in the <code>/gateways</code> URL route. This is a useful technique for scenarios where you have already deployed a smart contract with a web3 library and wish to use the REST API Gateway for smart contract calls, OR for cases where you have multiple on chain deployments of the same Gateway API compilation. The alternate option is to call the <code>/instances</code> route with the smart contract address specified in the path. You can access an instance directly from the Gateway API details screen by expanding the ellipsis next to an instance and selecting "View Instance."</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Gateway API Details" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_gw_api_details-aa73205411b64d8aed2bd81fb132b97f.png"></p>
+<ul>
+<li>Click VIEW API</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="View API" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_gw_api_view-407f5d47183935fc64912aa13f6a9215.png"></p>
+<ul>
+<li>Scroll down to <code>POST /{address}/set</code></li>
+<li>Click Try it out</li>
+<li>Paste the Contract Address you copied from the previous screen</li>
+<li>Set a value for <code>x</code> to any positive integer</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Try it out" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_try_it_out-908bb325afe367175976369e25536a50.png"></p>
+<ul>
+<li>Scroll down and click the Execute button</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Execute" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_execute-a8f9eb9d1a1742e7e2ef31e50962c250.png"></p>
+<ul>
+<li>You should get a response similar to the following</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Response" width="3140" height="1920" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ws_response-375075d04ac5901780a8a6107f5888da.png"></p>
+<ul>
+<li>Now, back in your command line you should now see the event! It should look something like the following:</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Websocat event" width="1644" height="1158" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/websocat_event-06091173b1ff219247cf0efdd63456ae.png"></p>
+<p>Events are sent over the WebSocket as a JSON array with a structure like the following:</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">[</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"address"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0xbB28C19a411c6513ED6c57186a9B9156f83A65D0"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"blockNumber"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"494"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"transactionIndex"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0x0"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"transactionHash"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0xcb7ce842ef1a2042558256e5c78307d608fa583e1a8235c10b6808bf8b5b672e"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"data"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"> </span><span class="token property">"data"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"10"</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"subId"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"sb-d0391aeb-9bee-427b-64c4-a3be23557fae"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"signature"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"DataStored(uint256)"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        </span><span class="token property">"logIndex"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"0"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">]</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Now that you've emitted and received an event, it's your turn to go build something awesome! Hopefully this walkthrough was helpful!</p></div>
+</body>
+</html>

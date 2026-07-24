@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key access and usage</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/key-management/key-access-usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/key-management/key-access-usage">https://docs.kaleido.io/platform/web3-middleware/key-management/key-access-usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Key access and usage</h1></header><p>There are multiple factors to be considered when working with keys in a key manager service. These include:</p>
+<ul>
+<li>controlling how external requests are identified when accessing the Kaleido platform API</li>
+<li>extracting any context about an identity to make use for subsequent tasks in the platform</li>
+<li>controlling access to the API of an individual service</li>
+<li>providing permission based access to the actions that can be performed on keys within a key manager</li>
+<li>configuring how keys are created within a keystore in a key manager</li>
+</ul>
+<blockquote>
+<p>Note: only the last two items are specific to key manager services, all other items are applicable to all services in the platform.</p>
+</blockquote>
+<p>The <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/identity-mapping/">Identity mapping recipe</a> illustrates how these items can be combined into a single scenario.</p>
+<h4>Additional key manager access considerations</h4>
+<p>As highlighted in the identity mapping recipe scenario, performing actions on keys (such a key resolution and creation) can be achieved without the need to provide direct access to any key manager APIs. It is perfectly valid though to perform key management using a key manager API. For example, perhaps an external Web 2.0 application needs to perform key resolution separately to submitting transaction requests to a key manager. It is important to consider how access should be configured to key manager APIs (or any service API), particularly when access is concerned with resources such as keys.</p>
+<p>There are 2 areas of access control that can be configured for a key manager service:</p>
+<ul>
+<li>service access</li>
+<li>keystore permissions</li>
+</ul>
+<p>If you want to control which users and applications are able to perform certain actions on certain keys, then this is achievable using just keystore permissions. Keystore permissions however are only able to enforce a subset of actions on keys, those being <code>resolve</code>, <code>sign</code>, <code>create</code>, and <code>delete</code>. They are unable to enforce an action like <code>read</code> on keystores and keys, for example where an API request is to:</p>
+<ul>
+<li>get the details about a single key</li>
+<li>list all keys within a single keystore</li>
+<li>list all the keystores within a single key manager</li>
+</ul>
+<p>Any specific access needs to be controlled at the API surface area of a key manager with the use of one or more service access.</p>
+<p>For example, when a user logs into a Web 2.0 application they need to be able to view the details about their own key, or a new key is created when it does not yet exist. In an extension to the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/identity-mapping/">Identity mapping recipe</a> the requirement is that <strong>Application A</strong> can resolve keys in keystore <strong>app_a_keystore</strong> on <strong>Key manager A</strong>'s API. But that application should not to be able to access resources a user doesn't have permission to access, otherwise a user could have visibility of keys that they do not own. Access can be enforced by creating a service access permission that is configured:</p>
+<ul>
+<li>for service <strong>Key manager A</strong></li>
+<li>for application <strong>Application A</strong></li>
+<li>with a ruleset:
+<ul>
+<li>that can only call <code>GET</code> action</li>
+<li>is for any key on the path <code>/api/v2/resolve/</code></li>
+</ul>
+</li>
+</ul>
+<p>this can be achieved with the given ruleset:</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">[</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"resource"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token property">"matches"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"/api/v2/resolve/*"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"actions"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">[</span><span class="token string" style="color: rgb(195, 232, 141);">"GET"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">]</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">]</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Service access to the key manager has been configured to allow only key resolution, ensuring only the resolve API is exposed. Additionally keystore permissions can be used if there is a requirement to control the permissiveness of a resolve request, for example validating the identity context of a user to ensure they are only allowed to resolve or create their own key.</p></div>
+</body>
+</html>

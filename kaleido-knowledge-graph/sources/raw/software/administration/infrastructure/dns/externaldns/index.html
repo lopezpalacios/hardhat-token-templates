@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External DNS</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns">https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>External DNS</h1></header>
+<p><a href="https://github.com/kubernetes-sigs/external-dns" target="_blank" rel="noopener noreferrer">ExternalDNS</a> is a Kubernetes controller that synchronizes DNS records to your DNS provider from cluster state. It removes the burden of keeping records in sync as the platform's hostnames change.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="recommendation">Recommendation<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns#recommendation" class="hash-link" aria-label="Direct link to Recommendation" title="Direct link to Recommendation">​</a></h2>
+<p>Use ExternalDNS with its Ingress integration: it reads the address published on the platform's Ingress and maintains the corresponding record with your provider.</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl get ingress kaleidoplatform</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>The <code>ADDRESS</code> column shows the ingress address that ExternalDNS publishes as the wildcard record.</p>
+<p>Whether the platform <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/overview/">reconciles the Ingress for you</a> or you <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/ingress-management/">manage it yourself</a>, ExternalDNS keeps the record pointed at the current ingress address.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="cloud-provider-setup">Cloud provider setup<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns#cloud-provider-setup" class="hash-link" aria-label="Direct link to Cloud provider setup" title="Direct link to Cloud provider setup">​</a></h2>
+<p>ExternalDNS setup for each provider is covered in the cluster tutorials:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/aws/">AWS Route 53</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/azure/">Azure DNS</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/google-cloud/">Google Cloud DNS</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/alibaba/">Alibaba Cloud DNS</a></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="advanced-use">Advanced use<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns#advanced-use" class="hash-link" aria-label="Direct link to Advanced use" title="Direct link to Advanced use">​</a></h2>
+<p>ExternalDNS can also run from Services and from its own DNSEndpoint custom resource. Review the <a href="https://kubernetes-sigs.github.io/external-dns/" target="_blank" rel="noopener noreferrer">ExternalDNS documentation</a> with your network administrators to fit it to your requirements.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>If ExternalDNS is not available, <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed/">manage DNS records manually</a>.</li>
+</ul></div>
+</body>
+</html>

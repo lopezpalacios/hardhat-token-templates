@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-managed certificates</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed">https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Self-managed certificates</h1></header>
+<p>If you do not use cert-manager, provide the platform's certificates yourself. This still encrypts all traffic, but with a shared certificate rather than the per-runtime, point-to-point trust cert-manager provides.</p>
+<p>Disable the platform's cert-manager integration with the <code>disable-cert-manager</code> operator option.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="ingress-certificate">Ingress certificate<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed#ingress-certificate" class="hash-link" aria-label="Direct link to Ingress certificate" title="Direct link to Ingress certificate">​</a></h2>
+<p>Provide the external Ingress certificate as a TLS Secret and reference it from the ingress; see <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/ingress-management/">Ingress management</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="internal-mtls-certificate">Internal mTLS certificate<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed#internal-mtls-certificate" class="hash-link" aria-label="Direct link to Internal mTLS certificate" title="Direct link to Internal mTLS certificate">​</a></h2>
+<p>Provide a single certificate shared by all platform services. It must:</p>
+<ul>
+<li>be valid for both client and server authentication</li>
+<li>have the common name <code>kaleidoplatform</code>, matching the instance name</li>
+<li>include a SAN for <code>*.&lt;NAMESPACE&gt;.svc.&lt;CLUSTER_DOMAIN&gt;</code> so every service FQDN is trusted</li>
+</ul>
+<p>Generate a self-signed example and store it in a Secret (replace the namespace and cluster domain):</p>
+<div class="language-shell codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-shell codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">openssl req -x509 -newkey rsa:4096 -keyout tls.key -out tls.crt -sha256 -days 3650 -nodes \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -subj "/CN=kaleidoplatform" \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -addext "subjectAltName = DNS:*.default.svc.cluster.local" \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  -addext "extendedKeyUsage = clientAuth,serverAuth"</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">cp tls.crt ca.crt</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">kubectl create secret generic kaleidoplatform-mtls \</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  --from-file=tls.crt --from-file=ca.crt --from-file=tls.key</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>The instance references this Secret for mTLS when <a target="_self" href="https://docs.kaleido.io/software/administration/installation/overview/">installed</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/self-managed#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Wire the certificates into the instance: <a target="_self" href="https://docs.kaleido.io/software/administration/installation/overview/">Installation</a> and <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/ingress-management/">Ingress management</a>.</li>
+</ul></div>
+</body>
+</html>

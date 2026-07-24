@@ -1,0 +1,1319 @@
+# © Copyright Kaleido, Inc. 2024.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: helm-releases
+rules:
+  - verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - delete
+    apiGroups:
+      - ''
+    resources:
+      - secrets
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kld-operator-helm-proxy-role
+rules:
+  - apiGroups:
+      - authentication.k8s.io
+    resources:
+      - tokenreviews
+    verbs:
+      - create
+  - apiGroups:
+      - authorization.k8s.io
+    resources:
+      - subjectaccessreviews
+    verbs:
+      - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kld-operator-helm-manager-role
+rules:
+  - apiGroups:
+      - ''
+    resources:
+      - configmaps
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ''
+    resources:
+      - endpoints
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ''
+    resources:
+      - persistentvolumeclaims
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ''
+    resources:
+      - pods
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - ''
+    resources:
+      - secrets
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ''
+    resources:
+      - serviceaccounts
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - ''
+    resources:
+      - services
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - apps
+    resources:
+      - deployments
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - apps
+    resources:
+      - statefulsets
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - '*'
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - assetmanagerservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - contractmanagerruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - contractmanagerruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - contractmanagerruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - contractmanagerservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - contractmanagerservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - contractmanagerservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - fireflyruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - fireflyruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - fireflyruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - fireflyservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - fireflyservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - fireflyservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - keymanagerruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - keymanagerruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - keymanagerruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - keymanagerservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - keymanagerservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - keymanagerservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - nftruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - nftruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - nftruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - nftservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - nftservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - nftservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - privatedatamanagerruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - privatedatamanagerruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - privatedatamanagerruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - privatedatamanagerservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - privatedatamanagerservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - privatedatamanagerservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - tokenindexerruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - tokenindexerruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - tokenindexerruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - tokenindexerservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - tokenindexerservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - tokenindexerservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - transactionmanagerruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - transactionmanagerruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - transactionmanagerruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - transactionmanagerservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - transactionmanagerservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - assetplatform.kaleido.io
+    resources:
+      - transactionmanagerservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - batch
+    resources:
+      - jobs
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - cert-manager.io
+    resources:
+      - certificates
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - '*'
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - apikeysets
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - apikeysets/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - apikeysets/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunetworks
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunetworks/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunetworks/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunoderuntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunoderuntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunoderuntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunodeservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunodeservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - besunodeservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - blockindexerruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - blockindexerruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - blockindexerruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - blockindexerservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - blockindexerservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - blockindexerservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - boundarynodesets
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - boundarynodesets/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - boundarynodesets/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - datasnapshots
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - datasnapshots/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - datasnapshots/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - datasnapshotschedulers
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - datasnapshotschedulers/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - datasnapshotschedulers/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - evmgatewayruntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - evmgatewayruntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - evmgatewayruntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - evmgatewayservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - evmgatewayservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - evmgatewayservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - externalnetworks
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnetworks
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnetworks/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnetworks/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnoderuntimes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnoderuntimes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnoderuntimes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnodeservices
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnodeservices/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - ipfsnodeservices/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - jwksets
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - networks
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - networks/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - networks/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - nodegateways
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - nodegateways/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - nodegateways/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - nodes
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - nodes/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - nodes/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - subnetworks
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - subnetworks/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - net.kaleido.io
+    resources:
+      - subnetworks/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - networking.k8s.io
+    resources:
+      - ingresses
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - accessmanagers
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - accessmanagers/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - accessmanagers/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - apigateways
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - apigateways/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - apigateways/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - externalpeers
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - instances
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - instances/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - instances/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - logmanagers
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - logmanagers/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - logmanagers/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - servicemanagers
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - servicemanagers/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - servicemanagers/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - uis
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - uis/finalizers
+    verbs:
+      - update
+  - apiGroups:
+      - platform.kaleido.io
+    resources:
+      - uis/status
+    verbs:
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - rbac.authorization.k8s.io
+    resources:
+      - rolebindings
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
+      - rbac.authorization.k8s.io
+    resources:
+      - roles
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kaleido-platform-rolebinding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kld-operator-helm-manager-role
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: @OC_USER@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: proxy-rolebinding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kld-operator-helm-proxy-role
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: @OC_USER@

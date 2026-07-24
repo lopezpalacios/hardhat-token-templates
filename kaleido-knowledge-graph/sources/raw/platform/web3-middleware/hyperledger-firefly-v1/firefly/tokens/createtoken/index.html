@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens pools in FireFly</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/createtoken">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/createtoken">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/tokens/createtoken</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Tokens pools in FireFly</h1></header><p>Tokens supported on the Kaleido platform include ERC-20, ERC-721, and ERC-1155. To create a token, navigate to the Smart Contract Management tab. Create a Build and select the option "generate a new smart contract."</p>
+<p><img decoding="async" loading="lazy" alt="Supported Tokens" width="3430" height="1918" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/supportedtokens-7c0b5c544130b434c4a7084696e36080.png"></p>
+<p>Here you can select the type of token you want along with the features needed. Additionally, you can set the token name, symbol, and other options depending on the contract selected. Code for the smart contract automatically updates on the right pane as you change the options. The token templates are derived from <a href="https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/contracts/token" target="_blank" rel="noopener noreferrer">OpenZeppelin open source templates</a>.</p>
+<p>Alternatively, you may also import your own smart contract code as a .sol file or directly from Github.  This is preferred in scenarios where you want to modify the smart contract code with custom methods or parameters.</p>
+<p>In order to use token pools inside the Kaleido platform, token indexers for the specific ERC standards must be selected when creating a transaction manager and FireFly service.</p>
+<p>Token indexers associated with a transaction manager can be created by selecting the corresponding ERC standards when creating a transaction manager:</p>
+<p><img decoding="async" loading="lazy" alt="Tx manager Tokens" width="3404" height="1916" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/tokentxmgr-ea4a9c707bf48cd807cc7acd16c6d832.png"></p>
+<p>When creating a FireFly service, the token indexers associated with the currently selected transaction manager can be chosen as the token indexers for the FireFly service:</p>
+<p><img decoding="async" loading="lazy" alt="FF Namespace Tokens" width="3400" height="1918" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/tokenffns-8c067554205c958a78cd25b05c30a525.png"></p></div>
+</body>
+</html>

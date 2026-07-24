@@ -1,0 +1,8 @@
+installCRDs: true
+securityContext:
+  fsGroup: 2000
+prometheus:
+  enabled: false
+fullnameOverride: "cert-manager"
+# set this if you wish to only use a specific nodepool for cert-manager
+nodeSelector: {} 

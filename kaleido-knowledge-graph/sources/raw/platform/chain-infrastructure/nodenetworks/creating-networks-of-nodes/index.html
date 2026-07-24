@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network configurations</title>
+<meta name="source" content="https://docs.kaleido.io/platform/chain-infrastructure/nodenetworks/creating-networks-of-nodes">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/chain-infrastructure/nodenetworks/creating-networks-of-nodes">https://docs.kaleido.io/platform/chain-infrastructure/nodenetworks/creating-networks-of-nodes</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Network configurations</h1></header><h3 class="anchor anchorWithStickyNavbar_JmGV" id="introduction">Introduction<a href="https://docs.kaleido.io/platform/chain-infrastructure/nodenetworks/creating-networks-of-nodes#introduction" class="hash-link" aria-label="Direct link to Introduction" title="Direct link to Introduction">​</a></h3>
+<p>A network configuration is a platform resource that describes a collection of blockchain or IPFS nodes running on the Kaleido platform, or external peers that have been registered. All of the blockchain nodes (for example, Besu nodes) that reference the same network configuration will be automatically configured to connect to each other as static nodes. IPFS nodes within the same network configuration will automatically peer with each other.</p>
+<p>If you create nodes in separate network configurations, those nodes will not be able to communicate with one another.</p>
+<p>It is possible to create a network configuration to include blockchain nodes running externally to the Kaleido platform instance. External nodes must be running a compatible version of the same blockchain client (e.g. Hyperledger Besu to join a network of Besu nodes) with compatible configuration.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-settings">Configuration settings<a href="https://docs.kaleido.io/platform/chain-infrastructure/nodenetworks/creating-networks-of-nodes#configuration-settings" class="hash-link" aria-label="Direct link to Configuration settings" title="Direct link to Configuration settings">​</a></h3>
+<p>A network configuration defines the configuration settings of the blockchain or IPFS nodes that join. For more detail on how nodes and network configurations are set up, see the <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/besunodes/running-nodes/">Besu node</a> and <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview/">IPFS node</a> documentation topics.</p>
+<ul>
+<li>Blockchain
+<ul>
+<li>When creating a network configuration you must provide the <code>chain ID</code> of the network, and optionally a genesis file. If a genesis file is not provided one will be generated automatically.</li>
+</ul>
+</li>
+<li>IPFS
+<ul>
+<li>When creating a network configuration you must provide the <code>swarm key</code> of the network.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="services-that-reference-network-configurations">Services that reference network configurations<a href="https://docs.kaleido.io/platform/chain-infrastructure/nodenetworks/creating-networks-of-nodes#services-that-reference-network-configurations" class="hash-link" aria-label="Direct link to Services that reference network configurations" title="Direct link to Services that reference network configurations">​</a></h3>
+<p>Several resources in the platform are configured to reference a network configuration, and will automatically connect to other resource types in the same network configuration. Blockchain nodes configured in the same network configuration will be connected to each other. An <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/evmgateways/overview/">EVM gateway</a> configured in the same network configuration as blockchain nodes will automatically route requests across those nodes.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="running-nodes-in-separate-network-configurations">Running nodes in separate network configurations<a href="https://docs.kaleido.io/platform/chain-infrastructure/nodenetworks/creating-networks-of-nodes#running-nodes-in-separate-network-configurations" class="hash-link" aria-label="Direct link to Running nodes in separate network configurations" title="Direct link to Running nodes in separate network configurations">​</a></h3>
+<p>It is possible to participate in multiple separate blockchain or IPFS networks in a Kaleido platform instance. For example, to run Besu nodes that are not connected to each other, first create a new network configuration for each blockchain. Then create nodes in the appropriate network configuration. Nodes in different network configurations will not be part of the same chain.</p></div>
+</body>
+</html>

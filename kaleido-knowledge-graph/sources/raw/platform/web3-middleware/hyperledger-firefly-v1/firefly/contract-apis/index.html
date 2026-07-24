@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart contract APIs</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/contract-apis">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/contract-apis">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/contract-apis</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Smart contract APIs</h1></header><p>As noted previously, one of the core value propositions of Firefly is its ability expose an easily understandable REST API interface that developers can utilize to develop applications against in the development language of their choice. This API surface can be scoped to a specific contract address or left agnostic to any contract that conforms to a standard interface</p>
+<p>When developers choose to develop against Firefly generated REST APIs, they also leverage properties of Firefly's transaction submission engine, including exactly once transaction delivery, idempotent transaction tracking, retries, nonce assignment, high volume transaction queuing, gas estimation, and more.</p>
+<p>More information about how Firefly works with custom smart contracts can found in the open source Firefly <a href="https://hyperledger.github.io/firefly/latest/tutorials/custom_contracts/" target="_blank" rel="noopener noreferrer">documentation</a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-an-api-endpoint">Creating an API Endpoint<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/contract-apis#creating-an-api-endpoint" class="hash-link" aria-label="Direct link to Creating an API Endpoint" title="Direct link to Creating an API Endpoint">​</a></h3>
+<p>To generate a smart contract API in your Firefly service on the Kaleido platform, leverage the Smart Contract Manager's constructs of <code>Builds</code> and <code>Actions</code>:
+<em>Note: The following actions may be done through the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/smart-contract-management/smartcontractmanagement-overview/">Smart Contract Manager</a> Service's UI or API</em></p>
+<ul>
+<li>Create a Smart Contract <code>Build</code></li>
+<li>Once that has compiled successfully, utilize <code>Actions</code> to <em>Create API Endpoint</em>, passing in the newly created <code>Build</code> ABI and contract address, giving the endpoint a name, and specifying the Firefly service where this API should be created
+<ul>
+<li>NOTE: Users are not required to pass in a contract address, as it's acceptable practice to pass in the smart contract address during the API's invocation. Examples of this could be for a factory contract or a standard interface such as an ERC-20</li>
+</ul>
+</li>
+<li>Navigate to your Firefly service, and search under <em>Blockchain</em> -&gt; <em>APIs</em> to see all available smart contract APIs on your Firefly service</li>
+<li>Open one of the APIs to see the generated Swagger API interface or download the JSON definition. This Swagger shows you the base URL to invoke an available endpoint, as well as all of the available endpoints
+<ul>
+<li>NOTE: An HTTP API defines an <code>/invoke</code> root path to submit transactions, and a <code>/query</code> root path to send query requests to read the state back out</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="submit-a-transaction">Submit a Transaction<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/contract-apis#submit-a-transaction" class="hash-link" aria-label="Direct link to Submit a Transaction" title="Direct link to Submit a Transaction">​</a></h3>
+<p>Once you've generated an API surface for your smart contract, you can invoke the available methods through a standard HTTP RESTful API Interface.</p>
+<p>For EVM chains, a transaction to <code>/invoke/*</code> results in an <code>eth_sendTransaction</code> RPC request to the blockchain, while a transaction to <code>/query/*</code> results in an <code>eth_call</code> RPC request.</p>
+<p>As an example, if you'd like to mint some ERC-20 tokens to a wallet address you'd call the <code>/invoke/mint</code> endpoint of your API surface and pass in a request body such as the following</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">{</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  "idempotencyKey": "string", //one time use transaction identifier, assigned automatically if this is not set by the application</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  "input": {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "amount": "string", //amount of tokens to mint</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    "to": "string" //wallet to mint tokens to</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  },</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  "key": "string", //wallet address which should be used to sign the transaction - private key must be known to the Key Manager</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  "options": {}</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div></div>
+</body>
+</html>

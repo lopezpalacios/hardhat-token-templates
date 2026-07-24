@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol &amp; Full-Stack Services</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/maintenance/protocol-and-services">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/maintenance/protocol-and-services">https://docs.kaleido.io/baas/kaleido-platform/maintenance/protocol-and-services</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Protocol &amp; Full-Stack Services</h1></header><h2 class="anchor anchorWithStickyNavbar_JmGV" id="stay-in-control-and-up-to-date">Stay in control and up to date<a href="https://docs.kaleido.io/baas/kaleido-platform/maintenance/protocol-and-services#stay-in-control-and-up-to-date" class="hash-link" aria-label="Direct link to Stay in control and up to date" title="Direct link to Stay in control and up to date">​</a></h2>
+<p>Kaleido <em>puts you in control</em> of when you apply upgrades to your Blockchain runtime, as well as the full-stack Kaleido and 3rd Party services in your environments.</p>
+<ul>
+<li>We test a set of versions together and package them into a "Release"</li>
+<li>We ship new releases regularly</li>
+<li>You can upgrade to the latest release at any time</li>
+<li>We use a rolling upgrade across the chain wherever possible to minimize downtime</li>
+<li>Stage your upgrades through your Kaleido environments (such as if you have Dev, Staging etc.)</li>
+</ul>
+<p>We do require you to stay current on maintenance to ensure we fully test migration combinations, ensure we are able to roll out key infrastructure changes.</p>
+<p>For this reason, we schedule baseline upgrades every few months to move everybody forwards to a common baseline. Customers who have not applied maintenance recently will be <em>upgraded automatically</em> to the new baseline after a notification period of <em>at least one</em> month via our <a href="https://status.kaleido.io/" target="_blank" rel="noopener noreferrer">status page</a> and notifications in the UI.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="rolling-upgrades">Rolling upgrades<a href="https://docs.kaleido.io/baas/kaleido-platform/maintenance/protocol-and-services#rolling-upgrades" class="hash-link" aria-label="Direct link to Rolling upgrades" title="Direct link to Rolling upgrades">​</a></h2>
+<p>When you initiate an upgrade via the console, or via API, we update each node and service in the environment automatically.</p>
+<p>For the blockchain nodes, we do this one-by-one, restarting each node in turn to avoid downtime of the network overall.</p>
+<p>The upgrade restart is similar to our standard high-availability failover capabilities, and takes approximately 2 minutes per node or service.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="release-notes">Release notes<a href="https://docs.kaleido.io/baas/kaleido-platform/maintenance/protocol-and-services#release-notes" class="hash-link" aria-label="Direct link to Release notes" title="Direct link to Release notes">​</a></h2>
+<p>We publish <a target="_self" href="https://docs.kaleido.io/baas/release-notes/release-versions/">release notes</a> for every release version, so you can see the version updates to the protocol components and full-stack services, as well as a list of any issues fixed as part of the maintenance.</p></div>
+</body>
+</html>

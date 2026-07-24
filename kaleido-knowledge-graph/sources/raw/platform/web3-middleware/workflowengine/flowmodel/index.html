@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow model</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel">https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Flow model</h1></header><p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/flow_model.png/"><img decoding="async" loading="lazy" alt="overview" width="1091" height="658" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/flow_model-a4d08192b133dff56561dc97c5e90073.png"></a></p>
+<p>Workflows contain a set of stages that transactions move through, before completing with success or failure.</p>
+<p>All processing happens <strong>outside</strong> of the workflow engine in handlers that connect over Websockets.</p>
+<p>The workflow maintains the state of the transaction, and delivers batches of evaluations to the handlers.</p>
+<p>Different handlers, running in different provider runtimes, can all participate in the same workflow.</p>
+<p>Handlers evaluate because either:</p>
+<ul>
+<li>The stage has changed</li>
+<li>An event has occurred</li>
+<li>Engine restart, page-in, or stale timeout</li>
+</ul>
+<p>Transitions between stages are determined by handlers. As such workflow documents do not define a fixed set of possible transitions.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="workflow-constructs">Workflow constructs<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#workflow-constructs" class="hash-link" aria-label="Direct link to Workflow constructs" title="Direct link to Workflow constructs">​</a></h2>
+<p>Workflow documents contain the following constructs.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/reference/workflowdefinition/">Reference</a> for the full specification of a workflow document.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="operations">Operations<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#operations" class="hash-link" aria-label="Direct link to Operations" title="Direct link to Operations">​</a></h3>
+<p>Every transaction that enters a workflow is associated with an <code>operation</code>. There are three types of operation:</p>
+<ul>
+<li><code>asynchronous</code> - the transaction state will be persisted reliably, and the transaction will run until completion in the background.</li>
+<li><code>synchronous</code> - the transaction will run in-line with the requester's API call, and the state will only be held in memory</li>
+<li><code>subflow</code> - designates the operation is for embedding this workflow as a subflow within a parent workflow</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="stages">Stages<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#stages" class="hash-link" aria-label="Direct link to Stages" title="Direct link to Stages">​</a></h3>
+<p>At any point in time a transaction is associated with a single stage in a workflow.</p>
+<p>For <code>pending</code> stages the transaction is considered in-flight. The workflow engine will keep re-evaluating on that stage, and processing events for the transaction, until the handler moves the transaction onto another stage.</p>
+<p>For <code>success</code> and <code>failure</code> stages the workflow is considered complete. You can define multiple stages of these types with different names, to distinguish between different results.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="input-mapping">Input Mapping<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#input-mapping" class="hash-link" aria-label="Direct link to Input Mapping" title="Direct link to Input Mapping">​</a></h4>
+<p>Stages have an <code>inputMap</code> that takes a subset of the full transaction state, to be passed to the handler.</p>
+<p>These maps are defined in a language called <a href="https://jsonata.org/" target="_blank" rel="noopener noreferrer">JSONata</a>, which provides a friendly syntax for building JSON payloads and includes advanced functions.</p>
+<p>A mix of static and dynamic data can be included in the map to configure the behavior of the handler for the stage.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="directed-handlers">Directed handlers<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#directed-handlers" class="hash-link" aria-label="Direct link to Directed handlers" title="Direct link to Directed handlers">​</a></h4>
+<p>While not formally part of the flow document syntax, it is a common convention for stages to take direction on which stage to transition to after they have completed processing.</p>
+<blockquote>
+<p>The workflow document itself does not define the order of processing. Stage and event handlers are responsible for transitioning the flow.</p>
+</blockquote>
+<p>Simple stages that perform a piece of processing and result in success or failure, are encouraged to support the following properties on their input:</p>
+<ul>
+<li><code>nextStage</code> - the stage to transition to once complete</li>
+<li><code>failureStage</code> - the stage to transition to on failure
+<ul>
+<li>Handlers should include a state update to <code>/error</code> with a failure reason</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="queue-reduce">Queue reduce<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#queue-reduce" class="hash-link" aria-label="Direct link to Queue reduce" title="Direct link to Queue reduce">​</a></h4>
+<p>Some special stages are responsible for assigning order to transactions within a sequence. To do this, they need access to state not just from the current transaction, but an aggregated view of all the transactions ahead of this transaction.</p>
+<p>To support this the workflow engine provides a reducer function. Queue reducers are only supported when the transaction is running in a sequenced subflow.</p>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/subflows/">Subflows</a> for more information.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="events">Events<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#events" class="hash-link" aria-label="Direct link to Events" title="Direct link to Events">​</a></h3>
+<p>Transaction events can occur at any time, and are not necessarily related to the current stage of the transaction.</p>
+<p>Events are defined in a flow, and assigned to handlers for processing, by matching on the <code>topic</code> of the incoming events.</p>
+<p>Handlers processing events can be the same handlers as processing stages, or different handlers specific to those events.</p>
+<p>The primary patterns of use for events are as follows:</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="asynchronous-requestreply">Asynchronous request/reply<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#asynchronous-requestreply" class="hash-link" aria-label="Direct link to Asynchronous request/reply" title="Direct link to Asynchronous request/reply">​</a></h4>
+<p>The handler for a stage might submit work to a remote API or system that will be slow to complete. A human approval flow for example.</p>
+<p>Once the action has been completed, the workflow needs to be notified so it moves onto the next stage. To do this a Transaction Event is submitted directly to the associated transaction ID, with an appropriate topic.</p>
+<p>The connector/adapter for the remote system in this case contains:</p>
+<ol>
+<li>A stage handler to initiate the work, which generates the request to the remote system.
+<ul>
+<li>This code must be idempotent, as the workflow might re-evaluate the stage multiple times before the completion.</li>
+<li>It is good practice to record the IDs and timestamps of the requests made to the remote system in the transaction state in the workflow.</li>
+</ul>
+</li>
+<li>A system-specific way of detecting the completion in the remote system, and extract from that completion the Transaction ID for the transaction waiting for the result.
+<ul>
+<li>The event must be submitted by API to the workflow engine, with the transaction ID</li>
+</ul>
+</li>
+</ol>
+<p>Kaleido uses this pattern for example in:</p>
+<ul>
+<li>Policy engine approval workflows</li>
+<li>Key Management System remote cold signing workflows</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="triggered-re-evaluation">Triggered re-evaluation<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#triggered-re-evaluation" class="hash-link" aria-label="Direct link to Triggered re-evaluation" title="Direct link to Triggered re-evaluation">​</a></h4>
+<p>Flows can reach a point in their processing where they need to evaluate multiple events from a particular source, to perform a high context decision.</p>
+<p>A primary example is blockchain confirmation management. Once a transaction is submitted to a blockchain, it might be necessary to check inclusion in blocks for a period of time until that transaction is considered finalized.</p>
+<p>This might take a long time, and potentially require the workflow to submit transactions to the blockchain multiple times (depending on gas economics, or simply because the mempool discarded the transaction).</p>
+<p>The workflow engine provides the following constructs to support these scenarios:</p>
+<ul>
+<li><code>Event matchers</code> - the handler for a flow stage can register interest in a particular topic of <code>correlation</code> events being continually submitted to the workflow engine by another handler
+<ul>
+<li>From that point, each time a matching event occurs the corresponding event handler will be triggered for the transaction</li>
+<li>The events in this case do not need to target a transaction directly, instead the transactions match the events by topic</li>
+<li>Once the transaction completes, the event matcher is automatically cancelled</li>
+</ul>
+</li>
+<li><code>Ephemeral events</code> - when registering an event matcher, the handler can choose to reduce overhead on the workflow engine by marking events as <code>ephemeral</code>
+<ul>
+<li>Ephemeral events are not persisted, they are only passed to the transaction if it is actively processing</li>
+<li>Use this option when events occur regularly, so if one is missed then a future event will be detected</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="subflows">Subflows<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#subflows" class="hash-link" aria-label="Direct link to Subflows" title="Direct link to Subflows">​</a></h3>
+<p>A workflow defines how it will invoke other workflows as subflows.</p>
+<p>The definition in the calling workflow describes:</p>
+<ul>
+<li>The subflow operation to call</li>
+<li>The input data to pass</li>
+<li>The stage or subflow to transition to on success</li>
+<li>The mapping of the output data back into the transaction state</li>
+<li>An optional mapping of a <code>sequence</code> to use for the subflow</li>
+</ul>
+<p>For more information see <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/subflows/">Subflows</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="constants">Constants<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#constants" class="hash-link" aria-label="Direct link to Constants" title="Direct link to Constants">​</a></h3>
+<p>Workflow documents can contain static data in the document that is used in multiple mappings.</p>
+<p>This avoids repeated content in the flow document.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="configuration-profiles">Configuration profiles<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#configuration-profiles" class="hash-link" aria-label="Direct link to Configuration profiles" title="Direct link to Configuration profiles">​</a></h3>
+<p>Handlers can have sophisticated and configurable processing.</p>
+<p>Rather than needing to pull all of the configuration for a handler into the <code>inputMap</code> on the <code>stage</code>/<code>event</code>, a handler can be provided a configuration profile.</p>
+<p>Workflows specify the type of configuration required for the handler. Then the configuration itself is stored separately in the workflow engine.</p>
+<p>Configuration profiles types include a JSON Schema, so the workflow engine pre-validates all configuration profiles.</p>
+<p>Multiple configuration profiles of the same type can be configured, and be bound to different workflow deployments.</p>
+<p>You can also dynamically pick a configuration profile at runtime using a mapping from the transaction input, or the transaction state.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="bindings">Bindings<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/flowmodel#bindings" class="hash-link" aria-label="Direct link to Bindings" title="Direct link to Bindings">​</a></h3>
+<p>Bindings are used to provide a separation of concerns between development of workflow documents, and the runtime configuration of a particular environment.</p>
+<p>The core workflow document is developed using logical identifiers, which are then bound to specific instances in each deployment.</p>
+<p>The following types of bindings are used:</p>
+<ul>
+<li><code>Handler bindings</code> - to map stages and events to runtime instances of handlers, which run in <code>providers</code> that connect to the workflow engine and register their available handlers</li>
+<li><code>Subflow bindings</code> - to map subflow definitions to deployed workflow instances</li>
+<li><code>Config profiles</code> - to map required config profiles, to instances of config profiles or dynamic mapping policies</li>
+</ul></div>
+</body>
+</html>

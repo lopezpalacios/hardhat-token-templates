@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Istio service mesh</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/tls-certificates/istio-service-mesh">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/tls-certificates/istio-service-mesh">https://docs.kaleido.io/software/administration/security/tls-certificates/istio-service-mesh</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Istio service mesh</h1></header>
+<p>As an alternative to platform-managed mTLS, an <a href="https://istio.io/" target="_blank" rel="noopener noreferrer">Istio</a> service mesh can secure service-to-service traffic with automatic mTLS through sidecar injection.</p>
+<p>To delegate internal mTLS to Istio:</p>
+<ul>
+<li>Enable the <code>istio</code> operator option.</li>
+<li>Disable platform mTLS (<code>mtls.enabled: false</code>) and the cert-manager integration (the <code>disable-cert-manager</code> operator option), so the platform does not provision its own certificates.</li>
+</ul>
+<p>The mesh then issues and rotates the workload certificates.</p>
+<blockquote>
+<p>You may instead prefer to treat the platform namespace as its own island of trust: keep platform-managed mTLS from cert-manager and leave the platform out of the mesh. Both approaches are supported; choose based on your security posture.</p>
+</blockquote>
+<p>Network policies are still recommended alongside Istio for network-layer defense in depth; see <a target="_self" href="https://docs.kaleido.io/software/administration/security/network-security/">Network security</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/istio-service-mesh#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>For the complete installation, see the <a target="_self" href="https://docs.kaleido.io/software/tutorials/istio/">Istio tutorial</a>.</li>
+</ul></div>
+</body>
+</html>

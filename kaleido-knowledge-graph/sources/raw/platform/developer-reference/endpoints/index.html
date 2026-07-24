@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform endpoint URLs</title>
+<meta name="source" content="https://docs.kaleido.io/platform/developer-reference/endpoints">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/developer-reference/endpoints">https://docs.kaleido.io/platform/developer-reference/endpoints</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Platform endpoint URLs</h1></header><p>All resources in the Kaleido platform are managed through the main platform API or an API endpoint for the service that manages a particular resource.</p>
+<p>The hostname for those APIs is in the following format:</p>
+<p><code>[ACCOUNT_NAME].[INSTANCE_SUBDOMAIN]</code></p>
+<blockquote>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/instances/">Instances</a> for details on how they relate to platform endpoints.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="example-urls">Example URLs<a href="https://docs.kaleido.io/platform/developer-reference/endpoints#example-urls" class="hash-link" aria-label="Direct link to Example URLs" title="Direct link to Example URLs">​</a></h3>
+<ul>
+<li>Platform API REST endpoint:<br><code>https://account1.kaleidoplatform.us0.kaleido.com/api/v1</code></li>
+<li>Key manager service REST endpoint: <br><code>https://account1.kaleidoplatform.us0.kaleido.com/endpoint/dev-env/keys/rest</code></li>
+<li>FireFly service websocket endpoint: <br><code>wss://account1.kaleidoplatform.us0.kaleido.com/endpoint/dev-env/firefly/rest</code></li>
+<li>Blockchain service REST endpoint (with dedicated hostname): <br><code>https://besu-block-indexer.kaleidoplatform.us0.kaleido.com/rest</code></li>
+</ul>
+<blockquote>
+<p>See <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/apigateway/#platform-api">Platform API</a> and <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/apigateway/#service-endpoints">Service Endpoints</a> for further details on platform endpoints.</p>
+</blockquote></div>
+</body>
+</html>

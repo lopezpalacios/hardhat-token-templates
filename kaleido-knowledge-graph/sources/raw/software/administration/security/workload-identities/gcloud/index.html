@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Cloud (Workload Identity)</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/workload-identities/gcloud">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/workload-identities/gcloud">https://docs.kaleido.io/software/administration/security/workload-identities/gcloud</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Google Cloud (Workload Identity)</h1></header>
+<p><a href="https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity" target="_blank" rel="noopener noreferrer">GKE Workload Identity</a> lets a Kubernetes ServiceAccount impersonate a Google Cloud service account, through the cluster's OIDC issuer.</p>
+<p>Annotate the ServiceAccount with the Google service account:</p>
+<div class="language-yaml codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-yaml codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token key atrule">apiVersion</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> v1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">kind</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> ServiceAccount</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">metadata</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">name</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> kaleidoplatform</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">namespace</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> default</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">annotations</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token key atrule">iam.gke.io/gcp-service-account</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"&lt;SERVICE_ACCOUNT_EMAIL&gt;"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Bind the Kubernetes ServiceAccount to the Google service account by granting it the <code>roles/iam.workloadIdentityUser</code> role.</p>
+<p>Grant the Google service account the permissions for the features you enable:</p>
+<ul>
+<li><strong>Encryption</strong>: encrypt and decrypt on the Cloud KMS key. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms/">Google Cloud KMS</a>.</li>
+<li><strong>Object storage</strong>: read and write on the bucket. See <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/gcp-storage/">GCP Cloud Storage</a>. When a service account key is not supplied, node pool scopes determine storage access.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/workload-identities/gcloud#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Reference the ServiceAccount on the instance: <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a> and <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/object-storage/">Object storage configuration</a>.</li>
+</ul></div>
+</body>
+</html>

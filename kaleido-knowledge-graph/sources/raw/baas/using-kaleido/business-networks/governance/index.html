@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance &amp; Permissions</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance">https://docs.kaleido.io/baas/using-kaleido/business-networks/governance</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Governance &amp; Permissions</h1></header><p>A decentralized, enterprise-caliber business network requires robust mechanisms for network permissions and access control.&nbsp; Processes need to be available for certain participating organizations (e.g. consortia founders) to maintain heightened levels of control and administrative authority, while tempering the permissions of an onboarded member.&nbsp; These permissions need to be transparent such that subsequently invited participants have full line of sight into the network’s configuration, and they must be static once applied in order to ensure the integrity and status quo of the network.&nbsp; To accommodate these requirements, Kaleido implements an “inherited permissions” approach for externally-invited organizations.&nbsp; This document aims to summarize the currently available permissions and outline the potential ramifications of inviting an organization with one or more permission applied.</p>
+<blockquote>
+<p><strong>NOTE</strong>:&nbsp;In order to invite an external organization with limited or rescinded permissions, the inviting organization must be on the Enterprise Membership Plan.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="available-permissions">Available Permissions<a href="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance#available-permissions" class="hash-link" aria-label="Direct link to Available Permissions" title="Direct link to Available Permissions">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-signers">Create Signers<a href="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance#create-signers" class="hash-link" aria-label="Direct link to Create Signers" title="Direct link to Create Signers">​</a></h3>
+<p>“Signing” nodes participate in IBFT and Proof of Authority (POA) consensus algorithms by casting votes on proposed blocks and appending their digital signatures to the block header.&nbsp; They can best be seen as the network entities ultimately responsible for the integrity and synchronicity of the ledger.&nbsp; The ability to delegate control over the creation of signing nodes is beneficial for a variety of reasons:</p>
+<ul>
+<li>
+<p>First, it may be the case that certain participants simply need a copy of the environment’s chain, but have no need to play a role in its maintenance and state changes.</p>
+</li>
+<li>
+<p>Secondly, there may be requirements around the level of influence a specific organization can have on the applied consensus algorithm.
+For example, one organization may have multiple memberships and desire a node for each of its memberships.&nbsp; However, creating every node as a signer could potentially leave that organization as an overly powerful influencer in the algorithm at large.</p>
+</li>
+<li>
+<p>Lastly, and perhaps most importantly, the ability to create nodes as signers and non-signers allows for far more expansive environments.&nbsp; An environment with 50 nodes all attempting to participate in the consensus process would create an overwhelming number of threads and the traffic would effectively suffocate the algorithm.</p>
+<ul>
+<li>By controlling the number of signers, environments can expand dynamically without fear of exhausting the algorithm’s capability.</li>
+</ul>
+</li>
+</ul>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/IM9PuTWw8ck?start=395" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="manage-environments">Manage Environments<a href="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance#manage-environments" class="hash-link" aria-label="Direct link to Manage Environments" title="Direct link to Manage Environments">​</a></h3>
+<p>In Kaleido every environment is its own unique chain and every network resource (nodes, credentials, services, etc.) exists in the scope of an environment.&nbsp; As such, the ability to create, configure and manage environments is a powerful privilege.&nbsp; In this context the term “manage” refers to the ability to:</p>
+<ul>
+<li>Create and name an environment</li>
+<li>Configure an environment with a choice of node client and consensus algorithm</li>
+<li>Configure an environment with a limited signers parameter enabled</li>
+<li>Upgrade existing environments to new releases</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="invite-organizations">Invite Organizations<a href="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance#invite-organizations" class="hash-link" aria-label="Direct link to Invite Organizations" title="Direct link to Invite Organizations">​</a></h3>
+<p>Self explanatory on its surface, the ability to invite external organizations carries with it one important caveat – organizations can only extend the same permissions that they themselves possess.&nbsp; For example, say you as&nbsp;<code class=" language-sh">Organization A</code>&nbsp;invite&nbsp;<code class=" language-sh">Organization B</code>&nbsp;to your network and limit their permissions to “Manage Environments” and “Invite Organizations.”&nbsp;&nbsp;<code class=" language-sh">Organization B</code>&nbsp;could extend subsequent invitations with these same permissions, but they COULD NOT offer the ability to create signing nodes and/or create multiple environments.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="multiple-memberships">Multiple Memberships<a href="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance#multiple-memberships" class="hash-link" aria-label="Direct link to Multiple Memberships" title="Direct link to Multiple Memberships">​</a></h3>
+<p>A consortium in Kaleido is a grouping of organizations which have a certain number of memberships tied to them, and all network resources (with the exception of environmental utility services) are distinctly bound to a membership.&nbsp; Allowing multiple memberships enables organizations to have distinct entities for different business units who may desire a unique representation for each of those departments.&nbsp; For example, imagine a large financial institution participating in a consortium designed to streamline trade settlement.&nbsp; They may desire memberships for currencies, commodities and equities.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="smart-contract-management">Smart Contract Management<a href="https://docs.kaleido.io/baas/using-kaleido/business-networks/governance#smart-contract-management" class="hash-link" aria-label="Direct link to Smart Contract Management" title="Direct link to Smart Contract Management">​</a></h3>
+<p>All consortia have a "shared asset" class, within which you generate and manage smart contract compilations. These compilations are visible to the entire network, along with their corresponding byte code, interfaces and status. The compilations can be subsequently promoted to one or more environments within your business network and will automatically generate REST APIs for the available methods. Smart Contract management allows for network-wide visibility and transparency of the critical on-chain business logic being called by your applications.</p></div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction processor</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Transaction processor</h1></header><p>Transaction processor is part of the transaction engine, functioning as the state machine for transaction processing. It utilizes the concept of "stage" to enable parallel processing and takes in trigger action inputs from the transaction engine to achieve better process efficiency between transactions owned by the same signing address.</p>
+<p>A transaction processor of a given transaction is started by a trigger action of the transaction engine polling loop. It then calculates the next stage of a given transaction from the DB record. Depending on the stage, it may utilize a separate thread to perform high latency actions (e.g. actions involving I/O requests, such as signing, gas price retrieval, etc.), or set up listeners that can bring the transaction into the next stage, or trigger another transaction engine polling loop for any action outputs that contribute to cross transaction coordination.</p>
+<p>The diagram below shows an example workflow of submitting a blockchain transaction successfully with "sign" stage retried:</p>
+<p><img decoding="async" loading="lazy" alt="transactionprocessor" width="3668" height="1090" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/transactionprocessor-f53262ed1455684a61ed2df846607266.png"></p>
+<p>The following configurations are applicable to all transaction processing stages:</p>
+<ul>
+<li>Resubmit interval - The duration after which if the current stage doesn't have any changes, the transaction will reset the stage for a new submission</li>
+<li>Stage retry - The duration after which if a stage receives an error response, the transaction processor will retry the current stage.</li>
+<li>Persistence retry - The duration after which if the state change produced by the current stage cannot be persisted into the DB, the transaction processor will retry the persistence.</li>
+</ul>
+<p>In the following sections, we will look at a list of stages that are worth noting to understand the lifecycle of transaction processing.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="estimate-gas-limit-and-retrieve-gas-price">Estimate gas limit and retrieve gas price<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor#estimate-gas-limit-and-retrieve-gas-price" class="hash-link" aria-label="Direct link to Estimate gas limit and retrieve gas price" title="Direct link to Estimate gas limit and retrieve gas price">​</a></h4>
+<p>For a detailed explanation of gas limit and gas price, check out <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/gasmanagement/">gas management</a>.</p>
+<p>Under some circumstances, the gas price returned by the gas management component can be too low to get the transaction mined on a blockchain. For example, the connected gas station API returned a lower gas price than the minimum gas price limit configured on the connected blockchain node.</p>
+<p>When hitting errors that are related to low gas price from the previous submission, the enterprise transaction handler provides a mechanism to gradually increase gas price based on historical records when the gas price returned by gas management is lower than the recorded gas price. The percentage of the increment and the maximum gas price that it can be increased to, are both configurable.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-message-signing">Transaction message signing<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor#transaction-message-signing" class="hash-link" aria-label="Direct link to Transaction message signing" title="Direct link to Transaction message signing">​</a></h4>
+<p>After the gas limit and gas price are fetched for the transaction, it needs to be signed before being submitted to the blockchain network. The enterprise transaction handler is by default connected to a key manager service through an HTTP client for signing transactions. Depending on the keystore technology provider, the response time and concurrency support may differ. Therefore, the configuration of this specific HTTP client is customizable to tailor the engine to work with a specific keystore instance.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-submission">Transaction submission<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor#transaction-submission" class="hash-link" aria-label="Direct link to Transaction submission" title="Direct link to Transaction submission">​</a></h4>
+<p>When the signed transaction message is received by the transaction processor, it will ask the transaction engine to queue a transaction engine polling loop. In the next polling loop, the transaction processor will get the balance and the spent of previous transactions from the trigger action input context and decide whether the transaction can be submitted onto the blockchain network.</p>
+<p>The enterprise transaction handler provides the following features for transaction submission:</p>
+<ul>
+<li>Resiliency to network failures - Ensures the transaction hash for each transaction submitted is recorded on disk, so that it can recover from network failure of transaction submission requests and blockchain node synchronization issues.</li>
+<li>Built-in error handling - Error handling for common errors from mainstream blockchain node clients on the market. Smart decision-making on how to recover from those errors.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-receipting-and-confirmation">Transaction receipting and confirmation<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/transactionmanagement/transactionprocessor#transaction-receipting-and-confirmation" class="hash-link" aria-label="Direct link to Transaction receipting and confirmation" title="Direct link to Transaction receipting and confirmation">​</a></h4>
+<p>Enterprise transaction handler utilizes <a href="https://hyperledger.github.io/firefly/latest/architecture/blockchain_connector_framework/#event-streams" target="_blank" rel="noopener noreferrer">Firefly Event Stream</a> to track and manage receipt and confirmation events.</p></div>
+</body>
+</html>

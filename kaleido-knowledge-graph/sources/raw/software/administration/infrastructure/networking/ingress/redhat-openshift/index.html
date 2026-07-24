@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShift Routes</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/redhat-openshift">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/redhat-openshift">https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/redhat-openshift</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>OpenShift Routes</h1></header>
+<p>Red Hat OpenShift exposes services through <a href="https://docs.openshift.com/container-platform/latest/networking/routes/route-configuration.html" target="_blank" rel="noopener noreferrer">Routes</a> rather than Ingress objects. When running on OpenShift, set the ingress management mode to <code>Disable</code> and expose the API gateway with a secured Route. The platform host is still required so the platform knows the DNS zone it routes within.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="mtls-considerations">mTLS considerations<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/redhat-openshift#mtls-considerations" class="hash-link" aria-label="Direct link to mTLS considerations" title="Direct link to mTLS considerations">​</a></h2>
+<p>A Route does not perform mutual TLS between the OpenShift router and the backend, so the platform's automatic mTLS wiring does not apply. Choose one of:</p>
+<ul>
+<li><strong>Edge-terminated Route</strong>: the router terminates TLS and forwards to the API gateway without mTLS. Disable platform mTLS. This is the simpler option.</li>
+<li><strong>Passthrough Route</strong>: the router passes TLS through to the API gateway's external TLS endpoint, which lets the platform retain mTLS internally. Recommended when mTLS is required.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="wildcard-routes">Wildcard Routes<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/redhat-openshift#wildcard-routes" class="hash-link" aria-label="Direct link to Wildcard Routes" title="Direct link to Wildcard Routes">​</a></h2>
+<p>A wildcard Route preserves the platform's dynamic host routing for accounts and service hostnames. The OpenShift router must be configured to allow wildcard Routes. If this is not allowed, a Subject Alternative Name (SAN) certificate covering specific hostnames can be used instead. However, that restricts dynamic creation of accounts and service hostnames without updating the Route and certificate.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/redhat-openshift#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure the Route and instance settings: <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/ingress-management/">Ingress management</a>.</li>
+<li>For an end-to-end cluster example, see the <a target="_self" href="https://docs.kaleido.io/software/tutorials/redhat-openshift/">Red Hat OpenShift tutorial</a>.</li>
+</ul></div>
+</body>
+</html>

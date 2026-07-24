@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables">https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Variables</h1></header><p>Asset managers provide the ability to create and manage user-defined values know as <strong>variables</strong>. When a variable is referenced in the configuration of a task, it is evaluated to its associated value when that task is invoked. The benefits of using variables in tasks include:</p>
+<ul>
+<li>keeping sensitive or secret data values out of task configuration</li>
+<li>reducing the need to update the configuration of a task as it moves through a DevOps pipeline</li>
+<li>sharing common values between multiple tasks</li>
+</ul>
+<p>For example, consider an HTTP request step in a task that needs to send an authorization header to authenticate with the url for the request. The authorization header value is defined as a JSONata expression that references a variable that holds that value. Using a variable means that the potentially sensitive authorization header is not in the configuration of the task, and reduces the likelihood of that value from being seen when that task is invoked.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="variable-management">Variable management<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables#variable-management" class="hash-link" aria-label="Direct link to Variable management" title="Direct link to Variable management">​</a></h2>
+<p>Variables are managed by an asset manager through the use of <strong>variable sets</strong>. A variable set is a single set of variables defined as a valid JSON object. A variable set has the following properties:</p>
+<ul>
+<li>A unique <strong>name</strong> to identify the variable set</li>
+<li>An optional <strong>description</strong></li>
+<li>A <strong>classification</strong> type of the variables, set to one of the following:
+<ul>
+<li><strong>visible</strong>: all variables in the variable set are not considered to be secret. When a task references this variable set, and the full context is returned in the response of a task invocation, all occurrences of variables will be visible.</li>
+<li><strong>redacted</strong>: variables in the variable set should be redacted when they occur in the context of any task invocation response. When a task references this variable set and the full context is returned in the response of a task invocation, all exact occurrences of variables in the context will be redacted (no redaction takes place on the output of any step or task result).</li>
+<li><strong>secret</strong>: variables in the variable set are considered to be secret. When a task references this variable set then the response of a task invocation will never return the full context to prevent variables that are secret from being visible (no redaction takes place on the output of any step or task result). Furthermore when updating the classification of an existing variable set that has a classification of secret, a new variables value must be provided.</li>
+</ul>
+</li>
+<li>A <strong>variables</strong> value that must be a valid JSON object of variables with values that can be referenced by a task. This allows for any valid JSON that can be deeply nested in structure whilst having any value and type.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="creating-variable-sets">Creating variable sets<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables#creating-variable-sets" class="hash-link" aria-label="Direct link to Creating variable sets" title="Direct link to Creating variable sets">​</a></h2>
+<p>Management of variables in the Kaleido platform UI is located on the <strong>Configuration</strong> of any asset manager under the <strong>Variables</strong> tab.
+When creating a new variable set provide a name, optional description, set a classification, and define the set of variables for that variable set.</p>
+<p><img decoding="async" loading="lazy" alt="Variable set create" width="3420" height="1966" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/variable-set-create-277fb14cb99e31036f9c4f03065e0bcf.png"></p>
+<p>If using the asset manager API, variable sets are managed using the <code>/variable-sets</code> API. For example creating a variable set with the:</p>
+<ul>
+<li>name <strong>test_system_variables</strong></li>
+<li>classification <strong>secret</strong></li>
+<li>one variable named <strong>apiKey</strong> with the value <strong>testSystemApiKey</strong></li>
+</ul>
+<p>a <strong>PUT</strong> request is sent to the <code>/secrets/test_system_variables</code> path on the asset manager REST endpoint with the following request body:</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"description"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"Variables for the test system"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"classification"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"secret"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"variables"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"apiKey"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"testSystemApiKey"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="updating-variable-sets">Updating variable sets<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables#updating-variable-sets" class="hash-link" aria-label="Direct link to Updating variable sets" title="Direct link to Updating variable sets">​</a></h2>
+<p>A variable set can be updated by providing new values for any of its properties. When the <code>classification</code> property of a variable set is updated from a current value of <code>secret</code> to either <code>visible</code> or <code>redacted</code>, a new <code>variables</code> value must also be provided. It is only possible to update the entire <code>variables</code> value, and not a single value at a path under the <code>variables</code> object.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="using-variables">Using variables<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables#using-variables" class="hash-link" aria-label="Direct link to Using variables" title="Direct link to Using variables">​</a></h2>
+<p>The scope of where a variable set can be used is bound to the asset manager within which it was created. To be able to use a variable in a task, then the following must be true:</p>
+<ul>
+<li>The task configuration references that variable correctly</li>
+<li>Any invocation of that task must also identify the variable set that contains that variable</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="referencing-a-variable">Referencing a variable<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables#referencing-a-variable" class="hash-link" aria-label="Direct link to Referencing a variable" title="Direct link to Referencing a variable">​</a></h3>
+<p>Variables can be referenced by any part of a task's configuration in the following locations:</p>
+<ul>
+<li>the value of the <strong>Template</strong> field for a <strong>JSONata template</strong> step</li>
+<li>the value of the <strong>Function</strong> field for a <strong>JavaScript</strong> step</li>
+<li>the value of the <strong>EJS template</strong> field for a <strong>EJS template</strong> step</li>
+<li>the following control flow options for any step:
+<ul>
+<li><code>errorCondition</code></li>
+<li><code>skip</code></li>
+<li><code>stopCondition</code></li>
+</ul>
+</li>
+<li>Any additional options for any steps that are defined using JSONata (known as <code>dynamicOptions</code>)</li>
+</ul>
+<blockquote>
+<p>For more information on step options see <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/reference/automation/steps/">steps</a>.</p>
+</blockquote>
+<p>All variables are referenced in any JSONata expression through the use of a <code>$variables.</code> prefix followed by the path to the variable.
+When referencing variables in either a JavaScript step's Function field or EJS template step's EJS template field, the prefix is <code>variables.</code>.</p>
+<p>For example the header for a HTTP request step can reference a variable rather than harcoding the value in the configuration:</p>
+<div class="language-YAML language-yaml codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-yaml codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token key atrule">steps</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">-</span><span class="token plain"> </span><span class="token key atrule">dynamicOptions</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token key atrule">headers</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">'{ "Authorization": $variables.authheader }'</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token key atrule">name</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> get_resources</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token key atrule">options</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token key atrule">method</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> GET</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">      </span><span class="token key atrule">url</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> https</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain">//kld.endpoint.com/resources</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token key atrule">type</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> http_request</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="invoking-tasks-with-variables">Invoking tasks with variables<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables#invoking-tasks-with-variables" class="hash-link" aria-label="Direct link to Invoking tasks with variables" title="Direct link to Invoking tasks with variables">​</a></h3>
+<p>When a task references a variable, the invocation of that task must also identify the variable set where that variable resides in order for the reference to resolve to the variable's value. How the variable set is identified depends on the type of the task invocation.</p>
+<p>A task can be invoked by one of the following invocation types:</p>
+<ul>
+<li>performing a single <strong>task invocation</strong> using the asset manager API <code>/invocations</code> or the Kaleido platform UI</li>
+<li>being invoked from a <strong>Create task invocation</strong> step in a task</li>
+<li>being invoked from a <strong>FireFly listener</strong> or <strong>Data model listener</strong></li>
+</ul>
+<p>To use a variable set for any of these invocation types then the task must be associated with that variable set before being invoked. This can be achieved by setting the variable set for the task. In the Kaleido platform UI select a variable set when either creating or updating a task. Select an existing variable set or create a new variable set to use.</p>
+<p>Once a variable set is defined for a task, any subsequent invocations of that task or version of that task will be invoked with that variable set. Any reference to variables will use the variable values of that variable set.</p>
+<p>A task's variable set can be updated to a different variable set, or be updated to have no variable set.</p>
+<blockquote>
+<p>Note that any update of task's variable set, or to the task's variable set variables will have an immediate effect. Any in-flight and subsequent task invocations will use the updated variable set and its variables.</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="inline-task-invocation">Inline task invocation<a href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/variables#inline-task-invocation" class="hash-link" aria-label="Direct link to Inline task invocation" title="Direct link to Inline task invocation">​</a></h3>
+<p>In the Kaleido platform UI when authoring a task using the task builder the current configuration of the task can be invoked to faciliate evaluating the behaviour of a task, known as inline task invocation. Similarly as for other task invocations, the variable set must be set before evaluating any current task configuration that referenced variables.</p></div>
+</body>
+</html>

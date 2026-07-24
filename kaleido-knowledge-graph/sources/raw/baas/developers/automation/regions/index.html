@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional API Endpoints</title>
+<meta name="source" content="https://docs.kaleido.io/baas/developers/automation/regions">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/developers/automation/regions">https://docs.kaleido.io/baas/developers/automation/regions</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Regional API Endpoints</h1></header><p>Each Kaleido region has a separate administration API endpoint. When dealing
+with blockchain specific resources such as nodes, services or application
+credentials, you must specify the consortium's home region as the base API
+endpoint. If you are dealing directly with your organization for account
+management administration (e.g. deleting API Keys), you must specify the home
+region for your organization.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="consortium-endpoints">Consortium Endpoints<a href="https://docs.kaleido.io/baas/developers/automation/regions#consortium-endpoints" class="hash-link" aria-label="Direct link to Consortium Endpoints" title="Direct link to Consortium Endpoints">​</a></h2>
+<p>Use these for DevOps activities such as environmental and node creation.</p>
+<ul>
+<li>AWS US East Ohio: <code>https://console.kaleido.io/api/v1</code></li>
+<li>AWS EU Central Frankfurt: <code>https://console-eu.kaleido.io/api/v1</code></li>
+<li>AWS Asia Pacific SE Sydney: <code>https://console-ap.kaleido.io/api/v1</code></li>
+<li>AWS Asia Pacific NE Seoul: <code>https://console-ko.kaleido.io/api/v1</code></li>
+<li>Azure US West Washington: <code>https://console-us1.kaleido.io/api/v1</code></li>
+<li>Azure EU Central France: <code>https://console-eu1.kaleido.io/api/v1</code></li>
+</ul>
+<p>The regions are displayed on the <strong>HOME</strong> panel and designated with a corresponding
+country flag.</p>
+<p><img decoding="async" loading="lazy" alt="Home Regions" width="1735" height="299" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/home_regions-02d566e9dc8f6de31c897d0beb15f22b.png"></p>
+<p>Note that AWS US East and Azure US West will both display an
+American flag. Inspect the consortia ID if there is confusion as to which
+is the correct region. AWS will have an ID prefaced with <code>u0</code> and Azure will
+have an ID prefaced with <code>u1</code>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="organization-endpoints">Organization Endpoints<a href="https://docs.kaleido.io/baas/developers/automation/regions#organization-endpoints" class="hash-link" aria-label="Direct link to Organization Endpoints" title="Direct link to Organization Endpoints">​</a></h2>
+<p>Use these for organizational administration such as API Key cycling.</p>
+<ul>
+<li>AWS USA:      <code>https://console.kaleido.io/api/v1</code></li>
+<li>AWS Europe:   <code>https://console-eu.kaleido.io/api/v1</code></li>
+<li>AWS Sydney:   <code>https://console-ap.kaleido.io/api/v1</code></li>
+<li>AWS Seoul:    <code>https://console-ko.kaleido.io/api/v1</code></li>
+<li>Azure USA:    <code>https://console-us1.kaleido.io/api/v1</code></li>
+<li>Azure Europe: <code>https://console-eu1.kaleido.io/api/v1</code></li>
+</ul>
+<p>To ascertain your organizational home region click <strong>ACCOUNT</strong> -&gt; <strong>ORG SETTINGS</strong> -&gt; <strong>YOUR_ORG_NAME</strong>.</p>
+<p><img decoding="async" loading="lazy" alt="Home Regions" width="1735" height="299" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/home_regions-02d566e9dc8f6de31c897d0beb15f22b.png"></p>
+<p>Your organization has an accompanying ID. Use the first two characters to
+identify your organizational home region.</p>
+<ul>
+<li>AWS USA: <code>u0</code></li>
+<li>AWS Europe: <code>e0</code></li>
+<li>AWS Sydney: <code>a0</code></li>
+<li>AWS Seoul: <code>k0</code></li>
+<li>Azure USA: <code>u1</code></li>
+<li>Azure Europe: <code>e1</code></li>
+</ul></div>
+</body>
+</html>

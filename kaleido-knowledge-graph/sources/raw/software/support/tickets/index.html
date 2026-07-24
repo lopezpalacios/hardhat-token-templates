@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support tickets</title>
+<meta name="source" content="https://docs.kaleido.io/software/support/tickets">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/support/tickets">https://docs.kaleido.io/software/support/tickets</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Support tickets</h1></header>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="opening-a-kaleido-support-ticket">Opening a Kaleido support ticket<a href="https://docs.kaleido.io/software/support/tickets#opening-a-kaleido-support-ticket" class="hash-link" aria-label="Direct link to Opening a Kaleido support ticket" title="Direct link to Opening a Kaleido support ticket">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="through-the-kaleido-console">Through the Kaleido console<a href="https://docs.kaleido.io/software/support/tickets#through-the-kaleido-console" class="hash-link" aria-label="Direct link to Through the Kaleido console" title="Direct link to Through the Kaleido console">​</a></h3>
+<p>If you have a Kaleido ID, we recommend opening support tickets through the <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">Kaleido console</a>. If you do not have a Kaleido ID, or if you are reporting a problem with the Kaleido console that prevents you opening tickets using the support center, contact your Kaleido representative or email <a href="mailto:support@kaleido.io" target="_self" rel="noopener noreferrer">support@kaleido.io</a>.</p>
+<p>Open the <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">Kaleido console</a>, log in with your Kaleido ID, and click on the Help and Support button (highlighted below):</p>
+<p><img decoding="async" loading="lazy" alt="Help and Support" width="786" height="434" class="img_SS3x" src="https://docs.kaleido.io/software/assets/images/help-and-support-new-828985de11216dd20a61bcd14615b209.png"></p>
+<p>Click on the <code>Open a ticket</code> link, this will open the support widget in the bottom right hand corner of the screen. Fill in the form displayed in the support widget. Include in the form that the ticket is related to a self-hosted software deployment of the Kaleido Platform.</p>
+<p><img decoding="async" loading="lazy" alt="Form" width="772" height="1250" class="img_SS3x" src="https://docs.kaleido.io/software/assets/images/form-new-3ff9b41b202bc78075817713f8cad902.png"></p>
+<p>Include the following information in the ticket message body:</p>
+<ul>
+<li>The fact that the issue relates to a self-hosted software deployment of the Kaleido Platform</li>
+<li>The type of cluster the platform is deployed to (AWS EKS, Azure AKS, KinD)</li>
+<li>The version of the Kaleido Platform that is installed</li>
+<li>A description of the issue</li>
+<li>Relevant information about how to recreate the issue</li>
+<li>Relevant screenshots of the issue</li>
+<li>Logs of the relevant platform components during the issue</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="support-ticket-severity">Support ticket severity<a href="https://docs.kaleido.io/software/support/tickets#support-ticket-severity" class="hash-link" aria-label="Direct link to Support ticket severity" title="Direct link to Support ticket severity">​</a></h4>
+<ul>
+<li>Sev 1 - Production Outage - Business Critical - Highest level of support for issues impacting production functionality, such as failing transactions, a network that's stopped mining block, failing RPC calls, etc. Should be used in cases of imminent and significant financial or reputational impact to the user. Setting a ticket's severity to <strong>Sev 1 - Production Outage</strong> immediately pages out an on-call engineer.</li>
+<li>Sev 2 - Production Impact - This priority is used for an issue where production is impacted but not unavailable. Examples include increased latency (but not timeouts), increasing transaction queue, issues with Kaleido services that aren't causing business outage, but aren't working as expected. This should be used in cases where imminent and moderate financial or reputational impact is expected for the user.</li>
+<li>Sev 3 - Non-Production System Down or System Impaired - Should be used in cases where dev or staging environments are non-functional and impacting the customer's ability to test their product on our platform or in cases where critical business functionality is not impacted and there is no immediate financial or reputational impact expected for the end user.</li>
+<li>Sev 4 - General Guidance or Feedback - Used in General inquiry about Kaleido services, guidance on best practices, and other related requests. This should not be used to report any production impacting incident.</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="escalations">Escalations<a href="https://docs.kaleido.io/software/support/tickets#escalations" class="hash-link" aria-label="Direct link to Escalations" title="Direct link to Escalations">​</a></h4>
+<p>To escalate tickets through the Kaleido console, adjust the severity on the ticket through the support center. You can access the support center by clicking on the <code>Help and support</code> button and selecting the <code>View tickets</code> link.</p>
+<p><img decoding="async" loading="lazy" alt="View tickets" width="478" height="396" class="img_SS3x" src="https://docs.kaleido.io/software/assets/images/viewtickets-4f8198ce7ced05813923194264723888.png"></p>
+<p>Open the ticket and change its severity using the severity dropdown.</p>
+<p><img decoding="async" loading="lazy" alt="Severity dropdown" width="628" height="1014" class="img_SS3x" src="https://docs.kaleido.io/software/assets/images/severitydropdown-a27d01a04202184213d2a075d89bc1a2.png"></p>
+<p>Raising the severity to <strong>Sev 1 - Production Outage</strong> immediately pages out an on-call engineer.</p>
+<p><img decoding="async" loading="lazy" alt="Help and Support" width="786" height="434" class="img_SS3x" src="https://docs.kaleido.io/software/assets/images/help-and-support-new-828985de11216dd20a61bcd14615b209.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="emailing-supportkaleidoio">Emailing <a href="mailto:support@kaleido.io" target="_self" rel="noopener noreferrer">support@kaleido.io</a><a href="https://docs.kaleido.io/software/support/tickets#emailing-supportkaleidoio" class="hash-link" aria-label="Direct link to emailing-supportkaleidoio" title="Direct link to emailing-supportkaleidoio">​</a></h3>
+<p>Open a ticket with Kaleido by emailing <a href="mailto:support@kaleido.io" target="_self" rel="noopener noreferrer">support@kaleido.io</a> directly.</p>
+<p>Include the following in the email:</p>
+<ul>
+<li>The fact that the issue relates to a self-hosted software deployment of the Kaleido Platform</li>
+<li>The type of cluster the platform is deployed to (AWS EKS, Azure AKS, KinD)</li>
+<li>The version of the Kaleido Platform that is installed</li>
+<li>A description of the issue</li>
+<li>Relevant information about how to recreate the issue</li>
+<li>Relevant screenshots of the issue</li>
+<li>Logs of the relevant platform components during the issue</li>
+</ul>
+<p>Tickets opened this way will show up in the requestor's personal org <strong>Support Inbox</strong> if the requestor has a login to the Kaleido console.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="escalations-1">Escalations<a href="https://docs.kaleido.io/software/support/tickets#escalations-1" class="hash-link" aria-label="Direct link to Escalations" title="Direct link to Escalations">​</a></h4>
+<p>To escalate tickets, add <a href="mailto:escalation@kaleido.io" target="_self" rel="noopener noreferrer">escalation@kaleido.io</a> in the recipient field of the email. You will receive an automated email asking you to confirm the escalation. Once confirmed, the ticket is escalated to <strong>Sev 1 - Production Outage</strong>, which immediately pages out an on-call engineer.</p></div>
+</body>
+</html>

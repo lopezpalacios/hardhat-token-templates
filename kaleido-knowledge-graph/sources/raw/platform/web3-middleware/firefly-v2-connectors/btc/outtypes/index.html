@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output coin types</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Output coin types</h1></header><p>When constructing a transaction with output coins, there are a number of different types of
+outputs you can specify.</p>
+<p>Because outputs are immutable, it is important that you ensure the transaction outputs you
+create are going to be spendable by the desired participants.</p>
+<p>The Kaleido custody platform provides convenient ways to specify different types of outputs,
+each of which summarized below.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="pay-to-address">Pay to address<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes#pay-to-address" class="hash-link" aria-label="Direct link to Pay to address" title="Direct link to Pay to address">​</a></h2>
+<p>Directly supply the address the receiver of the Bitcoin wants to use to spend it.</p>
+<p>An output with:</p>
+<ul>
+<li>No <code>redeemScript</code></li>
+<li>A single entry in <code>spenders</code></li>
+<li><code>spender[0].address</code> set to a valid BTC address type</li>
+<li>Optionally set <code>scriptType</code> - if set, will be matched to address script type</li>
+</ul>
+<p>This is both the simplest way to specify spending rules for a new coin, and the most flexible.</p>
+<p>As mentioned in <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/#addresses">Addresses</a> every BTC address encodes a lot of detail
+about the way the receiver wants to spend their coin.</p>
+<p>There are address types for direct ownership (via a key), as well as address types to represent
+a complex scripted spend, where the full <code>redeemScript</code> only needs to be known by the receiver.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="pay-to-public-key">Pay to public key<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes#pay-to-public-key" class="hash-link" aria-label="Direct link to Pay to public key" title="Direct link to Pay to public key">​</a></h2>
+<p>Supply the public key of the receiver for direct ownership.</p>
+<p>An output with:</p>
+<ul>
+<li>No <code>redeemScript</code></li>
+<li>A single entry in <code>spenders</code></li>
+<li><code>spender[0].publicKey</code> set to a valid compressed (33 byte) uncompressed (65 byte) secp256k1 public key</li>
+<li>Optionally set <code>scriptType</code> - default is <code>P2PKH</code> for maximum compatibility</li>
+</ul>
+<p>This works well when you are sending keys to a public key that you manage via the Kaleido
+Key Management System (KMS), such as a key in your cloud or on-premise HSM. You can resolve
+the full public key associated with your private key during transaction assembly, and as
+such you have strong certainty on key availability.</p>
+<blockquote>
+<p>Be careful with Pay-to-Taproot (P2TR) script type outputs, as not all HSM technologies support
+the direct cryptographic point multiplication operations required on-HSM.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="pay-to-script">Pay to script<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes#pay-to-script" class="hash-link" aria-label="Direct link to Pay to script" title="Direct link to Pay to script">​</a></h2>
+<p>Supply the redeem script for a scripted spend.</p>
+<p>An output with:</p>
+<ul>
+<li>A full <code>redeemScript</code></li>
+<li>Zero entries in <code>spenders</code></li>
+<li>Optionally set <code>scriptType</code> - default is <code>P2SH</code> for maximum compatibility</li>
+</ul>
+<p>This is the option to use when you have a custom redeem script, and you have not precomputed
+(or received from a 3rd party) a BTC address to use to represent the script.</p>
+<blockquote>
+<p>Note that for Pay-to-Taproot (P2TR) transactions, every output has an <em>internal public key</em>
+that is logically able to spend the output. When a redeem script is specified Kaleido automatically
+uses the well known "nothing-up-my-sleeve" (NUMS) public key described in BIP-341 to ensure no
+private key exists that can spend the transaction.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="multisig">Multisig<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes#multisig" class="hash-link" aria-label="Direct link to Multisig" title="Direct link to Multisig">​</a></h2>
+<p>Supply an M-of-N set of spenders, allowing Kaleido to generate the standard multisig script for you.</p>
+<p>An output with:</p>
+<ul>
+<li>No <code>redeemScript</code></li>
+<li>Two or more entries in <code>spenders</code></li>
+<li>Optionally set <code>scriptType</code> - default is <code>P2SH</code> for maximum compatibility
+<ul>
+<li>Note that <code>P2MS</code> native multisig without a script-wrapper is considered obsolete</li>
+</ul>
+</li>
+<li>Optionally set <code>numRequired</code> to designate the minimum number of unique signatures required to spend
+<ul>
+<li>Default is all spenders must sign (M = N)</li>
+</ul>
+</li>
+</ul>
+<p>The Kaleido custody platform generates a multi-sig redeem script for you, using the native
+<code>OP_CHECKMULTISIG</code> operation of the Bitcoin scripting platform.</p>
+<blockquote>
+<p>Note that auto-generation of multisig scripts for Pay-to-Taproot (P2TR) is not currently supported.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="null-data">Null data<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/btc/outtypes#null-data" class="hash-link" aria-label="Direct link to Null data" title="Direct link to Null data">​</a></h2>
+<p>Write arbitrary data, in a provably unspendable output that blockchain is able to prune.</p>
+<p>An output with:</p>
+<ul>
+<li>No <code>redeemScript</code></li>
+<li>Zero entries in <code>spenders</code></li>
+<li>A non-zero <code>data</code> bytes payload</li>
+</ul>
+<p>This is useful for advanced use case requiring historical evidence of a proof, fact, or
+other data to be written in an efficient way to the blockchain.</p>
+<p>All nodes broadcast the data so it is a provably part of the ledger for all participants,
+but there is no need for the nodes to maintain it in the UTXO tree so it does not
+add to the bloat of the network.</p></div>
+</body>
+</html>

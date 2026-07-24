@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Contract Management Usage</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage">https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Smart Contract Management Usage</h1></header><iframe width="560" height="315" src="https://www.youtube.com/embed/1Z85HN0lw5I" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-contract-project">Create a Contract Project<a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage#create-a-contract-project" class="hash-link" aria-label="Direct link to Create a Contract Project" title="Direct link to Create a Contract Project">​</a></h2>
+<p>Smart contracts can be compiled and promoted to an environment using Kaleido's smart contract management functionality. In the lefthand navigation of the console, expand the <code>Networks</code> section, and access <code>Shared Assets</code> -&gt; <code>Contract Projects</code>.</p>
+<p><img decoding="async" loading="lazy" alt="Contract Projects Home" width="3162" height="1646" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_projects_home-66f9254a95157769b802febcc91e87c6.png"></p>
+<ul>
+<li>Click <code>Create Contract Project</code>.</li>
+<li>Choose the protocol for the project. We will use Ethereum for this example.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Contract Protocol" width="2610" height="1190" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_protocol-55ef45b69474079d4b4904c15a675c27.png"></p>
+<ul>
+<li>Provide a name for the Contract Project (e.g. "Simple Storage").</li>
+<li>Choose how to provide the source code. Kaleido offers three options:
+<ul>
+<li><strong>Managed compilation from Github</strong>: direct import source code from a public or private Github repository and compile, it will automatically install npm dependencies if <code>package.json</code> is found in the imported project. Truffle projects are supported.</li>
+<li><strong>Upload source</strong>: direct upload of Solidity source file or an archive that includes multiple Solidity source files and their dependencies.</li>
+<li><strong>Pre-compiled</strong>: compile yourself and upload the ABI and Bytecode</li>
+</ul>
+</li>
+<li>Refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum/">Ethereum Quick Start</a> tutorial for an example of importing a smart contract from a public Kaleido git repository.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Contract Projects" width="1384" height="864" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_contract_project-c81ca2812584c8f046f94c36b3844c48.png"></p>
+<ul>
+<li>Choose the preferred type and click <code>Finish</code>.</li>
+<li>Now a namespace for your Contract Project exists within your business network.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="add-a-new-compilation-to-contract-project">Add a New Compilation to Contract Project<a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage#add-a-new-compilation-to-contract-project" class="hash-link" aria-label="Direct link to Add a New Compilation to Contract Project" title="Direct link to Add a New Compilation to Contract Project">​</a></h2>
+<p>Click <code>New Compilation</code> to add a contract instance to the project.</p>
+<p><img decoding="async" loading="lazy" alt="New Compilation" width="3360" height="1712" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_new_compilation-d6442ed866222aea135e371c8444c353.png"></p>
+<p>Based on the type of contract project you will be taken to the following screens.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="managed-compilation-from-github">Managed Compilation from Github<a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage#managed-compilation-from-github" class="hash-link" aria-label="Direct link to Managed Compilation from Github" title="Direct link to Managed Compilation from Github">​</a></h3>
+<p>If you chose <strong>Managed compilation from Github</strong> as the project type, you can import a contract from a public or private Github repository. Simply provide the full URL to the solidity source file. In the case of a private repository, you will need to provide a Github <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">personal access token</a> to authenticate access. If there is more than one contract in the solidity file, you will need to provide the name of the contract that needs to be compiled.</p>
+<p>Kaleido will auto detect the compiler version specified in your smart contract file.</p>
+<p><img decoding="async" loading="lazy" alt="Github Contract" width="2784" height="1872" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/github_contract-4ad45eaef95359163cc8cd054dfce87d.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="upload-source">Upload Source<a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage#upload-source" class="hash-link" aria-label="Direct link to Upload Source" title="Direct link to Upload Source">​</a></h3>
+<p>If you chose <strong>Upload source</strong> as the project type, you can upload source file directly using a <code>.sol</code> file upload or through a packaged <code>.zip</code> archive upload. Click <code>Select File</code> and choose the file or zip archive from your local file explorer. After clicking <code>Upload</code>, dropdown boxes will appear to select the contract, the compiler and EVM version. Then click <code>Finish</code> to generate the compilation.</p>
+<p>If you use a <code>.zip</code> archive file to upload a large number of Solidity source files, note that the size limit is <strong>10MB</strong>. In practical terms, this means if you are using a Truffle project to develop your smart contracts, you can't simply zip up the project and upload. This is because a Truffle project archive will exceed this size limit with dependencies installed. We recommend you choose the <strong>Managed Compilation from Github</strong> option as the project type for your Truffle based smart contracts. Another option is choosing the <strong>Pre-compiled</strong> project type and manually specifying the ABI and bytecode for your contracts resulting from <code>truffle compile</code>.</p>
+<p><img decoding="async" loading="lazy" alt="Contract Direct" width="859" height="414" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_direct-b0b404073036ed6b3d075e0a50751a92.png"></p>
+<p><img decoding="async" loading="lazy" alt="Contract File Upload" width="852" height="710" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_file_upload-3c339edc068cff998f927ae0543f0fba.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="pre-compiled">Pre-compiled<a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage#pre-compiled" class="hash-link" aria-label="Direct link to Pre-compiled" title="Direct link to Pre-compiled">​</a></h3>
+<p>If you chose <strong>Pre-compiled</strong> as the project type, you can compile the contract yourself and paste the compiled bytecode, ABI and devdocs (optional). Then click <code>Finish</code>.</p>
+<p><img decoding="async" loading="lazy" alt="Contract Metadata" width="1736" height="1246" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_metadata-986b96b0d1f4c8576f51fefc626b7124.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="promote-contract-to-environment">Promote Contract to Environment<a href="https://docs.kaleido.io/baas/kaleido-services/smart-contract-management/usage#promote-contract-to-environment" class="hash-link" aria-label="Direct link to Promote Contract to Environment" title="Direct link to Promote Contract to Environment">​</a></h2>
+<p>After uploading or importing your source code, you will be shown the <code>Compilation Details</code> of the contract.</p>
+<p>If the compilation fails, you can delete the compilation object and iterate on your source code or raw metadata to attempt a subsequent compilation.</p>
+<p><img decoding="async" loading="lazy" alt="Compilation Details" width="2656" height="1680" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/compilation_details-2ad2bdfaedba26b3dd0e37ed5912d51c.png"></p>
+<p>Upon a successful compilation, you have the ability to "promote" the contract to an environment. The <code>Compilations</code> tab in the <code>Contract Project Details</code> page will list all the compiled contracts (successful and failed). You can click on any successfully compiled contract to promote it to an environment. You can optionally delete any failed compilations.</p>
+<p><img decoding="async" loading="lazy" alt="Contract Compilations" width="3222" height="1750" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/contract_compilations-879533c819a90f54004b1163bf2ad720.png"></p>
+<p>Click on the compilation you would like to promote. In the <code> Compilation Details</code> page, click <code>Promote to Environment</code> or select the specific environment from the right side of the screen. If you do not have an environment within your business network, you will need to create one in order to promote the compilation. Refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain/">Ethereum Quick Start</a> tutorial for a quick walkthrough on creating your first environment.</p>
+<p>On the <code>Promote the Compilation to an Environment</code> page, give a friendly name for the gateway API endpoint and select the environment to which you would like to promote the contract. Then click <code>Finish</code>.</p>
+<p><img decoding="async" loading="lazy" alt="Promote Screen" width="3174" height="1570" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/promote_screen-5bf6353963866c91246921b48b4a80d6.png"></p>
+<p>Once the contract is promoted to the selected environment, you can see the <code>Gateway API Details</code> page. Here you can deploy the contract to a node using the <code>Deploy Instance</code> or <code>View Gateway API</code> buttons. Both of these buttons will prompt you to select the node that will receive the incoming transaction(s) and they will also open an interactive Swagger Interface for you to interact with the contract. The <code>Deploy Instance</code> screen will only expose the root <code>POST</code> method, while the <code>View Gateway API</code> will show all smart contract methods within your source.</p>
+<p>To instantiate a Gateway API (e.g. a specific compilation) make use of the root <code>POST</code> method within your Swagger interface and input any required arguments to the constructor in the body of your REST API call.</p>
+<ul>
+<li>Use the <code>kld-from</code> parameter to enumerate the account you want to sign the transaction. The populated address is the default Ethereum account on the node you are viewing the APIs through.</li>
+<li>Use the <code>kld-register</code> parameter to apply a human-friendly naming convention to your smart contract instance. For example, <code>simplestorage123</code>.</li>
+</ul>
+<p>Again, you can refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-ethereum/">Ethereum Quick Start</a> for more details on the REST API Gateway parameters.</p>
+<p><img decoding="async" loading="lazy" alt="Gateway API Details" width="3112" height="1624" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/gateway_api_details-500063a2ec9ca1d7189b676491f8b82a.png"></p>
+<p>Once a Gateway API (e.g. a specific compilation) has been deployed, you will have what Kaleido refers to as an "instance" of that compilation. You can generate multiple smart contract instances within a Gateway API. For example, you may want to use the same source code, but compartmentalize the state across different departments or geographies.</p>
+<p><img decoding="async" loading="lazy" alt="SCM Instance" width="3360" height="1708" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/scm_instance-f495f7f53bdd29a15e799d305e477774.png"></p>
+<p>Expand the ellipsis next to your instance to interact with the smart contract.</p></div>
+</body>
+</html>

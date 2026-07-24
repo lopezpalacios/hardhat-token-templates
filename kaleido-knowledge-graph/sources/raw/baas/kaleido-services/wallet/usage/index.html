@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed Wallet Usage</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/wallet/usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/wallet/usage">https://docs.kaleido.io/baas/kaleido-services/wallet/usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Managed Wallet Usage</h1></header><h2 class="anchor anchorWithStickyNavbar_JmGV" id="deploying-a-wallet">Deploying a Wallet<a href="https://docs.kaleido.io/baas/kaleido-services/wallet/usage#deploying-a-wallet" class="hash-link" aria-label="Direct link to Deploying a Wallet" title="Direct link to Deploying a Wallet">​</a></h2>
+<p>The managed wallet allows the generation and management of individual ethereum accounts that can be used for signing transactions by other linked Kaleido services. These include generating and transferring tokens, as well as submitting transactions via the REST API Gateway.</p>
+<ul>
+<li>From within an existing environment dashboard, expand the <strong>Key Management</strong> section and click <strong>Managed Wallets</strong> from the left-hand navigation menu.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Key Management Dashboard" width="1998" height="1300" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/key_management_dashboard-96ada8832564176a624a9e3a0218acc8.png"></p>
+<ul>
+<li>Here, select <strong>Create New</strong> to create a new wallet runtime for your Ethereum accounts.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Managed Wallet Dashboard" width="2054" height="1356" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/managed_wallet_dashboard-b7a8697f906e4aee440abbe25ef02b95.png"></p>
+<ul>
+<li>Select the wallet's membership, and provide a name for the runtime (e.g. <code>Test Wallet</code>). Click <strong>Next</strong> to proceed and select wallet type.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Managed Wallet Create" width="2054" height="1352" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_managed_wallet-bf06f32bf1b2da1f9793cf87bed344ff.png"></p>
+<ul>
+<li>Kaleido provides functionality for two managed wallet types: a standard Kaleido Wallet and <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/hdwallet/introduction/">HD Wallets</a>. We'll be creating a Kaleido Wallet, which allows for the generation and management of individual Ethereum accounts, that can be used for signing transactions by other linked Kaleido services. Select <strong>Kaleido Wallet</strong> and click <strong>Next</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Kaleido Wallet Select" width="2060" height="1366" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/managed_wallet_type-ba2c3b9409e72f406f7a21729aa7ac5c.png"></p>
+<ul>
+<li>Once finished provisioning, you'll now have a new managed wallet containing one or more accounts that can be used to generate and transfer tokens, or to submit transactions via the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/introduction/">REST API Gateway</a>. The wallet automatically creates the first account for you, but feel free to click <strong>New Account</strong> to create additional accounts which will be visible in the Accounts table on your wallet dashboard.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create New Managed Wallet Account" width="2080" height="1298" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/managed_wallet_create_account-88be8d9165682ca72299b903b35fdcd8.png"></p>
+<ul>
+<li>Now that you have a new account you can click directly on it to copy the address string or navigate to additional account details (e.g. balances and transactions).</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Managed Wallet Address" width="2078" height="1298" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/managed_wallet_address-5ce3ef08c2e7378b0b406fb77394aca3.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="submit-transactions-via-the-rest-api-gateway">Submit transactions via the REST API Gateway<a href="https://docs.kaleido.io/baas/kaleido-services/wallet/usage#submit-transactions-via-the-rest-api-gateway" class="hash-link" aria-label="Direct link to Submit transactions via the REST API Gateway" title="Direct link to Submit transactions via the REST API Gateway">​</a></h2>
+<p>The best way to make use of your newly created wallet is to submit a simple transaction using one of the available addresses, and this can be done seamlessly with the functionality of the REST API Gateway. Identify one of the available wallet addresses that you'd like to leverage and refer to the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/ethconnect/usage/">REST API Gateway</a> usage instructions to deploy a new smart contract.</p>
+<ul>
+<li>Within your Gateway API, select <strong>Deploy Instance</strong> to view the instance through the interactive Swagger interface.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Gateway API Deploy" width="2082" height="1318" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/gateway_api_deploy-d329c476ee5ed4663fc136e1115a1b00.png"></p>
+<ul>
+<li>From here, we can select one of the wallet accounts that we previously created by clicking the highlighted area and choosing an account.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Gateway API Wallet" width="2080" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/gateway_api_wallet-42fe0368ecc68b23e443b15c04e5bb50.png"></p>
+<ul>
+<li>Select one of your Eth Wallet accounts from this screen.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Gateway API Selection" width="2078" height="1316" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/gateway_api_wallet_menu-b605f5d26c0252715838c22acbcd85a2.png"></p>
+<ul>
+<li>Finally, hit <strong>View API</strong> to see the generated Swagger UI! You'll notice that fields in the <code>POST</code> method such as <code>kld-from</code> are already pre-generated with your signing address from the wallet. From here, feel free to create new transactions using the interactive interface.</li>
+</ul></div>
+</body>
+</html>

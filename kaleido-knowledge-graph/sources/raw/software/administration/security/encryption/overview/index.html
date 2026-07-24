@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encryption</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/encryption/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/encryption/overview">https://docs.kaleido.io/software/administration/security/encryption/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Encryption</h1></header>
+<p>The platform encrypts sensitive data at rest before persisting it, including OIDC client credentials, signing key material, and credentials for external services such as wallet providers, RPC endpoints, and IPFS servers. Each microservice encrypts its own secrets into its PostgreSQL database.</p>
+<p>Provide an encryption key from a supported provider. Local encryption is for development only; production deployments should use a cloud key management service.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="supported-providers-and-key-types">Supported providers and key types<a href="https://docs.kaleido.io/software/administration/security/encryption/overview#supported-providers-and-key-types" class="hash-link" aria-label="Direct link to Supported providers and key types" title="Direct link to Supported providers and key types">​</a></h2>
+<table><thead><tr><th>Provider</th><th>Key type</th><th>Notes</th></tr></thead><tbody><tr><td>AWS KMS</td><td><code>SYMMETRIC_DEFAULT</code> (AES-256-GCM)</td><td>The only supported KMS key spec. A multi-region key is recommended for disaster recovery.</td></tr><tr><td>Azure Key Vault</td><td>RSA 4096, or RSA 2048</td><td>RSA 2048 requires <code>twoPartEncryptionTriggerSize: 190</code>.</td></tr><tr><td>Google Cloud KMS</td><td>Symmetric encrypt/decrypt</td><td>The key resource name must omit the key version.</td></tr><tr><td>Local AES-GCM</td><td>32-byte key in a Secret</td><td>Development only.</td></tr></tbody></table>
+<p>Each provider's key and access requirements are covered in its guide:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/aws-kms/">AWS KMS</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/azure-keyvault/">Azure Key Vault</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/gcp-kms/">Google Cloud KMS</a></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="architecture">Architecture<a href="https://docs.kaleido.io/software/administration/security/encryption/overview#architecture" class="hash-link" aria-label="Direct link to Architecture" title="Direct link to Architecture">​</a></h2>
+<p>The platform encrypts individual sensitive fields before persisting them: each microservice stores secrets in its own <code>encrypted_secrets</code> table, encrypting new data with the <strong>primary</strong> key and recording the key and version used against every item. This per-service isolation and metadata tracking is what allows keys to be rotated without downtime. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/field-level-architecture/">Field-level architecture</a> for the detail.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="key-rotation">Key rotation<a href="https://docs.kaleido.io/software/administration/security/encryption/overview#key-rotation" class="hash-link" aria-label="Direct link to Key rotation" title="Direct link to Key rotation">​</a></h2>
+<p>New data is always encrypted with the <strong>primary</strong> key, and an automated job re-encrypts existing data when the key changes. Rotation works two ways:</p>
+<ul>
+<li><strong>Automatic rotation to the latest key version</strong>: when the provider versions the key automatically (AWS KMS, Google Cloud KMS), the platform re-encrypts data to the latest version so all secrets use the most recent key material.</li>
+<li><strong>Rotation to a new key</strong>: configuring a <strong>secondary</strong> key alongside the primary re-encrypts data from the secondary to the primary. Because the secondary can be any supported provider, the same mechanism migrates encryption from local to a cloud service, or between cloud providers.</li>
+</ul>
+<p>Back up the database, and any local key material, before rotating. The fields, prerequisites, and rotation workflow are in <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="local-encryption-development">Local encryption (development)<a href="https://docs.kaleido.io/software/administration/security/encryption/overview#local-encryption-development" class="hash-link" aria-label="Direct link to Local encryption (development)" title="Direct link to Local encryption (development)">​</a></h2>
+<p>For development, provide a 32-byte AES-GCM key in a Secret:</p>
+<div class="language-yaml codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-yaml codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token key atrule">apiVersion</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> v1</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">kind</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> Secret</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">metadata</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">name</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> kaleidoplatform</span><span class="token punctuation" style="color: rgb(199, 146, 234);">-</span><span class="token plain">encryption</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token key atrule">stringData</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;"># 32 bytes, or a 64-character hex string</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token key atrule">fieldEncryptionKey</span><span class="token punctuation" style="color: rgb(199, 146, 234);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"&lt;key&gt;"</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Note, this requires Kuberentes secrets encryption. This is generally not recommended for production in favor of a cloud key management service, but is useful
+for on-premise deployments.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/encryption/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure encryption on the instance: <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/encryption/">Encryption configuration</a>.</li>
+</ul></div>
+</body>
+</html>

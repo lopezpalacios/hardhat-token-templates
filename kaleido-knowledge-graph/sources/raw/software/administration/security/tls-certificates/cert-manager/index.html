@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cert-manager</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager">https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>cert-manager</h1></header>
+<p><a href="https://cert-manager.io/" target="_blank" rel="noopener noreferrer">cert-manager</a> is the recommended way to provision the platform's certificates. It is not required, but it automates both internal mTLS and the external Ingress certificate.</p>
+<p><strong>Minimum version</strong>: v1.18</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="internal-mtls">Internal mTLS<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager#internal-mtls" class="hash-link" aria-label="Direct link to Internal mTLS" title="Direct link to Internal mTLS">​</a></h2>
+<p>Provide a private issuer, such as a self-signed CA, as a <code>ClusterIssuer</code> (or a namespaced <code>Issuer</code> if you cannot create cluster-scoped resources). The platform uses it to provision and rotate per-runtime client and server certificates for mTLS. The instance references this issuer when <a target="_self" href="https://docs.kaleido.io/software/administration/installation/overview/">installed</a>.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="certificate-authority-duration">Certificate authority duration<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager#certificate-authority-duration" class="hash-link" aria-label="Direct link to Certificate authority duration" title="Direct link to Certificate authority duration">​</a></h3>
+<p>cert-manager does not reissue leaf certificates when a managing CA or intermediate expires. To avoid downtime, give CA certificates a longer duration than the 90-day leaf certificates the platform issues, for example a one-year root, a 180-day intermediate, and 90-day leaves.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="external-ingress-certificate">External Ingress certificate<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager#external-ingress-certificate" class="hash-link" aria-label="Direct link to External Ingress certificate" title="Direct link to External Ingress certificate">​</a></h2>
+<p>For the Ingress certificate, use an ACME issuer such as Let's Encrypt or DigiCert to obtain a verified certificate for the platform domain, or any issuer you prefer. The certificate is requested for the wildcard ingress host and referenced from the ingress; see <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/ingress-management/">Ingress management</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/security/tls-certificates/cert-manager#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Configure the instance issuer and ingress certificate: <a target="_self" href="https://docs.kaleido.io/software/administration/installation/overview/">Installation</a> and <a target="_self" href="https://docs.kaleido.io/software/administration/configuration/ingress-management/">Ingress management</a>.</li>
+</ul></div>
+</body>
+</html>

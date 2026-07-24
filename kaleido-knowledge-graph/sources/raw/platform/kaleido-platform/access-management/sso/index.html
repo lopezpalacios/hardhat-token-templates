@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSO via OIDC</title>
+<meta name="source" content="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso">https://docs.kaleido.io/platform/kaleido-platform/access-management/sso</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>SSO via OIDC</h1></header><p>The Kaleido platform UI requires each account to be associated with an OpenID provider that is used to authenticate
+and authorize users of the UI via <a href="https://openid.net/developers/how-connect-works/" target="_blank" rel="noopener noreferrer">OIDC</a>.</p>
+<p>Optionally, applications can be registered in the Kaleido platform such that their access to the API is also authenticated
+by validation of access tokens issued by OpenID provider or an OAuth 2.0 JWT issuer.</p>
+<p><img decoding="async" loading="lazy" alt="SSO" width="1263" height="814" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/sso-80ee14b8f4c70e323a60a93c903bf9b3.png"></p>
+<p>In the most common case, the Kaleido platform UI and any connected applications will acquire ID and access tokens that are
+issued by the same JWT issuer of the OIDC provider. Likewise, most commonly, all accounts will be configured to use
+the same OpenID provider. Typically, the set of users for a connected application are different from, or at least a much
+larger superset of, the set of users who have access to the Kaleido platform UI.</p>
+<p>It is also possible to register applications that use a different OpenID provider from the Kaleido platform UI and / or
+different OpenID providers from each other.</p>
+<p>Additionally, it is possible to configure each account to use a different OpenID provider to authenticate users of the
+Kaleido platform UI accessing that account.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-ui-authentication">Kaleido platform UI authentication<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#kaleido-platform-ui-authentication" class="hash-link" aria-label="Direct link to Kaleido platform UI authentication" title="Direct link to Kaleido platform UI authentication">​</a></h2>
+<p><img decoding="async" loading="lazy" alt="Console access" width="1263" height="621" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/sso-console-access-9d4755c7a123c1ca4c1e8287d7c8d5af.png"></p>
+<p>When authenticating users accessing the Kaleido platform UI, the platform is performing the role of OIDC client as well
+as the role of relying party (RP).</p>
+<p>You must provide 2 pieces of configuration: OIDC Client configuration and Identity Validation.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="oidc-client-configuration">OIDC client configuration<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#oidc-client-configuration" class="hash-link" aria-label="Direct link to OIDC client configuration" title="Direct link to OIDC client configuration">​</a></h3>
+<p>You must specify details required for the server side of the Kaleido platform UI to interact with the identity provider
+in order to acquire an ID and access token related to the authenticated user. These client configuration details must match
+the client registration details entered on, or provided by, the chosen OpenID provider. You will need to work with the
+administrators of your OpenID provider to register the OIDC Client and then complete its configuration on Kaleido platform.</p>
+<ul>
+<li><strong>ClientType</strong> - this must be set to either <code>confidential</code> or <code>public</code>. The Kaleido platform
+prefers to act as a confidential OIDC client. Note, that PKCE using <code>S256</code> code challenges is required for public clients.
+If you wish to enable PKCE for confidential clients, you can do so by setting the <strong>ConfidentialPKCEEnabled</strong> below.</li>
+<li><strong>RedirectURI</strong> - this is a URL, provided by Kaleido platform when you define a new OIDC Client and will
+need to be entered on the OpenID provider registration for the OIDC Client in order for the OAuth authorisation flow to
+complete securely. This URI is constructed using the DNS Zone of you Kaleido platform instance and a hostname that you
+assign to the new OIDC Client. For example, if your Kaleido platform instance DNZ zone is <code>example.com</code> and you assign the
+hostname <code>idp1</code> to client, then the redirect URI will be <code>https://idp1.example.com/oauth/callback</code>.</li>
+<li><strong>ClientID</strong> - this is a unique identifier for this OIDC Client.</li>
+<li><strong>ClientSecret</strong> (conditional) - this is a secret value that is used by Kaleido platform to authenticate itself with the
+OpenID provider when acquiring or refreshing access tokens. This is only required if the OIDC Client type is set to <code>confidential</code>.</li>
+<li><strong>UserInfoURL</strong> - this is a URL that is used for online verification of the access token's validity, and serves
+as a secondary validation of the information in the ID token. In the case of opaque access tokens, it is required because
+it is the only form of access token verification since the token is not a JWT and therefore does not contain claims.
+The platform calls the user info endpoint using the access token as authentication and verifies the response
+matches the subject ID, the <code>sub</code> claim, of the initially returned ID token from the provider.</li>
+<li><strong>Scopes</strong> - by default, the platform will provide scopes in the format <code>email openid profile</code>
+however this may not be suitable for your OIDC Client. Providing a value for scopes replaces the value the platform would
+claim by default, at minimum it <em>must</em> include <code>openid profile email</code> for the platform to be able to function. For some
+providers you may need to include <code>offline_access</code> in order to be able to refresh the (short-lived) access token. This
+is not required for all providers. For Azure, you will need to include <code>`${CLIENT_ID}/.default`</code> in order to
+ensure that the access token is issued for the OIDC Client registered on Kaleido platform rather than Microsoft Graph (see below).</li>
+<li><strong>ConfidentialPKCEEnabled</strong> - this is a boolean value that indicates whether the Kaleido platform
+should use PKCE (Proof Key for Code Exchange) when acquiring access tokens from the OpenID provider. This is only applicable
+if the OIDC Client type is set to <code>confidential</code>, and may be required by your OpenID provider. PKCE is a security measure
+that helps prevent authorization code interception attacks. PKCE is always used for public clients, so this setting is
+ignored for OIDC Clients of type <code>public</code>. Only <code>S256</code> code challenges are supported.</li>
+<li><strong>IDTokenNonceEnabled</strong> - this is a boolean value that indicates whether the Kaleido platform UI
+should include a <code>nonce</code> in the ID token request. This is a security measure that helps prevent replay attacks.
+It is recommended to enable this setting for all OIDC Clients.</li>
+</ul>
+<p>The typical workflow is:</p>
+<ol>
+<li>Create a new OIDC Client in the Kaleido platform providing a hostname that is unique within this platform instance. i.e. a
+hostname that is not being used by any other OIDC Client or any account or service.</li>
+<li>Copy the <strong>redirect URI</strong> and the <strong>post logout redirect URI</strong> that the Kaleido platform generates
+for this OIDC Client and provide that to the administrator of your OpenID provider for client registration.</li>
+<li>The administrator of the OpenID provider will provide you with ClientID the ClientSecret once registration is complete.</li>
+<li>Enter these values into the OIDC Client configuration on Kaleido platform.</li>
+</ol>
+<p>Given that there might be some time-lapse between step 2 and 3, you can save the OIDC Client configuration on Kaleido
+platform in its incomplete state in the meantime.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="identity-validation">Identity validation<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#identity-validation" class="hash-link" aria-label="Direct link to Identity validation" title="Direct link to Identity validation">​</a></h3>
+<p>The platform authenticates and authorizes users based on the ID token and claim validation. The user info response and
+access token claims may also be validated, depending on the access token type (JWT vs opaque) and the availability
+of a user info URL.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="id-tokens">ID tokens<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#id-tokens" class="hash-link" aria-label="Direct link to ID tokens" title="Direct link to ID tokens">​</a></h4>
+<p>The following validation checks are performed when the ID token JWT is received during a login or refresh:</p>
+<ul>
+<li>The JWT must have a valid signature signed by the specified issuer. This is validated by comparing the signature
+to a JWKS that is either provided as an HTTPS URL that serves the JWKS, or by uploading a (static) JWKS in JSON format.</li>
+<li>The JWT has an <code>iss</code> claim that matches the expected issuer URI</li>
+<li>The JWT has not expired</li>
+<li>The <code>sub</code> claims contains a value that matches one of the users that have been added to the
+target Kaleido platform account</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="access-token-jwts">Access token JWTs<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#access-token-jwts" class="hash-link" aria-label="Direct link to Access token JWTs" title="Direct link to Access token JWTs">​</a></h4>
+<p>The following validation checks are performed when the access token is of type JWT:</p>
+<ul>
+<li>The JWT must have a valid signature signed by the specified issuer. This is validated by comparing the signature</li>
+<li>to a JWKS that is either provided as a HTTPS URL that serves the JWKS, or by uploading a (static) JWKS in JSON format.</li>
+<li>The access token has an <code>iss</code> claim that matches the expected issuer URI</li>
+<li>The access token has not expired</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="opaque-access-tokens">(Opaque) access tokens<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#opaque-access-tokens" class="hash-link" aria-label="Direct link to (Opaque) access tokens" title="Direct link to (Opaque) access tokens">​</a></h4>
+<p>The following validation checks are performed when the access token is opaque to the platform, or if a user info
+endpoint is discovered or provided:</p>
+<ul>
+<li>A user info endpoint must be available to the platform to be able to call</li>
+<li>The access token is submitted to the user info endpoint and user information is returned</li>
+<li>The <code>sub</code> claim of the passed ID token is verified against the response from the user info endpoint</li>
+</ul>
+<p>Through usage of the user info endpoint the platform asserts that the token was issued by the associated OIDC, and can assert
+that the token has not expired.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="dynamic-validation-via-policy">Dynamic validation via policy<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#dynamic-validation-via-policy" class="hash-link" aria-label="Direct link to Dynamic validation via policy" title="Direct link to Dynamic validation via policy">​</a></h4>
+<p>In addition, you may want to specify additional checks. To do so, you may define a Rego policy that takes the ID token
+claims and optional user info / access token claims as a <em>login context</em> input, and produces a true / false output defining whether the
+login context should be accepted or not. See <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/#identity-validation-policy">Identity validation policy</a>
+for more details and Rego samples for login policies.</p>
+<p>Example use cases where you might want to provide additional checks:</p>
+<ul>
+<li>
+<p>To verify that the ID token and/or access token was issued to the expected OIDC Client. The means to assert this is not
+defined by the OpenID  specification but a common convention is that either:
+a) the <code>aud</code> (Audience) claim is set to a single value which is the OIDC Client ID or
+b) the <code>aud</code> (Audience) claim is set to an array of values which contains, among others, the OIDC Client ID <em>and</em> the
+<code>azp</code> (Authorized Party) claim is set to a single value which is equal to the OIDC Client ID.</p>
+</li>
+<li>
+<p>To verify that the user has not been "off-boarded" via the OpenID provider. For instance, when a user changes departments
+within a company, they can still authenticate with the same SSO / OpenID system but it is important to ensure that their
+access to several systems can be revoked at once, without the need to go to each of those systems (including potentially
+many Kaleido platform accounts) and explicitly remove their access. There are many ways that this could be conveyed,
+depending on the implementation of a company's OpenID provider. For example, it may be the case that all users of Kaleido
+platform are expected to be a member of a given <code>group</code> defined in the OpenID provider. In this case, there will be a claim
+in the access token declaring which <code>groups</code> the current authenticated user is a member of. If you provide a policy that
+validates the access token based on this claim, then whenever a user is removed from that group on the OpenID provider
+system they will be refused access to the Kaleido platform account.</p>
+</li>
+</ul>
+<blockquote>
+<p>NOTE: the use of <strong>group</strong> here refers to groups administered on the SSO provider system and is not the same
+as the User Groups administered on Kaleido platform.</p>
+</blockquote>
+<p>Once the access token for a given user has been validated, their access attempt will undergo authorisation checks based
+on the User Groups that they have been added to in this Kaleido platform account, and which services those User Groups
+have been granted access to.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="tested-providers">Tested providers<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#tested-providers" class="hash-link" aria-label="Direct link to Tested providers" title="Direct link to Tested providers">​</a></h3>
+<p>Below is a table of tested OpenID providers for authenticating users of accounts, and their noted capabilities:</p>
+<table><thead><tr><th>Provider</th><th>Tested Scopes</th><th>ID Token Custom Claims</th><th>Access Token Type</th><th>Introspection Endpoints</th><th>Refresh Tokens Support</th></tr></thead><tbody><tr><td>Keycloak</td><td>'openid profile email'</td><td>✅</td><td>JWT</td><td>UserInfo<br>Token</td><td>✅</td></tr><tr><td>Okta</td><td><code>openid profile email offline_access</code></td><td>✅</td><td>JWT</td><td>UserInfo<br>Token</td><td>Requires <code>offline_access</code> scope</td></tr><tr><td>Google</td><td><code>openid profile email</code></td><td>❌</td><td>Opaque</td><td>UserInfo</td><td>✅</td></tr><tr><td>Azure Entra ID (v2)</td><td><code>openid profile email offline_access ${CLIENT_ID}/.default</code></td><td>✅</td><td>JWT</td><td>UserInfo (Not Supported)</td><td>Requires <code>offline_access</code> scope</td></tr><tr><td>Auth0</td><td><code>openid profile email</code></td><td>✅</td><td>JWT</td><td>UserInfo</td><td>✅</td></tr></tbody></table>
+<p>See below for more details for providers that require special configuration or have specific limitations.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="google">Google<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#google" class="hash-link" aria-label="Direct link to Google" title="Direct link to Google">​</a></h4>
+<p>For Google, the access token is opaque and therefore the user info endpoint must be used to verify the access token.
+The user info endpoint is automatically discovered by the Kaleido platform when the OIDC Client is configured with the
+<code>https://accounts.google.com/.well-known/openid-configuration</code> <strong>OIDC Config URL</strong>.</p>
+<p>However, Google does not advertise their logout URL as an OIDC end session endpoint, so you will need to set all the URLs,
+including the <strong>UserInfo URL</strong> and <strong>Logout URL</strong>, manually if you wish to use support logging out of Google via the Kaleido
+platform UI.</p>
+<blockquote>
+<p><strong>NOTE:</strong> Google logout will log you out of all Google services, not just Kaleido platform. Because it does not support
+the OIDC end session endpoint, it will not redirect you back to the Kaleido platform UI after logging out.</p>
+</blockquote>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="azure-entra-id">Azure Entra ID<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#azure-entra-id" class="hash-link" aria-label="Direct link to Azure Entra ID" title="Direct link to Azure Entra ID">​</a></h4>
+<p>For Azure Entra ID, we recommend using the V2 endpoints defined at
+<code>https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration</code>, and setting <code>"requestedAccessTokenVersion": 2,</code>
+within your application registration's manifest. This will ensure that the access token is a JWT and not opaque.</p>
+<p>The scope <code>`${CLIENT_ID}/.default`</code> is then required to ensure that the access token is issued for the OIDC Client registered
+on Kaleido platform rather than Microsoft Graph, however it means the user info endpoint will not work for online
+verification. Be sure to set the <strong>Login URL</strong>, <strong>Logout URL</strong>, <strong>JWKS URL</strong>, and <strong>Token URL</strong> to the V2 endpoints manually,
+omitting the <strong>OIDC Config URL</strong> and <strong>UserInfo URL</strong>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-platform-apis-authentication-for-external-applications">Kaleido platform APIs authentication for external applications<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#kaleido-platform-apis-authentication-for-external-applications" class="hash-link" aria-label="Direct link to Kaleido platform APIs authentication for external applications" title="Direct link to Kaleido platform APIs authentication for external applications">​</a></h2>
+<p><img decoding="async" loading="lazy" alt="Application access" width="1263" height="516" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/sso-application-access-53780034efd6aaceeb4e1f2195761b69.png"></p>
+<p>As mentioned previously, when an OAuth authenticated application is accessing the Kaleido platform API, the application
+is responsible for acquiring the access token so there is no need to provide any OIDC Client configuration on Kaleido platform
+for those applications. For OAuth enabled applications, you simply need to define how access tokens should be identified
+and validated for that application.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="access-token-validation">Access token validation<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#access-token-validation" class="hash-link" aria-label="Direct link to Access token validation" title="Direct link to Access token validation">​</a></h3>
+<p>In the simplest case, the validation checks are a subset of the default checks performed for Kaleido platform UI access. Namely:</p>
+<ul>
+<li>The access token must have a valid signature signed by the specified issuer. This is validated by comparing the signature</li>
+<li>to a JWKS that is either provided as an https URL that serves the JWKS or by uploading a JWKS in JSON format.
+<ul>
+<li>The access token has an <code>iss</code> claim that matches the expected issuer URI</li>
+<li>The access token has not expired</li>
+</ul>
+</li>
+</ul>
+<p>NOTE: that the key difference here is that for access tokens presented by applications, there is no need for the <code>sub</code>
+(Subject) field to match a user that has been added to this Kaleido platform account.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="matching-access-to-a-single-application">Matching access to a single application<a href="https://docs.kaleido.io/platform/kaleido-platform/access-management/sso#matching-access-to-a-single-application" class="hash-link" aria-label="Direct link to Matching access to a single application" title="Direct link to Matching access to a single application">​</a></h3>
+<p>If there are more than one OAuth enabled applications registered on a given account, when a connection is made with an
+access token, that request must be matched to one of those applications so that the service level access can be enforced.
+Each application may be granted access to a different set of services so it is essential that each request can be matched
+to exactly one application. For this reason, it is strongly recomended to use additional claims such as <code>aud</code> and <code>azp</code> to
+uniquely identify which application was issued each access token. This is not necessary if there is only one application
+registered in the account.</p>
+<p>If there are more than one application and the access token for a given request passed the validation checks for more than
+one of them, then it will be granted access as defined for the first application (as sorted in date of created, oldest first).</p>
+<p>The <code>aud</code> claim of an access token may be a single value or a list of values (per <a href="https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.3" target="_blank" rel="noopener noreferrer">RFC 7519</a>).
+How a token with multiple audiences is handled depends on whether the application configures an <strong>Audience</strong>:</p>
+<ul>
+<li>An application that configures a specific <strong>Audience</strong> is matched only by tokens whose <code>aud</code> claim is exactly that single
+value. A token that carries more than one audience is <em>not</em> matched to such an application.</li>
+<li>An application that does not configure an <strong>Audience</strong> is matched regardless of how many audiences the token carries.</li>
+</ul>
+<p>If you need an application to accept tokens that carry multiple audiences - and to scrutinise those audiences, for example to
+reject a token that also carries an audience you do not trust - leave the <strong>Audience</strong> unset and inspect the full <code>aud</code> claim
+in an <a target="_self" href="https://docs.kaleido.io/platform/kaleido-platform/key-concepts/identity-providers/#policies-for-applications">identity validation policy</a>. The policy receives the
+complete <code>aud</code> claim.</p></div>
+</body>
+</html>

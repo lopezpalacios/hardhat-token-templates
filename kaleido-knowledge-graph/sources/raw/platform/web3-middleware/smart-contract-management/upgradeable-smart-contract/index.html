@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgradable smart contracts</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/smart-contract-management/upgradeable-smart-contract">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/smart-contract-management/upgradeable-smart-contract">https://docs.kaleido.io/platform/web3-middleware/smart-contract-management/upgradeable-smart-contract</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Upgradable smart contracts</h1></header><p>Upgradable smart contracts allow a developer to make changes to smart contract code after deployment. Traditionally, smart contracts are immutable and cannot be modified once deployed, but upgradable smart contracts offer a more flexible and adaptable solution to blockchain development. With upgradable smart contracts, developers can add new features, fix bugs, and address security vulnerabilities without having to create a new contract and migrate all the data over.</p>
+<p>This works by using a proxy contract that is deployed in addition to the implementation contract. The proxy contract holds the address of the implementation contract. Any transactions target the proxy contract and are delegated to the implementation contract. This means that the transaction can use code from the implementation contract but is executed in the existing storage context of the proxy. The advantage of this is that smart contract upgrades can be performed without having to change the address that callers target and without having to redeploy the entire application as the existing contract state is preserved. All that is required is for a new implementation contract to be deployed, and its address provided to the proxy contract.</p>
+<p>Kaleido supports deployment and upgrade of smart contracts including the most adopted standards, namely:</p>
+<ul>
+<li>UUPS (upgradable proxy pattern standard) - <a href="https://eips.ethereum.org/EIPS/eip-1822" target="_blank" rel="noopener noreferrer">ERC 1822</a></li>
+<li>Transparent proxy pattern</li>
+<li>Beacon proxy pattern</li>
+</ul>
+<p>The differences between the three standards are around how upgradability is handled. In general, UUPS is recommended over transparent for security reasons. For UUPS, the upgrade logic is handled by the implementation contract while for transparent the upgrade logic is handled by the proxy contract. Because of this, the transparent standard requires an additional admin contract which makes it more complex. The beacon proxy on the other hand allows you to have multiple proxies all pointing at the same implementation via a beacon contract. You can then upgrade the implementation that the beacon points to, which upgrades all of the proxies in a single transaction. The beacon standard is ideal when you need multiple deployments of the same upgradable contract that are tightly coupled to each other and can't be upgraded independently.</p>
+<p>Note that in order to be upgraded, a contract must be deployed as an upgradable contract with a proxy in the first instance. It is not possible to retrofit upgradability to an existing contract deployment. The contract must also be <a href="https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable" target="_blank" rel="noopener noreferrer">written in a specific way</a> to be safe to use an an upgradable contract.</p>
+<p>Explore the following recipes on upgradeable smart contracts to learn more:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/upgradeable-smart-contracts/uups/">UUPS upgradable smart contracts</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/upgradeable-smart-contracts/beacon-proxy/">Beacon Proxy upgradable smart contracts</a></li>
+</ul></div>
+</body>
+</html>

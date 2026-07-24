@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote module integration</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule">https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Remote module integration</h1></header><p>This guide will walk you through how to setup a remote module keystore in order to perform remote signing with the Kaleido platform.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="remote-signing-in-kaleido-platform">Remote signing in Kaleido platform<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#remote-signing-in-kaleido-platform" class="hash-link" aria-label="Direct link to Remote signing in Kaleido platform" title="Direct link to Remote signing in Kaleido platform">​</a></h2>
+<p>When needing to work with signing keys that reside in an external or remote system, it may not be possible to integrate with that system using one of the platform's technology specific keystore types (such as Fireblocks or AWS). Even when signing keys do reside in such a system, your enterprise may not be able to provide the platform direct access to that key store.</p>
+<p>One approach to integrating with such signing keys is through the use of a remote module keystore. A remote module keystore is one that allows you to work with your enterprise's key store through the use of an intermediary known as a <a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#implementing-the-remote-signing-module" target="_self">remote signing module</a>.</p>
+<p>A remote signing module is typically an application hosted externally to the Kaleido platform that implements an interface to a specification for signing. This allows the remote keystore in the platform to connect to and communicate with the remote signing module. The role of the remote signing module is to integrate with a signing solution (such as a remote key store) that is utilitised whilst servicing requests from the remote module keystore.</p>
+<p><a href="https://docs.kaleido.io/platform/assets/files/remotesigningarchitecture-0d5350284903d2532db21db9a2aa1a03.png/" target="_blank"><img decoding="async" loading="lazy" alt="Remote signing architecture" width="1388" height="698" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/remotesigningarchitecture-0d5350284903d2532db21db9a2aa1a03.png"></a></p>
+<p>Once setup, the remote module will operate like any other keystore type in the platform.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="implementing-the-remote-signing-module">Implementing the remote signing module<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#implementing-the-remote-signing-module" class="hash-link" aria-label="Direct link to Implementing the remote signing module" title="Direct link to Implementing the remote signing module">​</a></h2>
+<p>It is preferable to have the remote signing module implemented and ready for use before the creation of any remote module keystore. This is so that the keystore can start to communicate with the signing module as soon as it is created.</p>
+<p>The implementation and hosting of a remote signing module is completely under your control. You can use any architecture, programming language, access control rules as meets the requirements of your enterprise.</p>
+<p>What is required of any remote signing module is that it implements the following interface:</p>
+<ul>
+<li><code>resolve</code> - for resolving a request to create a new or identify an existing signing key in the remote key store, as part of a wider key creation request in the Kaleido platform.</li>
+<li><code>sign</code> - for the signing of payloads by a signing key in the remote key store, as part of a wider sign transaction or sign payload request in the Kaleido platform.</li>
+</ul>
+<p>For more information on implementing a remote signing module, please speak to your Kaleido representative who can provide further details on remote signing in the platform.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="creating-your-remote-module-keystore">Creating your remote module keystore<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#creating-your-remote-module-keystore" class="hash-link" aria-label="Direct link to Creating your remote module keystore" title="Direct link to Creating your remote module keystore">​</a></h2>
+<p>When you create a new remote module keystore, the following configuration can be set:</p>
+<ul>
+<li><strong>Name</strong> - a unique name for the keystore in the scope of the key manager service.</li>
+<li><strong>Mode</strong> - the keystore must be configured with an operational mode, one of either:
+<ul>
+<li><strong>JSON-RPC over REST</strong> - you provide the remote signing module endpoint <strong>URL</strong> that the keystore will send requests to. Optionally you can provide an <strong>Authentication token</strong> value that will be set on any request authorization header.</li>
+<li><strong>For JSON-RPC over Websockets</strong> - no additional configuration is required as your remote signing module will need to initiate the connection to the keystore.</li>
+</ul>
+</li>
+</ul>
+<p>For JSON-RPC over REST you can optionally provide a set of TLS certificates to enable TLS client-server mutual authentication between the platform and your remote signing module.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="mode">Mode<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#mode" class="hash-link" aria-label="Direct link to Mode" title="Direct link to Mode">​</a></h3>
+<p>The remote signing capability of the keystore can operate in one of two different protocol <strong>modes</strong>.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="json-rpc-over-rest">JSON-RPC over REST<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#json-rpc-over-rest" class="hash-link" aria-label="Direct link to JSON-RPC over REST" title="Direct link to JSON-RPC over REST">​</a></h4>
+<p>Conventional RESTful HTTP JSON-RPC connections requests will be sent to the remote signing module directly by the platform, and an appropriate response will need to be sent back after handling that request.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="json-rpc-over-websockets">JSON-RPC over Websockets<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#json-rpc-over-websockets" class="hash-link" aria-label="Direct link to JSON-RPC over Websockets" title="Direct link to JSON-RPC over Websockets">​</a></h4>
+<p>For implementations of the signing module where network ingress is restricted, but egress is more available, it is possible for the signing module to initiate a connection to the platform, and then wait for notifications containing requests to list, resolve and sign.</p>
+<p>For this mode of operation, the remote signing module is required to initiate the communication between itself and the Kaleido platform. This is done through:</p>
+<ul>
+<li>Connecting to the websocket endpoint for the remote module keystore in the Kaleido platform.</li>
+</ul>
+<blockquote>
+<p>Note: Any connection request will need to provide an appropriate authorization header to authenticate with the platform.</p>
+</blockquote>
+<ul>
+<li>Sending a message to the connected websocket server to register as a subscribed remote signing module for that keystore.</li>
+</ul>
+<p>After subscribing the keystore will then delegate any list, resolve, and sign requests to any subscribed remote signing module.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="key-creation">Key creation<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/remotemodule#key-creation" class="hash-link" aria-label="Direct link to Key creation" title="Direct link to Key creation">​</a></h2>
+<p>This keystore can operate in either direct mapping or key derivation mode. It is the implementation of the remote signing module that the remote module keystore provider communicates with that determines the underlying behaviour.</p></div>
+</body>
+</html>

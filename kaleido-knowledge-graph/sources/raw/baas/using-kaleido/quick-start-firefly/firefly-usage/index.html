@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interacting With Your Firefly System</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage">https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Interacting With Your Firefly System</h1></header><p>Your FireFly environment now contains at least one Ethereum or Fabric blockchain node (running the configured node client and consensus algorithm defined during environment creation), a FireFly Supernode for interaction with the FireFly API surface (the FireFly Supernode also exposes an explorer and prebuilt Sandbox) and at least one IPFS node for storage of public data and a system monitor for the indexing of blockchain transactions.</p>
+<p>You have the option to use the environment just like any other Ethereum orchestration on Kaleido:</p>
+<blockquote>
+<p>Your blockchain nodes are available for web3-based calls against their JSON/RPC endpoints and you also have the same access to REST APIs for any smart contracts uploaded to the system.</p>
+</blockquote>
+<blockquote>
+<p>Additionally, your environment contains the same access to the rich array of pluggable services and components available on Kaleido (storage utilities, key management, token templates, cloud integrations, etc.)</p>
+</blockquote>
+<blockquote>
+<p>If you're unfamiliar with the basic usage of an Ethereum-based Kaleido environment, it's highly recommended to go through the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/get-running-in-minutes/">Ethereum Quick Start Guide</a> to familiarize yourself with the core tenets of the platform (e.g. smart contract management, REST APIs, etc.).</p>
+</blockquote>
+<p>That said, you're probably here because you want to try out FireFly. For interaction with the FireFly system at large, you are provided with a comprehensive set of REST APIs (accessible through an interactive Swagger interface or via external REST API calls), a prebuilt interactive Sandbox for immediate testing and exploration, and a FireFly explorer for enhanced visualization of transactions and messages flowing through the system.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="anatomy-of-your-firefly-environment">Anatomy of your FireFly environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#anatomy-of-your-firefly-environment" class="hash-link" aria-label="Direct link to Anatomy of your FireFly environment" title="Direct link to Anatomy of your FireFly environment">​</a></h3>
+<ul>
+<li><strong>Blockchain Node(s)</strong> - available for direct JSON/RPC or REST API calls, which also execute and pin transactions flowing through the FireFly APIs.</li>
+<li><strong>IPFS Node(s)</strong> - available for direct upload of arbitrary data, and also responsible for storing various hash representations of "broadcasted" data flowing through the FireFly APIs.</li>
+<li><strong>FireFly Node(s)</strong> - the core FireFly runtimes, and the wrapper for the embedded Swagger, FireFly explorer and FireFly Sandbox components of each.
+<ul>
+<li>FireFly APIs - served in an interactive Swagger interface and also accessible programmatically via a unique request URL for each FireFly node.</li>
+<li>FireFly Explorer - unique visualization interface for each FireFly node. Displays high level and granular details about data and messages flowing through the FireFly system.</li>
+<li>FireFly Sandbox - a prebuilt interactive application to explore the core functionality of FireFly. The Sandbox includes public/private messaging, token interactions and smart contract interactions. It also contains a preconfigured websocket event stream for realtime notification of system state changes both on and off-chain. The Sandbox is built using a React frontend and a typescript SDK backend.</li>
+</ul>
+</li>
+<li><strong>One System Monitor Node</strong> - responsible for the indexing of blockchain transactions that are visible in the "Data Explorer" interface within your environment.</li>
+<li><strong>Pluggable Components</strong> - access to Kaleido's rich library of pluggable services (e.g. key management, storage, wallets, cloud integrations, etc.)</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="elements-of-a-firefly-node">Elements of a FireFly Node<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#elements-of-a-firefly-node" class="hash-link" aria-label="Direct link to Elements of a FireFly Node" title="Direct link to Elements of a FireFly Node">​</a></h3>
+<ul>
+<li><strong>Dashboard</strong> - The landing page for your FireFly node. Provides an overview of metadata and API/UI endpoints, along with the associated runtimes of the FireFly stack - blockchain node, IPFS node, FireFly Explorer and Swagger Interface.</li>
+<li><strong>Logs</strong> - The logs for your FireFly runtime. Toggle between <code>firefly-os</code> ( tracking state changes of the blockchain environment) and <code>firefly-dx</code> (tracking data exchange in the environment).</li>
+<li><strong>Settings</strong> - Management panel for your FireFly node. Available actions are:
+<ul>
+<li>Change runtime name</li>
+<li>Restart runtime</li>
+<li>Reset runtime</li>
+<li>Delete runtime</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="firefly-apis">FireFly APIs<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#firefly-apis" class="hash-link" aria-label="Direct link to FireFly APIs" title="Direct link to FireFly APIs">​</a></h3>
+<p>Your FireFly node encapsulates a large set of APIs for calls such as <code>/broadcast</code>, <code>/send</code>, <code>/request</code>, <code>/subscribe</code>, and more. These are exercisable directly within the built-in Swagger interface or programmatically via the FireFly node's request URL. To learn more about the core APIs and their associated JSON schemas, please refer to the open source FireFly <a href="https://hyperledger.github.io/firefly/latest/swagger/" target="_blank" rel="noopener noreferrer">developer documentation</a>. These APIs are the interfaces for sending, requesting and querying data within your multi-party FireFly system.</p>
+<p>The <a href="https://hyperledger.github.io/firefly/latest/gettingstarted/" target="_blank" rel="noopener noreferrer">Getting Started</a> section of the open source documentation contains various samples for broadcasting, sending private messages, listening for events and other layers of functionality in the FireFly system.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="accessing-the-swagger-interface">Accessing the Swagger Interface<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#accessing-the-swagger-interface" class="hash-link" aria-label="Direct link to Accessing the Swagger Interface" title="Direct link to Accessing the Swagger Interface">​</a></h4>
+<ul>
+<li>Navigate to your FireFly environment within the Kaleido console by clicking the top-level "Dashboard" tab in the left hand navigation.</li>
+<li>From your environmental dashboard, click on one of your FireFly nodes to access the available utilities.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly API Access" width="4400" height="2475" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ff_dashboard-9e657b5ccd70945805eee781784ba55f.png"></p>
+<ul>
+<li>Click the <strong>Open Web UI</strong> button beneath the Swagger image. This will open a new tab for your node's interactive Swagger interface.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Open Swagger" width="4400" height="2465" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/swagger_open-d6e2911d3894352883bbd31f62ecf1f1.png"></p>
+<ul>
+<li>Exercise the FireFly APIs by expanding the REST method next to your desired call.</li>
+<li>Click the <strong>Try it out</strong> button to make the route callable.</li>
+<li>Use the server request URL at the top of the screen to call these APIs programmatically.</li>
+<li>Download the full specification by clicking the .yaml hyperlink above the server request URL</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Use Swagger" width="1920" height="876" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly_swagger_interactive-5529eb3b54cfc92a1b2e7b927a26015d.png"></p>
+<ul>
+<li>Any programmatic calls to the FireFly request URL need to be accompanied with application credentials (passed over basic auth) bound to the same membership that owns the FireFly node.</li>
+<li>To generate app credentials for programmatic access, you will need to navigate to <strong>Security</strong> then <strong>App Creds</strong> where you can opt to create a <strong>New App Cred</strong>.
+<blockquote>
+<p>Once created, you will be shown your App ID and Password in addition to a couple of other descriptive fields.
+Kaleido doesn't store the credential password, so it is important to make sure it is copied and stored external to the platform.</p>
+</blockquote>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly App Creds" width="3418" height="1756" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/app_credentials-bf0e5df2c4eccf4ce99a0b25fad8f3e3.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="firefly-explorer">FireFly Explorer<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#firefly-explorer" class="hash-link" aria-label="Direct link to FireFly Explorer" title="Direct link to FireFly Explorer">​</a></h3>
+<p>The FireFly Explorer will allow you to visualize and inspect messages, data and blockchain transactions amongst the various nodes and members of your network. Each FireFly node has its own unique explorer instance that contains the public information flowing through the system, along with any private data/messages the node has received.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="accessing-the-firefly-explorer">Accessing the FireFly Explorer<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#accessing-the-firefly-explorer" class="hash-link" aria-label="Direct link to Accessing the FireFly Explorer" title="Direct link to Accessing the FireFly Explorer">​</a></h4>
+<ul>
+<li>Navigate to your FireFly environment within the Kaleido console by clicking the top-level <strong>Dashboard</strong> tab in the left hand navigation.</li>
+<li>From your dashboard, click the <strong>View FireFly Node</strong> button on one of your FireFly nodes to access the available utilities.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly API Access" width="4400" height="2475" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ff_dashboard-9e657b5ccd70945805eee781784ba55f.png"></p>
+<ul>
+<li>Click the <strong>Open Web UI</strong> button beneath the Explorer image. This will open a new tab for your node's interactive FireFly Explorer interface.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Open Explorer" width="4400" height="2447" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/explorer_open-47906afc727175ae1ec345cee9e01b76.png"></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="using-the-firefly-explorer">Using the FireFly Explorer<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#using-the-firefly-explorer" class="hash-link" aria-label="Direct link to Using the FireFly Explorer" title="Direct link to Using the FireFly Explorer">​</a></h4>
+<ul>
+<li>Use the dropdown in the top right of the explorer console to toggle views between the FireFly node-specific view and the FF system view. Available on all panels.</li>
+<li>Use the timeline dropdown to toggle between 24 hours, 7 days and 30 days. Available on all panels.</li>
+<li>Explorer may be toggled between light and dark mode through the button in the upper right of the screen.</li>
+<li>The eight tabs in the left navigation allow you to switch contexts across:
+<ul>
+<li><strong>Dashboard</strong> - macro counters for members, messages, data and transactions. Also displays the state of recent transactions and latest messages within the system.</li>
+<li><strong>Activity</strong> - View the timeline, events, transactions, and operations that have been submitted in the blockchain.</li>
+<li><strong>Blockchain</strong> - Dashboard to track operations, transactions, events, contracts, blockchain events, APIs, and contract listeners. Click the individual tabs of events, APIs, interfaces, and listeners for further details.</li>
+<li><strong>Off-Chain</strong> - View messages, data, blobs, and datatypes that are sent off-chain. Broadcast messages along with private messages may be viewed here.</li>
+<li><strong>Tokens</strong> - View information on token activity, pools, approvals, connectors, transfer types, and account balances. Minting, transferring, and burning tokens may all be tracked here.</li>
+<li><strong>Network</strong> - Visualization of organizations and nodes. Organization and node names and IDs may be seen here for all who are participating in the network. Information specific for the organization that is operating is denoted as "Your Org"</li>
+<li><strong>My Node</strong> - Track services that are running with the FireFly node as well as any subscriptions or WebSockets that are connected.</li>
+<li><strong>Docs</strong> - Additional information is available in the open source <a href="https://hyperledger.github.io/firefly/latest/" target="_blank" rel="noopener noreferrer">Hyperledger FireFly Documentation</a></li>
+</ul>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Open Explorer" width="4400" height="2465" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/explorer_dark-5d489ecf6946461fcf5ce2b736455444.png">
+<img decoding="async" loading="lazy" alt="FireFly Open Explorer" width="4400" height="2465" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/explorer_light-7cab1d23b62b87f6e5b3e2d3db8826b3.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="firefly-sandbox">FireFly SandBox<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#firefly-sandbox" class="hash-link" aria-label="Direct link to FireFly SandBox" title="Direct link to FireFly SandBox">​</a></h3>
+<p>The FireFly Sandbox sits logically outside the Supernode, and it acts like an “end-user” application written to use FireFly’s API (specifically the Typescript SDK). In your setup, you have one Sandbox per member, each talking to their own FireFly API surface. The purpose of the Sandbox is to provide a quick and easy way to try out all of the fundamental building blocks that FireFly provides. It also shows developers, through example code snippets, how they would implement the same functionality in their own app’s backend.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="accessing-the-firefly-sandbox">Accessing the FireFly SandBox<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#accessing-the-firefly-sandbox" class="hash-link" aria-label="Direct link to Accessing the FireFly SandBox" title="Direct link to Accessing the FireFly SandBox">​</a></h4>
+<ul>
+<li>Navigate to your FireFly environment within the Kaleido console by clicking the top-level "Dashboard" tab in the left hand navigation.</li>
+<li>From your dashboard, click the <strong>View FireFly Node</strong> button to access the available utilities.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly API Access" width="4400" height="2475" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ff_dashboard-9e657b5ccd70945805eee781784ba55f.png"></p>
+<ul>
+<li>Click the <strong>Open Web UI</strong> button beneath the Sandbox image. This will open a new tab for your node's interactive FireFly Sandbox interface.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Open Sandbox" width="4400" height="2465" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/sandbox_open-4bae87a20196a153ab0c1136d00848a2.png"></p>
+<ul>
+<li>Sandbox should show "Connected" in the top right corner in order to listen to events in the backend.</li>
+<li>Sandbox may be toggled between light and dark mode through the button in the upper right of the screen.</li>
+<li>The Sandbox has three different sections: Messages, Tokens, and Contracts.
+<ul>
+<li><strong>Messages</strong> - Users have the option to send a broadcast message, send a private message, or define a datatype. Messages may include text, files, or datatype, and can be constructed as strings, JSON or form-data. Broadcast messages may be seen by all members in the environment, while private messages may only be seen by the sender and designated recipients.</li>
+<li><strong>Tokens</strong> - Tokens created from the Kaleido console via Smart Contract upload may be connected to the FireFly Sandbox. To create a token pool, enter the name, symbol, type, and contract address which may be found in the Kaleido console. The ability to mint, transfer, and burn tokens will be available once the token pool is successfully created. For more information please visit the <a href="https://hyperledger.github.io/firefly/latest/tutorials/tokens/" target="_blank" rel="noopener noreferrer">Hyperledger FireFly Token Docs</a>.</li>
+<li><strong>Contracts</strong> - There are four options which are to deploy a contract, define a contract interface, register a contract API, or register a contract listener. For more information please visit the <a href="https://hyperledger.github.io/firefly/latest/swagger/" target="_blank" rel="noopener noreferrer">Hyperledger FireFly Custom Smart Contract Docs</a></li>
+</ul>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="FireFly Open Sandbox" width="4400" height="2465" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/sandbox_dark-d9ae3c1b4c0ea2b1c0c82cef8a1e778d.png">
+<img decoding="async" loading="lazy" alt="FireFly Open Sandbox" width="4400" height="2475" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/sandbox_light-01f30fe984e8fd72305e524547607822.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="troubleshooting">Troubleshooting<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-firefly/firefly-usage#troubleshooting" class="hash-link" aria-label="Direct link to Troubleshooting" title="Direct link to Troubleshooting">​</a></h3>
+<ul>
+<li>FireFly nodes in an <code>uninitialized</code> state.
+<ul>
+<li>Make sure you have gone through the <strong>Initialize Firefly</strong> step.</li>
+<li>If nodes do not transition to a <code>Started</code> state after initializing or resuming your environment, use the "Settings" tab on your node to perform a node reset.</li>
+</ul>
+</li>
+<li>API unable to execute with supplied inputs.
+<ul>
+<li>Refer to the open source <a href="https://hyperledger.github.io/firefly/latest/swagger/" target="_blank" rel="noopener noreferrer">FireFly Developer Documentation</a> for example payloads and additional details on the APIs, required parameters and JSON schemas.</li>
+</ul>
+</li>
+<li>External API calls from REST client or application are returning 401.
+<ul>
+<li>Make sure you are supplying valid application credentials bound to the same Kaleido membership that owns the FireFly node. Note that application credentials are passed as username:password over basic auth.</li>
+</ul>
+</li>
+</ul></div>
+</body>
+</html>

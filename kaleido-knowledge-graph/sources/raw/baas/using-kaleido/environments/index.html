@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environments</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/environments">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/environments">https://docs.kaleido.io/baas/using-kaleido/environments</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Environments</h1></header><p>Each Network can contain one or multiple environments containing the following elements:</p>
+<ul>
+<li>A firewall isolated network within which all resources run</li>
+<li>A permissioned blockchain, with its own genesis configuration</li>
+<li>The full-stack of services that make up your decentralized solution</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="configuring-the-blockchain">Configuring the Blockchain<a href="https://docs.kaleido.io/baas/using-kaleido/environments#configuring-the-blockchain" class="hash-link" aria-label="Direct link to Configuring the Blockchain" title="Direct link to Configuring the Blockchain">​</a></h2>
+<p><img decoding="async" loading="lazy" alt="Environment Type" width="3026" height="2252" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/environment_type-b30679868f0e751391aad78d7f774857.png"></p>
+<p>The first element of environment configuration is choosing the Type of your Environment. Kaleido provides the following environment types:</p>
+<ul>
+<li>Standard Blockchain</li>
+<li>Standard Blockchain + FireFly Supernodes</li>
+</ul>
+<blockquote>
+<p>For more information about the FireFly offering, refer to the documentation <a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/firefly/">here</a>.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Environment Protocols" width="1249" height="780" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/select_protocol-64456166daf17d04d8f8122fb73d669a.png"></p>
+<p>The second piece of environment configuration is to choose the enterprise blockchain protocol. The choices are:</p>
+<ul>
+<li>Enterprise Ethereum</li>
+<li>Hyperledger Fabric</li>
+<li>Corda OS</li>
+</ul>
+<p><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/multi-protocol-support/">Learn more about protocol providers and consensus algorithms</a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="multi-region-multi-cloud-environments">Multi-region, multi-cloud environments<a href="https://docs.kaleido.io/baas/using-kaleido/environments#multi-region-multi-cloud-environments" class="hash-link" aria-label="Direct link to Multi-region, multi-cloud environments" title="Direct link to Multi-region, multi-cloud environments">​</a></h2>
+<p><img decoding="async" loading="lazy" alt="Environment Regions" width="2184" height="1250" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/env_regions-41ad2307deb78b8143a1bcbf1f42d248.png"></p>
+<p>The deployment scheme for environments is either cloud-only or hybrid. A cloud-only deployment means that resources (nodes, services, etc.) are all created in a single deployment zone in AWS and Azure. A hybrid deployment model will allow for resources to be created both on-premise and in private cloud VPCs.</p>
+<ul>
+<li>If your current plan does not support hybrid, please <a href="https://www.kaleido.io/contact-us" target="_blank" rel="noopener noreferrer">contact us</a> to learn more.</li>
+<li>Regions must be whitelisted into a consortium before being available in the environments of that consortium.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="protocol-settings">Protocol Settings<a href="https://docs.kaleido.io/baas/using-kaleido/environments#protocol-settings" class="hash-link" aria-label="Direct link to Protocol Settings" title="Direct link to Protocol Settings">​</a></h2>
+<p><img decoding="async" loading="lazy" alt="Environment Providers Ethereum" width="1323" height="644" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethereum_provider-70c0a3d2e2a4c20580b0ef05ead00e7e.png"></p>
+<p>If you have elected for Enterprise Ethereum, you can choose between a wide selection of node clients - Hyperledger Besu, Geth, and Quorum - and their supported consensus algorithms.</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/geth/">Geth</a> is the hardened Go implementation of the core Ethereum node. Compatible with clique PoA consensus.</li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/quorum/">Quorum</a> is a fork of Geth offering support for private transactions through its "constellation" module. Compatible with Raft and Istanbul BFT.</li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/besu/">Hyperledger Besu</a> is a modular Java-based client designed specifically for enterprise requirements. Besu also supports private transactions and is compatible with clique PoA and Istanbul BFT.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Environment Providers Corda" width="2332" height="1282" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/provider_notary_config-7aacd17c7d1f0c36197285dcdfc05c44.png"></p>
+<p>If you have elected for Corda, there is only a single choice:</p>
+<ul>
+<li>Corda OS with a managed notary. For more information on the Corda offering, please refer to the
+<a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/corda/corda-os/">Corda protocol documentation</a> or our <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/quick-start-corda/first-corda/">Corda Quick Start Guide</a>.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="pausing-an-environment">Pausing an Environment<a href="https://docs.kaleido.io/baas/using-kaleido/environments#pausing-an-environment" class="hash-link" aria-label="Direct link to Pausing an Environment" title="Direct link to Pausing an Environment">​</a></h2>
+<p>Environments can be manually paused by clicking the <strong>Pause</strong> button on an environment's dashboard, then selecting <strong>Pause</strong> again from the sub-menu. The environment's status will temporarily show <code>Pause_pending</code> before changing to <code>Paused</code>.</p>
+<p><img decoding="async" loading="lazy" alt="Environment Status" width="2214" height="1158" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/environment_pause-7bab250da0a6d4ab3cb778fc0ec09b41.png"></p>
+<blockquote>
+<p>If you did not make a request to pause your environment and are wondering how it might have reached that state, please read this <a href="https://docs.kaleido.io/faqs/why-is-my-environment-paused/" target="_self" rel="noopener noreferrer">FAQ article</a>.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="resuming-a-paused-environment">Resuming a Paused Environment<a href="https://docs.kaleido.io/baas/using-kaleido/environments#resuming-a-paused-environment" class="hash-link" aria-label="Direct link to Resuming a Paused Environment" title="Direct link to Resuming a Paused Environment">​</a></h2>
+<p>To wake an environment in the <code>Paused</code> state, click the <strong>Start</strong> button on an environment's dashboard, then select <strong>Start</strong> again from the sub-menu. The environment's status will temporarily show <code>Resume_pending</code> before changing to <code>Live</code>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="upgrading-an-environment">Upgrading an Environment<a href="https://docs.kaleido.io/baas/using-kaleido/environments#upgrading-an-environment" class="hash-link" aria-label="Direct link to Upgrading an Environment" title="Direct link to Upgrading an Environment">​</a></h2>
+<p>Your environment is eligible for an upgrade to a newer release if you see an orange circular icon with a white up-arrow next to your <code>Release version</code> when viewing the environment web-page. Click on the orange/white arrow icon and follow the pop-up instructions to complete an upgrade to the latest release.</p>
+<p><img decoding="async" loading="lazy" alt="Environment Upgrade" width="2212" height="1154" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/environment_upgrade-fe7f8a8d778d6b89162ff50bbc936dbd.png"></p>
+<p>To perform a hard fork upgrade of your environment so that your chain is configured with any newly available EIPs, refer to the steps <a href="https://docs.kaleido.io/faqs/how-do-i-select-a-hard-fork-of-my-environment/" target="_self" rel="noopener noreferrer">here</a>.</p></div>
+</body>
+</html>

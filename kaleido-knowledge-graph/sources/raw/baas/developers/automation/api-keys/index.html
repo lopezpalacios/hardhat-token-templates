@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Key Authentication</title>
+<meta name="source" content="https://docs.kaleido.io/baas/developers/automation/api-keys">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/developers/automation/api-keys">https://docs.kaleido.io/baas/developers/automation/api-keys</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>API Key Authentication</h1></header><p>The Kaleido administrative APIs are secured by generated API Keys:</p>
+<ul>
+<li>Scoped to a single user acting on behalf of a single Kaleido Organization</li>
+<li>Revoked immediately by deleting the key</li>
+<li>Contain an identifying prefix, and a secret part (after the <code>-</code>)</li>
+<li>Secret part is never stored in Kaleido - we keep additional data to verify the keys on each call</li>
+</ul>
+<blockquote>
+<p>See <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/apis/">APIs &amp; Authentication</a> for details on the difference between administrative and runtime APIs</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="generating-api-keys">Generating API Keys<a href="https://docs.kaleido.io/baas/developers/automation/api-keys#generating-api-keys" class="hash-link" aria-label="Direct link to Generating API Keys" title="Direct link to Generating API Keys">​</a></h2>
+<p>Use the Kaleido console to generate a new API Key, or delete/revoke an existing API Key.</p>
+<ul>
+<li>Login to the console UI</li>
+<li>Click the user icon in the lower left corner</li>
+<li>Click "Profile Settings"</li>
+<li>Use the "API Keys" tab to generate new keys and delete/revoke existing key(s).</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="API Keys" width="1920" height="334" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/api_keys_list-0b7bbdf38978d53a4b1ad906cdcbac57.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sending-as-a-bearer-token">Sending as a Bearer Token<a href="https://docs.kaleido.io/baas/developers/automation/api-keys#sending-as-a-bearer-token" class="hash-link" aria-label="Direct link to Sending as a Bearer Token" title="Direct link to Sending as a Bearer Token">​</a></h2>
+<p>When making an API call, supply the API Key as a Bearer token in the Authorization header:</p>
+<div class="language-text codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-text codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">Authorization: Bearer u0jdy2b10s-o8wij8/v9u73rRoRoelHmU2SdZKhtusPsfCNHSvTLBE=</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>For example in curl:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">APIKEY=u0jdy2b10s-o8wij8/v9u73rRoRoelHmU2SdZKhtusPsfCNHSvTLBE=</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">curl -H "Authorization: Bearer $APIKEY" https://console.kaleido.io/api/v1/orgs</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div></div>
+</body>
+</html>

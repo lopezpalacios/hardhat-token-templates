@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quorum</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/quorum">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/quorum">https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/quorum</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Quorum</h1></header><p><a href="https://github.com/ConsenSys/quorum" target="_blank" rel="noopener noreferrer">Quorum</a> is an open source blockchain protocol specially designed for use in a private blockchain network, where there is either only a single member owning all the nodes, or, a consortium blockchain network, where multiple members each own a portion of the network. Quorum is derived from Ethereum by modifying the Geth client.</p>
+<p>Some of the key features of Quorum include:</p>
+<ul>
+<li>Privacy via private transactions: members of a Quorum network can send private transactions that are addressed to a subset of nodes, such that the contents of the transaction are not exposed to non-privy members.</li>
+<li>Peer permissioning: a Quorum network can be configured to run in <em>permissioned</em> mode such that all nodes must be explicitly listed in an access control list enforced by all nodes. This prevents foreign nodes from tapping into the network and replicating blocks as is the case in permissionless networks.</li>
+<li>Flexible consensus: described in greater detail later in this post, Quorum supports Raft and Istanbul BFT as valid consensus options. Both support transaction finality (i.e. lack of chain forking) and offer shorter block intervals than proof-of-work.</li>
+</ul>
+<p>The Quorum binary used by Kaleido is under the GPL v3.0 license. It is supported by the community and maintained by the J.P. Morgan Quorum blockchain team.</p>
+<p>The block period for Quorum nodes running Raft consensus algorithm is set to 50 milliseconds. Note that unlike Istanbul BFT or clique PoA, Raft does not produce blocks unless there are pending transactions. With the 50ms block period, a new block is produced if there are pending transactions at least 50ms after the last block was produced. Raft block periods in Kaleido environments are not configurable.</p>
+<p>The block period for Quorum nodes running Istanbul BFT is set to 10 seconds. The block period is configurable when creating the environment via the <a href="https://api.kaleido.io/platform.html#tag/Environments/paths/~1consortia~1{consortia_id}~1environments/post" target="_blank" rel="noopener noreferrer">Kaleido API</a>, but not when creating in the Kaleido UI console. When setting a block period in the API call, the value must be in the range of 10 to 20 seconds inclusive.</p>
+<p>For more information on Quorum, visit the&nbsp;<a href="https://github.com/ConsenSys/quorum" target="_blank" rel="noopener noreferrer">github.com repository</a>&nbsp;or the&nbsp;<a href="https://github.com/ConsenSys/quorum/wiki" target="_blank" rel="noopener noreferrer">Quorum wiki</a>.</p></div>
+</body>
+</html>

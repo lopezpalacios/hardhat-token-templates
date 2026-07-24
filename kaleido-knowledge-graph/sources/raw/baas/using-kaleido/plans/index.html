@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/plans">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/plans">https://docs.kaleido.io/baas/using-kaleido/plans</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Plans</h1></header><p>Kaleido offers subscription plans to match a project's needs from concept to production: Starter, Developer, Business, and Enterprise. Plans govern access to resources and actions within both the consortia and blockchain layers. For specific information on pricing, please refer to the <a href="https://www.kaleido.io/pricing" target="_blank" rel="noopener noreferrer">Kaleido Pricing</a> site.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="starter">Starter<a href="https://docs.kaleido.io/baas/using-kaleido/plans#starter" class="hash-link" aria-label="Direct link to Starter" title="Direct link to Starter">​</a></h2>
+<p>Play around or build a PoC on top of various blockchain solutions and the Kaleido Marketplace services. The free Starter Subscription plan demonstrates Kaleido's commitment to accessibility to production-grade blockchain environments for projects in the concept stage. This tier is perfect for newcomers to the platform who want to perform lightweight experimentation with some core blockchain building blocks. Here are a just few example activities which can be performed in the Starter tier:</p>
+<ul>
+<li>Use the REST API Gateway for programmatic or manual transaction submission</li>
+<li>Utilize HD Wallets for deterministic key trees</li>
+<li>Set up event streams for reliable notification of on-chain state changes</li>
+<li>Test private and broadcast messaging within a consortium, and many additional Kaleido services</li>
+<li>Plus many more Kaleido services</li>
+</ul>
+<p><strong>NOTE</strong>: The below information details important limitations related to the starter plan and deployed resources.</p>
+<p>To offer this entirely free tier of resource access, several key limitations are enforced. Specifically, environments are automatically locked 60 days after creation. If you wish to persist your starter plan resources and underlying blockchain state, you <strong>must</strong> upgrade to one of our paid tiers.</p>
+<p><img decoding="async" loading="lazy" alt="Upgrade Plan" width="1351" height="700" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/pricing_plan-caad6296fdb89e547985508372b7a240.png"></p>
+<p>Upon an upgrade, your resources will be automatically unlocked for continued development and usage. If an upgrade is not performed within 60 days of the lock, the environment will be automatically deleted. You will receive multiple email notifications in advance of these actions, and our customer success team will remain available to answer any questions surrounding a transition to a paid subscription.</p>
+<p>Starter plan resources are also subject to intermittent failover that may occur automatically as directed by the platform to optimize cloud infrastructure usage. A byproduct of these cloud infrastructure optimizations may be a temporary lack of connectivity to your nodes and resources. As such, the starter plan <strong>should not</strong> be used for important workloads, nor should it be treated as a facsimile of a future production environment. Please refer to the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/maintenance/infrastructure/">Infrastructure Maintenance</a> documentation for more details on these actions.</p>
+<p>The following limits allow us to offer this service for free:</p>
+<ul>
+<li>60 days of active resource usage</li>
+<li>1 centralized consortium</li>
+<li>1 single region environment</li>
+<li>2 non-signing small nodes</li>
+<li>2 marketplace services (e.g., HD wallet, IPFS node, etc.)</li>
+<li>5 application credentials</li>
+<li>Limited node features</li>
+<li>Limited support</li>
+<li>Intermittent failover resulting in brief resource unavailability</li>
+<li><a href="https://docs.kaleido.io/faqs/why-is-my-environment-paused/" target="_self" rel="noopener noreferrer">Automatic Pausing</a></li>
+</ul>
+<p>The Kaleido console will display a notification for any resource action or operation that exceeds the enforced starter plan limitations.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="developer">Developer<a href="https://docs.kaleido.io/baas/using-kaleido/plans#developer" class="hash-link" aria-label="Direct link to Developer" title="Direct link to Developer">​</a></h2>
+<p>The Developer subscription plan is perfect for those looking to continue testing and development at the end of the Starter plan who may not be ready to move to a production-ready state. The following limitations of the starter plan are lifted in the Developer tier:</p>
+<ul>
+<li>Limits on consortia</li>
+<li>Limits on number of environments, allowing for individual environments for Development, QA, Production</li>
+<li>Limits on number of nodes and certain node features (e.g. creating validating nodes)</li>
+</ul>
+<p>The Developer plan also provides the option to incorporate paid support into your subscription. This can prove useful for preliminary stage projects where consultation is required around smart contract logic, application architecture, load balancing, event streaming, etc.</p>
+<p>Developer plan resources are still subject to intermittent failover that may occur automatically as directed by the platform to optimize cloud infrastructure usage. A byproduct of these cloud infrastructure optimizations may be a temporary lack of connectivity to your nodes and resources. As such, the developer plan <strong>should not</strong> be used for important workloads, nor should it be treated as a facsimile of a future production environment. Please refer to the <a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/maintenance/infrastructure/">Infrastructure Maintenance</a> documentation for more details on these actions.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="business">Business<a href="https://docs.kaleido.io/baas/using-kaleido/plans#business" class="hash-link" aria-label="Direct link to Business" title="Direct link to Business">​</a></h2>
+<p>The Business subscription plan unlocks the broader feature set of Kaleido which provide the confidence to bring an application into production. This includes:</p>
+<ul>
+<li>Decentralized Consortia Membership</li>
+<li>Multi-cloud and multi-region environments</li>
+<li>Higher transaction and API limits with Medium and Large Nodes</li>
+<li>Monitoring via Log Streaming</li>
+<li>Business Continuity and Disaster Recovery with Node Backups</li>
+<li>Support SLA with 24h escalation (optional)</li>
+<li>JSON/RPC role-based access control via the Blockchain Application Firewall</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="enterprise">Enterprise<a href="https://docs.kaleido.io/baas/using-kaleido/plans#enterprise" class="hash-link" aria-label="Direct link to Enterprise" title="Direct link to Enterprise">​</a></h2>
+<p>The Enterprise Subscription plan provides access to features to meet policy and regulatory requirements of a larger business or regulated industries, including:</p>
+<ul>
+<li>Private Key control with KMS</li>
+<li>Protected communication with PrivateLink</li>
+<li>IAM integrations for OAuth based authentication and enforceable blockchain RBAC</li>
+<li>Permission-based consortia onboarding</li>
+<li>Cloud HSM signing</li>
+<li>Configurable block intervals</li>
+</ul>
+<p>Please <a href="https://www.kaleido.io/contact-us" target="_blank" rel="noopener noreferrer">contact us</a> for more information regarding our Enterprise Subscription packages.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="managing-your-plan">Managing your Plan<a href="https://docs.kaleido.io/baas/using-kaleido/plans#managing-your-plan" class="hash-link" aria-label="Direct link to Managing your Plan" title="Direct link to Managing your Plan">​</a></h2>
+<p>You can change your Subscription Plan at any time. All usage is tracked by the hour, and will use the selected Subscription Plan during that hour for price calculations. If downgrading, certain Subscription plans may not be available if your organization uses features not available in the lower plan.</p>
+<ul>
+<li>Use the org switcher dropdown in the upper right-hand portion of the screen to open the <strong>Manage</strong> page</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Account Page" width="2494" height="1482" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/account_header-3d750ad431d3261f196b459e88bea9bb.png"></p>
+<ul>
+<li>Open the <strong>Subscription</strong> tab</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Subscription Tab" width="2470" height="1482" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/subscription_tab-bb69eb252ca3ae1d2534fa96108da541.png"></p>
+<p>Select <strong>Change Plan</strong> and select the desired subscription plan</p>
+<p><img decoding="async" loading="lazy" alt="Select a Plan" width="1144" height="711" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/pricing_upgrade-720a100567c8bbb2035b0d872dfe6adf.png"></p></div>
+</body>
+</html>

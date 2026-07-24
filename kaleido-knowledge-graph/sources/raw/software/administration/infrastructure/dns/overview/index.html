@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/dns/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview">https://docs.kaleido.io/software/administration/infrastructure/dns/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>DNS</h1></header>
+<p>The platform uses host-based routing, integrated with your <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/overview/">ingress</a>, for account isolation, OIDC client flows, and dedicated service hostnames. DNS A or CNAME records resolving to the ingress address are therefore required for every managed hostname to be reachable and secured with <a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/overview/">TLS</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="external-and-internal-dns">External and internal DNS<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview#external-and-internal-dns" class="hash-link" aria-label="Direct link to External and internal DNS" title="Direct link to External and internal DNS">​</a></h2>
+<p>DNS serves the platform in two distinct places, and both must be correct:</p>
+<ul>
+<li><strong>External DNS</strong> routes users and applications to the platform from outside the cluster. Host-based records resolve the platform's hostnames to the <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/overview/">ingress</a> address. Managing these records — automatically or by hand — is what the rest of this section covers.</li>
+<li><strong>Internal cluster DNS</strong> (CoreDNS or kube-dns) resolves service-to-service traffic inside the cluster. The platform addresses its own services by their in-cluster FQDN, <code>&lt;service&gt;.&lt;namespace&gt;.svc.&lt;cluster-domain&gt;</code>, and the names in the internal mTLS certificate are built from the same cluster domain. If your cluster does not use the default <code>cluster.local</code>, set the cluster domain on the instance so service discovery and mTLS certificate names match — see <a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/overview/">TLS certificates</a>.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="wildcard-records">Wildcard records<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview#wildcard-records" class="hash-link" aria-label="Direct link to Wildcard records" title="Direct link to Wildcard records">​</a></h2>
+<p>Allocating a dedicated subdomain per platform instance and using a wildcard record, with a matching wildcard certificate, is recommended for operational simplicity and isolation: new accounts and service hostnames resolve without creating a record for each one. This subdomain is the <strong>platform host</strong> configured on the ingress, such as <code>*.kaleidoplatform.&lt;CLUSTER_DOMAIN&gt;</code> — see <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/overview/#host-routing">Ingress host routing</a>.</p>
+<p>Records can be managed automatically by a controller, or maintained manually by your network administrators. Integrating installations across multiple clusters for distributed chain infrastructure requires additional DNS automation.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Manage records automatically with <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns/">External DNS</a>.</li>
+<li>Or <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed/">manage DNS records manually</a>.</li>
+</ul></div>
+</body>
+</html>

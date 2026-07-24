@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Your New Fabric Blockchain</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain">https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Create Your New Fabric Blockchain</h1></header><p>Now that you've created an account and established your business organization, let's go ahead and build out your first business network and underlying blockchain. Kaleido supports Enterprise Ethereum, Corda and Hyperledger Fabric as standard blockchain protocol providers, as well as a multi-party orchestration framework called FireFly. Regardless of your environment/protocol choice, the first step is to establish a business network that will serve as the parental resource for blockchain environments and the various runtimes within.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-business-network">Create a Business Network<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain#create-a-business-network" class="hash-link" aria-label="Direct link to Create a Business Network" title="Direct link to Create a Business Network">​</a></h3>
+<ul>
+<li>Visit <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer"><a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">https://console.kaleido.io</a></a> and enter your organizational email + password to login.</li>
+<li>Click the <strong>Create Network</strong> button in the middle of the page.</li>
+<li>Provide a name for your business network and optionally include some legalese or rhetoric describing your network mission. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Business Network" width="2368" height="1340" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/business_network-14b3a153dc688fe05513ddaf835dbef4.png"></p>
+<ul>
+<li>Select a cloud provider and underlying region to serve as the home region for your network. This will, in turn, whitelist the selected cloud provider and underlying region, and is where your resources will be hosted on the Starter Plan. The choices are AWS US East, AWS EU Central, AWS APAC Southeast, AWS APAC Northeast, Microsoft Azure US West, and Microsoft Azure France. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Home Region" width="2482" height="1562" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/home_region-192e85470834a29a5477f85f41138208.png"></p>
+<ul>
+<li>Note that multi-region consortia are not available on the Starter Plan. If you wish to enable multi-region capabilities, refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/#managing-your-plan">Manage Plan</a> section for instructions on upgrading your subscription. Click <strong>Finish</strong> to finalize your consortium.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Enable Multi Region" width="2470" height="1718" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/enable_multi_region-d2082c138a704a7fd6d3b1efc9d67687.png"></p>
+<ul>
+<li>At this point, your business network is simply a namespace with an underlying home region, a name, and your Kaleido organization existing as the sole membership.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Empty Consortium" width="2480" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/empty_network-12a67c0fc821fd5f6ca1790881ba8908.png"></p>
+<ul>
+<li>
+<p>In the lefthand navigation menu, click the <strong>Governance</strong> tab and then <strong>Memberships</strong> to see the existing memberships in your business network. As the founder, your organization is automatically attributed to the first membership in the network. You can add additional memberships by clicking the <strong>ADD MEMBERSHIP</strong> button under your current memberships. Any subsequent memberships will be bound to your organization.</p>
+</li>
+<li>
+<p>Memberships are the Kaleido resource that is bound to nodes, services, and security credentials. Adding additional memberships is a useful technique for networks where resources need to be proxy operated, or in scenarios where an operator wishes to mock out the future participation of a decentralized network. For this quick start, we will proceed with a single membership.</p>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Example Memberships" width="2486" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/example_memberships-ce232e474e05ca93f90bd725ecc02451.png"></p>
+<ul>
+<li>Switch back to your business network home page by clicking the <strong>Dashboard</strong> tab in the lefthand navigation menu.</li>
+<li>Next, click the <strong>Create Environment</strong> button to generate your first blockchain namespace. An environment in Kaleido is an isolated domain with nodes, services, and security credentials confined solely to it. Each environment is its own unique blockchain.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Environment" width="2482" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_environment-ae5f6bc7ab3c6dd9260dba13a1881200.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="choosing-an-environment-type">Choosing an Environment Type<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain#choosing-an-environment-type" class="hash-link" aria-label="Direct link to Choosing an Environment Type" title="Direct link to Choosing an Environment Type">​</a></h3>
+<ul>
+<li>Kaleido offers two top-level environment types: Standard Blockchain Service and FireFly Private Network Sandbox.</li>
+<li>Choose the <strong>Standard Blockchain Service</strong> tile and then click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Select Protocol" width="3026" height="2252" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/standard_blockchain_environment-b30679868f0e751391aad78d7f774857.png"></p>
+<ul>
+<li>The Standard Blockchain Service orchestration supports three protocol choices: Enterprise Ethereum variants (Geth, Quorum and Besu), Corda and Hyperledger Fabric.</li>
+<li>Choose the Fabric tile and click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Select Protocol" width="1919" height="868" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/select_protocol_fabric-259954a3b97727e80fa966b7b13ba30c.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-fabric-environment">Creating a Fabric environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain#creating-a-fabric-environment" class="hash-link" aria-label="Direct link to Creating a Fabric environment" title="Direct link to Creating a Fabric environment">​</a></h3>
+<ul>
+<li>Provide a name for your environment (e.g., <code>Development</code>) and click <strong>NEXT</strong>. Note that the Deployment Region is automatically inherited from your business network configuration.</li>
+<li>Leave the default choices of Fabric 2.4 and Raft consensus selected and click <strong>FINISH</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Fabric Defaults" width="1918" height="866" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/fabric_defaults-586a1648f971cf8b11304d64e435cbf3.png"></p>
+<p>Kaleido adds immense simplification to your overall Fabric experience by abstracting underlying complexities like Certificate Authority management, network governance, chaincode lifecycles and channel orchestration. To learn more about what is happening under the covers, please refer to the available <a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/fabric/">Fabric protocol</a> documentation in the "Kaleido Platform" section. In contrast, this documentation is positioned as a lightweight "happy path."</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="bootstrap-your-fabric-environment">Bootstrap your Fabric environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain#bootstrap-your-fabric-environment" class="hash-link" aria-label="Direct link to Bootstrap your Fabric environment" title="Direct link to Bootstrap your Fabric environment">​</a></h3>
+<ul>
+<li>Now that the environment has been created, we can start to deploy the requisite Fabric building blocks.</li>
+<li>The first two runtimes that you need are a Certificate Authority and an Orderer Node. The Certificate Authority is responsible for registering and enrolling end user identities, and provides the underlying x509 PKI material needed for authentication. The Orderer Node is tasked with verifying and packaging endorsed transaction objects from client applications and delivering them back to peer nodes within a block.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Empty Fabric Environment" width="1920" height="867" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/fabric_add_a_node-d99ff6331d2281ad3766c9167a578772.png"></p>
+<ul>
+<li>Click the <strong>CREATE NODE</strong> button in the middle of the screen.</li>
+<li>The first action is to create an Orderer Node. Use the dropdown menu and choose the available membership that you wish to bind the node to.</li>
+<li>Supply a name for the Orderer Node (e.g. <code>Orderer 1</code>) and click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Orderer Name" width="1920" height="868" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/orderer_name_membership-817982470302bfa6e1b1dd512bf689a8.png"></p>
+<ul>
+<li>The subsequent step is to create a Certificate Authority associated with the same membership that is bound to your Orderer Node. For ease of use we highly recommend using the default setting of "Self-Signed." Feel free to optionally alter the CA's name, and then click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="CA Name" width="1920" height="869" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ca_name-8dbb576dcc358428a8db37654fd5aa0a.png"></p>
+<ul>
+<li>Click <strong>NEXT</strong> to skip the cloud integrations panel. These are unavailable on the Starter Plan and are out of scope for this tutorial. Refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/#managing-your-plan">Manage Plan</a> section of the docs if you wish to upgrade your subscription and subsequently apply cloud integrations.</li>
+<li>Leave the default configuration of "Small" on the final panel, and then click <strong>FINISH</strong> to deploy the Orderer Node and CA.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Small Orderer" width="1920" height="867" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/small_orderer-ada46026ffa32acb145a32038ba99f98.png"></p>
+<ul>
+<li>Wait for the CA and Orderer Node to transition to a "Started" state. This usually takes ~60 seconds.</li>
+<li>Once both runtimes are started you can proceed to create your Peer Node. Click the <strong>CREATE NEW</strong> button within the "Peer Node" tile.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Add Peer" width="1920" height="867" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_peer-97f0fffabaac96e0013b4592e4b0198b.png"></p>
+<ul>
+<li>Provide a name for the peer and associate it with the same membership that is bound to the CA and Orderer. Click <strong>NEXT</strong>.</li>
+<li>The existing CA will be automatically inherited as the membership services provider. Click <strong>NEXT</strong>.</li>
+<li>Click <strong>NEXT</strong> to skip the cloud integrations page and then click <strong>FINISH</strong> to deploy the peer node.</li>
+<li>A functioning environment should show at least one Certificate Authority, Orderer Node and Peer Node all in a "started" state.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Live Fabric" width="1920" height="866" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/live_fabric-cd4cce47ec55f79c5e0697e2a8331bb2.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="a-word-on-the-default-channel">A word on the default-channel<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain#a-word-on-the-default-channel" class="hash-link" aria-label="Direct link to A word on the default-channel" title="Direct link to A word on the default-channel">​</a></h3>
+<p>Behind the scenes Kaleido automates the membership service provider (MSP) orchestration for both your Orderer and Peer nodes and leaves you with a fully bootstrapped channel - <code>default-channel</code> - that is ready to use.</p>
+<blockquote>
+<p>NOTE: The autogenerated <code>default-channel</code> contains the System membership (bound to the system monitor node &amp; used for the easy automation of adding new peers and orderers), along with the memberships of any peer nodes that you have added to the channel.</p>
+</blockquote>
+<p>Let's look a bit more closely at two important channel policies for the <code>default-channel</code>:</p>
+<ul>
+<li>Chaincode Lifecycle Endorsement - <code>ANY</code></li>
+<li>Chaincode Endorsement - <code>ANY</code></li>
+</ul>
+<p>The Chaincode Lifecycle Endorsement policy of <code>ANY</code> means that we only need a single member to approve and commit chaincode packages. The System Monitor does that heavy lifting for us and this means that we are able to deploy chaincodes with only a single endorsement signature.</p>
+<p>Similarly, the Chaincode Endorsement policy of <code>ANY</code> means that we only need a single endorsement signature from one of our peer nodes in order for the invocation to succeed. As such, the <code>default-channel</code> with a single CA, Orderer Node and Peer Node is an out-of-the-box ready to use channel.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-new-channels">Creating new channels<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-fabric/first-blockchain#creating-new-channels" class="hash-link" aria-label="Direct link to Creating new channels" title="Direct link to Creating new channels">​</a></h3>
+<p>Should you want a custom channel with specific memberships or potentially without the System membership, the platform provides a click button simple experience for all things related to channel management.</p>
+<p><img decoding="async" loading="lazy" alt="Add Channel" width="1920" height="868" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_channel-4b19687fff79b1081fe815924be01883.png"></p>
+<ul>
+<li>Select the <strong>CHANNELS</strong> tab in the lefthand environment navigation.</li>
+<li>Click the <strong>ADD CHANNEL</strong> button in the upper right portion of the screen</li>
+<li>Supply a name for the channel (e.g. <code>channel1</code>) and select one of your available memberships. Click <strong>NEXT</strong>.</li>
+<li>Lastly, choose which, if any, additional memberships you would like to be present on the channel. Note that memberships can be easily added and removed after the fact thanks to the underlying automation.</li>
+</ul>
+<p>The <strong>CHANNELS</strong> page will display a list of all channels in your Kaleido environment. Simply click on a channel name to perform any necessary admin operations (e.g. adding/removing members).</p>
+<p><img decoding="async" loading="lazy" alt="Channels Listed" width="1920" height="871" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/channels_listed-02ed66f6d5ed2b17d0f472918b341fb8.png"></p>
+<p>Now it's time to move on to the fun stuff. Deploying chaincodes, interacting with the Certificate Authority and sending transactions into the network. Hop over to the final section of this tutorial to continue.</p></div>
+</body>
+</html>

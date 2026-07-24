@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Your New Ethereum Blockchain</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain">https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Create Your New Ethereum Blockchain</h1></header><p>Now that you've created an account and established your business organization, let's go ahead and build out your first business network and underlying blockchain. Kaleido supports Enterprise Ethereum, Corda and Hyperledger Fabric as standard blockchain protocol providers, as well as a multi-party orchestration framework called FireFly. Regardless of your environment/protocol choice, the first step is to establish a business network that will serve as the parental resource for blockchain environments and the various runtimes within.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-business-network">Create a Business Network<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain#create-a-business-network" class="hash-link" aria-label="Direct link to Create a Business Network" title="Direct link to Create a Business Network">​</a></h3>
+<ul>
+<li>Visit <a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer"><a href="https://console.kaleido.io/" target="_blank" rel="noopener noreferrer">https://console.kaleido.io</a></a> and enter your organizational email + password to login.</li>
+<li>Click the <strong>Create Network</strong> button in the middle of the page.</li>
+<li>Provide a name for your business network and optionally include some legalese or rhetoric describing your network mission. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Business Network" width="2368" height="1340" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/business_network-14b3a153dc688fe05513ddaf835dbef4.png"></p>
+<ul>
+<li>Select a cloud provider and underlying region to serve as the home region for your network. This will, in turn, whitelist the selected cloud provider and underlying region, and is where your resources will be hosted on the Starter Plan. The choices are AWS US East, AWS EU Central, AWS APAC Southeast, AWS APAC Northeast, Microsoft Azure US West, and Microsoft Azure France. Click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Home Region" width="2482" height="1562" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/home_region-192e85470834a29a5477f85f41138208.png"></p>
+<ul>
+<li>Note that multi-region consortia are not available on the Starter Plan. If you wish to enable multi-region capabilities, refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/#managing-your-plan">Manage Plan</a> section for instructions on upgrading your subscription. Click <strong>Finish</strong> to finalize your consortium.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Enable Multi Region" width="2470" height="1718" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/enable_multi_region-d2082c138a704a7fd6d3b1efc9d67687.png"></p>
+<ul>
+<li>At this point, your business network is simply a namespace with an underlying home region, a name, and your Kaleido organization existing as the sole membership.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Empty Consortium" width="2480" height="1324" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/empty_network-12a67c0fc821fd5f6ca1790881ba8908.png"></p>
+<ul>
+<li>
+<p>In the lefthand navigation menu, click the <strong>Governance</strong> tab and then <strong>Memberships</strong> to see the existing memberships in your business network. As the founder, your organization is automatically attributed to the first membership in the network. You can add additional memberships by clicking the <strong>ADD MEMBERSHIP</strong> button under your current memberships. Any subsequent memberships will be bound to your organization.</p>
+</li>
+<li>
+<p>Memberships are the Kaleido resource that is bound to nodes, services, and security credentials. Adding additional memberships is a useful technique for networks where resources need to be proxy operated, or in scenarios where an operator wishes to mock out the future participation of a decentralized network. For this quick start, we will proceed with a single membership.</p>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Example Memberships" width="2486" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/example_memberships-ce232e474e05ca93f90bd725ecc02451.png"></p>
+<ul>
+<li>Switch back to your business network home page by clicking the <strong>Dashboard</strong> tab in the lefthand navigation menu.</li>
+<li>Next, click the <strong>Create Environment</strong> button to generate your first blockchain namespace. An environment in Kaleido is an isolated domain with nodes, services, and security credentials confined solely to it. Each environment is its own unique blockchain.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Environment" width="2482" height="1320" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/create_environment-ae5f6bc7ab3c6dd9260dba13a1881200.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="choosing-an-environment-type">Choosing an Environment Type<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain#choosing-an-environment-type" class="hash-link" aria-label="Direct link to Choosing an Environment Type" title="Direct link to Choosing an Environment Type">​</a></h3>
+<ul>
+<li>Kaleido offers two top-level environment types: Standard Blockchain Service and FireFly Private Network Sandbox.</li>
+<li>Choose the <strong>Standard Blockchain Service</strong> tile and then click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Select Protocol" width="3026" height="2252" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/standard_blockchain_environment-b30679868f0e751391aad78d7f774857.png"></p>
+<ul>
+<li>The Standard Blockchain Service orchestration supports three protocol choices: Enterprise Ethereum variants (Geth, Quorum and Besu), Corda and Hyperledger Fabric.</li>
+<li>Choose the Ethereum tile and click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Select Protocol" width="1249" height="780" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/select_protocol-64456166daf17d04d8f8122fb73d669a.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="creating-an-ethereum-environment">Creating an Ethereum environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain#creating-an-ethereum-environment" class="hash-link" aria-label="Direct link to Creating an Ethereum environment" title="Direct link to Creating an Ethereum environment">​</a></h3>
+<ul>
+<li>Provide a name for your environment (e.g., <code>Development</code>) and click <strong>NEXT</strong>. Note that the Deployment Region is automatically inherited from your business network configuration.</li>
+<li>Lastly, choose the protocol settings for your environment. You can choose between three-node clients - Geth, Quorum, and Hyperledger Besu - and their supported consensus algorithms.</li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/geth/">Geth</a> is the hardened Go implementation of the core Ethereum node. Compatible with clique PoA consensus.</li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/quorum/">Quorum</a> is a fork of Geth offering support for private transactions through its "Tessera" module. Compatible with Raft and Istanbul BFT.</li>
+<li><a target="_self" href="https://docs.kaleido.io/baas/kaleido-platform/protocol/ethereum/besu/">Hyperledger Besu</a> is a modular Java-based client designed specifically for enterprise requirements. Besu also supports private transactions and is compatible with clique PoA and Istanbul BFT.</li>
+<li>Take note of the <code>learn more</code> link on the right side of the screen. This will provide further information on the available node clients and their accompanying algorithms. <strong>For a quick start experience, we recommend a simple Geth + PoA configuration</strong>.</li>
+<li>Click <strong>FINISH</strong> to provision your environmental namespace.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Ethereum Providers" width="3426" height="1740" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/select_ethereum_providers-8fd812095fee51f9ad5f5c15bc1e32d3.png"></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="add-a-node-to-your-ethereum-environment">Add a Node to your Ethereum Environment<a href="https://docs.kaleido.io/baas/using-kaleido/quick-start-ethereum/first-blockchain#add-a-node-to-your-ethereum-environment" class="hash-link" aria-label="Direct link to Add a Node to your Ethereum Environment" title="Direct link to Add a Node to your Ethereum Environment">​</a></h3>
+<ul>
+<li>Now that the environment has been created, you can go ahead and add a blockchain node. A node will allow you to deploy smart contracts and perform meaningful chain-layer interactions. Ethereum nodes are the core runtimes responsible for transaction execution and consensus.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Empty Environment" width="1326" height="861" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ethereum_add_a_node-b9cf47334833f9da58a50895fb33f1ca.png"></p>
+<ul>
+<li>Click the <strong>CREATE NODE</strong> button in the middle of the screen.</li>
+<li>Use the dropdown menu and choose the available membership that you wish to bind the node to.</li>
+<li>Supply a name for the node (e.g. <code>Node 1</code>) and click <strong>NEXT</strong>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Node Name" width="2336" height="1330" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/node_name_membership-b9d8732f71eea5f442bae3c6730f2827.png"></p>
+<ul>
+<li>Click <strong>NEXT</strong> to skip the cloud integrations panel. These are unavailable on the Starter Plan. Refer to the <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/plans/#managing-your-plan">Manage Plan</a> section of the docs if you wish to upgrade your subscription and subsequently apply cloud integrations.</li>
+<li>Leave the default configurations of "Small" and "Signer" on the final panel. Click <strong>FINISH</strong> to deploy the node.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Small Node" width="2374" height="1540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/small_node-3221ba9d8c960f6c5c6c26242c262562.png"></p>
+<ul>
+<li>Click on the breadcrumb for your newly created node and click <strong>Add Node</strong> to provision a second node. Use the same instructions used previously, supplying a name such as <code>Node 2</code>. Refer to the <a href="https://docs.kaleido.io/faqs/how-many-nodes/" target="_self" rel="noopener noreferrer">How Many Nodes</a> FAQ for details on the optimal number of nodes for your environmental configuration. Geth + PoA environments should have an odd total of signing nodes, which includes the system monitor.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Add Second Node" width="2440" height="1456" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/add_second_node-c34e9f81aebecbfb2def8753bde7ee48.png"></p>
+<ul>
+<li>Click on the <strong>Dashboard</strong> tab for your environment to see the deployment status of your nodes. When the resources are green and have a state of <code>Started</code>, they are ready for use.</li>
+<li>Note that the environment also contains a rich set of functionality out of the box. These components include a block explorer, health and monitoring metrics, token explorers, address books, and RESTful transaction submission layers.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Live Ethereum Environment" width="2416" height="1456" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/live_ethereum_environment-44d00603da1a009c7939bad20ea66843.png"></p></div>
+</body>
+</html>

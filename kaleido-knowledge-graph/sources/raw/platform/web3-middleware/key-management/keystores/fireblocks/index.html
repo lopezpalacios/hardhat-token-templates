@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireblocks integration</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks">https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Fireblocks integration</h1></header><p>This guide walks through integrating Fireblocks with the Kaleido platform. Note you must have an existing Fireblocks account to follow along with this guide.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="steps-on-fireblocks-platform">Steps on Fireblocks Platform<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks#steps-on-fireblocks-platform" class="hash-link" aria-label="Direct link to Steps on Fireblocks Platform" title="Direct link to Steps on Fireblocks Platform">​</a></h2>
+<p>To begin, you will need to create an API user in the Fireblocks console. To do so, log in to Fireblocks and follow this <a href="https://support.fireblocks.io/hc/en-us/articles/4407823826194-Adding-new-API-users" target="_blank" rel="noopener noreferrer">guide from Fireblocks</a>. At the end of their guide you will have created an API key and key file that can be used to connect with the Kaleido platform.</p>
+<p>Next, you will need to enable off-chain message signing for the API user using the Transaction Authorization Policy (TAP) Editor on the Fireblocks console.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="steps-on-the-kaleido-platform">Steps on the Kaleido platform<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks#steps-on-the-kaleido-platform" class="hash-link" aria-label="Direct link to Steps on the Kaleido platform" title="Direct link to Steps on the Kaleido platform">​</a></h2>
+<p>Once the Fireblocks platform setup has been completed, then the Fireblocks keystore can be created.</p>
+<p>To create a Fireblocks keystore, select a key manager to set up your Fireblocks linked keystore within.</p>
+<p>Navigate to the "Keystores" section and click "Add keystore".</p>
+<p>Select the "Fireblocks" keystore type, click "Next" and provide a keystore name. The Asset ID should auto populate, then input the API Key that was created in the first step on the Fireblocks console. Add the Fireblocks keystore by clicking "Add".</p>
+<p><img decoding="async" loading="lazy" alt="Fireblocks" width="4760" height="2660" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/fireblocks-98a3568ac794f8637b1af62158525339.png"></p>
+<p>Optionally, you can configure "Advanced" settings to adjust the request and retry settings for the connected Fireblocks REST API endpoint. There are four main categories of settings:</p>
+<ol>
+<li>Connection settings - including the URLs, number of connections and connect timeout.</li>
+<li>HTTP request settings - including the request timeout and retry settings.</li>
+<li>Polling settings - including polling timeout and polling interval.</li>
+<li>Retry settings - including count, initial delay, maximum delay, and error filtering, allowing retries only for errors matching specified regular expressions.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Fireblocks Advanced" width="1788" height="1790" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/fireblocks-advanced-c551347bb805811a65930a82ab179326.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="integration-with-fireblocks-api">Integration with Fireblocks API<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks#integration-with-fireblocks-api" class="hash-link" aria-label="Direct link to Integration with Fireblocks API" title="Direct link to Integration with Fireblocks API">​</a></h2>
+<p>The Kaleido platform uses the <a href="https://docs.fireblocks.com/api/swagger-ui/" target="_blank" rel="noopener noreferrer">Fireblocks REST API</a> to manage the MPC wallets in the connected Fireblocks workspace.</p>
+<p>The diagram below shows how existing keys in a Fireblocks workspace are discovered when a keystore is created or refreshed:</p>
+<p><img decoding="async" loading="lazy" alt="Fireblocks discovery" width="3066" height="3012" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/fireblocks-discovery-c91850b0b71c701b1f813df7e1e8713c.png"></p>
+<p>The diagram below shows the request chain of key creation in a Fireblocks keystore:</p>
+<p><img decoding="async" loading="lazy" alt="Fireblocks vault creation" width="2824" height="3122" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/fireblocks-vault-creation-126bc18cc54c6c12358dd985e7936d34.png"></p>
+<p>The diagram below shows the polling mechanism for signing transactions with a key in a Fireblocks keystore:</p>
+<p><img decoding="async" loading="lazy" alt="Fireblocks signing" width="2397" height="1668" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/fireblocks-signing-3d1afe40f15dff4df5a66e210314ed32.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="key-creation">Key creation<a href="https://docs.kaleido.io/platform/web3-middleware/key-management/keystores/fireblocks#key-creation" class="hash-link" aria-label="Direct link to Key creation" title="Direct link to Key creation">​</a></h2>
+<p>Once a Fireblocks keystore has been created, keys can be created in that keystore by both the creation of new keys or the discovery of existing keys from the associated keystore provider.</p>
+<p>When creating a key (not as part of key discovery) the name of the key must be provided as a <code>account_name</code> value in the <code>attributes</code> of a create request. This value is used as the identifier for the key in the associated Fireblocks keystore provider, for example:</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"attributes"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"account_name"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"fb_signing_key"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"name"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"new_fb_key"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"keystoreName"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"fb_keystore"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>If the account name of the key is not provided the create request will error.</p>
+<p>A create key request is resolved to a key in Fireblocks with UPSERT behaviour. This can either result in:</p>
+<ul>
+<li>the creation of a new key</li>
+<li>the resolution to an existing key</li>
+</ul>
+<blockquote>
+<p>Note: As the contents of the <code>attributes</code> are used to determine the identity of the key to be resolved in the keystore, then key creation behaviour can be influenced by the existance of a <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/keycreation/#key-constructors">key constructor</a> for a keystore of this type.</p>
+</blockquote>
+<p>The <code>name</code> for a key created through discovery is set to the name of the vault account of the key in Fireblocks.</p>
+<p>The <code>keyHandle</code> for a key created through discovery is set to the name of the vault account of the key in Fireblocks.</p></div>
+</body>
+</html>

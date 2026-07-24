@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Protocol Support</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/protocol/multi-protocol-support">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/protocol/multi-protocol-support">https://docs.kaleido.io/baas/kaleido-platform/protocol/multi-protocol-support</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Multi-Protocol Support</h1></header><p>As a multi-protocol platform, Kaleido currently supports Enterprise Ethereum, Hyperledger Fabric and R3 Corda as protocol choices when creating a permissioned blockchain network.</p>
+<p>For Ethereum, there are three node client implementations to choose from for your permissioned blockchain: Hyperledger Besu (recommended), Geth and Quorum. Each client contains different protocol functionality and configurable consensus implementations, allowing for individual networks to be built in accordance with consortia-level performance and privacy requirements.</p>
+<blockquote>
+<p>For a deeper dive into the supported consensus algorithms, refer to the <a href="https://www.kaleido.io/blockchain-blog/consensus-algorithms-poa-ibft-or-raft" target="_blank" rel="noopener noreferrer">following blog post</a>.</p>
+</blockquote>
+<p>For Hyperledger Fabric, Kaleido provides a per-membership Fabric CA as the organization's trusted root, so that orderer and peer nodes in the membership can automatically get enrollment certificates issued via coordination flows orchestrated by the Kaleido platform. This makes it trivial to provision a multi-organization Fabric network. Other complex tasks such as creating channels and deploying chaincodes are also trivialized as simple button clicks or API calls.</p>
+<p>For Corda, you can choose between OS (open source) and Enterprise. Both versions support 100% of the Corda protocol, so there are no real functional differences between the two. The differences are non-functional, with the Enterprise version offering more deployment flexibility to meet the needs of enterprise security standards, notary clusters and support for Hardware Security Modules (HSM).</p>
+<blockquote>
+<p>For a detailed comparison, refer to the <a href="https://docs.r3.com/en/platform/corda/4.10/enterprise/about-corda/enterprise-vs-community.html" target="_blank" rel="noopener noreferrer">Corda documentation</a>.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="help-me-choose">Help Me Choose<a href="https://docs.kaleido.io/baas/kaleido-platform/protocol/multi-protocol-support#help-me-choose" class="hash-link" aria-label="Direct link to Help Me Choose" title="Direct link to Help Me Choose">​</a></h2>
+<p>For a deeper understanding of how the different protocols compare, visit our blog <a href="https://www.kaleido.io/blockchain-blog/enterprise-blockchain-protocols-a-technical-analysis-of-ethereum-vs-fabric-vs-corda" target="_blank" rel="noopener noreferrer">A Technical Analysis of Ethereum vs. Fabric vs. Corda</a></p></div>
+</body>
+</html>

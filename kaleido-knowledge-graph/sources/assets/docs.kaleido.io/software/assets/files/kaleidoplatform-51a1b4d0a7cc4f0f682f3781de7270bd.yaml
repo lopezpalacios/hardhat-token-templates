@@ -1,0 +1,112 @@
+# © Copyright Kaleido, Inc. 2024.  The materials in this file constitute the “Pre-Existing IP,” “Background IP,” “Background Technology”
+# or the like of Kaleido, Inc. and are provided to you under a limited, perpetual license only, subject to the terms of the applicable
+# license agreement between you and Kaleido, Inc.  All other rights reserved.
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: kaleidoplatform-encryption
+stringData:
+  # Encryption key must be 32 bytes, or a 64 byte hex string
+  fieldEncryptionKey: 'tmp&17~#^(02s0^=)^xb%b34'
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaleidoplatform
+---
+apiVersion: platform.kaleido.io/v1alpha1
+kind: Instance
+metadata:
+  name: kaleidoplatform
+spec:
+  accessControl:
+    enabled: true
+  encryption:
+    type: localAES
+    localAES:
+      secret:
+        name: kaleidoplatform-encryption
+        key: fieldEncryptionKey
+  features:
+    additional: []
+  serviceProviders:
+    - name: assetplatform
+      catalog:
+        secret:
+          secretName: assetplatform-catalog
+    - name: nodebank
+      catalog:
+        secret:
+          secretName: nodebank-catalog
+  ingress:
+    enabled: false
+    # an Ingress hosts are still required so that the platform is aware of the DNS zones it can use for service routing
+    hosts:
+      - host: '*.kp.@CLUSTER_DOMAIN@'
+        type: Platform
+  issuer:
+    kind: ClusterIssuer
+    name: selfsigned-ca
+  logLevel: debug
+  mtls:
+    enabled: false
+  oauth:
+    name: kaleidoplatform-oauth
+  postgres:
+    hostname: postgresql
+    port: 5432
+    dbname: kld
+    auth:
+      secretName: postgres-admin
+  # needed for the CSI driver to make the storage volumes accessible to runtimes
+  podSecurityContext:
+    fsGroup: 1001
+  serviceAccount:
+    name: kaleidoplatform
+  platform:
+    size: Medium
+  runtimes:
+    defaultSize: Medium
+    defaultStorageType: default
+    defaultDeploymentZone: linux-amd64
+    deploymentZones:
+      # TODO change your zone(s) accordingly to your desired runtime topology
+      - displayName: linux/amd64
+        name: linux-amd64
+        selector:
+          matchExpressions:
+            - key: kubernetes.io/os
+              operator: In
+              values:
+                - linux
+            - key: kubernetes.io/arch
+              operator: In
+              values:
+                - amd64
+        subZones: [] # see Runtimes docs for how to enable subZones
+    storageTypes:
+      - name: default
+        displayName: Default
+        className: '@CLUSTER_CSI@'
+        description: ""
+        # TODO edit accessModes and annotations as needed
+        accessModes:
+          - ReadWriteOnce
+        annotations: {}
+        # TODO uncomment or edit sizes and quota as needed
+        minSize: 1Gi
+        defaultSize: 50Gi
+        # quota: 1Ti
+        # maxSize: 250Gi
+    scratchStorage:
+      type: EmptyDir
+      # TODO remove EmptyDir above and uncomment below to use ephemeral storage for scratch space instead
+      # type: Ephemeral
+      # ephemeral:
+      #  accessModes:
+      #    - ReadWriteOnce
+      #  annotations: {}
+      #  className: '@CLUSTER_CSI@'
+  toggles: []

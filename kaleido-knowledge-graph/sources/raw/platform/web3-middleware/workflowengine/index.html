@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow engine</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/workflowengine">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine">https://docs.kaleido.io/platform/web3-middleware/workflowengine</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Workflow engine</h1></header><p>The Kaleido workflow engine allows Web3 transactions and events to be combined with policy decisions, custom code, system integration, and human workflow into rich automated workflows.</p>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/workflow_engine_high_level.png/"><img decoding="async" loading="lazy" alt="overview" width="1075" height="561" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/workflow_engine_high_level-86c814a2e6ed16d3fa3d64120bbb2466.png"></a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="outbound-flows">Outbound flows<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine#outbound-flows" class="hash-link" aria-label="Direct link to Outbound flows" title="Direct link to Outbound flows">​</a></h2>
+<p>The workflow engine is optimized for submitting transactions to blockchains.</p>
+<p>Your applications can reliably stream transactions into the workflow engine, where they are queued, tracked, and submitted with exactly once delivery to the blockchain/DLT.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="transaction-submission">Transaction submission<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine#transaction-submission" class="hash-link" aria-label="Direct link to Transaction submission" title="Direct link to Transaction submission">​</a></h3>
+<p>Submitting a transaction to a blockchain or DLT usually requires a number of steps:</p>
+<ul>
+<li>Validating the input data</li>
+<li>Resolving the key, or keys, to use</li>
+<li>Determining the sequence, or selecting and earmarking UTXO states</li>
+<li>Estimating and fueling the transaction with a gas token</li>
+<li>Building a signable transaction payload</li>
+<li>Signing the transaction</li>
+<li>Submitting the transaction to the blockchain</li>
+<li>Tracking / resubmitting the transaction until finalization is achieved</li>
+</ul>
+<p>The workflow engine manages the ordering and coordination of these steps, for resilient, efficient, and auditable submission of your blockchain transactions.</p>
+<p>Every Web3 technology has a different implementation and ordering of these steps. Different signing algorithms, different approaches to state and sequence management, and different transaction finalization systems.</p>
+<p>So each Kaleido connector comes with a pre-built and tunable <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/workflowengine/subflows/">subflow</a> for the workflow engine, which orchestrates the low-level steps needed for submission to that Web3 ecosystem.</p>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/evm_connector_flow_example.png/"><img decoding="async" loading="lazy" alt="EVM connector flow example" width="3340" height="486" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/evm_connector_flow_example-31a38949d1b141f4d1d3f7d8c73427d9.png"></a></p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="end-to-end-flows">End-to-end flows<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine#end-to-end-flows" class="hash-link" aria-label="Direct link to End-to-end flows" title="Direct link to End-to-end flows">​</a></h3>
+<p>Business requirements then often require additional steps to be coupled to these flows:</p>
+<ul>
+<li>4-eyes approval processes</li>
+<li>Know your Customer (KYC) checks on participants</li>
+<li>Anti Money Laundering (AML) check</li>
+<li>Know Your Transaction (KYT) checks, including the Travel Rule</li>
+<li>Data enrichment / hash pinning / correlation</li>
+<li>Exception processing</li>
+<li>Liquidity Savings Mechanisms (LSM)</li>
+</ul>
+<p>Some of these steps might be implemented as straight through processing, but others might require delaying transactions for long periods of time - minutes or hours.</p>
+<p>The Kaleido workflow engine improves on previous generations of Web3 Middleware by allowing these asynchronous process steps to be orchestrated into the same transaction workflow and audit.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="policy-engine">Policy engine<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine#policy-engine" class="hash-link" aria-label="Direct link to Policy engine" title="Direct link to Policy engine">​</a></h3>
+<p>The Kaleido Custody product provides a policy engine, which integrates policy orchestration and enforcement into your workflows.</p>
+<p>The policy engine gathers signed approvals and evidence from humans and systems, to be included in your audit records. Workflow policy can combined with strict policy enforcement in the key management layer (with hot, warm and cold wallets).</p>
+<p><a data-no-trailing-slash="true" target="_self" href="https://docs.kaleido.io/platform/images/policy_engine_high_level.png/"><img decoding="async" loading="lazy" alt="Kaleido Policy Engine" width="1105" height="695" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/policy_engine_high_level-356ca47465dd3aa54caa9c446e01a499.png"></a></p>
+<p><a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/policies/">Learn more about the policy engine</a></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="inbound-flows">Inbound flows<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine#inbound-flows" class="hash-link" aria-label="Direct link to Inbound flows" title="Direct link to Inbound flows">​</a></h2>
+<p>Blockchains are natively asynchronous systems, and require your applications to be built in an event-driven way.</p>
+<p>Multiple parties write to the blockchain, and workflows on the blockchain often include event-driven actions by multiple parties as part of an end-to-end business transaction.</p>
+<p>So as well as transactions flowing from your applications and users down to the blockchain, you will need to listen to events from the blockchain and perform event-driven processing and indexing.</p>
+<p>The most common inbound activities are:</p>
+<ol>
+<li>Event-driven workflow
+<ul>
+<li>Something happened on the blockchain, which means you need to trigger an action</li>
+<li>Your action might require core-system integration and another on-chain action in the same or different blockchain</li>
+</ul>
+</li>
+<li>Transaction confirmation
+<ul>
+<li>It is not recommended to wait for blockchain transactions to be submitted in your application</li>
+<li>Instead you should submit your transactions, and then receive the completion event asynchronously through listening for an event</li>
+</ul>
+</li>
+<li>Indexing
+<ul>
+<li>Listening to the events in the order they come from the blockchain, and building a rich-query data model</li>
+<li>See <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/indexing/">Indexing</a></li>
+</ul>
+</li>
+<li>Inbound value flows
+<ul>
+<li>When a blockchain event represents an attempt to transfer tokenized value to you, that you will manage</li>
+<li>May require sweeping into an omnibus account structure, as well as KYC/KYT checks</li>
+</ul>
+</li>
+</ol>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="application-integration">Application integration<a href="https://docs.kaleido.io/platform/web3-middleware/workflowengine#application-integration" class="hash-link" aria-label="Direct link to Application integration" title="Direct link to Application integration">​</a></h3>
+<p>We encourage using the workflow engine to orchestrate your own application logic into your inbound and outbound flows.</p>
+<p>There are multiple ways for you to plug in your logic:</p>
+<ol>
+<li>Use the full Kaleido Workflow Engine SDK to connect to the workflow engine from your application
+<ul>
+<li>Gives full access to all features of the workflow engine programming model.</li>
+</ul>
+</li>
+<li>Embed a <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/tokenization/automation/tasks/">Task</a> into your workflow
+<ul>
+<li>The task is called synchronously as part of your flow - great for calling out to a remote HTTP API</li>
+</ul>
+</li>
+<li>Integrate your system via the Policy Manager
+<ul>
+<li>Provides an interface optimized collecting signed evidence and approvals from external systems</li>
+</ul>
+</li>
+</ol></div>
+</body>
+</html>

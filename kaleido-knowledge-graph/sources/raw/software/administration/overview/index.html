@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/overview">https://docs.kaleido.io/software/administration/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Administration</h1></header>
+<p>This section is the comprehensive guide to deploying and operating the Kaleido platform in production on your own infrastructure. If you are evaluating the platform for the first time and wish to run it on your laptop, start with the <a target="_self" href="https://docs.kaleido.io/software/quickstart/prerequisites/">Quick start</a> instead.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="how-the-platform-is-deployed">How the platform is deployed<a href="https://docs.kaleido.io/software/administration/overview#how-the-platform-is-deployed" class="hash-link" aria-label="Direct link to How the platform is deployed" title="Direct link to How the platform is deployed">​</a></h2>
+<p>Kaleido distributes the platform as signed container images and Helm charts, which you mirror into your own private registry (see <a target="_self" href="https://docs.kaleido.io/software/administration/accessing-software/">Software access</a>). The platform runs on any conformant Kubernetes cluster, including managed offerings such as EKS, AKS, GKE, OpenShift, and ACK.</p>
+<p>Two key players manage the installation:</p>
+<ul>
+<li><strong>The operator</strong>: a Kubernetes operator, deployed via Helm, that watches the platform's custom resources and reconciles them into the platform's running services.</li>
+<li><strong>The Instance custom resource</strong>: a single resource describing your platform's configuration, such as hostnames, database, encryption, and identity provider. Creating it in conjunction with the operator installs the platform onto the cluster.</li>
+</ul>
+<p>The <a target="_self" href="https://docs.kaleido.io/software/administration/architecture/">Architecture</a> reference shows how the platform's services fit together.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="deployment-lifecycle">Deployment lifecycle<a href="https://docs.kaleido.io/software/administration/overview#deployment-lifecycle" class="hash-link" aria-label="Direct link to Deployment lifecycle" title="Direct link to Deployment lifecycle">​</a></h2>
+<p>The sections follow the deployment lifecycle, in the order you work through them:</p>
+<ol>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/overview/">Infrastructure</a></strong>: the compute, network, data, and storage dependencies the platform runs on</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a></strong>: the trust and identity dependencies you provision around the platform</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/installation/overview/">Installation</a></strong>: installing the CRDs and the operator, and creating your platform Instance</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/configuration/overview/">Configuration</a></strong>: the Instance configuration options that tune the platform for production and wire in the dependencies set up earlier.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/operations/overview/">Operations</a></strong>: day-two operations, including upgrades, version migrations, backups, high availability, and disaster recovery.</li>
+</ol>
+<p><a target="_self" href="https://docs.kaleido.io/software/administration/troubleshooting/overview/">Troubleshooting</a> sits alongside these as reference material for when something does not work.</p>
+<div class="theme-admonition theme-admonition-tip admonition_WCGJ alert alert--success"><div class="admonitionHeading_GCBg"><span class="admonitionIcon_L39b"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Infrastructure requirements</div><div class="admonitionContent_pbrs"><p><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/overview/">Infrastructure</a> lists the set of requirements needed before a software installation can be started.</p></div></div>
+<p>Infrastructure and Security prepare your environment; nothing from Kaleido runs yet. Installation brings the platform up, Configuration hardens it for production, and Operations helps manage the platform over time.</p>
+<p>For <em>reference</em> examples on a specific cloud, see the tutorials for <a target="_self" href="https://docs.kaleido.io/software/tutorials/aws/">AWS EKS</a>, <a target="_self" href="https://docs.kaleido.io/software/tutorials/azure/">Azure AKS</a>, <a target="_self" href="https://docs.kaleido.io/software/tutorials/google-cloud/">GCP GKE</a>, <a target="_self" href="https://docs.kaleido.io/software/tutorials/redhat-openshift/">Red Hat OpenShift</a>, and <a target="_self" href="https://docs.kaleido.io/software/tutorials/alibaba/">Alibaba Cloud ACK</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="before-you-start">Before you start<a href="https://docs.kaleido.io/software/administration/overview#before-you-start" class="hash-link" aria-label="Direct link to Before you start" title="Direct link to Before you start">​</a></h2>
+<p>You will need:</p>
+<ul>
+<li><strong>Artifactory credentials</strong> from Kaleido to pull the platform images and Helm charts; see <a target="_self" href="https://docs.kaleido.io/software/administration/accessing-software/">Software access</a>.</li>
+<li><strong>A private container registry</strong> to mirror the images into; clusters must not pull from Kaleido's registry directly.</li>
+<li><strong>Cluster-admin access</strong> to the target Kubernetes cluster, required to install the platform's CRDs.</li>
+<li><strong>A DNS domain</strong> you can create records in, to route users to the platform's hostnames.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="additional-support">Additional support<a href="https://docs.kaleido.io/software/administration/overview#additional-support" class="hash-link" aria-label="Direct link to Additional support" title="Direct link to Additional support">​</a></h2>
+<p>If you have questions at any point, or want to confirm that a planned configuration is supported and will work, contact your Kaleido technical representative or open a <a target="_self" href="https://docs.kaleido.io/software/support/tickets/">support ticket</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Learn how to <a target="_self" href="https://docs.kaleido.io/software/administration/accessing-software/">access the software</a>.</li>
+<li>Review the <a target="_self" href="https://docs.kaleido.io/software/administration/architecture/">Architecture</a> and <a target="_self" href="https://docs.kaleido.io/software/administration/internal-orchestration/">Internal orchestration</a> to understand how the platform's services fit together on Kubernetes.</li>
+<li>Start with <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/overview/">Infrastructure</a> to get your environment ready.</li>
+</ul></div>
+</body>
+</html>

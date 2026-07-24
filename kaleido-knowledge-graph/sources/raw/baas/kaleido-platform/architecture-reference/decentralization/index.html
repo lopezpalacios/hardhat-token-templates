@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decentralization Model</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/decentralization">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/decentralization">https://docs.kaleido.io/baas/kaleido-platform/architecture-reference/decentralization</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Decentralization Model</h1></header><p><img decoding="async" loading="lazy" alt="Business Network Technology Stack" width="1024" height="576" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/business_network_tech-9e8ed7f96deb53d0bab2d08669686959.png"></p>
+<ul>
+<li>Simplified email-based member on-boarding with configurable permissions.</li>
+<li>Operate as a centralized consortium with a single organization owning and operating network resources, or as decentralized with shared ownership across multiple entities.</li>
+<li>Organizations with different tiered subscriptions can coexist in the same consortium.</li>
+<li>Member services are protected with basic authentication credentials and controlled unilaterally by an owning member.&nbsp;These include REST Gateway resources, HD wallets, IPFS nodes and more.</li>
+<li>A consortium can host multiple blockchain networks (i.e. environments) with firewall isolation and environment-specific resources.&nbsp; No cross chatter or data leakage.</li>
+<li>Private transaction support via Quorum and Hyperledger Besu clients with private state information residing in a separate Patricia state trie.&nbsp; Non-privy participants will be unable to decrypt transaction payload for execution.</li>
+<li>Support for app to app messaging with asymmetrically encrypted payloads sent through Kaleido backbone; outbound messages are encrypted with counterpart's digital certificate</li>
+<li>Nodes, services and security credentials confined solely to their environment.</li>
+<li>Optional node and service integrations available with native cloud services such as Key Management Stores and Backup utilities.</li>
+<li>Organizational identities backed by digital certificates woven into chain layer with Registry Service.</li>
+<li>Block explorer supports granular inspection of transactions, blocks and smart contracts, with source code verification supported.</li>
+</ul></div>
+</body>
+</html>

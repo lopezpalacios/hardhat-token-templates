@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain Infrastructure</title>
+<meta name="source" content="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create-chain-infrastructure">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create-chain-infrastructure">https://docs.kaleido.io/platform/using-the-platform/platform-setup/create-chain-infrastructure</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Chain Infrastructure</h1></header><p>The first stack to setup is Chain Infrastructure. Creating a new Chain Infrastructure will create the blockchain network and related services to be able to communicate with that network.</p>
+<h2></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="create-a-chain-infrastructure">Create a Chain Infrastructure<a href="https://docs.kaleido.io/platform/using-the-platform/platform-setup/create-chain-infrastructure#create-a-chain-infrastructure" class="hash-link" aria-label="Direct link to Create a Chain Infrastructure" title="Direct link to Create a Chain Infrastructure">​</a></h3>
+<p>The dashboard for an environment is the launch point for creating a stack in the platform. When there are no existing stacks, the platform will guide you to create your first. Select <strong>Create Chain Infrastructure</strong> to start the guided experience.</p>
+<p>The stack creation guide prompts you for all information needed to provision the services and resources for your blockchain network and nodes. It is designed for straightforward setup with sensible defaults, while exposing advanced configuration options for those with specific protocol-level requirements.</p>
+<p>For the benefit of this guide you can provide the following configuration for each step:</p>
+<ol>
+<li>Select a protocol - <strong>Besu</strong></li>
+<li>Name - <strong>besu</strong></li>
+<li>How will the blockchain be configured - <strong>Start a new blockchain</strong></li>
+<li>Add nodes to participate in the blockchain network - one Hyperledger Besu node</li>
+<li>Add other services: Check <strong>Create an EVM gateway</strong></li>
+<li>Add other services: Leave <strong>Create a block indexer</strong> unchecked (you can <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/running-block-indexers/">optionally create a block indexer</a> later)</li>
+</ol>
+<p>On the summary step it should detail that creating the Chain Infrastructure will create the following resources:</p>
+<ul>
+<li>a Chain Infrastructure</li>
+<li>a Hyperledger Besu network configuration</li>
+<li>a Hyperledger Besu node</li>
+<li>an EVM gateway</li>
+</ul>
+<p>Click <strong>Create</strong> and the platform will co-ordinate the creation of those resources to completion.</p>
+<p>Now that we have Chain Infrastructure with a running blockchain network, the next step is to create Web3 Middleware and Digital Assets.</p></div>
+</body>
+</html>

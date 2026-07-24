@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/architecture">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/architecture">https://docs.kaleido.io/software/administration/architecture</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Architecture</h1></header>
+<p>The Kaleido platform is a modular system for building institutional-grade blockchain solutions, organized into three products plus a set of complementary platform tools:</p>
+<ul>
+<li><strong>Digital Assets</strong> — create and manage the full lifecycle of any digital asset on any network, built around a high-performance data model that indexes blockchain events, correlates on- and off-chain data, enforces policies, and generates reports.</li>
+<li><strong>Web3 Middleware</strong> — an orchestration layer for blockchain transactions and events, powered by <a href="https://hyperledger.github.io/firefly/" target="_blank" rel="noopener noreferrer">Hyperledger FireFly</a>, with built-in key management and identity, reliable transaction submission, and event streaming across public and private chains.</li>
+<li><strong>Chain Infrastructure</strong> — launch and scale blockchain networks and nodes (Besu, Paladin, IPFS, and more), with an EVM gateway for load balancing and permissioning and a block indexer for querying chain activity.</li>
+<li><strong>Platform tools</strong> — the smart contract manager, key manager, and hosted providers shared across the three products.</li>
+</ul>
+<p>Whichever products you use, they all run on the same control plane and operator described below. The diagrams below depict the platform architecture in its two primary modes.</p>
+<p><strong>Asset indexing:</strong></p>
+<p align="center"><img alt="Asset Tokenization Architecture" width="95%" src="https://docs.kaleido.io/software/images/assetplatform.jpg"></p>
+<p><strong>Chain infrastructure:</strong></p>
+<p align="center"><img alt="Chain Infrastructure Architecture" width="95%" src="https://docs.kaleido.io/software/images/chainoperator.jpg"></p>
+<p>In both modes, the control plane orchestrates services and runtime workloads using internal custom resources, and provides API gateway, UI, and access management capabilities. The operator reconciles the custom resources into workloads running on the Kubernetes cluster.
+The control plane is grouped together as an instance, which the operator also manages via custom resource reconciliation.</p>
+<p>Therefore, internal Kubernetes APIs (i.e. CustomResourceDefinitions) the platform requires must be installed to the cluster:</p>
+<p align="center"><img alt="Kubernetes API Installation" width="90%" src="https://docs.kaleido.io/software/images/crd-install.png"></p>
+<p>Creating a platform instance then consists of deploying the operator and applying an Instance custom resource within a Kubernetes Namespace:</p>
+<p align="center"><img alt="Platform Instance" width="90%" src="https://docs.kaleido.io/software/images/instance.png"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="core-platform-microservices">Core platform microservices<a href="https://docs.kaleido.io/software/administration/architecture#core-platform-microservices" class="hash-link" aria-label="Direct link to Core platform microservices" title="Direct link to Core platform microservices">​</a></h2>
+<p>The four control plane microservices managed by the Instance are:</p>
+<ul>
+<li><strong>Access manager</strong> - Enforces authorization and policy, manages accounts, applications, users, and identity providers</li>
+<li><strong>UI server</strong> - Provides users a rich experience for managing and interacting with services, with endpoint information to programmatically use services via OpenAPI documentation or applications</li>
+<li><strong>API gateway</strong> - Provides session management and routing for the platform</li>
+<li><strong>Service manager</strong> - Allows users to instantiate runtimes, services, and networks which the operator then reconciles</li>
+</ul>
+<p align="center"><img alt="Platform Routing" width="90%" src="https://docs.kaleido.io/software/images/routing.png"></p>
+<p align="center"><img alt="Resource Management" width="90%" src="https://docs.kaleido.io/software/images/management.png"></p>
+<p>See the <a href="https://docs.kaleido.io/platform" target="_self" rel="noopener noreferrer">platform documentation</a> for more information on resource management.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="how-runtime-workloads-are-provisioned">How runtime workloads are provisioned<a href="https://docs.kaleido.io/software/administration/architecture#how-runtime-workloads-are-provisioned" class="hash-link" aria-label="Direct link to How runtime workloads are provisioned" title="Direct link to How runtime workloads are provisioned">​</a></h2>
+<p>The on-demand workloads in the diagrams — FireFly Core, the Transaction Manager, the connectors, and the rest — are <strong>not</strong> created per API request or per individual transaction. They are long-running, declaratively managed workloads brought up when a user (or automation) provisions platform <strong>services</strong> and <strong>runtimes</strong> through the platform API. As the resource management diagram above shows, that request flows through a two-stage reconciliation model:</p>
+<ol>
+<li><strong>Service manager</strong> (control plane microservice) receives REST API calls such as <code>POST/PUT /api/v1/runtimes</code> and <code>POST/PUT /api/v1/services</code>, persists state in PostgreSQL, and reconciles the desired state into Kubernetes custom resources.</li>
+<li><strong>The operator</strong> watches those custom resources and reconciles them into Deployments and StatefulSets, which Kubernetes then schedules as Pods.</li>
+</ol>
+<p>So three triggers fire in sequence — an API request, then a change to a Service or Runtime custom resource, then operator reconciliation:</p>
+<table><thead><tr><th>Stage</th><th>Trigger</th><th>Effect</th></tr></thead><tbody><tr><td><strong>User / automation</strong></td><td>Platform REST API (via the API gateway)</td><td>Creates or updates Runtime and Service records in PostgreSQL</td></tr><tr><td><strong>Service manager</strong></td><td>API event → reconcile queue; periodic background sync; informer watching custom resource status</td><td>Creates or updates Service and Runtime custom resources, and the backing credential and file Secrets</td></tr><tr><td><strong>Operator</strong></td><td>Watches Runtime custom resources, bound Service custom resources, the Instance ConfigMap, the Environment custom resource, and resource overrides</td><td>Creates or updates workload objects (StatefulSet / Deployment) → Pods</td></tr></tbody></table>
+<p>Service manager does not create Pods directly; it only manages the desired state of the custom resources. <strong>Operator-driven reconciliation</strong> is the mechanism that materializes Pods, translating a custom resource spec into Kubernetes workload resources. Service manager polls the custom resource status until it reaches <code>Ready</code> or <code>Stopped</code>, then updates PostgreSQL and the API.</p>
+<p>These internal custom resources, the full component catalog, and the lifecycle the operator drives them through — creation, ephemeral Jobs, scaling to zero, and deletion — are documented in <a target="_self" href="https://docs.kaleido.io/software/administration/internal-orchestration/">Internal orchestration</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="scaling">Scaling<a href="https://docs.kaleido.io/software/administration/architecture#scaling" class="hash-link" aria-label="Direct link to Scaling" title="Direct link to Scaling">​</a></h2>
+<p>Runtime workloads scale through the operator, not through Kubernetes autoscaling. A runtime's <code>size</code> and, where supported, <code>replicas</code> determine the Deployment/StatefulSet replica count and the CPU and memory requests, while <code>stopped</code> and instance pause flags force replicas to zero. There is no CPU/memory or queue-depth autoscaling for runtime workloads, and no per-request Pod spin-up.</p>
+<p>The platform's own control plane microservices (service manager, API gateway, UI, Access manager) are the exception: they run behind a HorizontalPodAutoscaler in active-active deployment modes. FireFly Core and the Transaction Manager run a single replica by design; Contract Manager, Key Manager, and the chain infrastructure runtimes support multiple replicas.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="failure-and-self-healing">Failure and self-healing<a href="https://docs.kaleido.io/software/administration/architecture#failure-and-self-healing" class="hash-link" aria-label="Direct link to Failure and self-healing" title="Direct link to Failure and self-healing">​</a></h2>
+<p>Recovery is handled in layers by both Kubernetes and operator reconciliation.</p>
+<ul>
+<li><strong>Kubernetes layer</strong> — Deployments and StatefulSets use standard Pod restart semantics; failed containers are restarted by the kubelet. Readiness and liveness probes determine when Pods join Service endpoints. The operator inspects StatefulSet/Deployment health (<code>N of M replicas ready</code>) when setting runtime status.</li>
+<li><strong>Service manager layer</strong> — deduplicated per-resource reconcile queues with background workers; retry-on-conflict on Kubernetes API updates; re-queue after 2–5 seconds on transient apply failures; status polling until the custom resource phase is <code>Ready</code> or <code>Stopped</code>; leader-elected periodic sync plus informers on all catalog custom resource types.</li>
+<li><strong>Operator layer</strong> — re-queue after <strong>10 seconds</strong> on resource creation failure, after <strong>1 minute</strong> on status update failure, and every <strong>10 seconds</strong> while a deletion is in progress. Stateful runtimes use finalizers and ordered teardown. After a runtime is <code>Ready</code>, an HTTP health check runs against the service status endpoint.</li>
+</ul>
+<p>The operator explicitly re-queues on resource errors rather than failing permanently, so transient failures self-heal without manual intervention.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="security">Security<a href="https://docs.kaleido.io/software/administration/architecture#security" class="hash-link" aria-label="Direct link to Security" title="Direct link to Security">​</a></h2>
+<p>The platform separates three security concerns. Each is set up in the <a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a> section before installation and consumed by the platform at runtime — they are summarized here only to show how they fit the architecture.</p>
+<ul>
+<li><strong>Blockchain signing keys</strong> — Key Manager (<code>kms</code> / <code>kmr</code>) is the dedicated service for blockchain signing and key resolution. Transaction Manager, FireFly, Wallet Manager, and EVM Connector reference it via service bindings; runtimes never talk to an HSM or KMS directly for signing. Key Manager has keystore connectors for external backends including AWS KMS, AWS CloudHSM, GCP KMS, Azure Key Vault, HashiCorp Vault, Fireblocks, and software keystores.</li>
+<li><strong>At-rest encryption</strong> — platform microservices encrypt sensitive fields before persisting them to PostgreSQL. The encryption key material is configured at the <strong>Instance</strong> level, and the operator runs key-rotation Jobs when a secondary key or automatic rotation is configured. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/encryption/overview/">Encryption</a>.</li>
+<li><strong>Prerequisite secrets</strong> — some credentials are not created by the platform at runtime and must already exist as Kubernetes Secrets before or during Instance bootstrap. The main example is internal mTLS, where the operator either reads a pre-existing wildcard certificate Secret or issues one through a cert-manager Issuer. These are commonly populated by the External Secrets Operator. See <a target="_self" href="https://docs.kaleido.io/software/administration/security/tls-certificates/overview/">TLS certificates</a>.</li>
+</ul>
+<p>Application credentials (credential sets) and mounted files (file sets) are encrypted in PostgreSQL via the Instance encryption config, reconciled to Kubernetes Secrets, and referenced from Service custom resources. Blockchain signing does not go through credential sets — it goes through Key Manager keystores.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/architecture#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>For the internal CRD catalog and reconcile lifecycle in depth, see <a target="_self" href="https://docs.kaleido.io/software/administration/internal-orchestration/">Internal orchestration</a>.</li>
+<li>The platform runs on any conformant Kubernetes cluster. Continue to <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/overview/">Infrastructure</a> for the cluster, database, networking, and storage requirements.</li>
+</ul></div>
+</body>
+</html>

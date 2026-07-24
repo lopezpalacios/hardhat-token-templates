@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVM connector</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm">https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>EVM connector</h1></header><p>The EVM connector enables reliable transaction submission and smart contract interaction across Ethereum Virtual Machine (EVM) compatible blockchains. It implements the connector architecture described in the <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/connectors-overview/">connector overview</a>, providing enterprise-grade transaction management for the diverse EVM ecosystem.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="overview">Overview<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview">​</a></h2>
+<p>The EVM connector abstracts the complexity of EVM transaction handling into a unified interface. Whether you're interacting with Ethereum mainnet, Layer 2 rollups like Arbitrum or Optimism, or private enterprise chains running Besu, the connector provides:</p>
+<ul>
+<li><strong>Reliable transaction delivery</strong> — Transactions are persisted and retried until confirmed or explicitly failed</li>
+<li><strong>Advanced nonce management</strong> — Correct transaction ordering across concurrent submissions</li>
+<li><strong>Flexible gas management</strong> — Multiple strategies for gas pricing and estimation</li>
+<li><strong>Confirmation tracking</strong> — Configurable finality thresholds per ecosystem</li>
+<li><strong>Smart contract interaction</strong> — Both generic and type-safe APIs for contract calls</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="supported-ecosystems">Supported ecosystems<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#supported-ecosystems" class="hash-link" aria-label="Direct link to Supported ecosystems" title="Direct link to Supported ecosystems">​</a></h2>
+<p>The EVM connector supports a wide range of EVM-compatible ecosystems, each with pre-configured defaults appropriate for that chain:</p>
+<table><thead><tr><th>Ecosystem</th><th>Networks</th><th>Native currency</th></tr></thead><tbody><tr><td><strong>Ethereum</strong></td><td>Mainnet, Sepolia</td><td>ETH</td></tr><tr><td><strong>Polygon</strong></td><td>Mainnet, Amoy</td><td>POL</td></tr><tr><td><strong>Arbitrum</strong></td><td>One, Nova, Sepolia</td><td>ETH</td></tr><tr><td><strong>Optimism</strong></td><td>Mainnet, Sepolia</td><td>ETH</td></tr><tr><td><strong>Base</strong></td><td>Mainnet, Goerli, Sepolia</td><td>ETH</td></tr><tr><td><strong>Avalanche</strong></td><td>C-Chain, Fuji</td><td>AVAX</td></tr><tr><td><strong>BNB Chain</strong></td><td>Mainnet, Testnet</td><td>BNB</td></tr><tr><td><strong>zkSync</strong></td><td>Mainnet, Sepolia</td><td>ETH</td></tr><tr><td><strong>Linea</strong></td><td>Mainnet, Sepolia</td><td>ETH</td></tr><tr><td><strong>Gnosis</strong></td><td>Mainnet, Chiado</td><td>xDAI</td></tr><tr><td><strong>Besu</strong></td><td>Custom networks</td><td>Configurable</td></tr><tr><td><strong>Generic EVM</strong></td><td>Any EVM chain</td><td>Configurable</td></tr></tbody></table>
+<p>Each ecosystem definition includes:</p>
+<ul>
+<li>Chain IDs for known networks</li>
+<li>Native currency metadata (name, symbol, decimals, unit conversions)</li>
+<li>Default configuration profiles optimized for that ecosystem</li>
+<li>Network-specific overrides (e.g., lower confirmations for testnets)</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="adding-custom-networks">Adding custom networks<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#adding-custom-networks" class="hash-link" aria-label="Direct link to Adding custom networks" title="Direct link to Adding custom networks">​</a></h3>
+<p>For private chains or unlisted networks, use the <strong>Generic EVM</strong> or <strong>Besu</strong> ecosystem as a base and configure:</p>
+<ul>
+<li>RPC endpoint connection</li>
+<li>Chain ID</li>
+<li>Confirmation requirements (0 for instant-finality chains like IBFT/QBFT)</li>
+<li>Gas pricing strategy appropriate for your network</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="connector-flows">Connector flows<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#connector-flows" class="hash-link" aria-label="Direct link to Connector flows" title="Direct link to Connector flows">​</a></h2>
+<p>The EVM connector provides two core flows that implement the transaction lifecycle:</p>
+<ul>
+<li><strong>Submission flow</strong> — Submits transactions and confirms finality (asynchronous)</li>
+<li><strong>Query flow</strong> — Reads data from the blockchain (synchronous)</li>
+</ul>
+<p>Each flow exposes subflow operations that APIs can invoke. The submission flow provides a two-operation design: a synchronous <code>resolve</code> operation for admission validation, and an asynchronous <code>submit</code> operation for the full transaction lifecycle.</p>
+<p>For detailed information on flow stages and configuration bindings, refer to <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows/">EVM Flows</a> for details.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="available-apis">Available APIs<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#available-apis" class="hash-link" aria-label="Direct link to Available APIs" title="Direct link to Available APIs">​</a></h2>
+<p>The EVM connector provides standard APIs for common blockchain operations, plus support for generated APIs from contract ABIs. Refer to <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/apis/">APIs</a> for details.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="generated-apis">Generated APIs<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#generated-apis" class="hash-link" aria-label="Direct link to Generated APIs" title="Direct link to Generated APIs">​</a></h3>
+<p>For type-safe contract interaction, you can generate APIs from Solidity ABIs:</p>
+<ul>
+<li>Each contract method becomes a dedicated API operation</li>
+<li>Input validation based on ABI types</li>
+<li>Automatic encoding/decoding of parameters</li>
+<li>Custom APIs for your specific contracts</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="api-operations">API operations<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#api-operations" class="hash-link" aria-label="Direct link to API operations" title="Direct link to API operations">​</a></h3>
+<p>All submission APIs share common patterns:</p>
+<div class="language-json codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-json codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"idempotencyKey"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"idempotency-key"</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token property">"input"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token punctuation" style="color: rgb(199, 146, 234);">{</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"key"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token string" style="color: rgb(195, 232, 141);">"my-signing-key"</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"> </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// Key identifier (resolves to address)</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    </span><span class="token property">"gas"</span><span class="token operator" style="color: rgb(137, 221, 255);">:</span><span class="token plain"> </span><span class="token number" style="color: rgb(247, 140, 108);">100000</span><span class="token punctuation" style="color: rgb(199, 146, 234);">,</span><span class="token plain"> </span><span class="token comment" style="color: rgb(105, 112, 152); font-style: italic;">// Optional: fixed gas limit</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    ...</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">  </span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><span class="token plain"></span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain"></span><span class="token punctuation" style="color: rgb(199, 146, 234);">}</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>For complete API documentation including all operations and options, see <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/apis/">APIs</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/flows/">EVM Flows</a> — Detailed flow stages and configuration bindings</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/apis/">APIs</a> — Standard and custom APIs for transaction and smart contract submission</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/streams/">Event streams</a> — Listening for contract events and block updates</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/gas-management/">Gas management</a> — Configuring gas pricing and estimation</li>
+<li><a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/firefly-v2-connectors/evm/nonce-management/">Nonce management</a> — How transaction ordering works</li>
+</ul></div>
+</body>
+</html>

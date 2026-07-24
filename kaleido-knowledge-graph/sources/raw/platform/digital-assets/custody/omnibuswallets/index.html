@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnibus wallets</title>
+<meta name="source" content="https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets">https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Omnibus wallets</h1></header><p>Omnibus wallet account features allow you to implement an organizational structure of virtual and physical accounts in order to manage assets at scale.</p>
+<p><img decoding="async" loading="lazy" alt="Omnibus wallets" width="1126" height="678" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/b2b2c_account-e6970b8cb2b2ec7d5d26defb236abe4e.png"></p>
+<blockquote>
+<p>See the <a target="_self" href="https://docs.kaleido.io/platform/using-the-platform/recipes/omnibus-wallets/">Omnibus wallet recipe</a> for a walkthrough to set up your own omnibus wallet structure.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="omnibus-root">Omnibus root<a href="https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets#omnibus-root" class="hash-link" aria-label="Direct link to Omnibus root" title="Direct link to Omnibus root">​</a></h2>
+<p>The omnibus wallet root object describes structure, and contains all of the child objects.</p>
+<p>It designates the primary asset type that is under management within this account structure, and that is the asset type for all of the virtual accounts.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="virtual-accounts">Virtual accounts<a href="https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets#virtual-accounts" class="hash-link" aria-label="Direct link to Virtual accounts" title="Direct link to Virtual accounts">​</a></h2>
+<p>Virtual accounts provide an off-chain ledger of debits and credits, for example representing liabilities to customers.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="deposit-accounts">Deposit accounts<a href="https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets#deposit-accounts" class="hash-link" aria-label="Direct link to Deposit accounts" title="Direct link to Deposit accounts">​</a></h2>
+<p>Each virtual account can have zero or more deposit accounts associated with it.</p>
+<p>These are flexible resources that can represent one of:</p>
+<ul>
+<li>On-chain wallet accounts with addresses to which deposits can be made that will be swept into the assets under management, via a <a target="_self" href="https://docs.kaleido.io/platform/digital-assets/custody/sweeping/">sweeping</a> tasks
+<ul>
+<li>Kaleido provides advanced key management to factory create keys on demand for deposit account</li>
+<li>Deposit accounts might be single-use, or long lived deposit addresses for an investor</li>
+</ul>
+</li>
+<li>Logical identifiers that are to be used as a destination <code>tags</code> or <code>memos</code> in a transfer, for blockchains or smart contracts that support direct deposit into the asset holding pool</li>
+<li>Other identifiers that track deposit/exchange of value from different asset classes or payments systems</li>
+</ul>
+<p>Each deposit can have an asset associated with it, that might be a different asset to the primary asset of the omnibus wallet.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="pools">Pools<a href="https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets#pools" class="hash-link" aria-label="Direct link to Pools" title="Direct link to Pools">​</a></h2>
+<p>Pools are groups of wallet accounts that hold partitions of assets under management within the pool.</p>
+<p>Multiple pools can exist within an omnibus structure, to allow you to manage risk, and function.</p>
+<p>Examples include:</p>
+<ul>
+<li>Withdrawal pools: Warm/hot wallets that are used to service instructions by investors to withdraw value</li>
+<li>Cold pools: Assets under management stored in protected key management, with advanced key storage, and policy enforcement to protect transfers</li>
+<li>Staking pools: Assets converted/wrapped in smart contract ecosystems that provide returns on investment via staking</li>
+<li>Multi-chain value: In advanced scenarios assets might be distributed between multiple chains/DLTs</li>
+</ul>
+<p>For flexibility each pool can designate a different asset, so wrapping assets can be distinguished clearly from the primary asset.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="pool-accounts">Pool accounts<a href="https://docs.kaleido.io/platform/digital-assets/custody/omnibuswallets#pool-accounts" class="hash-link" aria-label="Direct link to Pool accounts" title="Direct link to Pool accounts">​</a></h2>
+<p>Each pool can have multiple accounts. The accounts within a pool are grouped together, and convenience function is provided to view the pool as a whole across the shards, which might be maintained for risk (max value per shard) or performance (withdrawal worker pools).</p></div>
+</body>
+</html>

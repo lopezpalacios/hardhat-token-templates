@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geth Console</title>
+<meta name="source" content="https://docs.kaleido.io/baas/developers/smart-contracts/geth-console">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/developers/smart-contracts/geth-console">https://docs.kaleido.io/baas/developers/smart-contracts/geth-console</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Geth Console</h1></header><p>Each node client offered on Kaleido exposes the full JSON/RPC API for administration of your node. Use the <code>geth attach</code> command followed by a fully qualified node endpoint (application credentials injected inline URL) to access the interface. For example:</p>
+<div class="language-sh codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-sh codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">geth attach https://username:password@u0dhsvonfo-u0vwzarter-rpc.us0-aws.kaleido.io</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>Where the <code>username:password</code> portion of the string is replaced by valid application credentials owned by the same membership owning the targeted node and the <code>u0dhsvonfo-u0vwzarter-rpc.us0-aws.kaleido.io</code> example placeholder is replaced by the real RPC endpoint of your node.</p>
+<p>The interactive console surfaces the core Ethereum modules such as personal, txpool, admin and debug. Leverage the underlying APIs to manage transactions, user accounts and more. For example, to generate a new account on the node you can use the personal class and <code>newAccount()</code> method to derive a brand new account that can be locked with an arbitrary passphrase of your choice. Within the console the call would resemble the following:</p>
+<div class="language-js codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-js codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">personal</span><span class="token punctuation" style="color: rgb(199, 146, 234);">.</span><span class="token method function property-access" style="color: rgb(130, 170, 255);">newAccount</span><span class="token punctuation" style="color: rgb(199, 146, 234);">(</span><span class="token punctuation" style="color: rgb(199, 146, 234);">)</span><span class="token punctuation" style="color: rgb(199, 146, 234);">;</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<p>You can then interactively supply passphrase materials and choose to lock or unlock the account for subsequent transaction signing.</p>
+<p>For more information on the available JavaScript APIs, refer to the formal <a href="https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console" target="_blank" rel="noopener noreferrer">JavaScript Console</a> documentation.</p></div>
+</body>
+</html>

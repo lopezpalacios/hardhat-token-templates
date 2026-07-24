@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-managed DNS</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed">https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Self-managed DNS</h1></header>
+<p>When <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns/">External DNS</a> is not available, create and maintain the platform's DNS records yourself, typically with your network administrators.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="required-records">Required records<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed#required-records" class="hash-link" aria-label="Direct link to Required records" title="Direct link to Required records">​</a></h2>
+<p>Point records at the address of the platform's ingress (its load balancer or controller address):</p>
+<ul>
+<li><strong>Wildcard (recommended)</strong>: a wildcard A or CNAME record for the platform subdomain, such as <code>*.kaleidoplatform.&lt;CLUSTER_DOMAIN&gt;</code>. New accounts and service hostnames then resolve without further changes.</li>
+<li><strong>Without a wildcard</strong>: at minimum, records for the initial account and identity provider hostnames, for example <code>account1.kaleidoplatform.&lt;CLUSTER_DOMAIN&gt;</code> and <code>idp1.kaleidoplatform.&lt;CLUSTER_DOMAIN&gt;</code>, plus a record for every account and service hostname created afterward.</li>
+</ul>
+<p>A wildcard record and certificate are strongly preferred. Without them, a record and matching TLS certificate must exist for each new account and service hostname before it can be used, which prevents self-service creation.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="keeping-records-in-sync">Keeping records in sync<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed#keeping-records-in-sync" class="hash-link" aria-label="Direct link to Keeping records in sync" title="Direct link to Keeping records in sync">​</a></h2>
+<p>Ensure the record for a hostname exists before that hostname is used. Have a procedure to add records as new accounts and service hostnames are provisioned, or adopt <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/externaldns/">External DNS</a> to automate it.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/dns/self-managed#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Review <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/ingress/overview/">Ingress</a> in the context of DNS.</li>
+</ul></div>
+</body>
+</html>

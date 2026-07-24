@@ -1,0 +1,10 @@
+groupName: @CLUSTER_DOMAIN@
+
+certManager:
+  namespace: cert-manager
+
+image:
+  # we recommend this image for RAM worker role authentication until https://github.com/DEVmachine-fr/cert-manager-alidns-webhook/pull/37 is merged
+  repository: ghcr.io/onelapahead/alidns-webhook
+  tag: latest
+  pullPolicy: Always

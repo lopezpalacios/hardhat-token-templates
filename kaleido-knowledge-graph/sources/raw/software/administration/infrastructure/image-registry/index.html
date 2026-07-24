@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image registry</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/image-registry">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/image-registry">https://docs.kaleido.io/software/administration/infrastructure/image-registry</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Image registry</h1></header>
+<p>The platform's container images and Helm charts are mirrored into a private container registry that your cluster pulls from. Clusters must not pull directly from Kaleido's Artifactory.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="requirements">Requirements<a href="https://docs.kaleido.io/software/administration/infrastructure/image-registry#requirements" class="hash-link" aria-label="Direct link to Requirements" title="Direct link to Requirements">​</a></h2>
+<ul>
+<li><strong>OCI-compliant</strong>: stores OCI container images and OCI artifacts; the platform Helm charts are distributed and pulled as OCI artifacts.</li>
+<li><strong>Private and access-controlled</strong>: only authorized principals can push and pull, and the cluster authenticates to pull images.</li>
+<li><strong>Reachable from the cluster</strong>: nodes can pull from it over the network.</li>
+<li><strong>Sufficient capacity</strong>: holds the platform images and, when environment versions are used, their images as well.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="cloud-registries">Cloud registries<a href="https://docs.kaleido.io/software/administration/infrastructure/image-registry#cloud-registries" class="hash-link" aria-label="Direct link to Cloud registries" title="Direct link to Cloud registries">​</a></h2>
+<p>The cluster tutorials provision a suitable registry for each provider:</p>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/aws/">AWS Elastic Container Registry (ECR)</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/azure/">Azure Container Registry (ACR)</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/google-cloud/">Google Artifact Registry</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/alibaba/">Alibaba Container Registry (ACR)</a></li>
+<li><a target="_self" href="https://docs.kaleido.io/software/tutorials/redhat-openshift/">Red Hat OpenShift internal registry</a></li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/image-registry#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li>Mirror the signed platform images into your registry: <a target="_self" href="https://docs.kaleido.io/software/administration/accessing-software/">Accessing the software</a>.</li>
+</ul></div>
+</body>
+</html>

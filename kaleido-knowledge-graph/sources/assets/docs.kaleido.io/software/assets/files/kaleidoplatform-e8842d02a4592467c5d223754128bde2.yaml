@@ -1,0 +1,104 @@
+---
+apiVersion: platform.kaleido.io/v1alpha1
+kind: Instance
+metadata:
+  name: kaleidoplatform
+spec:
+  accessControl:
+    enabled: true
+  encryption:
+    type: localAES
+    localAES:
+      secret:
+        name: kaleidoplatform-encryption
+        key: fieldEncryptionKey
+  logLevel: debug
+  oauth:
+    name: keycloak-kaleido-client
+  features:
+    additional: []
+  podSecurityContext:
+    fsGroup: 1001
+    runAsNonRoot: true
+    runAsUser: 1001
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    runAsUser: 1001
+    capabilities:
+      drop:
+        - ALL
+  toggles: []
+  serviceAccount:
+    name: default
+  postgres:
+    hostname: postgresql
+    port: 5432
+    dbname: platform
+    auth:
+      secretName: postgres-admin
+  ingress:
+    enabled: true
+    className: haproxy
+    from:
+      namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-haproxy
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: haproxy-ingress
+    annotations:
+      haproxy-ingress.github.io/proxy-body-size: 128m
+      cert-manager.io/cluster-issuer: selfsigned-ca
+    hosts:
+      - host: kaleido.127.0.0.1.nip.io
+        type: Platform
+      - host: "*.kaleido.127.0.0.1.nip.io"
+        type: Platform
+    tls:
+      - secretName: wildcard-tls
+        hosts:
+          - kaleido.127.0.0.1.nip.io
+          - "*.kaleido.127.0.0.1.nip.io"
+  mtls:
+    enabled: true
+    issuer:
+      kind: ClusterIssuer
+      name: selfsigned-ca
+  platform:
+    size: Small
+  runtimes:
+    defaultSize: Medium
+    defaultStorageType: default
+    defaultDeploymentZone: default
+    deploymentZones:
+      - displayName: Default
+        name: default
+        selector:
+          matchExpressions:
+            - key: kubernetes.io/os
+              operator: In
+              values:
+                - linux
+        subZones: [] # see Advanced docs for how to enable subZones
+    storageTypes:
+      - name: default
+        displayName: Default
+        className: 'standard'
+        description: "Standard host storage from KinD"
+        accessModes:
+          - ReadWriteOnce
+        annotations: {}
+        minSize: 1Gi
+        defaultSize: 2Gi
+        quota: 50Gi
+    scratchStorage:
+      type: EmptyDir
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: kaleidoplatform-encryption
+stringData:
+  fieldEncryptionKey: Cgg1iVNv8YYcAQprY0PBxxQa1/at0Mlo

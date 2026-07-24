@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireFly</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/firefly">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/firefly">https://docs.kaleido.io/baas/kaleido-platform/firefly</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>FireFly</h1></header><h2 class="anchor anchorWithStickyNavbar_JmGV" id="what-it-is">What it is<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#what-it-is" class="hash-link" aria-label="Direct link to What it is" title="Direct link to What it is">​</a></h2>
+<p>FireFly is a multiparty system for enterprise data flows, powered by blockchain. Enterprise use cases often require a mix of off-chain and on-chain activities to implement a use case end-to-end. FireFly provides a set of pre-integrated runtimes and an API to build event-driven, multi-party applications with a combination of off-chain data flows and on-chain transactions.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="requirements-of-a-multi-party-system">Requirements of a multi-party system<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#requirements-of-a-multi-party-system" class="hash-link" aria-label="Direct link to Requirements of a multi-party system" title="Direct link to Requirements of a multi-party system">​</a></h2>
+<p>It’s incredibly hard to build a blockchain application and progress the network of participants to production. There is no shortage of examples of blockchain consortia that are years into their project without having the first use case successfully deployed.</p>
+<p>While there are reasons for this slow time horizon that span technical, business, and governance, FireFly aims to eliminate one of the most significant - the “plumbing problem”. At a high level, Enterprise blockchain use cases attempt to coordinate data flows and transactions across disparate, separately owned systems (ERP, mainframe, commerce, etc.). To do this end-to-end, four things are required:</p>
+<ul>
+<li>(1) the <em>single source of truth coordination system</em> across parties</li>
+<li>(2) <em>per-member</em> <em>plumbing software</em> to enable reliable, private integration to and from the coordination system</li>
+<li>(3) <em>cross-org plumbing software</em> that provides robust cross-connectivity among members alongside (1) for use when the coordination system is not suitable or not preferred as the data flow mechanism. Examples include sensitive data, low latency messaging, and large data flows</li>
+<li>(4) <em>a control plane</em> to manage all of these runtime and configuration details</li>
+</ul>
+<p>We define a <strong>multi-party system</strong> as the set of technology, infrastructure, and management capability to enable a consortium to build and deploy a use case which includes (1), (2), (3), and (4). We observe that nearly all real world consortia, regardless of industry sector, require (1), (2), (3), and (4) to build and deploy an enterprise blockchain use case. In our experience, consortia spend a huge amount of their resources building out the plumbing portion of the system. Furthermore, it is our observation that companies spend most of their budget on (2) and (3).</p>
+<p>FireFly brings together (1), (2), (3), and (4) to offer a pre-integrated set of runtimes via a highly pluggable framework. Note that FireFly is NOT attempting to replace or invalidate any specific runtime technology, but rather pulls together multiple complementary technologies into a coherent, larger system. Indeed, many of the infrastructure runtimes FireFly relies on are separate open source projects.</p>
+<p>Enterprise blockchains are purposely built to deliver (1) with invaluable attributes like <em>global ordering</em> and <em>finality</em>. FireFly will support Hyperledger Fabric, Enterprise Ethereum (such as Quorum and Besu), and will investigate Corda compatibility. (1) also includes global storage providers such as IPFS. FireFly also provides a significant amount of technology for (2) and (3) including cross-party messaging, cross-party private document transfer, and event propagation. All of these runtimes and connectors into the FireFly node. For (4), FireFly also provides a network map and registry that unifies all of the identity and bindings information needed.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="the-problems-it-solves">The problems it solves<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#the-problems-it-solves" class="hash-link" aria-label="Direct link to The problems it solves" title="Direct link to The problems it solves">​</a></h2>
+<p>When building a system for multiparty business transactions based on blockchain technology, there are a number of problems that need to be solved. Problems such as:</p>
+<ul>
+<li>How do parties agree on standardized data types?</li>
+<li>How do I securely send private data between two parties in the system without other parties being able to view the data?</li>
+<li>How do I run business processes in response to blockchain transactions?</li>
+<li>How do I leverage blockchain technology, but not expose sensitive data stored on-chain?</li>
+<li>How do I process events originated from multiple parties in the correct order that is uniformly honored throughout the decentralized system?</li>
+</ul>
+<p>Blockchain plays a key role in the solution for each of them, but it's not always obvious how to best utilize blockchain, or the solution can be quite complex. Today, there is no comprehensive OSS project that makes it easier and more reliable to solves these common problems. FireFly fills this gap, and allows businesses to focus on solving business problems.</p>
+<p><img decoding="async" loading="lazy" alt="Typical Blockchain Stack" title="Typical Blockchain Stack" width="769" height="540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/stack-0ea36baff58390726ca85644b261f46f.svg"></p>
+<p>The gap includes functionality such as registering and verifying member identity within the network (note that member identities needed in the app layer are not always on-chain member identities defined in the blockchain layer, consider multi-tenant blockchain nodes), defining custom data types, sharing private or public data with network members (especially large file based data exchanges not suited for state DB storage), hashing and pinning data to the blockchain, securely sending events to network members, and triggering business process flows in response to events (typically involves enterprise grade messaging queue which is known to be difficult to integrate with).</p>
+<p>Because there is no existing OSS project that solves these problems, developers are left to themselves to create a solution. These solutions likely end up becoming specialized or tightly coupled to the project they were designed as a part of, and therefore are not reusable. Firefly seeks to fill this gap with a platform that is reusable for any multiparty business transaction backed by blockchain.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="how-it-works">How it works<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#how-it-works" class="hash-link" aria-label="Direct link to How it works" title="Direct link to How it works">​</a></h2>
+<p>In a FireFly network, each member of the network deploys and runs one or more FireFly Nodes. Each Node consists of a FireFly Core application, as well as its dependencies. Each dependency is abstracted from the Core by a modular plugin system, so underlying technologies, such as the database for example, can be changed if necessary.</p>
+<p><img decoding="async" loading="lazy" alt="Multiparty System" title="Multiparty System" width="960" height="540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/multiparty-system-076daaef4b84ed50caeb86226b8f3e85.svg"></p>
+<p>FireFly Core applications register themselves in a Registry, which allows other Nodes to discover them. Each Node has a series of Connectors and Common Utilities that all use plugins to connect them to the Core.</p>
+<p><img decoding="async" loading="lazy" alt="FireFly Node" title="FireFly Node" width="960" height="540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/firefly-node-50b79a31a23a53675c83f8a28a2f48f0.svg"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="use-cases">Use Cases<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#use-cases" class="hash-link" aria-label="Direct link to Use Cases" title="Direct link to Use Cases">​</a></h2>
+<p>There are many hundreds of use cases which analysts have mapped out across all major industries, here are several illustrative examples:</p>
+<ul>
+<li>Insurance - first notice of loss, subrogation, re-insurance document flows</li>
+<li>Healthcare - coordination of care, provider data quality, clinical trial data management</li>
+<li>Financial Services - digital asset management, bill of lading, certificate of indemnity</li>
+<li>Supply Chain - track and trace, food safety, supplier payments</li>
+</ul>
+<p>These are obviously a very small sample of the use case population. When we’ve worked across these industries and others, we’ve noticed that all of these use cases follow remarkably similar patterns:</p>
+<ul>
+<li>Multi-party business process</li>
+<li>Digital twin</li>
+<li>Digital Asset platform (STO lifecycle management)</li>
+<li>Document-based business transactions</li>
+<li>Data marketplace or sharing</li>
+<li>Chain of custody</li>
+<li>Delivery vs. payment</li>
+</ul>
+<p>We can further decompose into a handful of common operations:</p>
+<ul>
+<li><strong>Blockchain-backed operations</strong>
+<ul>
+<li>On-chain/off-chain event aggregation</li>
+<li>Sequenced off-chain logic execution</li>
+<li>Broadcast + multi-response</li>
+<li>Broadcast + single-response</li>
+<li>Private document transfer</li>
+<li>Off-chain private or group exchange</li>
+</ul>
+</li>
+<li><strong>Blockchain-based operations</strong>
+<ul>
+<li>Orchestration of group logic execution</li>
+<li>Digital asset lifecycle management</li>
+<li>On-chain private or group exchange</li>
+</ul>
+</li>
+<li><strong>Hybrid (both blockchain-backed and blockchain-based)</strong>
+<ul>
+<li>Delivery vs. payment</li>
+<li>On-chain authorization of off-chain coordinated actions</li>
+</ul>
+</li>
+</ul>
+<p>The FireFly core exposes a simple set of API’s to accomplish these common operations. All of the plumbing to reliably execute these operations is included in the FireFly node.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sample-scenario-and-how-it-works-in-firefly">Sample Scenario and how it works in FireFly<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#sample-scenario-and-how-it-works-in-firefly" class="hash-link" aria-label="Direct link to Sample Scenario and how it works in FireFly" title="Direct link to Sample Scenario and how it works in FireFly">​</a></h2>
+<p>To further illustrate how FireFly acts as a MPS, let’s consider a global trade scenario as an example. We have 4 parties involved in a simplified end to end flow (the real-world use case has more parties, more documents and more subflows involved):</p>
+<ul>
+<li>Exporter</li>
+<li>Carrier</li>
+<li>Importer’s Bank</li>
+<li>Importer</li>
+</ul>
+<p>Trade documents involved:</p>
+<ul>
+<li>Electronic Bill Of Lading</li>
+<li>Other shipping documents</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="end-2-end-flow">End-2-End Flow<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#end-2-end-flow" class="hash-link" aria-label="Direct link to End-2-End Flow" title="Direct link to End-2-End Flow">​</a></h2>
+<p>The importer and the exporter have already concluded the necessary business negotiations and have agreed on the price and amount of the cargo. The financing side of the trade is omitted from the following flow for simplification.</p>
+<ol>
+<li>The Exporter produces the cargo (say industrial equipments) and leases a few containers from the Carrier on a ship</li>
+<li>The Exporter prepares the shipment and loads them onto the ship</li>
+<li>The Carrier issues a Bill of Lading (BOL) document, signs it and gives it to the Exporter</li>
+<li>The Exporter signs the BOL and forwards it to the Importer, who will present it to the ship captain in order to take delivery of the cargo</li>
+<li>The ship’s captain verifies the authenticity of the BOL document, by verifying the signatures of the Carrier and the Exporter as well as the entitlement of the Importer to the cargo, and releases the cargo to the Importer</li>
+<li>The Importer notifies the Importer’s Bank of successful delivery of the cargo</li>
+<li>The Exporter gets paid by the Importer’s bank</li>
+</ol>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="sequence-diagram">Sequence Diagram<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#sequence-diagram" class="hash-link" aria-label="Direct link to Sequence Diagram" title="Direct link to Sequence Diagram">​</a></h2>
+<p><img decoding="async" loading="lazy" alt="Sequence Diagram" title="Sequence Diagram" width="1135" height="1706" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/sequence-diagram-974505456c0af98b1eca9f402ea13f39.svg"></p>
+<p>The following should be clear from the diagram:</p>
+<ul>
+<li>Blockchain is the trust foundation of the MPS</li>
+<li>Blockchain takes care of the critical aspects of the multi-party business transaction:
+<ul>
+<li>Identity of the document signers</li>
+<li>Documents can’t be tampered with after sharing (commitment on chain)</li>
+<li>The same BOL document can’t be sold more than once (double spend prevention with token representation)</li>
+<li>Entitlement verification (current owner of the non-fungible token)</li>
+</ul>
+</li>
+<li>Majority of the interactions in the system happen off-chain, with secure document transfers and encrypted private messages</li>
+</ul>
+<p>NOTE: at a high level you can choose whether to use a token to represent the off-chain message/doc or not, it's not always a requirement for the asset to be globally unique. In certain use cases, the requirement can be simply that the sender and receiver both got cryptographic proof of the fact of the exchange (by both sides providing signatures over the hash of the content). In these cases the pinning tx can simply record the hashes (and can be submitted from a random signing account).</p>
+<p>But if double spend protection is needed with tying the asset to a token that must be visible to the whole network, one can add protection of privacy leakage by submitting fake txs as noise. Since the input of the txs are only hashes, external parties can't tell if they were for real message/doc exchanges or not.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="firefly-details-and-internals">FireFly Details and Internals<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#firefly-details-and-internals" class="hash-link" aria-label="Direct link to FireFly Details and Internals" title="Direct link to FireFly Details and Internals">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="pluggable-architecture">Pluggable Architecture<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#pluggable-architecture" class="hash-link" aria-label="Direct link to Pluggable Architecture" title="Direct link to Pluggable Architecture">​</a></h3>
+<p><img decoding="async" loading="lazy" alt="Plugin Architecture" title="Plugin Architecture" width="2629" height="1858" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/plugin-architecture-064f3db9e1a3d91d82fe32c5ab82c244.svg"></p>
+<p>The plugins comprise of a thin layer of Go code, that is embedded into the FireFly Core runtime (built statically today, but extensible to dynamic plugins as the Go plugin framework matures). Then a remote agent can be written in any language, for heavy lifting required in-between the FireFly core runtime and the underlying component. This remote agent layer is optional, but encouraged for any non-trivial REST/WebSocket interactions and scrutiny is placed on the embedded Go code to ensure the layer does not compromise the HA model of the core runtime.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="scalability--high-availability">Scalability / High Availability<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#scalability--high-availability" class="hash-link" aria-label="Direct link to Scalability / High Availability" title="Direct link to Scalability / High Availability">​</a></h3>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="activeactive-ha-model">Active/Active HA Model<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#activeactive-ha-model" class="hash-link" aria-label="Direct link to Active/Active HA Model" title="Direct link to Active/Active HA Model">​</a></h4>
+<p>FireFly Core is designed to be scaled horizontally, in an active/active HA design.</p>
+<p><img decoding="async" loading="lazy" alt="HA / Scale Model" title="HA / Scale Mode" width="2629" height="1858" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ha-scale-model-72b25cc11a453dfb47d3e3f6cbbb5427.svg"></p>
+<p>The pluggability of the architecture allows other layers in the stack to have different scalability goals or constraints. For instance, if PostgreSQL is chosen as the database for a deployment of FireFly Core, PostgreSQL might be configured for replicated HA (via Patroni etc.). Then the blockchain event streaming service for your chosen blockchain technology might have a different HA strategy, requiring active/passive failover for example. This inherent pluggability is core to the architecture of FireFly.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="leader-election">Leader Election<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#leader-election" class="hash-link" aria-label="Direct link to Leader Election" title="Direct link to Leader Election">​</a></h4>
+<p>One of the critical tasks of FireFly is to sequence events. To order events that are sent by applications through FireFly into the network, and most importantly to deliver those events back to applications in the exact order that has been agreed via pinning to a blockchain. These sequencing requirements mean there are some processing jobs that must run as a singleton instance within the FireFly core cluster. Examples include batch assembly to pack 100s of messages being sent off-chain into a single pinning transaction on the blockchain, and delivery of events to an individual application instance when the application itself is horizontally scaled. For these tasks, FireFly requires leader election when running in n-way cluster mode. Leader election is itself a pluggable interface.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="end-user-features">End User Features<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#end-user-features" class="hash-link" aria-label="Direct link to End User Features" title="Direct link to End User Features">​</a></h3>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="developer-friendly-restwebsocket-api">Developer friendly REST+WebSocket API<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#developer-friendly-restwebsocket-api" class="hash-link" aria-label="Direct link to Developer friendly REST+WebSocket API" title="Direct link to Developer friendly REST+WebSocket API">​</a></h4>
+<p>The FireFly API provides building blocks designed to solve 90% of the needs of a multi-party system, without expensive and error prone custom development of on-chain smart contracts. When custom on-chain smart contract logic is required, the API allows it to be invoked via the same event-driven programming paradigm at the application level.</p>
+<p>Developers build to this convenient REST API using their existing API/web/mobile development skill-set. They scale their application using normal n-way cluster scale approaches, and can think about the multi-party system tier in the same way they think about their other infrastructure components, like databases and messaging systems.</p>
+<p>The model is event-driven, encouraging application design that allows robust business transactions to execute within a multi-party system. By embracing this event-driven model through simple HTTP and WebSockets in the application tier, responsive user experiences come naturally.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="building-blocks-for-enterprise-multi-party-systems">Building blocks for enterprise multi-party systems<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#building-blocks-for-enterprise-multi-party-systems" class="hash-link" aria-label="Direct link to Building blocks for enterprise multi-party systems" title="Direct link to Building blocks for enterprise multi-party systems">​</a></h4>
+<p>Enterprise multi-party systems have a number of common attributes, which are distinct from the patterns prevalent in consumer blockchain applications.</p>
+<p>Each of the following is encompassed in the design of FireFly:</p>
+<ul>
+<li>Data privacy by default
+<ul>
+<li>Regulatory requirements on privacy of data</li>
+<li>Regulatory requirements over data retention and deletion</li>
+<li>Competitive value of business data</li>
+<li>Competitive value of transaction pattern analysis, and other metadata leakage</li>
+<li>Limits the use of complex on-chain business logic</li>
+</ul>
+</li>
+<li>Organizational identity
+<ul>
+<li>Employees act on behalf of the business, within a role</li>
+<li>Employees identify themselves through internal single sign-on (SSO)</li>
+<li>Organizations identify themselves through organizational signing keys</li>
+<li>High value organizational signing keys require advanced key management</li>
+</ul>
+</li>
+<li>Data integration
+<ul>
+<li>A core task of many business networks is agreeing on a data interchange format</li>
+<li>Each member must integrate their core systems, with this agreed format</li>
+<li>Batch, real-time and on-demand models for data interchange must coexist</li>
+<li>A per-member data cache is critical for transaction history and rich query</li>
+<li>A solution database needs to be continually updated as transactions occur</li>
+</ul>
+</li>
+<li>Multi-party process orchestration / automation
+<ul>
+<li>A core value of these systems is to digitize inefficient existing processes</li>
+<li>Members have unique, and proprietary, business decision rules for their steps</li>
+<li>More non-deterministic logic than deterministic logic, is the prevalent pattern</li>
+<li>A mix of automated and manual processing exists</li>
+<li>A mix of network agreed, and member customizable, processing must coexist</li>
+<li>A single outcome must be agreed by all parties - so sequence must be agreed</li>
+<li>Incentives to follow network rules can be a mix of contractual and automated</li>
+</ul>
+</li>
+<li>Broadcast and private data exchange
+<ul>
+<li>Off-chain transfer of data one-to-one, one-to-many, and one-to-all</li>
+<li>Pin evidence of that transfer to a shared ledger, with identity + locked sequence</li>
+<li>Perform off-chain only transfers for latency intensive operations (state channels)</li>
+<li>Record off-chain delivery receipts</li>
+</ul>
+</li>
+<li>Document handling
+<ul>
+<li>Business processes involve the exchange and attestation of many documents</li>
+<li>These need to flow between parties, and often must remain private</li>
+<li>Parties have access to different pieces of data, within a single transaction</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="network-registry">Network registry<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#network-registry" class="hash-link" aria-label="Direct link to Network registry" title="Direct link to Network registry">​</a></h4>
+<p>Permissioning is a core tenant of enterprise multi-party systems, as is the ability to scale and grow the network dynamically over time.</p>
+<p>The FireFly network registry provides a pluggable governance framework for onboarding of new organizations into the network. Then a distribution framework to publish and distribute the node/endpoint connectivity information (on-chain and off-chain) for that organization, as well to allow that organization to publish identities to the network that are used for transactions.</p>
+<p>The registry publication system uses the same model for distribution and sequencing of new data, as applications that build on top of FireFly. This means the same state of the registry can be deterministically reached by all members, while each member has their own fast local cache of data.</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="integration-of-core-blockchain-constructs">Integration of core blockchain constructs<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#integration-of-core-blockchain-constructs" class="hash-link" aria-label="Direct link to Integration of core blockchain constructs" title="Direct link to Integration of core blockchain constructs">​</a></h4>
+<p>Core blockchain constructs are composable building blocks of multi-party solutions, and can coexist seamlessly with traditional private messaging and back-office system integration.</p>
+<ul>
+<li>Tokens
+<ul>
+<li>Non-fungible tokens (NFTs) - universally unique</li>
+<li>Fungible tokenized value exchange - total conversation of value</li>
+</ul>
+</li>
+<li>Signatures
+<ul>
+<li>Attestation to data, at a particular point in time</li>
+</ul>
+</li>
+<li>Multi-party event sequencing
+<ul>
+<li>The game-changing feature of blockchain for enterprise multi-party systems</li>
+</ul>
+</li>
+<li>Deterministic logic
+<ul>
+<li>Custom on-chain smart contracts</li>
+<li>Trusted execution environments (TEEs)_ - plug point_</li>
+<li>Zero-knowledge Proofs (ZKPs) - <em>plug point</em></li>
+<li>Multi-party Compute (MPC) - <em>plug point</em></li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="coordination-of-on-chain-and-off-chain-interactions">Coordination of on-chain and off-chain interactions<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#coordination-of-on-chain-and-off-chain-interactions" class="hash-link" aria-label="Direct link to Coordination of on-chain and off-chain interactions" title="Direct link to Coordination of on-chain and off-chain interactions">​</a></h4>
+<p>Sometimes underestimated is the importance, and complexity, of synchronizing the exchange of on-chain and off-chain data. Yet tackling this problem is almost universal in enterprise multi-party system development.</p>
+<p>FireFly provides a rugged, enterprise-grade runtime and simple event-driven REST API model, so that developers can focus on solving interesting business problems - rather than re-building plumbing. Second order problems are also addressed, like high throughput through batching of on-chain transactions, and providing <code>n</code>-way application scale while retaining deterministic ordering.</p>
+<p>The pluggable architecture allows the underlying infrastructure components to be swapped out, without changing the application. That includes the database, blob store, private messaging technology, and even the blockchain itself (with another supported blockchain protocol).</p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="event-sequencing">Event Sequencing<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#event-sequencing" class="hash-link" aria-label="Direct link to Event Sequencing" title="Direct link to Event Sequencing">​</a></h4>
+<p><img decoding="async" loading="lazy" alt="Event Sequencing" title="Event Sequencing" width="2629" height="1858" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/event-sequencing-07f4a6d82d6eca4ee8ed7b7b8dd40e50.svg"></p>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="simple-ping-pong-flow">Simple Ping Pong Flow<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#simple-ping-pong-flow" class="hash-link" aria-label="Direct link to Simple Ping Pong Flow" title="Direct link to Simple Ping Pong Flow">​</a></h4>
+<p><img decoding="async" loading="lazy" alt="Ping Pong" title="Ping Pong" width="2629" height="1858" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/ping-pong-d73bdb82f7eb7d02ecec1cc02d3ece4e.svg"></p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="kaleido-core--extensible-components">Kaleido Core &amp; Extensible Components<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#kaleido-core--extensible-components" class="hash-link" aria-label="Direct link to Kaleido Core &amp; Extensible Components" title="Direct link to Kaleido Core &amp; Extensible Components">​</a></h2>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="core">Core<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#core" class="hash-link" aria-label="Direct link to Core" title="Direct link to Core">​</a></h4>
+<ul>
+<li>Enterprise blockchain runtimes (Ethereum variants and Hyperledger Fabric)</li>
+<li>Public storage through IPFS</li>
+<li>RESTful transaction submission via EthConnect</li>
+<li>Reliable event notifications through event streaming</li>
+<li>Apache Kafka message bus for reliable transport and delivery</li>
+<li>ERC20 &amp; ERC721 token templates</li>
+<li>Smart Contract Management for simple compilation and integration with change management system</li>
+<li>FireFly RESTful APIs for <code>/broadcast</code>, <code>/send</code>, <code>/request</code> and <code>/subscribe</code>. Invokable via embedded Swagger or external REST calls.</li>
+<li>Data Explorer</li>
+<li>Network Registry</li>
+<li>FireFly Explorer</li>
+</ul>
+<h4 class="anchor anchorWithStickyNavbar_JmGV" id="extensible">Extensible<a href="https://docs.kaleido.io/baas/kaleido-platform/firefly#extensible" class="hash-link" aria-label="Direct link to Extensible" title="Direct link to Extensible">​</a></h4>
+<ul>
+<li>Key Management - HD Wallets and Cloud HSM</li>
+<li>Off-Chain Storage - Document Store with tunable parameters</li>
+<li>Messaging - App2App Messaging instances with tunable parameters</li>
+<li>Scalability - Support for heightened number of FireFly cores and associated resources</li>
+<li>Token Swaps - Integration with Kaleido's atomic swap functionality for HTLC based token trades</li>
+<li>Performance - Dynamic resizing of core resources for throughput and scale requirements</li>
+</ul></div>
+</body>
+</html>

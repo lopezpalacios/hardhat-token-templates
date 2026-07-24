@@ -1,0 +1,20 @@
+domainFilters:
+  - "@CLUSTER_DOMAIN@"
+fullnameOverride: "external-dns"
+# needed in order to create CNAME records
+txtPrefix: "_external-dns"
+txtOwnerId: "alicloud"
+policy: "upsert-only" # or "sync" if you are confident this domain is fully managed by ExternalDNS
+
+source:
+  - service
+  - ingress
+
+# set this if you wish to only use a specific nodepool for ExternalDNS
+nodeSelector: {}
+
+provider: "alibabacloud"
+extraArgs:
+  - --alibaba-cloud-zone-type=public
+  # enable RAM worker role / STS token
+  - --alibaba-cloud-config-file=

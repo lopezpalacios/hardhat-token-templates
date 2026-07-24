@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitized Assets (Tokens)</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-platform/full-stack/tokens">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-platform/full-stack/tokens">https://docs.kaleido.io/baas/kaleido-platform/full-stack/tokens</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Digitized Assets (Tokens)</h1></header><p>Digital asset tokenization is a recently popular trend in the enterprise blockchain space; in fact, the term “token” is no longer just a concept associated with public chain based cryptocurrencies and ICOs (Initial Coin Offering).&nbsp;Due to their well-defined and easily understood attributes and lifecycle, tokens make it easier to manage and exchange digital assets amongst parties in a shared business network.</p>
+<p>The most fundamental concept about tokens is fungibility. It can be loosely interpreted as “being exchangeable.”&nbsp;Currency is a fungible asset class because all U.S. dollar bills are worth exactly the same and you do not have to have any particular dollar bill to get the value. Real estate, on the other hand, is a non-fungible asset class because every house is unique. Even if the design is exactly the same, the difference in location can drastically affect the values of any two houses.</p>
+<p>Typical features of a token include the following:</p>
+<ul>
+<li>Ownership: who owns a particular token (non-fungible) or what amount of tokens (fungible).</li>
+<li>Transfer: to allow the digital assets to be traded.</li>
+<li>Minting: for new tokens to be created for circulation.</li>
+<li>Burning: owners are allowed to “burn” tokens. This is used in cross-chain trades. Since tokens can not transfer across chains, they get burned in the sender’s chain and minted in the receiver’s chain.</li>
+<li>Custody: owners can approve certain accounts to look after a portion of their tokens. In scenarios where an escrow is involved, the escrow account can be approved as a custodian by the token's owner.</li>
+</ul>
+<p>The simplicity of the tokens also makes it easier to utilize advanced cryptographic techniques such as&nbsp;<a href="https://blog.cryptographyengineering.com/2014/11/27/zero-knowledge-proofs-illustrated-primer/" target="_blank" rel="noopener noreferrer">zero-knowledge proofs</a>&nbsp;and&nbsp;<a href="https://crypto.stackexchange.com/questions/40306/pedersen-commitments-and-addition" target="_blank" rel="noopener noreferrer">homomorphic hashes</a>&nbsp;to enhance privacy.</p>
+<p>The Ethereum community has done a great deal of work to evolve token contract design in order to support various use case scenarios, from fungible to non-fungible to partially fungible token specifications. The result is a rich collection of token contracts covering a wide spectrum of real world requirements.</p>
+<p>The Ethereum protocol design has some unique advantages when it comes to tokens. Smart contracts in Ethereum can act as a mutually trusted escrow, which makes it much simpler to use Ethereum to implement use cases where token trades must be brokered by a trusted 3rd party. Indeed, most decentralized exchange services are built on this feature. It is also essential in popular techniques such as Atomic Swaps based on <a href="https://github.com/chatch/hashed-timelock-contract-ethereum" target="_blank" rel="noopener noreferrer">Hashed Timelock Contracts</a>, a proven technique to broker token trades between different token contracts from the same blockchain or across different blockchains.</p>
+<p>Another advantage is the wide variety of real world deployments for all types of tokens in the Ethereum community. From stable coins to CryptoKitties, companies and consumers alike have already used tokens on Ethereum for a long time, resulting in a robust technological foundation and a wealth of technical information at your disposal. High quality smart contract libraries such as&nbsp;<a href="https://github.com/OpenZeppelin/openzeppelin-contracts" target="_blank" rel="noopener noreferrer">OpenZeppelin</a>&nbsp;make it trivial for a developer to get started.</p></div>
+</body>
+</html>

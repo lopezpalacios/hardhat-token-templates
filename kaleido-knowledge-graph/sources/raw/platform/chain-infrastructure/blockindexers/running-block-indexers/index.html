@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running block indexers</title>
+<meta name="source" content="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/running-block-indexers">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/running-block-indexers">https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/running-block-indexers</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Running block indexers</h1></header><h3 class="anchor anchorWithStickyNavbar_JmGV" id="introduction">Introduction<a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/running-block-indexers#introduction" class="hash-link" aria-label="Direct link to Introduction" title="Direct link to Introduction">​</a></h3>
+<p>Block indexers subscribe to events on a blockchain network and on FireFly services. They index the events, blocks, and transactions to provide high-performance querying of blockchain activity. A Block indexer can be configured to connect to one of the following:</p>
+<ul>
+<li>An <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/evmgateways/overview/">EVM gateway</a> in the same Besu stack</li>
+<li>A <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/besunodes/running-nodes/">Besu node</a></li>
+<li>A JSON/RPC endpoint, configured as an <code>http/https</code> URL that must be addressable from the Kaleido platform instance</li>
+</ul>
+<p>The block indexer is provided with a UI component that allows users to view and browse the blockchain through a web browser.</p>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="block-indexer-apis">Block indexer APIs<a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/running-block-indexers#block-indexer-apis" class="hash-link" aria-label="Direct link to Block indexer APIs" title="Direct link to Block indexer APIs">​</a></h3>
+<p>The block indexer provides an API to allow applications to query historic data from the blockchain. The following data is indexed and accessible through the APIs:</p>
+<ul>
+<li>Blocks</li>
+<li>Transactions</li>
+<li>Events</li>
+<li>Addresses</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_JmGV" id="abi-resolution">ABI resolution<a href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/running-block-indexers#abi-resolution" class="hash-link" aria-label="Direct link to ABI resolution" title="Direct link to ABI resolution">​</a></h3>
+<p>When a block indexer is connected to <strong>Contract Manager</strong>, builds and ABIs registered there are synced into the indexer. Those ABIs drive decode paths when you ask the API for structured <strong>transaction</strong> or <strong>event</strong> payloads:</p>
+<ul>
+<li><strong>Transactions:</strong> calldata is decoded into function names and arguments.</li>
+<li><strong>Events:</strong> indexed topics and log data are decoded into event names and typed fields.</li>
+</ul>
+<p><strong>Transactions</strong></p>
+<p>Resolution prefers ABIs tied to the contract that defines the invoked function:</p>
+<ol>
+<li>It looks up the function by four-byte selector for the <strong>call target</strong> (the <code>to</code> address).</li>
+<li>For <strong>proxy</strong> contracts, it also tries the <strong>implementation</strong> address once the indexer has resolved proxy metadata for that transaction. Logic behind a proxy decodes with the implementation’s ABI.</li>
+</ol>
+<p>If no ABI matches, the indexer falls back to <strong>function selector matching</strong> across known function ABIs.</p>
+<p>For more information on how proxy standards are detected, how implementations are resolved at block height for transactions, and how live proxy metadata is loaded, see <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/blockindexers/proxy-contracts/">Proxy contracts</a>.</p>
+<p><strong>Events</strong></p>
+<p>Event decode uses the same catalog of synced event definitions:</p>
+<ol>
+<li>It looks up an event ABI for the <strong>emitting contract</strong> and <strong>topic0</strong> (the event signature hash).</li>
+<li>If nothing matches for that address, it falls back to <strong>topic0 matching</strong> across known event ABIs.</li>
+</ol></div>
+</body>
+</html>

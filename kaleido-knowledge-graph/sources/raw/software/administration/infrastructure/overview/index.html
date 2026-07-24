@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure</title>
+<meta name="source" content="https://docs.kaleido.io/software/administration/infrastructure/overview">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/software/administration/infrastructure/overview">https://docs.kaleido.io/software/administration/infrastructure/overview</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Infrastructure</h1></header>
+<p>The Kaleido platform installs into your own infrastructure with a small set of requirements, and is designed to run on any conformant Kubernetes cluster. This section describes what each part of that infrastructure must provide; the per-provider cluster tutorials give worked examples.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="requirements">Requirements<a href="https://docs.kaleido.io/software/administration/infrastructure/overview#requirements" class="hash-link" aria-label="Direct link to Requirements" title="Direct link to Requirements">​</a></h2>
+<ul>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/image-registry/">Image registry</a></strong>: a private registry to mirror the platform images into.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/kubernetes/">Kubernetes</a></strong>: a conformant cluster to run the platform's workloads, with cluster-admin access to install its custom resource definitions.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/networking/overview/">Networking</a></strong>: container networking and an ingress controller to route external traffic to the platform.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/dns/overview/">DNS</a></strong>: records resolving the platform's hostnames to the ingress.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/database/overview/">Database</a></strong>: a PostgreSQL instance for platform and service state.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview/">Storage</a></strong>: persistent storage for stateful runtimes, with optional object storage for large files.</li>
+<li><strong><a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/identity-provider/">Identity provider</a></strong>: an OIDC provider to authenticate administrative users, wired in under <a target="_self" href="https://docs.kaleido.io/software/administration/security/oidc/overview/">Security</a>.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="cloud-integrations">Cloud integrations<a href="https://docs.kaleido.io/software/administration/infrastructure/overview#cloud-integrations" class="hash-link" aria-label="Direct link to Cloud integrations" title="Direct link to Cloud integrations">​</a></h2>
+<p>For production, the platform optionally integrates with cloud key management for encryption and signing (see <a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a>) and with object storage (see <a target="_self" href="https://docs.kaleido.io/software/administration/infrastructure/storage/overview/">Storage</a>). These integrations are configured when setting up the platform and are not required for initial installation.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="next-steps">Next steps<a href="https://docs.kaleido.io/software/administration/infrastructure/overview#next-steps" class="hash-link" aria-label="Direct link to Next steps" title="Direct link to Next steps">​</a></h2>
+<ul>
+<li><a target="_self" href="https://docs.kaleido.io/software/administration/accessing-software/">Access the software</a> and mirror the platform images.</li>
+<li>Continue to <a target="_self" href="https://docs.kaleido.io/software/administration/security/overview/">Security</a>.</li>
+</ul></div>
+</body>
+</html>

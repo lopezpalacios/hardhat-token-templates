@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireFly services</title>
+<meta name="source" content="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/services">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/services">https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/services</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>FireFly services</h1></header><p>A FireFly service defines a connection to a distinct blockchain, a default signing key to sign transactions with, and optionally an IPFS connection. These chains are connected through a public RPC endpoint (including Kaleido-created chains). Any EVM chain is supported and a RPC URL (and optionally a chain ID) must be provided; these details for public connectivity can be found on each chain's respective docs site. For example, information for Polygon can be found <a href="https://wiki.polygon.technology/docs/pos/reference/rpc-endpoints/" target="_blank" rel="noopener noreferrer">here</a>.</p>
+<p>Smart contracts that are created can be deployed to multiple FireFly services at the same time. This is how a single smart contract can be simultaneously deployed onto multiple chains.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="creating-a-firefly-service">Creating a FireFly Service<a href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/firefly/services#creating-a-firefly-service" class="hash-link" aria-label="Direct link to Creating a FireFly Service" title="Direct link to Creating a FireFly Service">​</a></h2>
+<p>To create a FireFly service on the Kaleido platform, click on "Services" in the left navigation bar, then click on "Add Service" and select "Hyperledger FireFly". Each service needs to be provided with a name and values for the following configuration:</p>
+<ul>
+<li>Transaction manager - an existing transaction manager representing the connection to the blockchain you want to connect the FireFly service to (see <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/transactionmanagers/overview/">transaction managers</a> for more details).</li>
+</ul>
+<p>Optionally the following can be specified for the FireFly service:</p>
+<ul>
+<li>IPFS - provide connection information to an IPFS for off-chain storage (see <a target="_self" href="https://docs.kaleido.io/platform/chain-infrastructure/ipfsnodes/overview/">IPFS</a> for more details)</li>
+<li>Private data manager - to enable the FireFly service for private data exchange select a private data manager (see <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/hyperledger-firefly-v1/privatedatamanager/privatedata/">private data manager</a> for more details)</li>
+<li>Default signing key - a default key for signing transactions with when using this service. This key resides in a keystore that exists in the key manager that is bound to the currently selected transaction manager (see <a target="_self" href="https://docs.kaleido.io/platform/web3-middleware/key-management/introduction/">Keystore &amp; key management</a> for more details).</li>
+<li>Multiparty - provide connection details for using this mode if you wish to use the Kaleido platform to upload, download, and publish your data, as well as pinning it to your blockchain transactions, but do not wish to join a <a href="https://hyperledger.github.io/firefly/latest/overview/multiparty/" target="_blank" rel="noopener noreferrer">Multi-party System</a>.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Create Firefly Service" width="3593" height="2195" class="img_SS3x" src="https://docs.kaleido.io/platform/assets/images/createnamespace-32b2214d0ec5a33f0b76abfc4672eadf.png"></p></div>
+</body>
+</html>

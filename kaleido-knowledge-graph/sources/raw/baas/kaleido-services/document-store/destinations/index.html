@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Exchange Destinations</title>
+<meta name="source" content="https://docs.kaleido.io/baas/kaleido-services/document-store/destinations">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/kaleido-services/document-store/destinations">https://docs.kaleido.io/baas/kaleido-services/document-store/destinations</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Document Exchange Destinations</h1></header><p>A destination is a programmatically targetable URI for the secure submission of signed-and-encrypted messages.&nbsp;When you set up a destination in a Document Exchange runtime, you are giving others in your network an endpoint to target to share documents with you. Destinations are underpinned with their own unique digital certificate, which is used for the encryption of any messages targeting the destination.&nbsp; This ensures that only the possessor of the destination's private key is able to decrypt the payload. This also allows the message recipient to authoritatively verify the identity of the sender.</p>
+<blockquote>
+<p><strong>NOTE</strong>: The Document Store service is reliant on the On-Chain Registry service. The certificate associated with each destination is stored in the On-Chain Registry membership profile. This makes it possible to query the destinations of all members in an environment through a convenient address book, while also providing access to all certificates for the encryption of messages and verification of signatures.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="prerequisite-for-destinations">Prerequisite for Destinations<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/destinations#prerequisite-for-destinations" class="hash-link" aria-label="Direct link to Prerequisite for Destinations" title="Direct link to Prerequisite for Destinations">​</a></h2>
+<p>In order for a destination to be configured, the accompanying membership needs to have its identity confirmed in the network and registered on-chain. If you are unsure of whether your membership meets these criteria, you can check the status by navigating to the membership in question within the <strong>Address Book</strong> where you should see two green checks next to <strong>Identity</strong> and <strong>Registered On-Chain</strong> with an accompanying certificate. See below for an example of both a sufficiently identified Membership on the left and an insufficiently identified Membership on the right:</p>
+<p><img decoding="async" loading="lazy" alt="Docstore Member Identity" width="1434" height="647" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/membership_status-3c91243073b26741ed8f1234e1d92729.png"></p>
+<p>If your Membership has yet to be confirmed, follow these steps from here:</p>
+<ul>
+<li>Click <strong>View Membership Details</strong> and select <strong>Confirm Identity</strong> in the top right</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Docstore Member Identity Confirmation" width="1588" height="675" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/confirm_identity_membership-852cc4a15daf127771bf40fa0a106e46.png"></p>
+<p>You will now choose between generating a <strong>Self-Signed Identity Certificate</strong> or an <strong>Externally-Signed Identity Certificate</strong>. The recommended approach is to allow Kaleido to register your membership identity on-chain with a self-signed identity certificate. This will allow you to create the destination immediately through the Kaleido console.</p>
+<p><img decoding="async" loading="lazy" alt="Docstore Identity Signature" width="1537" height="771" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/identity_signature-6dfa85a1a5f40793dd74f8e3b1deaaec.png"></p>
+<p>If you prefer to use an externally-signed certificate for your organizational identity, you will be responsible for using the Kaleido SDK to upload the destination certificate in order to prove ownership of the Ethereum account associated with your profile. To do this, you can follow the instructions to <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/business-networks/identity/#confirming-your-identity/">confirm your identity</a> and <a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/business-networks/identity/#obtaining-a-kaleido-compliant-x509-certificate">generate a Kaleido-compliant x509 certificate</a>. No matter the approach, Kaleido will handle generation of the destination certificate.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="destination-set-up-for-kaleido-self-signed-identities">Destination Set Up for Kaleido Self-Signed Identities<a href="https://docs.kaleido.io/baas/kaleido-services/document-store/destinations#destination-set-up-for-kaleido-self-signed-identities" class="hash-link" aria-label="Direct link to Destination Set Up for Kaleido Self-Signed Identities" title="Direct link to Destination Set Up for Kaleido Self-Signed Identities">​</a></h2>
+<ul>
+<li>Click through to your Document Exchange runtime</li>
+<li>Click <strong>Add Destination</strong>
+<ul>
+<li>If you followed the previous steps in the <strong>Prerequisite for Destinations</strong> section, your identity has already been established on-chain so you will only be prompted to create a <strong>Destination Name</strong>.</li>
+<li>If your identity has not been established on-chain, you will be given the option to let Kaleido generate a certificate for you and register it on-chain, then you will be prompted to create a <strong>Destination Name</strong>.</li>
+</ul>
+</li>
+<li>Click <strong>Finish</strong> and your destination should show up with a <strong>Complete</strong> status and now be available as an endpoint for other users in your environment.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Destination Deployed" width="1585" height="728" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/deployed_destination-e568fc310a8a405a4515f14b68ec8616.png"></p></div>
+</body>
+</html>

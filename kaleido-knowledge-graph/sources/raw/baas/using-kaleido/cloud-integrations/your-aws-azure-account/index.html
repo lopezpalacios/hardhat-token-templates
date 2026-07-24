@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your AWS/Azure Account</title>
+<meta name="source" content="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/your-aws-azure-account">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/your-aws-azure-account">https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/your-aws-azure-account</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Your AWS/Azure Account</h1></header><p>Add extensibility and heightened control to your blockchain network by optionally integrating a node with native AWS and Azure services, all managed and configured within your own organizationally-controlled cloud suite. Services include key management, log streaming, backups and private data routing. Additionally, Kaleido logins can be delegated to existing directory services and identity providers for customizable user management.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Qvt7T7w5Nuc?start=1775" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="using-cloud-integrations">Using Cloud Integrations<a href="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/your-aws-azure-account#using-cloud-integrations" class="hash-link" aria-label="Direct link to Using Cloud Integrations" title="Direct link to Using Cloud Integrations">​</a></h2>
+<p>Kaleido provides the following cloud services which can be deployed to specific memberships within your environment. For detailed instructions on each, click through the links found below or navigate to the relevant service in the nav bar to the left.</p>
+<p><img decoding="async" loading="lazy" alt="Node Creation - Configure Integrations" width="1922" height="1166" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/cloud_config-cc3f38cda0e884cdc813bbf4a4a7897b.png"></p>
+<p><a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/kms/">Key Management Integration</a> adds a further layer of security to a node’s private signing materials by encrypting any sensitive keys with a master encryption key controlled by the node owner. Kaleido stores only the signing key cipher text and a single auditable decryption call is sent to the AWS Identity Access Management service when the node needs to initialize.</p>
+<p><a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/backup/">Node and Service backups</a> perform a snapshot backup into an S3 bucket that provides an added layer of ledger persistence and gives owners full access to a node’s ledger and key materials. Users can orchestrate workflows to call the /backup API on configured intervals or manually extract the node data on a periodic basis.</p>
+<p><a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/log-streaming/">Log Streaming</a> injects realtime node logs into Cloudwatch, the popular monitoring and management service. Combine the node logs alongside existing applications and business processes to quickly diagnose errors, improve performance and/or gain additional insights.</p>
+<p><a target="_self" href="https://docs.kaleido.io/baas/using-kaleido/cloud-integrations/privatelink/">Advanced Private Networking</a> with a Virtual Private Cloud (VPC) PrivateLink endpoint allows for the Kaleido network to be accessed privately outside of the public internet. Leveraging a node’s private communication layer via PrivateLink ensures that any business critical or sensitive traffic never leaves the AWS backbone. Nodes can be configured with a hybrid ingress (public and private) allowing for users to partition any incoming data streams in accordance with their organizational and consortia mandates.</p>
+<p><a target="_self" href="https://docs.kaleido.io/baas/kaleido-services/baf/introduction/">Blockchain Application Firewall</a> sits between the application layer and your blockchain nodes to enable enhanced control over authentication and permissions for your Blockchain resources.</p></div>
+</body>
+</html>

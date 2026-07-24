@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remix</title>
+<meta name="source" content="https://docs.kaleido.io/baas/developers/smart-contracts/remix">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}pre{overflow:auto;padding:1rem;background:#f5f5f5}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4rem}</style>
+</head>
+<body>
+<p><small>Source: <a href="https://docs.kaleido.io/baas/developers/smart-contracts/remix">https://docs.kaleido.io/baas/developers/smart-contracts/remix</a></small></p>
+<div class="theme-doc-markdown markdown"><header><h1>Remix</h1></header><p>Remix is a convenient open sourced utility for the rapid iteration, testing and debugging of solidity smart contracts directly in your browser. The interface is written in JavaScript and supports custom connections to private permission-based Kaleido environments for smart contract deployments and subsequent interactions.</p>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="connecting-remix-to-kaleido">Connecting Remix to Kaleido<a href="https://docs.kaleido.io/baas/developers/smart-contracts/remix#connecting-remix-to-kaleido" class="hash-link" aria-label="Direct link to Connecting Remix to Kaleido" title="Direct link to Connecting Remix to Kaleido">​</a></h2>
+<ul>
+<li>Visit the <a href="https://remix.ethereum.org/" target="_blank" rel="noopener noreferrer">Remix IDE</a></li>
+<li>Upload your own smart contract or use the default solidity code</li>
+<li>Kaleido provides the Simple Storage smart contract within the REST API Gateway for testing and experimentation purposes. For convenience, the code is as follows:</li>
+</ul>
+<div class="language-solidity codeBlockContainer_mQmQ theme-code-block" style="--prism-color: #bfc7d5; --prism-background-color: #292d3e;"><div class="codeBlockContent_t_Hd"><pre tabindex="0" class="prism-code language-solidity codeBlock_RMoD thin-scrollbar" style="color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);"><code class="codeBlockLines_AclH"><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">pragma solidity &gt;=0.4.24 &lt;0.6.0;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    /**</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">     * @title Simple Storage</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">     * @dev Read and write values to the chain</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">     */</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    contract simplestorage {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        uint public storedData;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        /**</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         * @dev Constructor sets the default value</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         * @param initVal The initial value</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         */</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        constructor(uint initVal) public {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">            storedData = initVal;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        }</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        /**</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         * @dev Set the value</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         * @param x The new value</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         */</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        function set(uint x) public {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">            storedData = x;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        }</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        /**</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         * @dev Get the value</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">         */</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        function get() public view returns (uint retVal) {</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">            return storedData;</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">        }</span><br></span><span class="token-line" style="color: rgb(191, 199, 213);"><span class="token plain">    }</span><br></span></code></pre><div class="buttonGroup_B0hJ"></div></div></div>
+<ul>
+<li>Paste this code into the editor or use a different smart contract of your choice.</li>
+<li>If your smart contract compiles successfully and the debug reveals no warnings, you will see a green status bar with the name of your smart contract.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Remix page 1" width="1024" height="540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/remix_page1-14bbc02002ba892029f7ebb4fcade817.png"></p>
+<ul>
+<li>In the top right corner of the screen switch to the <strong>Run</strong> tab</li>
+<li>Expand the Environment dropdown and select Injected Web3</li>
+<li>This will interface with your <a target="_self" href="https://docs.kaleido.io/baas/developers/smart-contracts/metamask/">MetaMask</a> browser wallet and look for a custom connection to Kaleido. Make sure that your MetaMask plugin is configured to point to a Kaleido chain. If you have not yet configured a Custom RPC URL in MetaMask, refer to the MetaMask article for instructions on creating a custom URL.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Remix page 2" width="1024" height="541" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/remix_page2-33c8909dfbf275768cee581ef8c3c15d.png"></p>
+<ul>
+<li>Make sure your account in MetaMask has been funded with Ether from the Kaleido Ether Pool</li>
+<li>Remix requires gas in order for transactions to successfully execute.</li>
+<li>Once you have successfully pointed Remix to your Kaleido chain via MetaMask, click the <strong>Deploy</strong> button to instantiate the smart contract.</li>
+<li>You can optionally pass an integer to the constructor if you would like to populate state for the storedData variable</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Remix page 4" width="1024" height="539" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/remix_page3-73f24b8ddf9dfb8e03b9231effed40a3.png"></p>
+<ul>
+<li>This will open up your MetaMask console and prompt you to confirm the proposed deployment transaction.</li>
+<li>The console will also display the ETH cost for the deployment</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Remix page 4" width="1024" height="588" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/remix_page4-735e9ba3ec2e36c245f437269b49ed1b.png"></p>
+<ul>
+<li>Click <strong>Confirm</strong> when you are ready to instantiate your contract on Kaleido</li>
+<li>The receipt will be returned when the transaction is mined</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_JmGV" id="interacting-with-your-contract">Interacting with your Contract<a href="https://docs.kaleido.io/baas/developers/smart-contracts/remix#interacting-with-your-contract" class="hash-link" aria-label="Direct link to Interacting with your Contract" title="Direct link to Interacting with your Contract">​</a></h2>
+<ul>
+<li>If a contract is successfully deployed to the targeted network, the Remix browser will provide you with a new dropdown exposing the available methods in your smart contract for interaction via the browser.</li>
+<li>SimpleStorage contains a set and a get method for updating the storedData global variable and querying its state.</li>
+<li>In the above example we passed “12345” to the constructor upon deployment. As a result, a call to the get method returns us “12345”</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Remix page 5" width="1024" height="540" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/remix_page5-6d0860a9eadd8b024ef5981b0af1ccf9.png"></p>
+<ul>
+<li>In the Javascript console at the bottom of the screen you can see a record of all invocations and queries to your chain</li>
+<li>Expand the dropdown next to any call to view the transaction specific details</li>
+<li>For any transaction that has failed to execute, you can use the <strong>Debug</strong> option to dig deeper into the EVM opcodes and attempted execution instructions.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Remix page 6" width="1024" height="541" class="img_SS3x" src="https://docs.kaleido.io/baas/assets/images/remix_page6-919f4abce6397a48b35b027504c81758.png"></p>
+<ul>
+<li>Additional details on Remix’s functionality can be found in the formal <a href="https://remix-ide.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Remix Documentation</a>.</li>
+</ul></div>
+</body>
+</html>
