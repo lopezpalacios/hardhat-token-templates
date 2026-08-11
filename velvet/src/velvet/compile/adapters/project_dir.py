@@ -23,6 +23,7 @@ from velvet.compile.solc_runner import (
     run_solc_standard_json,
 )
 from velvet.compile.versions import select_version
+from velvet.exceptions import CompilationError
 
 logger = logging.getLogger(__name__)
 
@@ -91,7 +92,12 @@ class ProjectDirAdapter:
         root = Path(target).resolve()
         sources = collect_sources(root)
         results: list[CompilationArtifacts] = []
-        first_error: Exception | None = None
+        # (file count, error) for each pragma group that failed to compile.
+        # Previously these were only tracked as `first_error` and only
+        # raised if *every* group failed, so a run where some groups
+        # compiled and others didn't returned success with a silently
+        # shorter finding list. See velvet-p1-p2-fix-plan-marmayer.md.
+        skipped: list[tuple[int, Exception]] = []
         for group in _group_by_pragma(sources, options.get("solc")):
             try:
                 results.append(self._compile_group(root, group, options))
@@ -101,10 +107,18 @@ class ProjectDirAdapter:
                     len(group),
                     str(exc).splitlines()[0] if str(exc) else exc,
                 )
-                if first_error is None:
-                    first_error = exc
-        if not results and first_error is not None:
-            raise first_error
+                skipped.append((len(group), exc))
+        if not results and skipped:
+            raise skipped[-1][1]
+        if skipped and not options.get("no_fail", False):
+            summary = "; ".join(
+                f"{count} file(s): {str(exc).splitlines()[0] if str(exc) else exc}"
+                for count, exc in skipped
+            )
+            raise CompilationError(
+                f"{len(skipped)} of {len(skipped) + len(results)} compilation "
+                f"group(s) failed to compile: {summary}"
+            )
         return results
 
     def _compile_group(

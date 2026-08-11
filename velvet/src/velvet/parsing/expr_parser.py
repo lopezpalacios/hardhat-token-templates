@@ -233,7 +233,7 @@ class ExpressionParser:
         type_name = node.get("typeName")
         type_obj: Optional[Type] = None
         if isinstance(type_name, dict):
-            type_obj = type_from_type_name(type_name_node, self._ctx)
+            type_obj = type_from_type_name(type_name, self._ctx)
         elif isinstance(type_name, str):  # older compact dialects
             type_obj = ElementaryType(type_name)
         if type_obj is None:

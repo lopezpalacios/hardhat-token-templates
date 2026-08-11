@@ -13,8 +13,10 @@ from velvet.core.declarations import Structure
 from velvet.core.expressions import (
     AssignmentOperation,
     CallExpression,
+    ElementaryTypeNameExpression,
     Identifier,
     IndexAccess,
+    MemberAccess,
     TypeConversion,
 )
 from velvet.core.function import FunctionKind
@@ -58,6 +60,11 @@ def members_unit():
 @pytest.fixture(scope="module")
 def calls_unit():
     return _parse(FIXTURES / "parsing" / "Calls.sol")
+
+
+@pytest.fixture(scope="module")
+def type_expr_unit():
+    return _parse(FIXTURES / "parsing" / "TypeExpr.sol")
 
 
 # ------------------------------------------------------------- type strings
@@ -340,6 +347,35 @@ def test_type_conversion_parsed(calls_unit):
     assert isinstance(conversion, TypeConversion)
     assert str(conversion.type) == "uint256"
     assert str(conversion.expression) == "small"
+
+
+def _first_expression(function):
+    for node in function.nodes:
+        if node.expression is not None:
+            return node.expression
+    raise AssertionError(f"no expression node found in {function}")
+
+
+def test_elementary_type_name_expr_in_type_builtin(type_expr_unit):
+    """Regression test: `type(T).max`/`type(T).min` previously crashed with
+    NameError (undefined `type_name_node`) in
+    ExprParser._parse_elementary_type_name_expr for dict-shaped `typeName`
+    nodes, which is what a modern solc AST always produces here."""
+    contract = type_expr_unit.get_contract_from_name("TypeExpr")
+
+    max_access = _first_expression(contract.get_function_from_signature("maxUint()"))
+    assert isinstance(max_access, MemberAccess)
+    assert max_access.member_name == "max"
+    max_arg = max_access.expression.arguments[0]
+    assert isinstance(max_arg, ElementaryTypeNameExpression)
+    assert str(max_arg.type) == "uint256"
+
+    min_access = _first_expression(contract.get_function_from_signature("minInt()"))
+    assert isinstance(min_access, MemberAccess)
+    assert min_access.member_name == "min"
+    min_arg = min_access.expression.arguments[0]
+    assert isinstance(min_arg, ElementaryTypeNameExpression)
+    assert str(min_arg.type) == "int256"
 
 
 @pytest.mark.integration

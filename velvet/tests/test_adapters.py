@@ -22,7 +22,8 @@ from velvet.compile.adapters.explorer import (
 )
 from velvet.compile.adapters.foundry import FoundryAdapter
 from velvet.compile.adapters.hardhat import HardhatAdapter
-from velvet.exceptions import AdapterError
+from velvet.compile.adapters.project_dir import ProjectDirAdapter
+from velvet.exceptions import AdapterError, CompilationError
 
 FRAMEWORKS = Path(__file__).parent.parent / "fixtures" / "frameworks"
 FOUNDRY_MINI = FRAMEWORKS / "foundry-mini"
@@ -421,3 +422,66 @@ def test_session_autodetects_foundry(monkeypatch):
     session = Velvet(str(FOUNDRY_MINI))
     names = {c.name for c in session.contracts}
     assert {"Counter", "MathLib"} <= names
+
+
+# ------------------------------------------------ project_dir: partial failure
+def _write_partial_failure_project(tmp_path: Path) -> Path:
+    """A bare directory with two mutually-incompatible-pragma files: one that
+    compiles cleanly, one with an unresolvable import. Exact-pinned, differing
+    pragmas force `_group_by_pragma` to place them in separate compilation
+    groups, so only the broken group fails.
+    """
+    (tmp_path / "Good.sol").write_text(
+        "// SPDX-License-Identifier: MIT\n"
+        "pragma solidity 0.8.20;\n"
+        "contract Good {\n"
+        "    uint256 public value;\n"
+        "}\n"
+    )
+    (tmp_path / "Bad.sol").write_text(
+        "// SPDX-License-Identifier: MIT\n"
+        "pragma solidity 0.8.24;\n"
+        'import "./DoesNotExist.sol";\n'
+        "contract Bad {\n"
+        "    uint256 public value;\n"
+        "}\n"
+    )
+    return tmp_path
+
+
+@pytest.mark.integration
+def test_project_dir_partial_failure_raises_by_default(tmp_path):
+    """Regression test: a project_dir target where one pragma group compiles
+    and another fails to compile must raise, not silently return only the
+    successful group's findings with no indication anything was skipped.
+    See velvet-p1-p2-fix-plan-marmayer.md, P1 #2."""
+    root = _write_partial_failure_project(tmp_path)
+    with pytest.raises(CompilationError, match=r"1 of 2 compilation group\(s\) failed"):
+        ProjectDirAdapter().compile(str(root))
+
+
+@pytest.mark.integration
+def test_project_dir_partial_failure_no_fail_returns_partial_results(tmp_path):
+    """With no_fail=True the run degrades instead of raising, matching the
+    same opt-in-only degradation contract session.py's per-unit loop already
+    uses -- but the successful group's artifacts must still come back."""
+    root = _write_partial_failure_project(tmp_path)
+    artifacts = ProjectDirAdapter().compile(str(root), no_fail=True)
+    assert len(artifacts) == 1
+    filenames = {u.filename.short for u in artifacts[0].source_units.values()}
+    assert "Good.sol" in filenames
+    assert "Bad.sol" not in filenames
+
+
+@pytest.mark.integration
+def test_project_dir_all_groups_fail_raises_original_error(tmp_path):
+    """When every group fails, the adapter still raises (unchanged behavior),
+    and the raised error is a real CompilationError from solc, not swallowed."""
+    tmp_path.joinpath("Bad.sol").write_text(
+        "// SPDX-License-Identifier: MIT\n"
+        "pragma solidity 0.8.24;\n"
+        'import "./DoesNotExist.sol";\n'
+        "contract Bad {}\n"
+    )
+    with pytest.raises(CompilationError):
+        ProjectDirAdapter().compile(str(tmp_path))
