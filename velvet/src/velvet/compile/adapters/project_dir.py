@@ -77,7 +77,7 @@ def collect_sources(root: Path) -> dict[str, str]:
         parts = set(sol.relative_to(root).parts[:-1])
         if parts & _EXCLUDED_DIRS:
             continue
-        sources[str(sol.relative_to(root))] = sol.read_text(encoding="utf-8")
+        sources[sol.relative_to(root).as_posix()] = sol.read_text(encoding="utf-8")
     return sources
 
 

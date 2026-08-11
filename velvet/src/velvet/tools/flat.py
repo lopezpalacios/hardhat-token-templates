@@ -47,12 +47,23 @@ from velvet.tools.common import (
 # ---------------------------------------------------------------------------
 
 
+def _key(used: str) -> str:
+    """Normalize a compiler used-name to forward slashes.
+
+    On Windows, solc reports the entry file's own used-name with native
+    backslashes but resolves *imported* paths (posix-style import strings)
+    with forward slashes, so the same file can otherwise show up under two
+    different dict keys and silently break graph edges between them.
+    """
+    return used.replace("\\", "/")
+
+
 def _source_units(session: Velvet) -> dict[str, SourceUnitInfo]:
     """All source units of the session keyed by their compiler used-name."""
     units: dict[str, SourceUnitInfo] = {}
     for unit in session.compilation_units:
         for info in unit.compilation.source_units.values():
-            units.setdefault(info.filename.used, info)
+            units.setdefault(_key(info.filename.used), info)
     return units
 
 
@@ -81,11 +92,14 @@ def _import_graph(
     for unit in session.compilation_units:
         for directive in unit.imports:
             filename = directive.source_mapping.filename
-            if filename is None or filename.used not in graph:
+            if filename is None:
                 continue
-            target = _resolve_import(units, filename.used, directive.path)
-            if target and target != filename.used and target not in graph[filename.used]:
-                graph[filename.used].append(target)
+            importer = _key(filename.used)
+            if importer not in graph:
+                continue
+            target = _resolve_import(units, importer, directive.path)
+            if target and target != importer and target not in graph[importer]:
+                graph[importer].append(target)
     return graph
 
 
@@ -128,7 +142,7 @@ def _contract_files(contract: Contract) -> set[str]:
     for current in [contract] + list(contract.inheritance):
         filename = current.source_mapping.filename
         if filename is not None:
-            files.add(filename.used)
+            files.add(_key(filename.used))
     return files
 
 
@@ -143,7 +157,7 @@ def _directive_spans(session: Velvet, key: str) -> list[tuple[int, int]]:
     for unit in session.compilation_units:
         for directive in [*unit.imports, *unit.pragmas]:
             mapping = directive.source_mapping
-            if mapping.filename is not None and mapping.filename.used == key:
+            if mapping.filename is not None and _key(mapping.filename.used) == key:
                 spans.append((mapping.start, mapping.start + mapping.length))
     return spans
 
@@ -211,7 +225,7 @@ def _pragma_statements(
     for unit in session.compilation_units:
         for pragma in unit.pragmas:
             mapping = pragma.source_mapping
-            if mapping.filename is None or mapping.filename.used != key:
+            if mapping.filename is None or _key(mapping.filename.used) != key:
                 continue
             raw = source[mapping.start : mapping.start + mapping.length]
             text = raw.strip().rstrip(";").strip()

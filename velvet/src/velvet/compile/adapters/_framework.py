@@ -31,7 +31,7 @@ def collect_tree_sources(root: Path, subdirs: Iterable[str]) -> dict[str, str]:
             continue
         for sol in sorted(base.rglob("*.sol")):
             if sol.is_file():
-                sources[str(sol.relative_to(root))] = sol.read_text(encoding="utf-8")
+                sources[sol.relative_to(root).as_posix()] = sol.read_text(encoding="utf-8")
     return sources
 
 
@@ -45,7 +45,7 @@ def collect_fallback_sources(root: Path, exclude: set[str]) -> dict[str, str]:
         parts = set(sol.relative_to(root).parts[:-1])
         if parts & exclude:
             continue
-        sources[str(sol.relative_to(root))] = sol.read_text(encoding="utf-8")
+        sources[sol.relative_to(root).as_posix()] = sol.read_text(encoding="utf-8")
     return sources
 
 
