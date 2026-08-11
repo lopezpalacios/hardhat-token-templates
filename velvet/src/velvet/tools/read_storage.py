@@ -531,8 +531,8 @@ def decode_value(
             index = _slot_int(raw, offset, size)
             values = getattr(target, "values", [])
             if 0 <= index < len(values):
-                return f"{target.name}.{values[index]}"
-            return str(index)
+                return f"{values[index]} ({index})"
+            return f"<invalid enum {target.name} index {index}>"
         if target.__class__.__name__ == "Contract":
             return f"0x{_slot_int(raw, offset, size):040x}"
         return f"<struct {target.name} at slot {slot}>"
@@ -563,7 +563,7 @@ def _decode_dynamic_bytes(
             read_slot(base + i) for i in range((length + SLOT_SIZE - 1) // SLOT_SIZE)
         )[:length]
     if as_string:
-        return data.decode("utf-8", errors="replace")
+        return f'"{data.decode("utf-8", errors="replace")}"'
     return f"0x{data.hex()}"
 
 
@@ -591,7 +591,7 @@ class RpcClient:
             with urllib_request.urlopen(req, timeout=30) as response:
                 body = json.loads(response.read().decode("utf-8"))
         except OSError as exc:
-            raise VelvetError(f"RPC call {method} failed: {exc}") from exc
+            raise VelvetError(f"RPC request {method} failed: {exc}") from exc
         if "error" in body:
             raise VelvetError(f"RPC error from {method}: {body['error']}")
         return body.get("result")
@@ -638,9 +638,10 @@ def render_table(
     unstructured: Optional[list[tuple[StorageEntry, Optional[str]]]] = None,
 ) -> str:
     """Console table of the layout (values column when read online)."""
-    header = f"Storage layout of {contract.name}"
     if storage_address:
-        header += f" @ {storage_address} (block {tag})"
+        header = f"Storage layout / values at {storage_address} (block {tag})"
+    else:
+        header = f"Storage layout of {contract.name}:"
     lines = [header, f"{'Name':<30} {'Type':<28} {'Slot':>6} {'Offset':>6} {'Size':>5}"]
     lines.append("-" * 80)
     for entry in entries:
@@ -763,6 +764,20 @@ def _collect_keys(args: argparse.Namespace) -> list[str]:
     return keys
 
 
+def _normalize_block_tag(block: str) -> str:
+    """Normalize a --block value to a JSON-RPC-valid block parameter.
+
+    Named tags pass through unchanged; anything else must be a
+    0x-prefixed hex quantity per the eth_getStorageAt spec -- a bare
+    decimal string like "12345" is not valid and most real nodes reject
+    it, so convert it instead of forwarding it as-is.
+    """
+    named_tags = {"latest", "earliest", "pending", "safe", "finalized"}
+    if block in named_tags or block.startswith("0x"):
+        return block
+    return hex(int(block, 0))
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     try:
@@ -772,7 +787,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
         client: Optional[RpcClient] = None
         address = args.address
-        tag = args.block
+        tag = _normalize_block_tag(args.block)
         if args.rpc_url or address:
             if not args.rpc_url:
                 raise VelvetError("--storage-address requires --rpc-url")

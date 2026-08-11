@@ -568,7 +568,7 @@ class TestReadStorageValues:
                 "data",
                 "--key",
                 "0x" + "ab" * 20,
-                "--deep-key",
+                "--key",
                 "4",
                 "--struct-var",
                 "c",
