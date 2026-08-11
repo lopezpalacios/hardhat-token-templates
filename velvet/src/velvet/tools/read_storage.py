@@ -37,7 +37,7 @@ from typing import Any, Callable, Optional
 from urllib import request as urllib_request
 
 from velvet.core.contract import Contract
-from velvet.core.declarations import Structure
+from velvet.core.declarations import Enum, Structure
 from velvet.core.types import (
     ArrayType,
     ElementaryType,
@@ -66,9 +66,12 @@ def type_size(type_: Optional[Type]) -> int:
         return SLOT_SIZE
     if isinstance(type_, ElementaryType):
         name = type_.name.split()[0]
-        if name.startswith("uint") or name.startswith("int"):
-            bits = name[3:] or name[2:]
-            return int(bits) // 8 if bits else 32
+        if name.startswith("uint"):
+            bits = name[4:]
+            return (int(bits) if bits else 256) // 8
+        if name.startswith("int"):
+            bits = name[3:]
+            return (int(bits) if bits else 256) // 8
         if name.startswith("bytes") and name != "bytes":
             return int(name[5:])
         if name == "address":
@@ -93,6 +96,46 @@ def is_slot_sized(type_: Optional[Type]) -> bool:
     if isinstance(type_, UserDefinedType) and isinstance(type_.type, Structure):
         return True
     return False
+
+
+def value_type_size(type_: Optional[Type]) -> Optional[int]:
+    """Byte size of a fixed-size *value* type, or None for reference/dynamic
+    types (string, bytes, arrays, mappings, structs) that don't have one.
+
+    Unlike ``type_size`` (used internally for slot-packing arithmetic, which
+    conservatively treats every reference type as one full slot), this
+    distinguishes "no fixed size" from "one slot" and computes an enum's
+    actual minimal byte width instead of always assuming 1 byte.
+    """
+    if type_ is None:
+        return None
+    if isinstance(type_, ElementaryType):
+        name = type_.name.split()[0]
+        if name.startswith("uint"):
+            bits = name[4:]
+            return (int(bits) if bits else 256) // 8
+        if name.startswith("int"):
+            bits = name[3:]
+            return (int(bits) if bits else 256) // 8
+        if name.startswith("bytes") and name != "bytes":
+            return int(name[5:])
+        if name == "address":
+            return 20
+        if name == "bool":
+            return 1
+        return None  # string / bytes: dynamic, no fixed value size
+    if isinstance(type_, UserDefinedType):
+        target = type_.type
+        if isinstance(target, Enum):
+            count = max(len(target.values), 1)
+            n = 1
+            while 256**n < count:
+                n += 1
+            return n
+        if isinstance(target, Contract):
+            return 20
+        return None  # struct: not representable as a single fixed-size value
+    return None  # ArrayType, MappingType, FunctionType, ...
 
 
 @dataclass
@@ -192,6 +235,21 @@ def _layout_struct(
     cursor.offset = 0
 
 
+def struct_member_layout(struct: Structure) -> list[StorageEntry]:
+    """Layout of a struct's own members, as if it started at slot 0.
+
+    Standalone convenience wrapper around the internal recursive layout
+    walker (_layout_struct) for inspecting a single struct's packing in
+    isolation, without needing a containing contract/variable context.
+    """
+    cursor = _LayoutCursor()
+    entries: list[StorageEntry] = []
+    _layout_struct(cursor, "", struct, 0, entries)
+    for entry in entries:
+        entry.name = entry.name.removeprefix(".")
+    return entries
+
+
 def _layout_fixed_array(
     cursor: _LayoutCursor,
     label: str,
@@ -254,21 +312,75 @@ def dynamic_array_slot(base_slot: int) -> int:
 
 
 def key_to_bytes(key: str, key_type: Optional[Type]) -> bytes:
-    """Encode a CLI-provided mapping key per its Solidity type."""
+    """Encode a CLI-provided mapping key per its Solidity type.
+
+    Fixed-size types (address/bool/uint/int/bytesN/enum) are returned as a
+    full 32-byte slot value, left-padded for numeric/address/bool/enum types
+    and right-padded for bytesN (matching Solidity's own ABI packing rules
+    for each category). Dynamic types (string/bytes) are returned raw and
+    unpadded, matching how Solidity hashes them for a mapping slot. Out-of-
+    range or malformed values raise VelvetError rather than silently
+    wrapping, truncating, or crashing.
+    """
     text = key.strip()
     if isinstance(key_type, ElementaryType):
         name = key_type.name.split()[0]
         if name == "address":
             hex_part = text[2:] if text.startswith("0x") else text
-            return bytes.fromhex(hex_part.zfill(40))
+            return bytes.fromhex(hex_part.zfill(40)).rjust(SLOT_SIZE, b"\x00")
         if name == "bool":
-            return (1 if text.lower() in ("true", "1") else 0).to_bytes(1, "big")
-        if name.startswith("uint") or name.startswith("int"):
-            return int(text, 0).to_bytes(SLOT_SIZE, "big")
+            lowered = text.lower()
+            if lowered in ("true", "1"):
+                return (1).to_bytes(1, "big")
+            if lowered in ("false", "0"):
+                return (0).to_bytes(1, "big")
+            raise VelvetError(f"invalid bool mapping key {key!r}; expected true/false")
+        if name.startswith("uint"):
+            bits = int(name[4:]) if name[4:] else 256
+            try:
+                value = int(text, 0)
+            except ValueError as exc:
+                raise VelvetError(f"invalid {name} mapping key {key!r}") from exc
+            if not (0 <= value < (1 << bits)):
+                raise VelvetError(f"{key!r} is out of range for {name}")
+            return value.to_bytes(SLOT_SIZE, "big")
+        if name.startswith("int"):
+            bits = int(name[3:]) if name[3:] else 256
+            try:
+                value = int(text, 0)
+            except ValueError as exc:
+                raise VelvetError(f"invalid {name} mapping key {key!r}") from exc
+            lo, hi = -(1 << (bits - 1)), 1 << (bits - 1)
+            if not (lo <= value < hi):
+                raise VelvetError(f"{key!r} is out of range for {name}")
+            return value.to_bytes(SLOT_SIZE, "big", signed=True)
         if name.startswith("bytes") and name != "bytes":
+            n = int(name[5:])
             hex_part = text[2:] if text.startswith("0x") else text
-            return bytes.fromhex(hex_part)
-    # fallback: try hex, then decimal, then raw utf-8
+            try:
+                raw = bytes.fromhex(hex_part)
+            except ValueError as exc:
+                raise VelvetError(f"invalid {name} mapping key {key!r}") from exc
+            if len(raw) != n:
+                raise VelvetError(
+                    f"{key!r} is {len(raw)} byte(s), expected {n} for {name}"
+                )
+            return raw.ljust(SLOT_SIZE, b"\x00")
+    if isinstance(key_type, UserDefinedType) and isinstance(key_type.type, Enum):
+        enum = key_type.type
+        if text in enum.values:
+            return enum.values.index(text).to_bytes(SLOT_SIZE, "big")
+        try:
+            index = int(text, 0)
+        except ValueError as exc:
+            raise VelvetError(
+                f"{key!r} is not a member of enum {enum.name}"
+            ) from exc
+        if not (0 <= index < len(enum.values)):
+            raise VelvetError(f"{key!r} is out of range for enum {enum.name}")
+        return index.to_bytes(SLOT_SIZE, "big")
+    # fallback: string/bytes (dynamic, unpadded) or an unrecognized type —
+    # try hex, then decimal, then raw utf-8.
     try:
         if text.startswith("0x"):
             return bytes.fromhex(text[2:])

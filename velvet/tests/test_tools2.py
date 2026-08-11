@@ -39,9 +39,9 @@ from velvet.tools.read_storage import (
     StorageEntry,
     compute_layout,
     decode_value,
-    dynamic_array_data_slot,
-    encode_mapping_key,
-    mapping_value_slot,
+    dynamic_array_slot,
+    key_to_bytes,
+    mapping_slot,
     resolve_path,
     struct_member_layout,
     unstructured_slot,
@@ -250,19 +250,19 @@ class TestSlotMath:
     def test_mapping_slot_matches_documented_example(self):
         # Solidity docs: data[4][9] for `mapping(uint => mapping(uint => S)) data;`
         # at slot 1 is keccak256(uint256(9) . keccak256(uint256(4) . uint256(1))).
-        inner = mapping_value_slot((4).to_bytes(32, "big"), 1)
-        outer = mapping_value_slot((9).to_bytes(32, "big"), inner)
-        assert outer == mapping_value_slot(
-            encode_mapping_key(UINT(256), "9"),
-            mapping_value_slot(encode_mapping_key(UINT(256), "4"), 1),
+        inner = mapping_slot((4).to_bytes(32, "big"), 1)
+        outer = mapping_slot((9).to_bytes(32, "big"), inner)
+        assert outer == mapping_slot(
+            key_to_bytes("9", UINT(256)),
+            mapping_slot(key_to_bytes("4", UINT(256)), 1),
         )
         # ... and the struct member c (third member, packed after a/b) is +1
         assert outer + 1 != outer
 
-    def test_dynamic_array_data_slot_is_keccak_of_head(self):
+    def test_dynamic_array_slot_is_keccak_of_head(self):
         from velvet.tools.common import keccak256
 
-        assert dynamic_array_data_slot(5) == int.from_bytes(
+        assert dynamic_array_slot(5) == int.from_bytes(
             keccak256((5).to_bytes(32, "big")), "big"
         )
 
@@ -278,46 +278,46 @@ class TestSlotMath:
         assert [label for label, _ in EIP1967_SLOTS] == list(known)
 
     def test_encode_address_key_left_padded(self):
-        key = encode_mapping_key(ADDRESS, "0x" + "11" * 20)
+        key = key_to_bytes("0x" + "11" * 20, ADDRESS)
         assert key == bytes(12) + b"\x11" * 20
 
     def test_encode_uint_key(self):
-        assert encode_mapping_key(UINT(256), "42") == (42).to_bytes(32, "big")
-        assert encode_mapping_key(UINT(8), "0xff") == (255).to_bytes(32, "big")
+        assert key_to_bytes("42", UINT(256)) == (42).to_bytes(32, "big")
+        assert key_to_bytes("0xff", UINT(8)) == (255).to_bytes(32, "big")
 
     def test_encode_uint_key_range_checked(self):
         with pytest.raises(VelvetError):
-            encode_mapping_key(UINT(8), "256")
+            key_to_bytes("256", UINT(8))
 
     def test_encode_negative_int_key_twos_complement(self):
-        key = encode_mapping_key(INT(8), "-2")
+        key = key_to_bytes("-2", INT(8))
         assert key == b"\xff" * 31 + b"\xfe"
         with pytest.raises(VelvetError):
-            encode_mapping_key(INT(8), "-129")
+            key_to_bytes("-129", INT(8))
 
     def test_encode_bool_key(self):
-        assert encode_mapping_key(BOOL, "true")[-1] == 1
-        assert encode_mapping_key(BOOL, "false")[-1] == 0
+        assert key_to_bytes("true", BOOL)[-1] == 1
+        assert key_to_bytes("false", BOOL)[-1] == 0
         with pytest.raises(VelvetError):
-            encode_mapping_key(BOOL, "yes")
+            key_to_bytes("yes", BOOL)
 
     def test_encode_bytesn_key_right_padded(self):
-        key = encode_mapping_key(BYTES_N(5), "0x0102030405")
+        key = key_to_bytes("0x0102030405", BYTES_N(5))
         assert key == b"\x01\x02\x03\x04\x05" + bytes(27)
         with pytest.raises(VelvetError):
-            encode_mapping_key(BYTES_N(5), "0x0102")  # wrong length
+            key_to_bytes("0x0102", BYTES_N(5))  # wrong length
 
     def test_encode_string_and_bytes_keys_unpadded(self):
-        assert encode_mapping_key(ElementaryType("string"), "hello") == b"hello"
-        assert encode_mapping_key(ElementaryType("bytes"), "0xdead") == b"\xde\xad"
+        assert key_to_bytes("hello", ElementaryType("string")) == b"hello"
+        assert key_to_bytes("0xdead", ElementaryType("bytes")) == b"\xde\xad"
 
     def test_encode_enum_key_by_name_or_index(self):
         enum = Enum("Level")
         enum.values = ["Low", "Mid", "High"]
-        assert encode_mapping_key(UserDefinedType(enum), "Mid") == (1).to_bytes(32, "big")
-        assert encode_mapping_key(UserDefinedType(enum), "2") == (2).to_bytes(32, "big")
+        assert key_to_bytes("Mid", UserDefinedType(enum)) == (1).to_bytes(32, "big")
+        assert key_to_bytes("2", UserDefinedType(enum)) == (2).to_bytes(32, "big")
         with pytest.raises(VelvetError):
-            encode_mapping_key(UserDefinedType(enum), "5")
+            key_to_bytes("5", UserDefinedType(enum))
 
 
 class TestResolvePath:
@@ -333,8 +333,8 @@ class TestResolvePath:
         )
         entry = StorageEntry("data", nested, 4, 0, 32, "mapping")
         resolved = resolve_path(entry, ["0x" + "11" * 20, "4"], "c")
-        inner = mapping_value_slot(bytes(12) + b"\x11" * 20, 4)
-        head = mapping_value_slot((4).to_bytes(32, "big"), inner)
+        inner = mapping_slot(bytes(12) + b"\x11" * 20, 4)
+        head = mapping_slot((4).to_bytes(32, "big"), inner)
         assert resolved.slot == head + 1  # member c is one slot into the struct
         assert resolved.offset == 0
         assert resolved.label.endswith("[4].c")
@@ -350,7 +350,7 @@ class TestResolvePath:
     def test_dynamic_array_index(self):
         entry = StorageEntry("dyn", ArrayType(UINT(24)), 5, 0, 32, "dynamic_array")
         resolved = resolve_path(entry, ["3"], None)
-        base = dynamic_array_data_slot(5)
+        base = dynamic_array_slot(5)
         # 10 uint24 per slot: index 3 -> base + 0, byte offset 9
         assert (resolved.slot, resolved.offset) == (base, 9)
 
