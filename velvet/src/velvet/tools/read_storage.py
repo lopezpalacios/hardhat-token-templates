@@ -647,7 +647,7 @@ def render_table(
         lines.append("")
         lines.append("Unstructured storage (EIP-1967):")
         for entry, value in unstructured:
-            line = f"{entry.name:<30} slot {entry.slot}"
+            line = f"(unstructured) {entry.name:<30} slot {entry.slot}"
             if value is not None:
                 line += f"  {value}"
             lines.append(line)
