@@ -494,4 +494,9 @@ def main(argv: Optional[list[str]] = None) -> int:
 
 
 if __name__ == "__main__":  # pragma: no cover
+    # The report uses non-ASCII glyphs (checkmarks); force UTF-8 so this
+    # doesn't crash on platforms whose default console encoding can't
+    # represent them (e.g. Windows' legacy code pages).
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())
