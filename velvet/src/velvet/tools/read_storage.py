@@ -200,10 +200,26 @@ def _layout_variable(
             return
         base_slot = cursor.next_slot()
         _layout_fixed_array(cursor, label, type_, base_slot, entries)
+        # Summary entry for the array variable itself, spanning every slot
+        # its elements consumed -- callers that just want "where does this
+        # variable live and how big is it" shouldn't have to sum the
+        # per-element entries themselves (mirrors the dynamic-array and
+        # mapping branches above, which already emit one).
+        entries.append(
+            StorageEntry(
+                label, type_, base_slot, 0, (cursor.slot - base_slot) * SLOT_SIZE
+            )
+        )
         return
     if isinstance(type_, UserDefinedType) and isinstance(type_.type, Structure):
         base_slot = cursor.next_slot()
         _layout_struct(cursor, label, type_.type, base_slot, entries)
+        # Summary entry for the struct variable itself; see comment above.
+        entries.append(
+            StorageEntry(
+                label, type_, base_slot, 0, (cursor.slot - base_slot) * SLOT_SIZE
+            )
+        )
         return
     size = type_size(type_)
     slot, offset = cursor.allocate(size)
@@ -417,14 +433,28 @@ def resolve_path(
             offset, size, encoding = 0, type_size(type_), ENCODING_INPLACE
         elif isinstance(type_, ArrayType):
             index = int(key, 0)
+            if type_.length is not None and not (0 <= index < int(type_.length)):
+                raise VelvetError(
+                    f"index {index} out of bounds for {label} "
+                    f"(length {int(type_.length)})"
+                )
+            # Elements pack sequentially within a slot exactly like any other
+            # value (see _LayoutCursor.allocate) -- multiple per slot when
+            # the element size divides evenly, never split across a slot
+            # boundary. Mirror that here instead of assuming one slot per
+            # element, which was only correct for exactly-32-byte elements.
+            element_size = type_size(type_.type)
+            elements_per_slot = max(1, SLOT_SIZE // element_size)
+            slot_delta, elem_index_in_slot = divmod(index, elements_per_slot)
             if type_.length is None:
                 base = dynamic_array_slot(slot)
-                slot = base + index
+                slot = base + slot_delta
             else:
-                slot = slot + index
+                slot = slot + slot_delta
+            offset = elem_index_in_slot * element_size
             type_ = type_.type
             label += f"[{index}]"
-            offset, size, encoding = 0, type_size(type_), ENCODING_INPLACE
+            size, encoding = type_size(type_), ENCODING_INPLACE
         else:
             raise VelvetError(
                 f"cannot apply key {key!r} to {label} of type {type_to_solidity(type_)}"
