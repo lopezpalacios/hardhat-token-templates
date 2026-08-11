@@ -382,7 +382,10 @@ class TestLayoutOracle:
 
         session = Velvet(str(LAYOUT_SOL))
         contract = session.get_contract_from_name("Layout")
-        mine = {entry.name: entry for entry in compute_layout(contract)}
+        mine = {
+            entry.name: entry
+            for entry in compute_layout(contract, flatten_nested=False)
+        }
 
         assert {entry["label"] for entry in oracle["storage"]} == set(mine)
         for entry in oracle["storage"]:

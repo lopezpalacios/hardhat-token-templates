@@ -89,15 +89,6 @@ def type_size(type_: Optional[Type]) -> int:
     return SLOT_SIZE
 
 
-def is_slot_sized(type_: Optional[Type]) -> bool:
-    """True when the type always starts on a fresh slot (struct/array/mapping)."""
-    if isinstance(type_, (MappingType, ArrayType)):
-        return True
-    if isinstance(type_, UserDefinedType) and isinstance(type_.type, Structure):
-        return True
-    return False
-
-
 def value_type_size(type_: Optional[Type]) -> Optional[int]:
     """Byte size of a fixed-size *value* type, or None for reference/dynamic
     types (string, bytes, arrays, mappings, structs) that don't have one.
@@ -300,13 +291,13 @@ def compute_layout(contract: Contract, *, flatten_nested: bool = True) -> list[S
         if flatten_nested:
             _layout_variable(cursor, var.name, var.type, entries)
         else:
-            size = type_size(var.type)
-            if is_slot_sized(var.type):
-                slot = cursor.next_slot()
-                entries.append(StorageEntry(var.name, var.type, slot, 0, SLOT_SIZE))
-            else:
-                slot, offset = cursor.allocate(size)
-                entries.append(StorageEntry(var.name, var.type, slot, offset, size))
+            # Same recursive layout walk (so packing/slot math for later
+            # variables stays correct), but keep only the top-level summary
+            # entry -- matches solc's storageLayout, which lists one entry
+            # per declared variable with the struct/array's real total size.
+            scratch: list[StorageEntry] = []
+            _layout_variable(cursor, var.name, var.type, scratch)
+            entries.append(next(e for e in scratch if e.name == var.name))
     return entries
 
 
@@ -537,7 +528,7 @@ def decode_value(
             return f"0x{_slot_int(raw, offset, size):040x}"
         return f"<struct {target.name} at slot {slot}>"
     if isinstance(type_, MappingType):
-        return f"<mapping at slot {slot} (empty) — use --key to drill down>"
+        return "-"
     if isinstance(type_, ArrayType):
         if type_.length is None:
             length = int.from_bytes(raw, "big")
@@ -642,12 +633,12 @@ def render_table(
         header = f"Storage layout / values at {storage_address} (block {tag})"
     else:
         header = f"Storage layout of {contract.name}:"
-    lines = [header, f"{'Name':<30} {'Type':<28} {'Slot':>6} {'Offset':>6} {'Size':>5}"]
+    lines = [header, f"{'Slot':>6}  {'Offset':>6}  {'Size':>5}  {'Type':<28}  {'Name':<30}"]
     lines.append("-" * 80)
     for entry in entries:
         line = (
-            f"{entry.name:<30} {type_to_solidity(entry.type):<28} "
-            f"{entry.slot:>6} {entry.offset:>6} {entry.size:>5}"
+            f"{entry.slot:>6}  {entry.offset:>6}  {entry.size:>5}  "
+            f"{type_to_solidity(entry.type):<28}  {entry.name}"
         )
         if values is not None:
             line += f"  {values.get(entry.name, '')}"
@@ -675,19 +666,34 @@ def build_json_document(
     unstructured: Optional[list[tuple[StorageEntry, Optional[str]]]] = None,
 ) -> dict[str, Any]:
     """Assemble the ``storage-layout`` JSON document."""
-    variables = []
+    children_of: dict[str, list[StorageEntry]] = {}
+    top_level = []
     for entry in entries:
+        if "." in entry.name:
+            parent_name, _, _ = entry.name.rpartition(".")
+            children_of.setdefault(parent_name, []).append(entry)
+        else:
+            top_level.append(entry)
+
+    def build_item(entry: StorageEntry, parent_slot: int, display_name: str) -> dict[str, Any]:
         item: dict[str, Any] = {
-            "name": entry.name,
+            "name": display_name,
             "type": type_to_solidity(entry.type),
-            "slot": entry.slot,
+            "slot": entry.slot - parent_slot,
             "offset": entry.offset,
             "size": entry.size,
             "encoding": entry.encoding,
         }
         if values is not None and entry.name in values:
             item["value"] = values[entry.name]
-        variables.append(item)
+        kids = children_of.get(entry.name)
+        if kids:
+            item["members"] = [
+                build_item(kid, entry.slot, kid.name.rsplit(".", 1)[-1]) for kid in kids
+            ]
+        return item
+
+    variables = [build_item(entry, 0, entry.name) for entry in top_level]
     layout: dict[str, Any] = {
         "contract": contract.name,
         "variables": variables,
@@ -746,6 +752,13 @@ def build_parser() -> argparse.ArgumentParser:
                         help="write the storage-layout JSON document (- for stdout)")
     parser.add_argument("--unstructured", action="store_true",
                         help="also show EIP-1967 unstructured-storage slots")
+    parser.add_argument("--value", action="store_true",
+                        help="require live on-chain values (needs --rpc-url "
+                             "and --storage-address; values are shown "
+                             "automatically whenever those are set, so this "
+                             "flag just makes the requirement explicit for "
+                             "scripts that must not silently fall back to "
+                             "layout-only)")
     parser.add_argument("--max-depth", type=int, default=3,
                         help="struct/array nesting depth limit (default: 3)")
     parser.add_argument("--silent", action="store_true",
@@ -794,6 +807,10 @@ def main(argv: Optional[list[str]] = None) -> int:
             if not address:
                 raise VelvetError("--rpc-url requires --storage-address")
             client = RpcClient(args.rpc_url)
+        if args.value and client is None:
+            raise VelvetError("--value requires --rpc-url and --storage-address")
+        if args.key and not args.var_name:
+            raise VelvetError("--key requires --var-name")
 
         def read_slot(slot: int) -> bytes:
             assert client is not None and address is not None
