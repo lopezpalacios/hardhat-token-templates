@@ -19,7 +19,7 @@ contract EtherVault {
 
     /// VULNERABLE: the metering state var is read inside the call itself.
     function withdrawAll() external {
-        (bool ok, ) = msg.sender.call{value: balances[msg.sender}("");
+        (bool ok, ) = msg.sender.call{value: balances[msg.sender]}("");
         require(ok, "send failed");
         balances[msg.sender] = 0;
     }
