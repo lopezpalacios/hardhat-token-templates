@@ -1,4 +1,7 @@
 node_modules/
+# Fixture dependency intentionally checked in for a velvet adapter test.
+!velvet/fixtures/frameworks/hardhat-mini/node_modules/
+!velvet/fixtures/frameworks/hardhat-mini/node_modules/**
 .env
 cache/
 artifacts/
