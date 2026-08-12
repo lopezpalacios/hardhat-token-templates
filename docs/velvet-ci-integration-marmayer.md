@@ -112,44 +112,27 @@ Notes:
 
 ## 4. When to make it a required (blocking) check
 
-Do not add `--fail-on` or mark this job required in branch protection until this is
-closed. It's a property of Velvet itself, so it gates every downstream repo equally.
+**Status: not yet.** Everything on the original blocker list is fixed in code, but
+only on branch `marmayer/velvet-p1-fixes`, not merged to `main`. A `pip install` from
+§1 today still pulls the unfixed version.
 
-**Resolved:** the parser `NameError` (`expr_parser.py:236`) and the `success: false`
-on compilation failure bug are both fixed in code (`marmayer/velvet-p1-fixes`), but
-not yet merged to `main`. Until that branch lands, a fresh `pip install` from this
-doc's §1 command still pulls the unfixed versions. Re-check before relying on this.
+Fixed on that branch:
+- Parser crash on `type(uint256).max` (`expr_parser.py:236`)
+- Silent success on partial compile failure (`success: true` with fewer findings
+  instead of an error)
+- Three detector gaps vs. Slither: `reentrancy-events` missed events depending only
+  on function parameters, `unused-return` missed partially-discarded multi-value
+  returns, `timestamp` missed a tainted parameter passed as `block.timestamp` at
+  every call site. Details in that branch's commit history.
 
-**Resolved:** the three Slither-only parity gaps. Reproduced directly first (this
-repo's own contracts, both tools' raw JSON diffed finding-by-finding, not just
-counted) -- the original review's "near-identical, minor sensitivity difference"
-characterization undersold two of these substantially -- then fixed and covered
-with regression fixtures, in code on `marmayer/velvet-p1-fixes` (same not-yet-merged
-caveat as above):
+All verified: 799 tests pass (747 unit + 52 integration), no regressions, each fix
+has its own positive and negative fixture.
 
-- **`reentrancy-events`.** Was a real gap, not "1 suppressed": Velvet only flagged an
-  event if its arguments traced back to a *state variable*, missing events derived
-  purely from the current call's own parameters (`AaveVault_lopezpalacios.deposit`/
-  `borrow`/`repay` in this repo -- 3 of Slither's 7 findings). Now also counts
-  parameter dependencies; `msg.sender`-style builtins stay exempt since they don't
-  vary within a single call's own execution frame.
-- **`unused-return`.** Was mostly by design (state-mutating calls are correctly out
-  of scope), but one real gap: a multi-value `view` return with some but not all
-  components discarded (`AaveVault.accountData`'s `getUserAccountData` 6-tuple, 2
-  fields dropped) was invisible once any one component was read, because usage was
-  tracked as one flag per call, not per return component. Now tracked per component.
-- **`timestamp`.** Was closest to the original claim already -- 6 of Slither's 7
-  "extra" findings were the same case as Velvet's, just reported over a wider line
-  range -- but the 7th was real: a private helper whose parameter is
-  `block.timestamp` at every call site (`UsdcStream_nutemmax.sol`'s `_vestedAmount`)
-  was never connected back to `block.timestamp` for lack of interprocedural taint
-  tracking. Now inferred, but only when *every* call site agrees, to avoid
-  misattributing a parameter that's sometimes arbitrary caller input.
-
-Each fix has a positive fixture reproducing the exact pattern found on this repo,
-plus a negative fixture guarding the two broadened detectors against
-over-flagging. Full detector suite (322 tests) and full non-integration suite (747
-tests) pass with no regressions.
+**Once `marmayer/velvet-p1-fixes` merges to `main`, do this:**
+1. Pin the install command in §1 and §3 to the merged commit or a tag, instead of
+   tracking the default branch.
+2. In the §3 job template, change `--no-fail` to `--fail-on high`.
+3. Add the job to required status checks in branch protection.
 
 ## 5. General pattern: adding a new static analyzer to CI
 
