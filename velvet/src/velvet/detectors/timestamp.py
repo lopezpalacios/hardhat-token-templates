@@ -85,6 +85,9 @@ class Timestamp(Detector):
         self._comparison_cache: dict[int, bool] = {}
         self._tainted_returns_cache: dict[int, frozenset[int]] = {}
         self._tainted_returns_visiting: set[int] = set()
+        self._tainted_params_cache: dict[int, frozenset[int]] = {}
+        self._tainted_params_visiting: set[int] = set()
+        self._call_sites_cache: dict[int, list[tuple[FunctionLike, Any]]] = {}
 
     # --------------------------------------------------------- def chains
     def _defs(self, function: FunctionLike) -> dict[int, Operation]:
@@ -96,7 +99,58 @@ class Timestamp(Detector):
 
     def _reads_timestamp(self, function: FunctionLike, seeds: list[Any]) -> bool:
         variables, _ = def_chain(function, seeds, self._defs(function))
-        return _has_timestamp(variables)
+        if _has_timestamp(variables):
+            return True
+        tainted_params = self._tainted_param_indices(function)
+        if not tainted_params:
+            return False
+        param_index = {id(p): i for i, p in enumerate(function.parameters)}
+        return any(
+            param_index.get(id(var)) in tainted_params for var in variables
+        )
+
+    # ------------------------------------------------- parameter taint
+    def _call_sites(self, function: FunctionLike) -> list[tuple[FunctionLike, Any]]:
+        """(caller, call_op) for every InternalCall targeting ``function``."""
+        cached = self._call_sites_cache.get(id(function))
+        if cached is not None:
+            return cached
+        sites: list[tuple[FunctionLike, Any]] = []
+        for caller in self.compilation_unit.functions_and_modifiers:
+            for node in caller.all_nodes:
+                for op in node.ir_operations:
+                    if isinstance(op, InternalCall) and op.function is function:
+                        sites.append((caller, op))
+        self._call_sites_cache[id(function)] = sites
+        return sites
+
+    def _tainted_param_indices(self, function: FunctionLike) -> frozenset[int]:
+        """Indices of ``function``'s parameters that are ``block.timestamp``
+        (directly or transitively) at every one of its call sites -- e.g. a
+        private helper always invoked as ``_helper(block.timestamp)``."""
+        cached = self._tainted_params_cache.get(id(function))
+        if cached is not None:
+            return cached
+        if id(function) in self._tainted_params_visiting or not function.parameters:
+            return frozenset()
+        sites = self._call_sites(function)
+        if not sites:
+            return frozenset()
+        self._tainted_params_visiting.add(id(function))
+        try:
+            tainted: set[int] = set()
+            for index in range(len(function.parameters)):
+                if all(
+                    len(op.arguments) > index
+                    and self._reads_timestamp(caller, [op.arguments[index]])
+                    for caller, op in sites
+                ):
+                    tainted.add(index)
+            result = frozenset(tainted)
+            self._tainted_params_cache[id(function)] = result
+            return result
+        finally:
+            self._tainted_params_visiting.discard(id(function))
 
     def _is_timestamp_comparison(self, function: FunctionLike, op: Operation) -> bool:
         """True for a comparison/modulo op whose operands read the timestamp."""

@@ -119,10 +119,15 @@ class TestUnusedReturn:
 
     def test_positive_discarded_results_flagged(self):
         findings = _findings(self.RULE, "Vulnerable")
-        assert len(findings) == 2
+        assert len(findings) == 3
         text = " ".join(f.description for f in findings)
         assert "Math.twice" in text
         assert "latestPrice" in text
+
+    def test_positive_partial_tuple_discard_flagged(self):
+        findings = _findings(self.RULE, "Vulnerable")
+        text = " ".join(f.description for f in findings)
+        assert "snapshot" in text and "2 of 3" in text
 
     def test_negative_used_or_mutating_calls_not_flagged(self):
         assert _findings(self.RULE, "Safe") == []

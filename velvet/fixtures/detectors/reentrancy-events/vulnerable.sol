@@ -24,3 +24,17 @@ contract EpochCounter {
         emit EpochSummary(epoch, epoch * 2);
     }
 }
+
+/// VULNERABLE: event value depends only on the call's own parameter, not
+/// contract state -- a reentrant call still interleaves/duplicates the
+/// event because a second invocation emits its own (different) value
+/// before the first one's external call returns.
+contract ParamOnlyEvent {
+    event Deposited(uint256 amount);
+
+    function deposit(uint256 amount, address callback) external {
+        (bool ok, ) = callback.call("");
+        require(ok, "callback failed");
+        emit Deposited(amount);
+    }
+}

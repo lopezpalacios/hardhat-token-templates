@@ -19,4 +19,20 @@ contract SafeTimed {
     function timeLeft() external view returns (uint256) {
         return deadline;
     }
+
+    /// SAFE: `_vested`'s parameter is timestamp-derived at one call site but
+    /// arbitrary caller input at the other, so it must not be treated as
+    /// always-tainted -- that would misattribute `checkAsOf`'s comparison to
+    /// block.timestamp when it's really just comparing caller-supplied input.
+    function vestedNow() external view returns (bool) {
+        return _vested(block.timestamp);
+    }
+
+    function checkAsOf(uint256 asOf) external view returns (bool) {
+        return _vested(asOf);
+    }
+
+    function _vested(uint256 at) internal view returns (bool) {
+        return at >= deadline;
+    }
 }

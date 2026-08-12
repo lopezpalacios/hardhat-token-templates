@@ -173,7 +173,7 @@ class TestWeakPrng:
 class TestTimestamp:
     def test_positive(self):
         findings = _findings("timestamp", "Vulnerable")
-        assert len(findings) == 6
+        assert len(findings) == 7
         text = " ".join(f.description for f in findings)
         assert "claimWindow()" in text  # modulo window
         assert "isMilestone(uint256)" in text  # strict equality
@@ -181,9 +181,12 @@ class TestTimestamp:
         assert "isOpen()" in text  # plain deadline check (broad condition)
         assert "claim()" in text  # require gated by timestamp-derived flag
         assert "_active()" in text  # deadline comparison in internal helper
+        assert "_vested(uint256)" in text  # parameter tainted at its one call site
 
     def test_negative(self):
-        # recording the timestamp is not a comparison/condition
+        # recording the timestamp is not a comparison/condition; a helper
+        # parameter that's only *sometimes* timestamp-derived at its call
+        # sites must not be treated as always tainted
         assert _findings("timestamp", "Safe") == []
 
 

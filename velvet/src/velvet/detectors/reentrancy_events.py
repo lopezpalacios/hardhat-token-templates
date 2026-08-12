@@ -1,16 +1,19 @@
 """`reentrancy-events` detector (spec/detectors-catalog.md §1.5 — normative).
 
 Flags events emitted after a re-enterable external call when the event's
-parameters depend on contract state: a re-entrant execution produces
-out-of-order or duplicated event values, misleading off-chain consumers
-(indexers, bridges, accounting) that trust event sequences.
+parameters depend on contract state or on the current call's own arguments:
+a re-entrant execution produces out-of-order or duplicated event values,
+misleading off-chain consumers (indexers, bridges, accounting) that trust
+event sequences. Builtins like `msg.sender` are exempt: they don't vary
+within a single call's own execution frame, so they can't be the source of
+the reordering this detector is about.
 
 Original clean-room implementation.
 """
 
 from __future__ import annotations
 
-from velvet.core.variables import StateVariable
+from velvet.core.variables import LocalVariable, StateVariable
 from velvet.detectors._reentrancy_common import (
     expand_terminal_sources,
     function_call_contexts,
@@ -64,15 +67,17 @@ class ReentrancyEvents(Detector):
                 for event_op, event_node in context.events_after:
                     owner = owner_function(event_node, function)
                     expanded = expand_terminal_sources(event_op.arguments, owner)
-                    state_deps = [v for v in expanded if isinstance(v, StateVariable)]
-                    if not state_deps:
+                    dynamic_deps = [
+                        v for v in expanded if isinstance(v, (StateVariable, LocalVariable))
+                    ]
+                    if not dynamic_deps:
                         continue
                     results.append(
                         self.finding(
                             [
                                 event_node,
                                 " emits an event depending on ",
-                                state_deps[0],
+                                dynamic_deps[0],
                                 " after a re-enterable external call (",
                                 context.node,
                                 ") in ",

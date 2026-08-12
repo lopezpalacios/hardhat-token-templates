@@ -11,11 +11,19 @@ interface IPriceFeed {
     function latestPrice() external view returns (uint256);
 }
 
+interface IAccountData {
+    function snapshot(address user)
+        external
+        view
+        returns (uint256 collateral, uint256 debt, uint256 healthFactor);
+}
+
 /// Original fixture: every value-returning call's result is used.
 contract SafeCalc {
     using Math for uint256;
 
     IPriceFeed public feed;
+    IAccountData public accounts;
     uint256 public lastPrice;
 
     /// SAFE: the library result is returned.
@@ -36,5 +44,12 @@ contract SafeCalc {
 
     function touch() external {
         this.bump(1); // mutates state; discarding its return is fine
+    }
+
+    /// SAFE: all three components of the multi-value return are used.
+    function checkDebt(address user) external view returns (uint256) {
+        (uint256 collateral, uint256 debt, uint256 healthFactor) =
+            accounts.snapshot(user);
+        return collateral + debt + healthFactor;
     }
 }

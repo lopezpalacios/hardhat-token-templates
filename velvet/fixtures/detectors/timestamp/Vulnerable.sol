@@ -42,4 +42,16 @@ contract Timed {
     function _active() internal view returns (bool) {
         return block.timestamp <= deadline;
     }
+
+    /// VULNERABLE: `_vested` compares its plain `uint256` parameter against
+    /// `deadline`, but its only call site passes `block.timestamp`, so the
+    /// comparison is timestamp-dependent even though the helper's own body
+    /// never mentions `block.timestamp` directly.
+    function vestedNow() external view returns (bool) {
+        return _vested(block.timestamp);
+    }
+
+    function _vested(uint256 at) internal view returns (bool) {
+        return at >= deadline;
+    }
 }

@@ -153,9 +153,18 @@ def reentrancy_events_safe():
 class TestReentrancyEvents:
     def test_flags_event_after_interaction(self, reentrancy_events_vulnerable):
         descriptions = [f.description for f in reentrancy_events_vulnerable]
-        assert len(reentrancy_events_vulnerable) == 2
-        assert all("EpochCounter.epoch" in d for d in descriptions)
-        assert any("advanceTwice" in d for d in descriptions)
+        assert len(reentrancy_events_vulnerable) == 3
+        epoch_descriptions = [d for d in descriptions if "EpochCounter.epoch" in d]
+        assert len(epoch_descriptions) == 2
+        assert any("advanceTwice" in d for d in epoch_descriptions)
+
+    def test_flags_event_depending_only_on_parameter(
+        self, reentrancy_events_vulnerable
+    ):
+        descriptions = [f.description for f in reentrancy_events_vulnerable]
+        assert any(
+            "ParamOnlyEvent.deposit" in d and "amount" in d for d in descriptions
+        )
 
     def test_event_before_call_clean(self, reentrancy_events_safe):
         assert reentrancy_events_safe == []

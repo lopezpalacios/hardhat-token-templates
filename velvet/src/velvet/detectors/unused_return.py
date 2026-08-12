@@ -4,6 +4,9 @@ Flags calls to value-returning, non-mutating (``pure``/``view``) functions
 whose result is silently discarded — e.g. ``a.add(b)`` via a math library
 without assigning the result, so the "computation" is a no-op.  A discarded
 result surfaces in the IR as a call whose lvalue temporary is never read.
+Multi-value returns are tracked per component (via ``Unpack``), so a call
+destructured as ``(a, , c) = f()`` is flagged for the middle value even
+though ``a`` and ``c`` are used.
 
 Calls to state-mutating functions are out of scope (their effect is the
 point); so are low-level calls, whose dropped success flag is the job of
@@ -22,7 +25,7 @@ from velvet.detectors.base import (
     Finding,
     Impact,
 )
-from velvet.ir.operations import HighLevelCall, InternalCall
+from velvet.ir.operations import HighLevelCall, InternalCall, Unpack
 
 
 class UnusedReturn(Detector):
@@ -55,10 +58,16 @@ class UnusedReturn(Detector):
         for function in unique_functions(self.compilation_unit):
             # ids of every variable read anywhere in the function
             read_ids: set[int] = set()
+            # id(tuple temp) -> set of component indices actually unpacked
+            unpacked: dict[int, set[int]] = {}
             for node in function.all_nodes:
                 for op in node.ir_operations:
                     for var in op.read:
                         read_ids.add(id(var))
+                    if isinstance(op, Unpack):
+                        unpacked.setdefault(id(op.tuple_variable), set()).add(
+                            op.index
+                        )
             for node in function.nodes:
                 for op in node.ir_operations:
                     if not isinstance(op, (HighLevelCall, InternalCall)):
@@ -68,8 +77,21 @@ class UnusedReturn(Detector):
                         continue
                     if not (callee.pure or callee.view):
                         continue
-                    if op.lvalue is None or id(op.lvalue) in read_ids:
+                    if op.lvalue is None:
                         continue
+                    n_returns = len(callee.returns)
+                    if n_returns > 1:
+                        used = unpacked.get(id(op.lvalue), set())
+                        if len(used) >= n_returns:
+                            continue
+                        message = (
+                            f"; {n_returns - len(used)} of {n_returns} "
+                            "return value(s) discarded"
+                        )
+                    else:
+                        if id(op.lvalue) in read_ids:
+                            continue
+                        message = "; the computation has no effect"
                     results.append(
                         self.finding(
                             [
@@ -78,7 +100,7 @@ class UnusedReturn(Detector):
                                 callee,
                                 " in ",
                                 function,
-                                "; the computation has no effect",
+                                message,
                             ]
                         )
                     )
